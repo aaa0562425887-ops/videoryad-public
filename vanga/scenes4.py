@@ -310,7 +310,7 @@ def s47(t, dur):
     def b_2(tt, d):
         img = C.kb(dark_bg(24, (12, 12, 14)), tt / d, 0.05, 0.5, 0.5)
         k = C.seg(tt, 0.1, 1.5)
-        lays = [C.big_number("2 %", "РЕЙТИНГ ЕЛЬЦИНА · ВЕСНА 1996", "по опросам того времени", k, px=360, count_from=60)]
+        lays = [C.big_number("2 %", "РЕЙТИНГ ЕЛЬЦИНА · ВЕСНА 1996", "по опросам того времени", k, px=360, count_from=0)]
         return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.04), tt, 0.06, 0.3)
 
     fn, tt, d = shots(t, [(0.0, a_gody), (c_reyt, b_2)], dur)
@@ -525,7 +525,8 @@ def s55(t, dur):
     for i, (l1, l2, who, a, b) in enumerate(QUOTES4):
         ta, tb = r2("55", a), r2("55", b)
         k_in = C.seg(t, ta - 0.1, ta + 0.5)
-        k_out = C.seg(t, tb + 0.9, tb + 1.3) if i < len(QUOTES4) - 1 else 0.0
+        # уход — к началу СЛЕДУЮЩЕЙ цитаты (паузы между фразами 0,4-0,5 с, две цитаты разом на экране не бывают)
+        k_out = C.seg(t, r2("55", QUOTES4[i + 1][3]) - 0.5, r2("55", QUOTES4[i + 1][3]) - 0.1) if i < len(QUOTES4) - 1 else 0.0
         k = k_in * (1 - k_out)
         if k <= 0:
             continue
