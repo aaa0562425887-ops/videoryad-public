@@ -1,5 +1,5 @@
 {
- "voice_end": 776.1709999999999,
+ "voice_end": 944.728,
  "cuts": [],
  "scenes": [
   {
@@ -1041,6 +1041,176 @@
    "dur": 12.589,
    "film_start": 1046.644,
    "film_end": 1059.233
+  },
+  {
+   "id": "105",
+   "voice_start": 776.29,
+   "voice_end": 786.6809999999999,
+   "insert": 3.0,
+   "mid": [],
+   "dur": 13.391,
+   "film_start": 1059.233,
+   "film_end": 1072.624
+  },
+  {
+   "id": "106",
+   "voice_start": 786.6809999999999,
+   "voice_end": 798.5609999999999,
+   "insert": 0.0,
+   "mid": [],
+   "dur": 11.88,
+   "film_start": 1072.624,
+   "film_end": 1084.504
+  },
+  {
+   "id": "107",
+   "voice_start": 798.5609999999999,
+   "voice_end": 803.111,
+   "insert": 1.0,
+   "mid": [],
+   "dur": 5.55,
+   "film_start": 1084.504,
+   "film_end": 1090.054
+  },
+  {
+   "id": "108",
+   "voice_start": 803.111,
+   "voice_end": 811.781,
+   "insert": 0.0,
+   "mid": [],
+   "dur": 8.67,
+   "film_start": 1090.054,
+   "film_end": 1098.724
+  },
+  {
+   "id": "109",
+   "voice_start": 811.781,
+   "voice_end": 814.7009999999999,
+   "insert": 5.0,
+   "mid": [],
+   "dur": 7.92,
+   "film_start": 1098.724,
+   "film_end": 1106.644
+  },
+  {
+   "id": "110",
+   "voice_start": 814.7009999999999,
+   "voice_end": 816.4409999999999,
+   "insert": 5.0,
+   "mid": [],
+   "dur": 6.74,
+   "film_start": 1106.644,
+   "film_end": 1113.384
+  },
+  {
+   "id": "111",
+   "voice_start": 816.4409999999999,
+   "voice_end": 822.2109999999999,
+   "insert": 0.0,
+   "mid": [],
+   "dur": 5.77,
+   "film_start": 1113.384,
+   "film_end": 1119.154
+  },
+  {
+   "id": "112",
+   "voice_start": 822.2109999999999,
+   "voice_end": 844.9409999999999,
+   "insert": 0.0,
+   "mid": [],
+   "dur": 22.73,
+   "film_start": 1119.154,
+   "film_end": 1141.884
+  },
+  {
+   "id": "113",
+   "voice_start": 844.9409999999999,
+   "voice_end": 868.2909999999999,
+   "insert": 0.0,
+   "mid": [],
+   "dur": 23.35,
+   "film_start": 1141.884,
+   "film_end": 1165.234
+  },
+  {
+   "id": "114",
+   "voice_start": 868.2909999999999,
+   "voice_end": 881.669,
+   "insert": 0.0,
+   "mid": [],
+   "dur": 13.378,
+   "film_start": 1165.234,
+   "film_end": 1178.612
+  },
+  {
+   "id": "115",
+   "voice_start": 881.669,
+   "voice_end": 892.4209999999999,
+   "insert": 1.5,
+   "mid": [],
+   "dur": 12.252,
+   "film_start": 1178.612,
+   "film_end": 1190.864
+  },
+  {
+   "id": "116",
+   "voice_start": 892.4209999999999,
+   "voice_end": 897.1109999999999,
+   "insert": 1.0,
+   "mid": [],
+   "dur": 5.69,
+   "film_start": 1190.864,
+   "film_end": 1196.554
+  },
+  {
+   "id": "117",
+   "voice_start": 897.1109999999999,
+   "voice_end": 918.1529999999999,
+   "insert": 0.0,
+   "mid": [],
+   "dur": 21.042,
+   "film_start": 1196.554,
+   "film_end": 1217.596
+  },
+  {
+   "id": "118",
+   "voice_start": 918.1529999999999,
+   "voice_end": 923.131,
+   "insert": 1.5,
+   "mid": [],
+   "dur": 6.478,
+   "film_start": 1217.596,
+   "film_end": 1224.074
+  },
+  {
+   "id": "119",
+   "voice_start": 923.131,
+   "voice_end": 923.131,
+   "insert": 16.5,
+   "mid": [],
+   "dur": 16.5,
+   "film_start": 1224.074,
+   "film_end": 1240.574
+  },
+  {
+   "id": "120",
+   "voice_start": 923.131,
+   "voice_end": 935.741,
+   "insert": 0.0,
+   "mid": [],
+   "dur": 12.61,
+   "film_start": 1240.574,
+   "film_end": 1253.184
+  },
+  {
+   "id": "121",
+   "voice_start": 935.741,
+   "voice_end": 944.728,
+   "insert": 1.5,
+   "mid": [],
+   "dur": 10.487,
+   "film_start": 1253.184,
+   "film_end": 1263.671
   }
  ]
 }

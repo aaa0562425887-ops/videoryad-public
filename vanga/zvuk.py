@@ -24,7 +24,7 @@ MUS = os.path.join(HERE, "zvuk", "music")
 SFX = os.path.join(HERE, "zvuk", "sfx")
 
 # «Верица»: один трек на хук — «Missing Persons» (Jeremy Blake, его медиатека), тихо
-AKTY = [("01", "incoming"), ("09", "tishina"), ("10", "final"), ("12", "missing"), ("14", "tishina"), ("17", "topass"), ("19", "tishina"), ("20", "missing"), ("22", "tishina"), ("23", "missing"), ("25", "tishina"), ("26", "topass"), ("30", "incoming"), ("33", "tishina"), ("35", "missing"), ("38", "tishina"), ("39", "missing"), ("41", "incoming"), ("44", "missing"), ("49", "tishina"), ("50", "missing"), ("53", "topass"), ("57", "final"), ("59", "incoming"), ("61", "tishina"), ("62", "missing"), ("65", "tishina"), ("66", "missing"), ("68", "tishina"), ("69", "missing"), ("71", "topass"), ("72", "tishina"), ("73", "missing"), ("82", "topass"), ("85", "tishina"), ("92", "incoming"), ("97", "tishina"), ("98", "missing"), ("104", "final")]   # хук — «Inception»-тема тихо; В0 — музыка уходит; финал хука и титр — «Eyes of Glory»
+AKTY = [("01", "incoming"), ("09", "tishina"), ("10", "final"), ("12", "missing"), ("14", "tishina"), ("17", "topass"), ("19", "tishina"), ("20", "missing"), ("22", "tishina"), ("23", "missing"), ("25", "tishina"), ("26", "topass"), ("30", "incoming"), ("33", "tishina"), ("35", "missing"), ("38", "tishina"), ("39", "missing"), ("41", "incoming"), ("44", "missing"), ("49", "tishina"), ("50", "missing"), ("53", "topass"), ("57", "final"), ("59", "incoming"), ("61", "tishina"), ("62", "missing"), ("65", "tishina"), ("66", "missing"), ("68", "tishina"), ("69", "missing"), ("71", "topass"), ("72", "tishina"), ("73", "missing"), ("82", "topass"), ("85", "tishina"), ("92", "incoming"), ("97", "tishina"), ("98", "missing"), ("104", "final"), ("105", "topass"), ("109", "tishina"), ("110", "incoming"), ("114", "missing"), ("117", "topass"), ("119", "tishina"), ("120", "missing")]   # хук — «Inception»-тема тихо; В0 — музыка уходит; финал хука и титр — «Eyes of Glory»
 MUSIC_DB = -22.0   # как у Киссинджера после п.62 («музыка еле слышно»)
 MEAN = {"missing": -12.4, "final": -12.9, "topass": -13.9, "incoming": -17.2}
 SFX_DB = -20.0
@@ -135,6 +135,23 @@ EVENTS = {
     "102": [(0.00, "thud"), (2.87, "click")],
     "103": [(0.00, "thud"), (2.48, "click")],
     "104": [(0.05, "impact"), (0.10, "glitch"), (2.00, "click"), (9.04, "thud"), (9.96, "swoosh"), (11.17, "swoosh")],
+    "105": [(0.10, "shutter"), (3.00, "thud"), (4.09, "whoosh"), (4.39, "click"), (7.31, "impact"), (7.91, "swoosh"), (10.17, "click"), (11.45, "click")],
+    "106": [(0.10, "shutter"), (0.30, "click"), (2.64, "click"), (4.25, "click"), (5.17, "thud"), (8.68, "click"), (9.92, "rise"), (11.22, "impact")],
+    "107": [(0.05, "thud"), (4.61, "shutter"), (5.11, "thud")],
+    "108": [(0.10, "click"), (1.32, "tick"), (2.38, "tick"), (3.57, "click"), (6.88, "tick")],
+    "109": [(0.30, "rise"), (4.70, "click"), (5.00, "typewriter"), (6.10, "typewriter")],
+    "110": [(2.50, "impact"), (3.00, "swoosh"), (5.00, "thud")],
+    "111": [(0.10, "click"), (1.22, "thud"), (2.51, "rise"), (2.71, "tick"), (3.18, "click"), (3.73, "tick"), (5.20, "impact")],
+    "112": [(0.10, "click"), (3.59, "impact"), (5.44, "click"), (8.26, "thud"), (11.56, "click"), (14.98, "click"), (21.37, "impact")],
+    "113": [(0.10, "click"), (1.54, "shutter"), (6.17, "shutter"), (12.13, "rise"), (12.73, "click"), (18.86, "thud"), (21.17, "click")],
+    "114": [(1.16, "click"), (2.96, "shutter"), (5.86, "shutter"), (12.88, "impact")],
+    "115": [(0.20, "click"), (3.95, "thud"), (6.03, "thud"), (9.67, "thud")],
+    "116": [(1.25, "glitch"), (3.53, "click"), (4.70, "impact")],
+    "117": [(0.10, "shutter"), (0.30, "click"), (2.61, "click"), (6.99, "thud"), (7.71, "thud"), (8.72, "click"), (9.52, "click"), (15.51, "click"), (19.13, "swoosh")],
+    "118": [(1.50, "thud"), (3.50, "click"), (5.06, "swoosh")],
+    "119": [(0.10, "shutter"), (0.40, "click"), (9.00, "shutter")],
+    "120": [(0.00, "rise"), (0.20, "click"), (1.20, "impact"), (2.95, "click"), (5.90, "click"), (6.50, "typewriter"), (7.60, "typewriter"), (11.46, "thud")],
+    "121": [(1.94, "impact"), (4.74, "click"), (5.62, "thud"), (9.00, "typewriter"), (10.00, "click")],
 }
 
 
