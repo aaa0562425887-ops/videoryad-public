@@ -24,7 +24,7 @@ MUS = os.path.join(HERE, "zvuk", "music")
 SFX = os.path.join(HERE, "zvuk", "sfx")
 
 # «Верица»: один трек на хук — «Missing Persons» (Jeremy Blake, его медиатека), тихо
-AKTY = [("01", "incoming"), ("09", "tishina"), ("10", "final"), ("12", "missing"), ("14", "tishina"), ("17", "topass"), ("19", "tishina"), ("20", "missing"), ("22", "tishina"), ("23", "missing"), ("25", "tishina"), ("26", "topass"), ("30", "incoming"), ("33", "tishina"), ("35", "missing"), ("38", "tishina"), ("39", "missing"), ("41", "incoming"), ("44", "missing"), ("49", "tishina"), ("50", "missing"), ("53", "topass"), ("57", "final")]   # хук — «Inception»-тема тихо; В0 — музыка уходит; финал хука и титр — «Eyes of Glory»
+AKTY = [("01", "incoming"), ("09", "tishina"), ("10", "final"), ("12", "missing"), ("14", "tishina"), ("17", "topass"), ("19", "tishina"), ("20", "missing"), ("22", "tishina"), ("23", "missing"), ("25", "tishina"), ("26", "topass"), ("30", "incoming"), ("33", "tishina"), ("35", "missing"), ("38", "tishina"), ("39", "missing"), ("41", "incoming"), ("44", "missing"), ("49", "tishina"), ("50", "missing"), ("53", "topass"), ("57", "final"), ("59", "incoming"), ("61", "tishina"), ("62", "missing"), ("65", "tishina"), ("66", "missing"), ("68", "tishina"), ("69", "missing"), ("71", "topass"), ("72", "tishina"), ("73", "missing"), ("82", "topass"), ("85", "tishina"), ("92", "incoming"), ("97", "tishina"), ("98", "missing"), ("104", "final")]   # хук — «Inception»-тема тихо; В0 — музыка уходит; финал хука и титр — «Eyes of Glory»
 MUSIC_DB = -22.0   # как у Киссинджера после п.62 («музыка еле слышно»)
 MEAN = {"missing": -12.4, "final": -12.9, "topass": -13.9, "incoming": -17.2}
 SFX_DB = -20.0
@@ -89,6 +89,52 @@ EVENTS = {
     "56": [(1.65, "click"), (2.82, "typewriter"), (5.32, "typewriter"), (7.12, "click")],
     "57": [(0.10, "rise"), (1.38, "tick"), (3.41, "impact"), (3.81, "click")],
     "58": [(2.15, "thud"), (3.56, "typewriter"), (6.64, "click"), (9.97, "impact")],
+    "59": [(0.05, "impact"), (0.50, "swoosh"), (2.50, "shutter"), (2.93, "thud"), (10.81, "click"), (13.27, "typewriter"), (15.47, "click")],
+    "60": [(0.20, "click"), (3.00, "click"), (4.20, "thud")],
+    "61": [(0.10, "shutter"), (0.40, "click"), (14.30, "shutter"), (14.50, "click")],
+    "62": [(0.00, "typewriter"), (0.10, "click"), (1.18, "typewriter"), (2.64, "typewriter"), (5.91, "typewriter"), (6.71, "impact")],
+    "63": [(0.10, "thud"), (2.00, "shutter"), (3.42, "swoosh"), (6.74, "shutter"), (7.04, "click")],
+    "64": [(0.20, "click"), (1.50, "thud"), (6.59, "impact"), (6.89, "tick"), (7.09, "tick"), (7.29, "tick")],
+    "65": [(0.10, "shutter"), (0.40, "click")],
+    "66": [(0.00, "thud"), (0.20, "click"), (1.47, "click"), (2.68, "click"), (3.15, "click"), (4.42, "thud"), (5.56, "thud"), (6.63, "click"), (12.05, "swoosh")],
+    "67": [(2.25, "click"), (2.75, "rise"), (4.49, "impact"), (6.72, "impact"), (7.02, "thud")],
+    "68": [(0.10, "shutter"), (0.40, "click")],
+    "69": [(0.10, "click"), (1.40, "typewriter"), (2.88, "thud"), (4.00, "click"), (5.19, "click")],
+    "70": [(0.10, "shutter"), (0.30, "click"), (4.15, "typewriter"), (6.32, "typewriter"), (7.68, "typewriter"), (9.58, "typewriter")],
+    "71": [(0.10, "shutter"), (2.00, "thud"), (2.51, "swoosh"), (4.44, "click")],
+    "72": [(0.05, "impact"), (0.50, "swoosh"), (2.50, "click"), (2.57, "typewriter"), (4.21, "typewriter"), (5.40, "typewriter")],
+    "73": [(1.50, "click"), (3.00, "click"), (7.16, "typewriter"), (8.46, "typewriter"), (9.16, "click")],
+    "74": [(0.10, "click"), (4.42, "click"), (9.74, "click"), (10.28, "typewriter"), (11.58, "typewriter")],
+    "75": [(1.50, "thud"), (2.72, "click"), (5.59, "swoosh"), (5.99, "tick")],
+    "76": [(0.10, "click"), (1.55, "tick"), (2.18, "tick"), (2.68, "tick"), (3.24, "tick"), (3.94, "tick"), (4.65, "tick"), (5.42, "tick")],
+    "77": [(1.00, "impact"), (1.42, "glitch"), (4.62, "swoosh")],
+    "78": [(0.20, "click"), (4.15, "tick"), (4.63, "tick"), (5.19, "tick"), (5.75, "tick"), (6.38, "tick"), (7.07, "tick"), (7.77, "tick")],
+    "79": [(1.00, "impact"), (5.71, "click"), (6.27, "click"), (6.69, "click")],
+    "80": [(0.20, "click"), (6.86, "tick"), (8.07, "tick"), (9.28, "tick"), (10.21, "tick"), (11.69, "tick"), (12.29, "tick"), (13.16, "tick")],
+    "81": [(1.14, "impact"), (2.88, "click"), (7.20, "click")],
+    "82": [(0.20, "rise"), (1.00, "impact"), (1.30, "sparkle"), (2.33, "click"), (5.64, "thud")],
+    "83": [(2.50, "click"), (5.33, "glitch2"), (6.47, "click"), (7.10, "click")],
+    "84": [(1.45, "glitch"), (2.67, "thud")],
+    "85": [(0.30, "typewriter"), (1.40, "typewriter"), (1.85, "click"), (2.50, "click"), (3.33, "click")],
+    "86": [(0.10, "click"), (2.38, "typewriter"), (5.24, "typewriter"), (6.44, "thud")],
+    "87": [(0.20, "click"), (4.19, "impact"), (6.89, "click"), (7.56, "click"), (8.44, "click"), (10.25, "tick"), (11.60, "tick"), (12.21, "tick")],
+    "88": [(0.20, "thud"), (3.01, "typewriter"), (4.21, "typewriter"), (6.60, "click")],
+    "89": [(0.00, "click"), (4.08, "typewriter"), (4.49, "typewriter"), (6.65, "shutter"), (7.35, "shutter"), (8.05, "shutter"), (8.85, "impact")],
+    "90": [(0.30, "rise"), (2.00, "click"), (4.76, "typewriter"), (5.96, "typewriter"), (8.59, "thud"), (10.34, "click"), (12.29, "glitch2")],
+    "91": [(0.20, "rise"), (2.50, "thud")],
+    "92": [(0.05, "impact"), (0.10, "glitch"), (0.60, "rise"), (2.50, "click"), (4.89, "click")],
+    "93": [(0.00, "thud"), (0.57, "shutter"), (1.07, "click"), (2.80, "click")],
+    "94": [(0.00, "swoosh"), (0.10, "click"), (0.90, "swoosh"), (5.40, "swoosh")],
+    "95": [(0.20, "click"), (2.31, "click"), (6.14, "click"), (9.17, "thud"), (10.78, "tick"), (11.39, "tick"), (12.06, "tick"), (12.60, "tick")],
+    "96": [(0.20, "rise"), (0.30, "click"), (2.19, "thud"), (4.73, "click"), (6.99, "tick"), (7.74, "tick")],
+    "97": [(0.10, "shutter"), (0.40, "click")],
+    "98": [(3.47, "click"), (5.25, "typewriter"), (5.72, "typewriter"), (7.99, "click")],
+    "99": [(0.30, "thud"), (2.96, "swoosh"), (3.16, "impact")],
+    "100": [(0.00, "thud"), (0.10, "click"), (3.38, "click")],
+    "101": [(0.00, "thud"), (6.11, "click")],
+    "102": [(0.00, "thud"), (3.05, "click")],
+    "103": [(0.00, "thud"), (2.42, "click")],
+    "104": [(0.05, "impact"), (0.10, "glitch"), (2.00, "click"), (8.35, "thud"), (9.18, "swoosh"), (10.27, "swoosh")],
 }
 
 

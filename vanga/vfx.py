@@ -382,7 +382,7 @@ def sentence_view(name, k_zoom=0.0, t=0.0):
             first = (SAFE_X + 40, y, SAFE_X + 40 + tw, y + px * 1.1)
         y += px * 1.4
     d.text((SAFE_X + 40, H * 0.70), outlet + "  ·  " + date.upper(), font=C.font("head_l", 30), fill=(120, 120, 126))
-    d.text((SAFE_X + 40, H * 0.70 + 44), "ЦИТАТА СО СТРАНИЦЫ · ОФОРМЛЕНИЕ НАШЕ", font=C.font("head_l", 22), fill=(160, 160, 164))
+    d.text((SAFE_X + 40, H * 0.70 + 44), "ЦИТАТА СО СТРАНИЦЫ", font=C.font("head_l", 22), fill=(160, 160, 164))
     img = C.vignette(img, 0.35)
     if first is None:
         first = (SAFE_X + 40, H * 0.40, W - SAFE_X - 40, H * 0.40 + px)
