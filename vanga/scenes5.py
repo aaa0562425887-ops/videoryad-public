@@ -194,7 +194,7 @@ def s64(t, dur):
     img = C.kb(dark_bg(33, (12, 12, 14)), t / dur, 0.04, 0.5, 0.5)
     k3 = C.seg(t, c_tri, c_tri + 0.9)
     lays = [source_tag(CAP_POKOST, C.seg(t, 0.1, 0.5)),
-            word("ВСЯ ЖИЗНЬ У ВЛАСТИ", C.seg(t, 1.5, 1.9) * (1 - 0.6 * k3), H * 0.5 + 40, 110, "head", C.WHITE, 0.12, rise=26)]
+            word("ВСЯ ЖИЗНЬ У ВЛАСТИ", C.seg(t, 1.5, 1.9) * (1 - C.seg(t, c_tri - 0.4, c_tri)), H * 0.5 + 40, 110, "head", C.WHITE, 0.12, rise=26)]
     if k3 > 0:
         lays.append(C.big_number("3", None, "ВРЕМЕНИ", k3, cx=W / 2, cy=H * 0.5 + 40, px=320, count_from=0, rings=True, color=C.WHITE))
     return C.finish(C.grain(C.over(img, *lays).convert("RGB"), t, 0.035), t, dur, fi=0.0, fo=0.0, grain_k=0.0, vig=0.3)
@@ -352,9 +352,12 @@ def s73(t, dur):
 def s74(t, dur):
     c_zh, c_bred, c_ch = cue("74", "Журналисту"), cue("74", "бредом"), cue("74", "Чёрная земля")
     img = C.kb(dark_bg(38, (10, 10, 12)), t / dur, 0.03, 0.5, 0.5)
-    lays = [label("ОБ УКРАИНЕ ЕЙ ПРИПИСЫВАЮТ И ДРУГОЕ", C.seg(t, 0.1, 0.5), 150, 36, x=SAFE_X, anchor="ls", track=0.3), red_line(C.seg(t, 0.1, 0.5), SAFE_X, SAFE_X + 70, 164, 3),
-            label("ЖУРНАЛИСТУ ИЗ ДОНЕЦКА", C.seg(t, c_zh, c_zh + 0.4), 150 + 44, 30, C.WHITE, x=SAFE_X, anchor="ls", track=0.3),
-            label("ТОГДА ПОКАЗАЛОСЬ ЕМУ БРЕДОМ", C.seg(t, c_bred, c_bred + 0.4), 150 + 84, 30, C.GREY, x=SAFE_X, anchor="ls", track=0.3),
+    kd = C.seg(t, c_zh, c_zh + 0.5) * (1 - C.seg(t, c_ch - 0.4, c_ch))
+    lays = [label("ОБ УКРАИНЕ ЕЙ ПРИПИСЫВАЮТ И ДРУГОЕ", C.seg(t, 0.1, 0.5), 150, 36, C.WHITE, x=SAFE_X, anchor="ls", track=0.3), red_line(C.seg(t, 0.1, 0.5), SAFE_X, SAFE_X + 70, 164, 3),
+            word("УКРАИНА", C.seg(t, 0.3, 0.8) * (1 - C.seg(t, c_zh - 0.3, c_zh)), H * 0.5, 150, "head", C.GREY2, 0.1, rise=26),
+            word("ДОНЕЦК", kd, H * 0.5, 150, "head", C.WHITE, 0.1, rise=26),
+            label("ЖУРНАЛИСТУ ИЗ ДОНЕЦКА", kd, H * 0.5 + 70, 34, C.WHITE),
+            label("ТОГДА ПОКАЗАЛОСЬ ЕМУ БРЕДОМ", C.seg(t, c_bred, c_bred + 0.4) * (1 - C.seg(t, c_ch - 0.4, c_ch)), H * 0.5 + 118, 30, C.GREY),
             source_tag("пишут", C.seg(t, 0.3, 0.7))]
     lays += typed_lines(["Чёрная земля на твоей родине", "смешается с кровью."], [C.seg(t, c_ch, c_ch + 1.4), C.seg(t, c_ch + 1.3, c_ch + 2.1)], t, y0=H * 0.46, px=76)
     return C.finish(C.grain(C.over(img, *lays).convert("RGB"), t, 0.035), t, dur, fi=0.0, fo=0.0, grain_k=0.0, vig=0.3)

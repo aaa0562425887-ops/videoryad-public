@@ -253,8 +253,10 @@ def s97(t, dur):
 def s98(t, dur):
     c_sop, c_am, c_net, c_srok = cue("98", "главном сопернике"), cue("98", "Америка?"), cue("98", "не станет"), cue("98", "Срока")
     img = C.kb(dark_bg(58, (8, 8, 10)), t / dur, 0.02, 0.5, 0.5)
-    lays = [label("О ГЛАВНОМ СОПЕРНИКЕ РОССИИ", C.seg(t, c_sop, c_sop + 0.4), 150, 36, x=SAFE_X, anchor="ls", track=0.3), red_line(C.seg(t, c_sop, c_sop + 0.4), SAFE_X, SAFE_X + 70, 164, 3),
-            source_tag(CAP_POKOST + " · StarHit", C.seg(t, 0.3, 0.7))]
+    lays = [label("И ЕЩЁ, ПО ЕГО СЛОВАМ", C.seg(t, 0.2, 0.6), 150, 36, C.WHITE, x=SAFE_X, anchor="ls", track=0.3), red_line(C.seg(t, 0.2, 0.6), SAFE_X, SAFE_X + 70, 164, 3),
+            label("О ГЛАВНОМ СОПЕРНИКЕ РОССИИ", C.seg(t, c_sop, c_sop + 0.4), 150 + 44, 30, C.GREY, x=SAFE_X, anchor="ls", track=0.3),
+            source_tag(CAP_POKOST + " · StarHit", C.seg(t, 0.3, 0.7)),
+            word("АМЕРИКА", C.seg(t, 0.4, 0.9) * (1 - C.seg(t, c_am - 0.3, c_am)), H * 0.5, 150, "head", C.GREY2, 0.1, rise=26)]
     lays += typed_lines(["Америка?", "Её однажды не станет на карте."], [C.seg(t, c_am, c_am + 0.6), C.seg(t, c_net - 0.9, c_net + 0.5)], t, y0=H * 0.42, px=76)
     lays.append(label("СРОКА ОНА НЕ НАЗВАЛА", C.seg(t, c_srok, c_srok + 0.4), H * 0.42 + 230, 34, C.GREY, x=SAFE_X + 30, anchor="ls"))
     return C.finish(C.grain(C.over(img, *lays).convert("RGB"), t, 0.035), t, dur, fi=0.0, fo=0.0, grain_k=0.0, vig=0.3)
