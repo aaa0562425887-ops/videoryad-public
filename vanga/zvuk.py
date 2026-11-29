@@ -24,7 +24,7 @@ MUS = os.path.join(HERE, "zvuk", "music")
 SFX = os.path.join(HERE, "zvuk", "sfx")
 
 # «Верица»: один трек на хук — «Missing Persons» (Jeremy Blake, его медиатека), тихо
-AKTY = [("01", "incoming"), ("09", "tishina"), ("10", "final"), ("12", "missing"), ("14", "tishina"), ("17", "topass"), ("19", "tishina"), ("20", "missing"), ("22", "tishina"), ("23", "missing"), ("25", "tishina"), ("26", "topass"), ("30", "incoming"), ("33", "tishina"), ("35", "missing"), ("38", "tishina"), ("39", "missing")]   # хук — «Inception»-тема тихо; В0 — музыка уходит; финал хука и титр — «Eyes of Glory»
+AKTY = [("01", "incoming"), ("09", "tishina"), ("10", "final"), ("12", "missing"), ("14", "tishina"), ("17", "topass"), ("19", "tishina"), ("20", "missing"), ("22", "tishina"), ("23", "missing"), ("25", "tishina"), ("26", "topass"), ("30", "incoming"), ("33", "tishina"), ("35", "missing"), ("38", "tishina"), ("39", "missing"), ("41", "incoming"), ("44", "missing"), ("49", "tishina"), ("50", "missing"), ("53", "topass"), ("57", "final")]   # хук — «Inception»-тема тихо; В0 — музыка уходит; финал хука и титр — «Eyes of Glory»
 MUSIC_DB = -22.0   # как у Киссинджера после п.62 («музыка еле слышно»)
 MEAN = {"missing": -12.4, "final": -12.9, "topass": -13.9, "incoming": -17.2}
 SFX_DB = -20.0
@@ -71,6 +71,24 @@ EVENTS = {
     "38": [(0.05, "click"), (2.35, "typewriter"), (3.75, "typewriter"), (5.0, "typewriter")],
     "39": [(0.2, "click"), (1.3, "thud"), (2.8, "rise"), (3.6, "click"), (4.0, "impact")],
     "40": [(1.5, "click"), (2.3, "thud"), (3.7, "swoosh"), (6.3, "swoosh"), (8.2, "sparkle"), (9.9, "impact")],
+    "41": [(0.05, "impact"), (0.50, "swoosh"), (1.50, "shutter"), (1.70, "click"), (7.60, "click"), (9.40, "typewriter"), (11.40, "typewriter"), (12.79, "impact")],
+    "42": [(0.10, "click"), (1.65, "typewriter"), (5.07, "thud")],
+    "43": [(0.05, "thud"), (2.75, "shutter"), (4.85, "swoosh"), (7.55, "click")],
+    "44": [(0.30, "rise"), (0.60, "click"), (3.68, "click"), (5.80, "reveal"), (6.10, "thud"), (7.38, "click")],
+    "45": [(0.20, "click"), (3.67, "typewriter"), (5.51, "shutter"), (5.66, "swoosh"), (6.86, "click"), (7.36, "tick"), (7.66, "tick"), (7.96, "tick"), (11.29, "impact")],
+    "46": [(0.05, "shutter"), (0.25, "click"), (5.12, "whoosh"), (5.42, "rise"), (7.12, "shutter"), (8.72, "click"), (11.42, "typewriter"), (14.58, "typewriter")],
+    "47": [(1.65, "tick"), (1.95, "tick"), (2.25, "tick"), (2.55, "tick"), (2.85, "impact"), (3.14, "click"), (7.47, "rise"), (8.77, "impact")],
+    "48": [(0.10, "shutter"), (0.25, "click"), (0.45, "thud"), (1.85, "swoosh"), (5.55, "whoosh"), (5.85, "rise"), (8.14, "thud"), (9.31, "click")],
+    "49": [(1.15, "click"), (4.17, "reveal")],
+    "50": [(0.40, "tick"), (0.90, "tick"), (1.40, "tick"), (2.75, "impact"), (4.37, "click"), (5.43, "shutter"), (5.58, "thud")],
+    "51": [(0.10, "shutter"), (0.25, "click"), (2.05, "rise"), (2.95, "impact"), (3.63, "click"), (7.80, "typewriter"), (9.60, "typewriter")],
+    "52": [(0.10, "shutter"), (1.65, "click"), (7.27, "thud")],
+    "53": [(0.05, "impact"), (0.50, "swoosh"), (1.50, "shutter"), (8.80, "thud"), (11.09, "click")],
+    "54": [(1.42, "click")],
+    "55": [(1.15, "swoosh"), (1.75, "click"), (7.81, "swoosh"), (9.36, "swoosh"), (12.18, "swoosh"), (15.77, "swoosh"), (16.37, "click")],
+    "56": [(1.65, "click"), (2.82, "typewriter"), (5.32, "typewriter"), (7.12, "click")],
+    "57": [(0.10, "rise"), (1.38, "tick"), (3.41, "impact"), (3.81, "click")],
+    "58": [(2.15, "thud"), (3.56, "typewriter"), (6.64, "click"), (9.97, "impact")],
 }
 
 

@@ -424,8 +424,11 @@ class Vid:
                 err = subprocess.run([ffmpeg(), "-nostdin", "-i", self.path], capture_output=True, text=True).stderr
                 m = _re.search(r"Duration: (\d+):(\d+):(\d+\.?\d*)", err)
                 self.dur = int(m.group(1)) * 3600 + int(m.group(2)) * 60 + float(m.group(3)) if m else None
+                mw = _re.search(r"Video:.*?\b(\d{2,5})x(\d{2,5})\b", err)
+                self.src_w = int(mw.group(1)) if mw else None
             except Exception:
                 self.dur = None
+                self.src_w = None
 
     def _open(self, t):
         if self.p is not None:
@@ -437,7 +440,10 @@ class Vid:
         if self.fit == "cover":
             zw, zh = int(w * self.zoom), int(h * self.zoom)
             ox, oy = int((zw - w) * self.cx), int((zh - h) * self.cy)
-            vf = "scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,crop=%d:%d:%d:%d" % (zw, zh, zw, zh, w, h, ox, oy)
+            vf = "scale=%d:%d:force_original_aspect_ratio=increase:flags=lanczos,crop=%d:%d,crop=%d:%d:%d:%d" % (zw, zh, zw, zh, w, h, ox, oy)
+            # мелкий источник (480p и ниже), растянутый на 1080p, — лёгкая резкость по яркости, без ореолов (его замечание 27.11)
+            if getattr(self, "src_w", None) and self.src_w < 1000:
+                vf += ",unsharp=lx=5:ly=5:la=0.45:cx=3:cy=3:ca=0.0"
         else:
             vf = "scale=%d:%d:force_original_aspect_ratio=decrease,pad=%d:%d:(ow-iw)/2:(oh-ih)/2:color=black" % (w, h, w, h)
         ss = self.src_start + t
