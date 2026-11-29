@@ -596,7 +596,22 @@ sc = d.get('scenes', d) if isinstance(d, dict) else d
 print(1 if any(str(s.get('source','')) == 'local_donor' for s in sc) else 0)
 " 2>/dev/null || echo 0)"
     fi
-    if [ ! -f ".utverzhdeno.json" ] && [ "$_KLON" != "1" ] && [ "${VIDEORYAD_SDACHA_BEZ_UTVERZHDENIYA:-0}" != "1" ]; then
+    # ФАЙЛ ИЩЕМ И В ТЕКУЩЕЙ ПАПКЕ, И В ПАРНОЙ ПО "-cloud" (29.11.2026, живой
+    # баг usuario-8d): дашборд может быть поднят из ПРОЕКТА или из его
+    # "-cloud" клона смотря откуда его запустили, а сдача всегда стоит в
+    # $PROJ (`cd "$PROJ"` выше) — расхождение гнало вкладку копировать файл
+    # руками. Та же пара путей, что уже использует `_пары_папок()` в
+    # obyazatelno.py для propuski.json/отметки.
+    _UTV=".utverzhdeno.json"
+    if [ ! -f "$_UTV" ]; then
+        _UTV_ДРУГАЯ="$PWD-cloud"
+        [[ "$PWD" == *-cloud ]] && _UTV_ДРУГАЯ="${PWD%-cloud}"
+        if [ -f "$_UTV_ДРУГАЯ/.utverzhdeno.json" ]; then
+            cp "$_UTV_ДРУГАЯ/.utverzhdeno.json" "$_UTV"
+            echo "[ОК]    .utverzhdeno.json найден в $_UTV_ДРУГАЯ, скопирован сюда"
+        fi
+    fi
+    if [ ! -f "$_UTV" ] && [ "$_KLON" != "1" ] && [ "${VIDEORYAD_SDACHA_BEZ_UTVERZHDENIYA:-0}" != "1" ]; then
         echo "ОТКАЗ: дашборд этого ролика ещё не утверждён (.utverzhdeno.json нет)."
         echo "        Его слово 20.11: сначала дашборд → его утверждение → только потом склейка."
         echo "        Пришли ему живую ссылку на дашборд и жди утверждения — сборку сама не начинай."
