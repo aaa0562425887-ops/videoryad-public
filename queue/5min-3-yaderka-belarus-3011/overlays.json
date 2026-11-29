@@ -1,0 +1,109 @@
+{
+  "anchor": "top",
+  "4": {
+    "text": {
+      "words": "УДАР ПО МОСКВЕ",
+      "color": "yellow",
+      "pos": "tc",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.6,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "12": {
+    "text": {
+      "words": "ПЛАН ГОРДОНА",
+      "color": "orange",
+      "pos": "tr",
+      "font": "default",
+      "sound": "ding",
+      "at": 0.6,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "19": {
+    "text": {
+      "words": "ПЯТЫЙ ГОД ВОЙНЫ",
+      "color": "yellow",
+      "pos": "tl",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.6,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "21": {
+    "text": {
+      "words": "КТО БУДЕТ ВОЕВАТЬ",
+      "color": "white",
+      "pos": "tc",
+      "font": "default",
+      "sound": "zatvor",
+      "at": 0.6,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "33": {
+    "text": {
+      "words": "БРОНЬ СОКРАЩАЮТ",
+      "color": "red",
+      "pos": "tr",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.6,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "41": {
+    "text": {
+      "words": "УЛЬТИМАТУМ МОСКВЫ",
+      "color": "red",
+      "pos": "tl",
+      "font": "default",
+      "sound": "ding",
+      "at": 0.6,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "46": {
+    "text": {
+      "words": "ОПОЛЧЕНИЕ ГРАНИЦЫ",
+      "color": "white",
+      "pos": "tc",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.6,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "52": {
+    "text": {
+      "words": "УЧЕНИЯ НА ГРАНИЦЕ",
+      "color": "green",
+      "pos": "tr",
+      "font": "default",
+      "sound": "zatvor",
+      "at": 0.6,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "56": {
+    "text": {
+      "words": "ЦЕНА ПОБЕДЫ РАСТЁТ",
+      "color": "orange",
+      "pos": "tl",
+      "at": 0.6,
+      "scale": 1.0,
+      "sound": "pop"
+    }
+  }
+}
