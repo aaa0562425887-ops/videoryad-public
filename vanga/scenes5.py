@@ -564,7 +564,7 @@ def s84(t, dur):
     c_pust, c_inet = cue("84", "остаётся пустой"), cue("84", "в интернете")
     img = bg6(t, dur, 48)
     kp = C.seg(t, c_pust, c_pust + 0.5)
-    lays = [lineyka(UKR, [1.0] * 7, LY[1], "СЧЁТ ПЕРВЫЙ · УКРАИНА", 1.0, ("pulse", kp, None), t=t),
+    lays = [lineyka(UKR, [1.0] * 7, LY[1], None, 0.0, ("pulse", kp, None), t=t),
             lineyka(KREML, [1.0] * 7, LY[2], None, 0.0, ("fill", 1.0, "Ельцин"), dim=0.25, t=t),
             lineyka(SROKI, [1.0] * 7, LY[3], None, 0.0, ("red", 1.0, "2024–2030"), dim=0.25, t=t),
             label("КЛЕТКА ОСТАЁТСЯ ПУСТОЙ", kp, H * 0.14, 40, C.WHITE),
