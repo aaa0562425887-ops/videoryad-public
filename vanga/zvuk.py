@@ -24,7 +24,7 @@ MUS = os.path.join(HERE, "zvuk", "music")
 SFX = os.path.join(HERE, "zvuk", "sfx")
 
 # «Верица»: один трек на хук — «Missing Persons» (Jeremy Blake, его медиатека), тихо
-AKTY = [("01", "incoming"), ("09", "tishina"), ("10", "final"), ("12", "missing"), ("14", "tishina"), ("17", "topass"), ("19", "tishina"), ("20", "missing"), ("22", "tishina"), ("23", "missing"), ("25", "tishina"), ("26", "topass"), ("30", "incoming"), ("33", "tishina"), ("35", "missing"), ("38", "tishina"), ("39", "missing"), ("41", "incoming"), ("44", "missing"), ("49", "tishina"), ("50", "missing"), ("53", "topass"), ("57", "final"), ("59", "incoming"), ("61", "tishina"), ("62", "missing"), ("65", "tishina"), ("66", "missing"), ("68", "tishina"), ("69", "missing"), ("71", "topass"), ("72", "tishina"), ("73", "missing"), ("82", "topass"), ("85", "tishina"), ("92", "incoming"), ("97", "tishina"), ("98", "missing"), ("104", "final"), ("105", "topass"), ("109", "tishina"), ("110", "incoming"), ("114", "missing"), ("117", "topass"), ("119", "tishina"), ("120", "missing")]   # хук — «Inception»-тема тихо; В0 — музыка уходит; финал хука и титр — «Eyes of Glory»
+AKTY = [("01", "incoming"), ("09", "tishina"), ("10", "final"), ("12", "missing"), ("14", "tishina"), ("17", "topass"), ("19", "tishina"), ("20", "missing"), ("22", "tishina"), ("23", "missing"), ("25", "tishina"), ("26", "topass"), ("30", "incoming"), ("33", "tishina"), ("35", "missing"), ("38", "tishina"), ("39", "missing"), ("41", "incoming"), ("44", "missing"), ("49", "tishina"), ("50", "missing"), ("53", "topass"), ("57", "final"), ("59", "incoming"), ("61", "tishina"), ("62", "missing"), ("65", "tishina"), ("66", "missing"), ("68", "tishina"), ("69", "missing"), ("71", "topass"), ("72", "tishina"), ("73", "missing"), ("82", "topass"), ("85", "tishina"), ("92", "incoming"), ("97", "tishina"), ("98", "missing"), ("104", "final"), ("105", "topass"), ("109", "tishina"), ("110", "incoming"), ("114", "missing"), ("117", "topass"), ("119", "tishina"), ("120", "missing"), ("122", "topass"), ("128", "tishina"), ("129", "topass"), ("130", "missing"), ("133", "tishina"), ("136", "incoming"), ("143", "missing"), ("146", "tishina"), ("147", "missing"), ("151", "tishina"), ("152", "final"), ("154", "tishina"), ("155", "final")]   # хук — «Inception»-тема тихо; В0 — музыка уходит; финал хука и титр — «Eyes of Glory»
 MUSIC_DB = -22.0   # как у Киссинджера после п.62 («музыка еле слышно»)
 MEAN = {"missing": -12.4, "final": -12.9, "topass": -13.9, "incoming": -17.2}
 SFX_DB = -20.0
@@ -152,6 +152,40 @@ EVENTS = {
     "119": [(0.10, "shutter"), (0.40, "click"), (9.00, "shutter")],
     "120": [(0.00, "rise"), (0.20, "click"), (1.20, "impact"), (2.95, "click"), (5.90, "click"), (6.50, "typewriter"), (7.60, "typewriter"), (11.46, "thud")],
     "121": [(1.94, "impact"), (4.74, "click"), (5.62, "thud"), (9.00, "typewriter"), (10.00, "click")],
+    "122": [(0.40, "click"), (0.70, "rise"), (1.00, "thud")],
+    "123": [(0.10, "click"), (3.12, "impact"), (4.71, "click"), (8.92, "click")],
+    "124": [(0.10, "click"), (3.79, "impact"), (7.03, "click")],
+    "125": [(0.10, "click"), (0.50, "click"), (3.85, "impact"), (7.38, "click")],
+    "126": [(0.10, "click"), (3.12, "click"), (4.84, "impact"), (8.62, "rise"), (9.42, "tick")],
+    "127": [(0.10, "click"), (1.29, "impact")],
+    "128": [(0.10, "shutter"), (0.30, "click"), (6.28, "click"), (10.42, "thud"), (12.46, "thud")],
+    "129": [(1.03, "click"), (2.07, "click"), (4.80, "impact")],
+    "130": [(0.30, "rise"), (0.87, "click"), (0.90, "glitch2"), (2.57, "click"), (7.34, "click")],
+    "131": [(2.31, "click"), (6.46, "thud"), (11.74, "glitch"), (12.24, "click")],
+    "132": [(0.10, "click"), (2.71, "thud"), (4.56, "shutter"), (4.86, "click"), (8.05, "click"), (13.71, "click"), (16.35, "impact")],
+    "133": [(0.30, "rise"), (2.17, "click"), (5.08, "click")],
+    "134": [(1.00, "typewriter"), (2.70, "typewriter")],
+    "135": [(1.50, "thud"), (2.69, "thud"), (3.49, "click"), (7.93, "click"), (13.65, "impact")],
+    "136": [(0.05, "impact"), (0.50, "swoosh"), (5.00, "thud"), (7.73, "rise"), (8.53, "tick"), (9.21, "rise"), (10.41, "impact")],
+    "137": [(0.00, "rise"), (0.10, "click"), (1.20, "tick"), (1.92, "rise"), (3.12, "tick"), (4.71, "rise"), (5.71, "tick")],
+    "138": [(1.50, "rise"), (2.50, "impact"), (3.08, "click"), (5.23, "click"), (6.53, "click"), (10.12, "thud")],
+    "139": [(1.66, "click"), (3.25, "shutter"), (6.95, "shutter"), (9.39, "shutter")],
+    "140": [(0.00, "impact"), (0.47, "impact"), (0.93, "impact"), (1.40, "click")],
+    "141": [(0.10, "click"), (1.57, "shutter"), (6.43, "impact"), (6.82, "thud")],
+    "142": [(0.10, "click"), (1.77, "shutter"), (9.31, "click"), (10.01, "shutter"), (12.57, "click"), (13.84, "thud"), (15.70, "click")],
+    "143": [(0.30, "click"), (0.70, "scribble"), (1.20, "cash"), (4.31, "typewriter")],
+    "144": [(0.00, "thud"), (2.98, "click"), (7.03, "thud"), (11.54, "cash"), (12.53, "scribble"), (13.37, "impact"), (14.44, "thud"), (15.51, "click")],
+    "145": [(0.30, "click"), (3.34, "rise"), (5.14, "cash"), (8.22, "thud")],
+    "146": [(0.10, "shutter"), (1.65, "click"), (2.54, "shutter"), (2.74, "click"), (4.13, "click")],
+    "147": [(0.20, "click"), (2.33, "click"), (4.36, "thud"), (4.93, "thud"), (6.24, "impact")],
+    "148": [(0.10, "click"), (3.60, "click"), (7.32, "thud"), (8.06, "swoosh"), (9.95, "cash"), (10.56, "impact")],
+    "149": [(0.04, "click"), (2.52, "thud"), (3.88, "impact"), (5.31, "click")],
+    "150": [(0.00, "thud"), (0.64, "click"), (3.09, "shutter"), (6.91, "impact")],
+    "151": [(0.05, "impact"), (0.10, "glitch"), (0.60, "rise")],
+    "152": [(2.69, "click"), (7.21, "click"), (8.21, "tick"), (9.50, "swoosh"), (11.17, "tick"), (11.71, "swoosh"), (12.92, "tick"), (14.78, "thud")],
+    "153": [(2.42, "click"), (6.97, "click"), (7.53, "typewriter")],
+    "154": [(4.00, "click"), (6.57, "thud"), (7.50, "thud"), (8.35, "click")],
+    "155": [(2.00, "rise")],
 }
 
 
