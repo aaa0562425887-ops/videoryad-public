@@ -357,13 +357,13 @@ def s117(t, dur):
 
     def a_line(tt, d):
         img, fb = V.sentence_view("newsner", C.seg(tt, 1.0, 5.0), t)
-        img = V.top_shade(C.fade(img, 0.8), 380, 0.8)
+        img = V.top_shade(C.fade(img, 0.55), 420, 0.85)
         lays = [V.outlet_tag("newsner", C.seg(tt, 0.3, 0.7)),
                 label("ОТКУДА СТРОКА ПРО ДВАДЦАТЬ СЕДЬМОЙ?", C.seg(tt, 0.1, 0.5), 150, 36, C.WHITE, x=SAFE_X, anchor="ls", track=0.3),
                 label("«КОММЕНТАТОРЫ ГОВОРЯТ, ЧТО ОНА ПРЕДСКАЗАЛА»", C.seg(tt, c_pish - c_otk, c_pish - c_otk + 0.4), 150 + 44, 30, C.GREY, x=SAFE_X, anchor="ls", track=0.3),
                 word("ИМЕНИ НЕТ", C.seg(tt, c_imeni - c_otk, c_imeni - c_otk + 0.4), H - 160, 70, "head", C.WHITE, 0.1, x=SAFE_X, anchor="ls", rise=20),
                 word("ЗАПИСИ НЕТ", C.seg(tt, c_zap - c_otk, c_zap - c_otk + 0.4), H - 160, 70, "head", C.WHITE, 0.1, x=W * 0.5, anchor="ls", rise=20)]
-        return flash(C.over(bottom_shade(img, 380, 0.8), *lays).convert("RGB"), tt, 0.08, 0.3)
+        return flash(C.over(bottom_shade(img, 460, 0.9), *lays).convert("RGB"), tt, 0.08, 0.3)
 
     def b_melk(tt, d):
         img = dry_bg(tt, d, 82)
