@@ -1,0 +1,486 @@
+{
+ "channel": "5 МИНУТ",
+ "scenes": [
+  {
+   "id": 1,
+   "start_sec": 0.0,
+   "duration_sec": 5.4,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Дмитрий Гордон интервью эфир 2026"
+  },
+  {
+   "id": 2,
+   "start_sec": 5.4,
+   "duration_sec": 14.5,
+   "text": "",
+   "source": "web_search",
+   "source_query": "украинские эксперты прогнозы будущее России телеэфир 2026"
+  },
+  {
+   "id": 3,
+   "start_sec": 19.9,
+   "duration_sec": 8.4,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "военный эксперт Кащенко 58 бригада ВСУ"
+  },
+  {
+   "id": 4,
+   "start_sec": 28.3,
+   "duration_sec": 8.8,
+   "text": "",
+   "source": "direct_url",
+   "source_query": "https://cdn4.telesco.pe/file/d6ade758f5.mp4?token=g3dI0WuKwCo34qqMjigLB3QUwUlQgZTFJTSorqGD27joRt-jpaDtPTvvZ-3JEFmuGogEekwF35cwZS621sqSgM7prD9CG2kbkkAcfpNrkMhluMDfvUpSnzI-CFT0fihH7z6YNmgTZTTx7RIEs_L22Xp3aWY27_BC23j67UALUTQ5rIBnzzYtEgu40FcBsajhwtnZLYtL6VoKMd4oqd0wqxHRkGnF8YOmpVZNQ75EbjDYjuDW7ANCgPQksu4e1AG4MAijKovm4g_oOBMCTX66JWZRqruCk2J8kIeWy5Zi7n0L34US1HPgJqjHJHgyOQ0el8XGDeF7fiKgpXnDor63mg",
+   "fx": "flash"
+  },
+  {
+   "id": 5,
+   "start_sec": 37.1,
+   "duration_sec": 10.9,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Чернобыльская зона Киев радиоактивные материалы ноябрь 2026",
+   "fx": "curl"
+  },
+  {
+   "id": 6,
+   "start_sec": 48.0,
+   "duration_sec": 9.0,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Кащенко бывший командир 58 бригады ВСУ"
+  },
+  {
+   "id": 7,
+   "start_sec": 57.0,
+   "duration_sec": 11.1,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Кремль Москва здание ночь"
+  },
+  {
+   "id": 8,
+   "start_sec": 68.1,
+   "duration_sec": 8.9,
+   "text": "",
+   "source": "web_search",
+   "source_query": "здание Кремля Москва днём"
+  },
+  {
+   "id": 9,
+   "start_sec": 77.0,
+   "duration_sec": 7.4,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Рональд Рейган президент США архивное фото"
+  },
+  {
+   "id": 10,
+   "start_sec": 84.4,
+   "duration_sec": 10.3,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "архивное фото Рональда Рейгана речь"
+  },
+  {
+   "id": 11,
+   "start_sec": 94.7,
+   "duration_sec": 10.9,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "украинская телестудия микрофон эфир 2026"
+  },
+  {
+   "id": 12,
+   "start_sec": 105.6,
+   "duration_sec": 8.5,
+   "text": "",
+   "source": "direct_url",
+   "source_query": "https://cdn4.telesco.pe/file/88e61eb808.mp4?token=HsCSFHZQ3OhhpJketVeofj-VTLZuVSKZJEDyBuLQ-1M4HZAvNPdKB2NFPNQKWQZOBUc-2ivMZOR5X-fcdtyXR2Kf4dmYrAcmDnh7VZBXzsGLJM5FqhKldedyHVaE-itUQ2LsSTpQ0fAPLcRqnJs6ffRtGxVAWZ2o4n4O0rIr7WrBKPb4z1AjhqA25GjAEmJEhOrNcDE1atZvnGdHorpBBa-n4XQVNeaLEc61cXd7gtpcrUcKn_b-hoynzxhi6RcKwKndf-K7s7hS6rDjxHngskqXNO7tdZtliDJoshVyuBAJbmzLRK2WA-7G4zHM3OH8gNPgQvuMMWPvGKIW8wsW_w",
+   "fx": "filmwin"
+  },
+  {
+   "id": 13,
+   "start_sec": 114.1,
+   "duration_sec": 8.0,
+   "text": "",
+   "source": "card:timeline",
+   "source_query": "карточка «timeline» — кадр рисуется в облаке, фетч за сценой не идёт",
+   "card": {
+    "kind": "timeline",
+    "title": "КОНЕЦ ВОЙНЫ ПО ВЕРСИИ ГОРДОНА",
+    "lines": [
+     "границы 1991 года",
+     "репарации",
+     "покаяние",
+     "распад России"
+    ],
+    "watermark": "5 МИНУТ",
+    "anim": 8.0
+   }
+  },
+  {
+   "id": 14,
+   "start_sec": 122.1,
+   "duration_sec": 11.2,
+   "text": "",
+   "source": "web_search",
+   "source_query": "флаг России на здании"
+  },
+  {
+   "id": 15,
+   "start_sec": 133.3,
+   "duration_sec": 9.9,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "карта России территория"
+  },
+  {
+   "id": 16,
+   "start_sec": 143.2,
+   "duration_sec": 11.5,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Дмитрий Гордон выступление заявление 2026"
+  },
+  {
+   "id": 17,
+   "start_sec": 154.7,
+   "duration_sec": 8.1,
+   "text": "",
+   "source": "web_search",
+   "source_query": "украинская студия эфир дискуссия 2026"
+  },
+  {
+   "id": 18,
+   "start_sec": 162.8,
+   "duration_sec": 9.2,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Наталья Мосейчук эфир Киев ноябрь 2026",
+   "fx": "player"
+  },
+  {
+   "id": 19,
+   "start_sec": 172.0,
+   "duration_sec": 11.6,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "украинская телеведущая эфир студия 2026"
+  },
+  {
+   "id": 20,
+   "start_sec": 183.6,
+   "duration_sec": 11.3,
+   "text": "",
+   "source": "web_search",
+   "source_query": "пятый год войны Украина фронт"
+  },
+  {
+   "id": 21,
+   "start_sec": 194.9,
+   "duration_sec": 10.5,
+   "text": "",
+   "source": "web_search",
+   "source_query": "мобилизация Украина сроки конец войны"
+  },
+  {
+   "id": 22,
+   "start_sec": 205.4,
+   "duration_sec": 9.0,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "украинское телевидение студия эфир 2026"
+  },
+  {
+   "id": 23,
+   "start_sec": 214.4,
+   "duration_sec": 13.3,
+   "text": "",
+   "source": "direct_url",
+   "source_query": "https://cdn4.telesco.pe/file/0f160f3640.mp4?token=mtGMUuFeUgLv0mt2_1bQZBJsPUe5ic9nyBi6bVN9lekw0LOQGGmqbsBB3kK5RceHjUJxdKXGEaWY5aENLk1gTX0kkFciIz19iL1QHtuo5RXccVPc-6-XXrsSbdBtiv2lR-h5ZlVgLQQIENQAeWqBwvYnP2GX0gp5N-WZYMwmRYR3JMVk2f1f5cDkeqByd3YEEySihUOAzhqJ9fFN3PdgQsqwq8JFvg9ChSfg2cYXLgUcgPYFv7WZI-OhKosRC7piYwDdLqwOw-gqjM1bKyl7udYtCYO9MF49tb4k3Pv3MUKj4NynWcoBxDgcPZIyWvj5waR9uid3_XcjgNu0-Wj8eA"
+  },
+  {
+   "id": 24,
+   "start_sec": 227.7,
+   "duration_sec": 12.6,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Офис президента Украины Банковая здание Киев"
+  },
+  {
+   "id": 25,
+   "start_sec": 240.3,
+   "duration_sec": 14.6,
+   "text": "",
+   "source": "web_search",
+   "source_query": "телестудия микрофон украинское телевидение"
+  },
+  {
+   "id": 26,
+   "start_sec": 254.9,
+   "duration_sec": 18.5,
+   "text": "",
+   "source": "web_search",
+   "source_query": "украинские политики аналитики мобилизация прогнозы"
+  },
+  {
+   "id": 27,
+   "start_sec": 273.4,
+   "duration_sec": 5.4,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Руслан Горбенко народный депутат Украины 2026"
+  },
+  {
+   "id": 28,
+   "start_sec": 278.8,
+   "duration_sec": 15.4,
+   "text": "",
+   "source": "web_search",
+   "source_query": "украинские военные штурмовые операции позиции 2026"
+  },
+  {
+   "id": 29,
+   "start_sec": 294.2,
+   "duration_sec": 12.1,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Министерство обороны Украины здание Киев"
+  },
+  {
+   "id": 30,
+   "start_sec": 306.3,
+   "duration_sec": 11.8,
+   "text": "",
+   "source": "web_search",
+   "source_query": "военкомат Украина отсрочка студенты мобилизация 2026"
+  },
+  {
+   "id": 31,
+   "start_sec": 318.1,
+   "duration_sec": 12.5,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ТЕМЫ/УКРАИНА-ВЕРИФИКАЦИЯ-МУЖЧИН-БРОНЬ",
+   "fx": "stamps"
+  },
+  {
+   "id": 32,
+   "start_sec": 330.6,
+   "duration_sec": 13.7,
+   "text": "",
+   "source": "direct_url",
+   "source_query": "https://cdn4.telesco.pe/file/fe8821343c.mp4?token=aYSGlXKagZq45LMvINwi6xeoeZmifmPFyUBeCjPakQLpx4UdSSNfoTigX9nF9wJ6z3C4mkNKyBKKudhI9ITL2Z6yP7wazHqY3VVsL2SnVGCgh2kcCCtnuOzNisoo7StQLhp9Crqdg4CzZ6yAmnZFEj2N-T8LtCtgvKhGqSuKYqMs3vGqRQgEakqJM5dhbki_oxOdmChhGNz0FX1O0yd3a6OMCpDQSn-wSMozMAJxgc-gmR5f9Micby5Nq7r3veK_1j70noSM4h5fCXNVz52UAGqXKjId89GiKjhN1mGS2v2yldQTcZSZWAVNwlY7r6Qh4dtM7drPf5VVILRXFwpGCLspqf_ypnDyOhd47Q1wWvO6vmHfyx3gS_HblZ5uRmai3Hz2t3h-VG3e6jJ5oj9g6xBDm9sSoLAqwKqosLZg9WBMXxZCmbuPk7FqhA32HhI1uYDpULLiak8-pL0rTs4VXvQNwVVZv8aNeXhyAlMPifkfhyLcJosv78RPla7mbR2xP2ByuSvvlGGCJLCTyKShwmtRvWUJKg37p-b4eAM4kk0XJEOQ73EzQ6J2S3vtAYyKy5ablXO04NxYMM3ZZRQ20Av7z51mSvj3RMaZ2vlSqGFaOcMKwDz1UcT3ztxE-A5b4ORWJRcNlXlRkLs9G4WkwIDqNhq2MUQkegHmC0q-VnE"
+  },
+  {
+   "id": 33,
+   "start_sec": 344.3,
+   "duration_sec": 14.7,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Владимир Зеленский бронирование военнообязанных сотрудников предприятий 2026"
+  },
+  {
+   "id": 34,
+   "start_sec": 359.0,
+   "duration_sec": 13.2,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Банковая резиденция президента Украины Киев"
+  },
+  {
+   "id": 35,
+   "start_sec": 372.2,
+   "duration_sec": 9.6,
+   "text": "",
+   "source": "web_search",
+   "source_query": "украинская мобилизация построение военные 2026"
+  },
+  {
+   "id": 36,
+   "start_sec": 381.8,
+   "duration_sec": 10.2,
+   "text": "",
+   "source": "web_search",
+   "source_query": "военный трибунал Киев 2026 приговор дезертирство"
+  },
+  {
+   "id": 37,
+   "start_sec": 392.0,
+   "duration_sec": 15.0,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Дмитрий Гордон заявление телеэфир 2026"
+  },
+  {
+   "id": 38,
+   "start_sec": 407.0,
+   "duration_sec": 11.2,
+   "text": "",
+   "source": "web_search",
+   "source_query": "военкомат Украина здание реестр 2026"
+  },
+  {
+   "id": 39,
+   "start_sec": 418.2,
+   "duration_sec": 16.4,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "реакция на слова Кащенко 58 бригада"
+  },
+  {
+   "id": 40,
+   "start_sec": 434.6,
+   "duration_sec": 9.1,
+   "text": "",
+   "source": "direct_url",
+   "source_query": "https://cdn4.telesco.pe/file/c099dfe885.mp4?token=e7M9tEHziQNtFf7TveoBFeInfbHEoWaj39Vm4yP5zAHB8jJnIGwgpEpmZ0kDcRw0h19jQG0_4rZUhhM0ZwFI8OQvUpov8Eg16pR9i571We_YGwtuId6IV-fonCBBh3-is0tsumPqC2Bu6I0CB0QcCYRtyr0xQAIyrZJR5RWYezs9Zc45rwAwYSv2qfXUwAnmf7Q0JBWgpvexMBu6DjmIc3qwUZnhQg1vpL4VUudMSsBNESNntH_E9HbE4iwGn0FSF3G_7yJPbejTRxUrdydnlyxtdbjjn_0reFXvCpgP4usXZDy9pjuo4aeq8svl7Q0ek6aDcI7CJW0mELEG9PchfA"
+  },
+  {
+   "id": 41,
+   "start_sec": 443.7,
+   "duration_sec": 10.2,
+   "text": "",
+   "source": "web_search",
+   "source_query": "обломки украинского беспилотника Москва ноябрь 2026"
+  },
+  {
+   "id": 42,
+   "start_sec": 453.9,
+   "duration_sec": 15.9,
+   "text": "",
+   "source": "web_search",
+   "source_query": "мирное соглашение ультиматум условия Украина"
+  },
+  {
+   "id": 43,
+   "start_sec": 469.8,
+   "duration_sec": 10.5,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "экс-командир ВСУ заявление резонанс 2026"
+  },
+  {
+   "id": 44,
+   "start_sec": 480.3,
+   "duration_sec": 13.4,
+   "text": "",
+   "source": "card:bubbles",
+   "source_query": "карточка «bubbles» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 45,
+   "start_sec": 493.7,
+   "duration_sec": 11.1,
+   "text": "",
+   "source": "web_search",
+   "source_query": "ядерная угроза эскалация ситуация Украина"
+  },
+  {
+   "id": 46,
+   "start_sec": 504.8,
+   "duration_sec": 13.3,
+   "text": "",
+   "source": "direct_url",
+   "source_query": "https://cdn4.telesco.pe/file/amfvMLa5UNZn9QkTKDYhzj3cZfmMwDLS2_MnIlieVQKlO8hsNdPmK5TmoHglj7IuOsrkHQSAST250argk4EAZSXlnN31IhiHma4XUK30Rq0ubigjABH3HfZJ0ULNCiCN3Ui3qF9Cscd69A9LZzN21EegehpMPHhFHSOjB47sQmJ3LYMkFKKGQIZpUwmi0LZ3rnDL1uQyN7nSziU5K82pQFjS-VVj6RWb59xdrMvaPiriZjt3oR5IhARYPLBDdenFyhEx81SJiNOi5tKqJ-5oASjGQnPlt9o8RVhRpjBXbOlXMpzERdQG8ukXykco5uHI0uHtU7e0xkeHdbJnAARccg.jpg",
+   "fx": "torn"
+  },
+  {
+   "id": 47,
+   "start_sec": 518.1,
+   "duration_sec": 15.7,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Вороновский район Беларусь народное ополчение ноябрь 2026",
+   "fx": "slides"
+  },
+  {
+   "id": 48,
+   "start_sec": 533.8,
+   "duration_sec": 10.7,
+   "text": "",
+   "source": "web_search",
+   "source_query": "народное ополчение Беларусь учения тренировка беспилотники 2026"
+  },
+  {
+   "id": 49,
+   "start_sec": 544.5,
+   "duration_sec": 9.7,
+   "text": "",
+   "source": "web_search",
+   "source_query": "добровольческие формирования Беларусь гражданские"
+  },
+  {
+   "id": 50,
+   "start_sec": 554.2,
+   "duration_sec": 16.9,
+   "text": "",
+   "source": "card:map_regions",
+   "source_query": "карточка «map_regions» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 51,
+   "start_sec": 571.1,
+   "duration_sec": 10.2,
+   "text": "",
+   "source": "web_search",
+   "source_query": "граница Беларуси НАТО Литва"
+  },
+  {
+   "id": 52,
+   "start_sec": 581.3,
+   "duration_sec": 11.9,
+   "text": "",
+   "source": "web_search",
+   "source_query": "ополчение Беларусь обучение стрельбе беспилотники 2026"
+  },
+  {
+   "id": 53,
+   "start_sec": 593.2,
+   "duration_sec": 14.4,
+   "text": "",
+   "source": "web_search",
+   "source_query": "итоги дискуссии мобилизация ополчение война"
+  },
+  {
+   "id": 54,
+   "start_sec": 607.6,
+   "duration_sec": 13.1,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "украинские телеведущие итоговый эфир 2026"
+  },
+  {
+   "id": 55,
+   "start_sec": 620.7,
+   "duration_sec": 10.6,
+   "text": "",
+   "source": "web_search",
+   "source_query": "итоги реальность война потери цена"
+  },
+  {
+   "id": 56,
+   "start_sec": 631.3,
+   "duration_sec": 15.5,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "украинские военнослужащие позиции фронт 2026"
+  },
+  {
+   "id": 57,
+   "start_sec": 646.8,
+   "duration_sec": 10.49,
+   "text": "",
+   "source": "card:quote",
+   "source_query": "карточка «quote» — кадр рисуется в облаке, фетч за сценой не идёт",
+   "card": {
+    "kind": "quote",
+    "text": "Кто получает право назначать цену этой войны и почему платить её снова должны те, кто этих условий не придумывал",
+    "accent": "цену этой войны",
+    "watermark": "5 МИНУТ"
+   }
+  }
+ ]
+}
