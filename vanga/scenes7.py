@@ -414,12 +414,12 @@ def s120(t, dur):
     k98 = C.seg(t, c_98, c_98 + 1.2)
     ko = C.seg(t, c_obr, c_obr + 0.5)
     lays = [source_tag("Сергей Косторной, сам о пересказах", C.seg(t, 0.2, 0.6)),
-            C.big_number("98 %", None, "ВЫДУМКИ", k98 * (1 - 0.6 * ko), cx=W / 2, cy=H * 0.46, px=320, count_from=0),
-            label("ИМЁН И ДАТ ОНА НЕ НАЗЫВАЛА НИКОГДА", C.seg(t, c_imen, c_imen + 0.4) * (1 - ko), H * 0.46 + 170, 36, C.WHITE)]
+            C.big_number("98 %", None, "ВЫДУМКИ", k98, cx=W / 2, cy=H * 0.40 - 40 * C.out_cubic(ko), px=320, count_from=0),
+            label("ИМЁН И ДАТ ОНА НЕ НАЗЫВАЛА НИКОГДА", C.seg(t, c_imen, c_imen + 0.4) * (1 - ko), H * 0.40 + 170, 36, C.WHITE)]
     if ko > 0:
         lays += typed_lines(["«Год кричащего петуха", "после года плывущего паука»."], [C.seg(t, c_obr + 0.6, c_obr + 1.8), C.seg(t, c_obr + 1.7, c_obr + 2.8)], t, y0=H * 0.74, px=56, step=76, kind="serif_i")
         lays.append(label("ГОВОРИЛА ОБРАЗАМИ", ko, H * 0.74 - 60, 30, C.GREY, x=SAFE_X + 30, anchor="ls", track=0.3))
-    lays.append(word("СЧИТАЙТЕ САМИ", C.seg(t, c_schit, c_schit + 0.4), H * 0.46 - 180, 56, "head", C.RED, 0.12, rise=18))
+    lays.append(word("СЧИТАЙТЕ САМИ", C.seg(t, c_schit, c_schit + 0.4), H * 0.40 - 220, 56, "head", C.RED, 0.12, rise=18))
     return C.finish(C.grain(C.over(img, *lays).convert("RGB"), t, 0.035), t, dur, fi=0.0, fo=0.0, grain_k=0.0, vig=0.3)
 
 
