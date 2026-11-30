@@ -116,7 +116,7 @@ def s26(t, dur):
                 lays.append(label(b, C.seg(t, c + 0.3, c + 0.8), H * 0.46 + 320, 26, C.GREY_L, x=cx, track=0.3))
         if i == 2:
             k26 = C.seg(t, c_26, c_26 + 0.5)
-            lays.append(label("ВСКРЫТЬ 26 ЯНВАРЯ", k26, H * 0.46 + 320, 26, C.RED, x=cx, track=0.3))
+            lays.append(label("ВСКРЫТЬ 26 ЯНВАРЯ", k26, H * 0.46 + 356, 26, C.RED, x=cx, track=0.3))
     kn = C.seg(t, c_ni, c_ni + 0.5)
     lays.append(label("НИ ДНЁМ РАНЬШЕ, НИ ДНЁМ ПОЗЖЕ", kn, H - 110, 32, C.WHITE, track=0.3))
     return fin(C.over(img, *lays), t, dur)
@@ -335,7 +335,7 @@ def chess(k_board, swap_k, cx=W / 2, cy=H * 0.52, cell=76):
             dr.rectangle([(x0 + i * cell) * s, (y0 + j * cell) * s, (x0 + (i + 1) * cell) * s, (y0 + (j + 1) * cell) * s], fill=col)
     dr.rectangle([x0 * s, y0 * s, (x0 + 8 * cell) * s, (y0 + 8 * cell) * s], outline=(120, 118, 112, a), width=3 * s)
     try:
-        f = C.ImageFont.truetype(C.os.path.join(C.FONTS, "DejaVuSans-Bold.ttf"), int(cell * 0.9) * s)
+        f = C.ImageFont.truetype(C.os.path.join(C.FONTS, "DejaVuSans-Bold.ttf"), int(cell * 1.3) * s)
     except Exception:
         f = C.font("head", int(cell * 0.8) * s)
     kk = C.smoother(swap_k)
@@ -362,7 +362,7 @@ def s35(t, dur):
     swap = C.seg(t, c_car, c_car + 1.6) - C.seg(t, c_snova, c_snova + 1.6)
     lays = [pod(POD_RASSK, C.seg(t, 0.2, 0.6)), chess(C.seg(t, 0.1, 0.7), abs(swap), cx=W * 0.36),
             label("СНАЧАЛА — ВРЕМЕННАЯ ФИГУРА", C.seg(t, c_vrem - 0.5, c_vrem), H * 0.30, 32, C.GREY_L, x=W * 0.66, anchor="ls", track=0.3),
-            word("ЦАРЬ ↔ ФЕРЗЬ", C.seg(t, c_car, c_car + 0.5), H * 0.46, 64, "head", C.WHITE, 0.1, x=W * 0.66, anchor="ls", rise=20),
+            word("ЦАРЬ — ФЕРЗЬ", C.seg(t, c_car, c_car + 0.5), H * 0.46, 64, "head", C.WHITE, 0.1, x=W * 0.66, anchor="ls", rise=20),
             word("2008", C.seg(t, c_08, c_08 + 0.4), H * 0.62, 90, "head", C.RED, 0.06, x=W * 0.66, anchor="ls", rise=20),
             word("2012", C.seg(t, c_08 + 0.9, c_08 + 1.3), H * 0.74, 90, "head", C.RED, 0.06, x=W * 0.66, anchor="ls", rise=20),
             word("РОКИРОВКА", C.seg(t, c_rok, c_rok + 0.5), H * 0.88, 70, "head", C.WHITE, 0.14, x=W * 0.66, anchor="ls", rise=18)]

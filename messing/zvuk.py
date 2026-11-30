@@ -83,7 +83,14 @@ def main():
             path = os.path.join(SFX, snd + ".mp3")
             if not os.path.exists(path):
                 continue
-            rel = when if isinstance(when, (int, float)) else C.cue(sid, when, None)
+            if isinstance(when, (int, float)):
+                rel = when
+            else:
+                import m
+                try:
+                    rel = m.cue(sid, when)
+                except Exception:
+                    rel = None
             if rel is None:
                 continue
             t = scenes[sid]["film_start"] - t_shift + rel

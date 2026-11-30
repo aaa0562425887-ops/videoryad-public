@@ -508,7 +508,12 @@ def s78(t, dur):
     c_patr = cue("78", "Николая Патрушева")
     c_isk = cue("78", "Мы искали")
     c_ne = cue("78", "Не нашли")
-    img = foto_bg("foto/patrushev_2008.jpg", t, dur, CAP_PATR, dark=0.35, cx=0.75, cy=0.4, bw=True, zoom=0.06)
+    # правая половина снимка: только Патрушев (портретов Путина в упор в фильме нет)
+    src = C.foto("foto/patrushev_2008.jpg")
+    src = src.crop((int(src.size[0] * 0.5), 0, src.size[0], src.size[1])).convert("L").convert("RGB")
+    img = C.kb(src, t / max(dur, 0.1), 0.06, 0.5, 0.35)
+    img = C.fade(V.grade(img, 0.5), 0.35)
+    img = C.over(m.bottom_shade(V.top_shade(img, 260, 0.5), 300, 0.5), C.caption("Николай Патрушев", "2008", "kremlin.ru · CC BY 4.0", k=C.seg(t, 0.3, 0.9))).convert("RGB")
     k1 = C.seg(t, 0.1, 1.4)
     lays = [label("И ФРАЗА", C.seg(t, 0.0, 0.4), 150, 36, C.GREY_L, x=SAFE_X, anchor="ls", track=0.4), red_line(C.seg(t, 0.0, 0.4), SAFE_X, SAFE_X + 70, 164, 3)]
     if k1 > 0:

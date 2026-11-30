@@ -225,7 +225,7 @@ def s44(t, dur):
     c_zol = cue("44", "Она владеет")
     c_str = cue("44", "стравить троих")
     base = world_base()
-    lays = [pod(POD_SSSR, 1.0), K.date_tag("ВОКРУГ СТОЛА", C.seg(t, 0.05, 0.5), sub="по рассказу · карта условная", px=48)]
+    lays = [pod(POD_SSSR, 1.0), K.date_tag("ВОКРУГ СТОЛА", C.seg(t, 0.05, 0.5), x=W - SAFE_X, y=H - 90, sub="по рассказу · карта условная", px=48)]
     beasts = [("ОРЁЛ", "Вашингтон", c_orel), ("ДРАКОН", "Пекин", c_drak), ("МЕДВЕДЬ", "Москва", c_med)]
     for name, city, c in beasts:
         k = C.seg(t, c, c + 0.5)
@@ -326,7 +326,7 @@ def s47(t, dur):
         dx, dy = fx.handheld(tt * 4, 6.0, 1.0)
         return V.zoom_at(img, 1.03, W / 2 + dx, H / 2 + dy)
 
-    def c_sv(tt, d):
+    def c_svyaz(tt, d):
         img = bg(78, (8, 8, 10), tt, d)
         lay = C.layer()
         dd = ImageDraw.Draw(lay)
@@ -342,7 +342,7 @@ def s47(t, dur):
                 label("НА ВСЕЙ ПЛАНЕТЕ", C.seg(tt, 1.0, 1.5), H * 0.82 + 60, 28, C.GREY_L, track=0.3)]
         return C.over(img, *lays).convert("RGB")
 
-    fn, tt, d = shots(t, [(0.0, a_comet), (c_zem, b_zem), (c_sv, c_sv)], dur)
+    fn, tt, d = shots(t, [(0.0, a_comet), (c_zem, b_zem), (c_sv, c_svyaz)], dur)
     return fin(fn(tt, d), t, dur)
 
 
@@ -587,11 +587,11 @@ def s56(t, dur):
             label("О ПУТИНЕ · О РОССИИ · О ДВАДЦАТЬ СЕДЬМОМ ГОДЕ", C.seg(t, 0.6, 1.1), 200, 26, C.GREY, x=SAFE_X, anchor="ls", track=0.3)]
     tex = konvert(360, 220, 0.0, False, "", seal=True)
     kk = C.seg(t, c_konv, c_konv + 0.5)
-    lays.append(konvert_layer(tex, W * 0.2, H * 0.52, kk, scale=1.0))
-    lays.append(label("КОНВЕРТ", kk, H * 0.52 + 190, 28, C.WHITE, x=W * 0.2, track=0.3))
+    lays.append(konvert_layer(tex, W * 0.14, H * 0.52, kk, scale=0.9))
+    lays.append(label("КОНВЕРТ", kk, H * 0.52 + 190, 28, C.WHITE, x=W * 0.14, track=0.3))
     kp = C.seg(t, c_pap, c_pap + 0.5)
-    lays.append(papki_layer([kp, kp, kp], cy=H * 0.52, scale=0.32, xs=(W * 0.36, W * 0.4, W * 0.44)))
-    lays.append(label("ТРИ ПАПКИ", kp, H * 0.52 + 190, 28, C.WHITE, x=W * 0.4, track=0.3))
+    lays.append(papki_layer([kp, kp, kp], cy=H * 0.52, scale=0.32, xs=(W * 0.34, W * 0.38, W * 0.42)))
+    lays.append(label("ТРИ ПАПКИ", kp, H * 0.52 + 190, 28, C.WHITE, x=W * 0.38, track=0.3))
     kz = C.seg(t, c_zv, c_zv + 0.5)
     for i, nm in enumerate(("ОРЁЛ", "ДРАКОН", "МЕДВЕДЬ")):
         lays.append(label(nm, kz, H * 0.52 - 40 + i * 44, 30, C.WHITE, x=W * 0.6, track=0.3))
