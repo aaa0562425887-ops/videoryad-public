@@ -1,0 +1,143 @@
+[
+ {
+  "scene": 11,
+  "view": "kalendar",
+  "dur": 9.2,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.2,
+   "accent": "НОЯБРЬ 2026",
+   "value": "11",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 21,
+  "view": "charts.pie",
+  "dur": 12.3,
+  "anim": 12.3,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "segments": [
+    {
+     "label": "Военно-промышленный комплекс",
+     "value": 28.0
+    },
+    {
+     "label": "Транспорт",
+     "value": 22.0
+    },
+    {
+     "label": "Энергетика",
+     "value": 7.0
+    },
+    {
+     "label": "Прочее",
+     "value": 43.0
+    }
+   ],
+   "kick": "на что пойдут деньги",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 35,
+  "view": "sceny.kreslo",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.0,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "kreslo",
+   "seconds": 11.0,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Секретный план Бундесвера",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 11.0,
+    "role": "Минобороны"
+   }
+  },
+  "kwargs": {
+   "text": "Секретный план Бундесвера",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 11.0,
+   "role": "Минобороны"
+  }
+ },
+ {
+  "scene": 45,
+  "view": "torn_split.torn_split",
+  "dur": 12.1,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "a_path": "cards/photo/card_045.jpg",
+   "b_path": "cards/photo/card_045_2.jpg",
+   "title": "плацдарм. Страны Балтии, по словам",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 46,
+  "view": "zal_makety",
+  "dur": 10.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.8,
+   "sheets": [],
+   "text": "Перебои с электричеством",
+   "makety": [
+    "больница=МЕД",
+    "лэп=ЭНЕРГИЯ"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 54,
+  "view": "zal_pol",
+  "dur": 10.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.0,
+   "sheets": [],
+   "text": "Нигде не будет покоя",
+   "na_polu": "ВЕЗДЕ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 68,
+  "view": "marker_serif",
+  "dur": 10.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Мозг правителей заточен только на войну",
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
