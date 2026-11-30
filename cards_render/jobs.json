@@ -1,0 +1,192 @@
+[
+ {
+  "scene": 11,
+  "view": "kalendar",
+  "dur": 9.2,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 9.2,
+   "accent": "НОЯБРЬ 2026",
+   "value": "11",
+   "kick": "вопрос без ответа",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 20,
+  "view": "sceny.relsy",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 13.3,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "relsy",
+   "seconds": 13.3,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Военные приготовления на дорогах",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 13.3,
+    "sobytiya": [
+     "Колонны НАТО",
+     "Закрытые автобаны",
+     "Приоритет поездам"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Военные приготовления на дорогах",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 13.3,
+   "sobytiya": [
+    "Колонны НАТО",
+    "Закрытые автобаны",
+    "Приоритет поездам"
+   ]
+  }
+ },
+ {
+  "scene": 33,
+  "view": "sceny.tribuna",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 12.0,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "tribuna",
+   "seconds": 12.0,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Собственными иголками надо бы разобраться",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 12.0,
+    "role": "эксперт по обороне"
+   }
+  },
+  "kwargs": {
+   "text": "Собственными иголками надо бы разобраться",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 12.0,
+   "role": "эксперт по обороне"
+  }
+ },
+ {
+  "scene": 34,
+  "view": "sceny.prolog",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.5,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "prolog",
+   "seconds": 11.5,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Дороги станут фронтом",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 11.5
+   }
+  },
+  "kwargs": {
+   "text": "Дороги станут фронтом",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 11.5
+  }
+ },
+ {
+  "scene": 35,
+  "view": "sceny.kreslo",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.0,
+  "channel": "5 МИНУТ",
+  "watermark": "5 МИНУТ",
+  "cfg": {
+   "view": "kreslo",
+   "seconds": 11.0,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Секретный план Бундесвера",
+    "channel": "5 МИНУТ",
+    "watermark": "5 МИНУТ",
+    "dur": 11.0,
+    "role": "Минобороны Германии"
+   }
+  },
+  "kwargs": {
+   "text": "Секретный план Бундесвера",
+   "channel": "5 МИНУТ",
+   "watermark": "5 МИНУТ",
+   "dur": 11.0,
+   "role": "Минобороны Германии"
+  }
+ },
+ {
+  "scene": 54,
+  "view": "zal_pol",
+  "dur": 10.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 10.0,
+   "sheets": [],
+   "text": "Покоя нигде не будет",
+   "na_polu": "ПОД ЗЕМЛЁЙ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 55,
+  "view": "zal_ekran",
+  "dur": 13.1,
+  "anim": 13.1,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "channel": "5 МИНУТ",
+   "dur": 13.1,
+   "sheets": [
+    "5 МИНУТ",
+    "ПРЯМОЙ ЭФИР"
+   ],
+   "text": "Новогодний подарок",
+   "say": "Инструкция по выживанию при ядерной катастрофе",
+   "author": "ведущий",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 68,
+  "view": "dok_word",
+  "dur": 10.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Заточен только на войну",
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
