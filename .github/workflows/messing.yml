@@ -231,10 +231,29 @@ jobs:
           cd messing
           python3 sborka.py "$GITHUB_WORKSPACE/clips" golos/golos.mp3 golos/golos.srt "$GITHUB_WORKSPACE/film_golos.mp4"
           python3 zvuk.py "$GITHUB_WORKSPACE/film_golos.mp4" "$GITHUB_WORKSPACE/film.mp4"
+      - name: Проверка фильма (длительность, громкость, чёрные места, листы 0,5 к/с)
+        run: |
+          mkdir -p check; f="$GITHUB_WORKSPACE/film.mp4"; FF=~/.local/bin/ffmpeg
+          python3 - <<'PY' > check/probe.txt
+          import json, os, subprocess, imageio_ffmpeg
+          ff = imageio_ffmpeg.get_ffmpeg_exe(); f = os.environ["GITHUB_WORKSPACE"] + "/film.mp4"
+          print("size", os.path.getsize(f))
+          err = subprocess.run([ff, "-i", f], capture_output=True, text=True).stderr
+          import re; m = re.search(r"Duration: (\d+):(\d+):([\d.]+)", err); print("duration", m.group(0) if m else err[-300:])
+          PY
+          $FF -nostdin -i "$f" -af loudnorm=print_format=summary -f null - 2>&1 | grep -E "Input Integrated|Input True Peak" >> check/probe.txt || true
+          $FF -nostdin -i "$f" -vf blackdetect=d=0.3:pix_th=0.08 -an -f null - 2>&1 | grep black_start | sed 's/.*black_start/black_start/' > check/black.txt || true
+          $FF -nostdin -v error -y -i "$f" -vf "fps=0.5,scale=384:-1,tile=10x12" check/list_%02d.jpg || true
+          cat check/probe.txt; wc -l check/black.txt; ls check
       - uses: actions/upload-artifact@v4
         with:
           name: messing-film
           path: film.mp4
+          retention-days: 3
+      - uses: actions/upload-artifact@v4
+        with:
+          name: messing-check
+          path: check/*
           retention-days: 3
   pack:
     needs: [clip, transcribe, sborka, shots, proby]
