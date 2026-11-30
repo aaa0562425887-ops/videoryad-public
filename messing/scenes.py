@@ -671,7 +671,7 @@ def s20(t, dur):
             lays.append(word("МАРТ 1953", km, H * 0.52 + 60, 170, "head", C.WHITE, 0.08, rise=26))
         else:
             lays.append(word("5 МАРТА 1953", 1.0, H * 0.52 + 60, 170, "head", C.WHITE, 0.08, rise=0))
-            lays.append(word("5", 1.0, H * 0.52 + 60, 170, "head", C.RED, 0.08, x=W * 0.5 - 455, anchor="ms", rise=0))
+            lays.append(label("ПЯТОГО ЧИСЛА", k5, H * 0.52 + 130, 34, C.RED, track=0.5))
         kp = C.seg(tt, c_pred - c_dob, c_pred - c_dob + 0.6)
         lays.append(label("«ВАС ПРЕДАДУТ ТЕ, КОМУ ВЫ ДОВЕРЯЕТЕ»", kp, H * 0.80, 36, C.WHITE, track=0.3))
         img = C.over(img, *lays).convert("RGB")

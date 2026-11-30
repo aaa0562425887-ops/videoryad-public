@@ -165,7 +165,7 @@ def s42(t, dur):
         img = bg(73, (10, 11, 14), tt, d)
         k = C.seg(tt, c_50 - c_20 - 0.4, c_50 - c_20 + 1.0)
         lays = [pod(POD_SSSR, 1.0), label("ЧЕРЕЗ ДВАДЦАТЬ ЛЕТ В СТРАНЕ", C.seg(tt, 0.0, 0.4), H * 0.30, 36, C.GREY_L, track=0.4),
-                C.big_number("50 000 000 ЧЕЛОВЕК", None, None, k, px=200, count_from=146000000)]
+                C.big_number("50 000 000 ЧЕЛОВЕК", None, None, k, px=200, count_from=146)]
         ky = C.seg(tt, c_yaz - c_20 - 0.6, c_yaz - c_20)
         lays.append(word("К КОНЦУ ВЕКА ИСЧЕЗАЕТ ЯЗЫК", ky, H * 0.80, 64, "head", C.WHITE, 0.12, rise=20))
         return C.over(img, *lays).convert("RGB")
