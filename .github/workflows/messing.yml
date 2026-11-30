@@ -1,0 +1,44 @@
+# Фильм «Мессинг»: разовая расшифровка звука (faster-whisper, CPU).
+# Звук НЕ лежит в репозитории (чужая запись с YouTube, не архив с чистыми
+# правами) — приезжает как ассет релиза messing-audio и скачивается внутри
+# джобы, наружу не публикуется.
+name: messing
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "тег релиза, где лежит аудио-ассет"
+        required: true
+      asset_name:
+        description: "имя файла-ассета в релизе"
+        required: true
+      lang:
+        description: "язык для whisper"
+        default: "ru"
+permissions:
+  contents: write
+jobs:
+  transcribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: messing
+      - run: pip install --quiet faster-whisper imageio-ffmpeg numpy
+      - name: Скачать аудио-ассет
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p messing/archiv
+          gh release download "${{ github.event.inputs.release_tag }}" -R "${{ github.repository }}" \
+            -p "${{ github.event.inputs.asset_name }}" -D messing/archiv
+      - name: Расшифровка
+        run: |
+          cd messing
+          mkdir -p "$GITHUB_WORKSPACE/tr"
+          python3 transcribe.py "archiv/${{ github.event.inputs.asset_name }}" "${{ github.event.inputs.lang }}" "$GITHUB_WORKSPACE/tr/result.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: messing-transcribe
+          path: tr/result.json
+          retention-days: 2
