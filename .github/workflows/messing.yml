@@ -21,6 +21,9 @@ on:
       shots:
         description: "снимки страниц изданий: имя=URL через пробел (пусто — нет)"
         default: ""
+      proby:
+        description: "пробы кадров: сцена:t1,t2 через пробел (пусто — нет); лист уезжает артефактом messing-proby"
+        default: ""
 concurrency:
   group: messing-${{ github.run_id }}
   cancel-in-progress: false
@@ -61,6 +64,36 @@ jobs:
         with:
           name: messing-${{ matrix.scene }}
           path: messing_${{ matrix.scene }}.mp4
+          retention-days: 2
+  proby:
+    if: github.event.inputs.proby != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: messing
+      - run: pip install --quiet --upgrade numpy pillow imageio-ffmpeg
+      - name: ffmpeg
+        run: |
+          python3 - <<'EOF'
+          import imageio_ffmpeg, os
+          p = imageio_ffmpeg.get_ffmpeg_exe()
+          os.makedirs(os.path.expanduser("~/.local/bin"), exist_ok=True)
+          os.symlink(p, os.path.expanduser("~/.local/bin/ffmpeg"))
+          EOF
+          sudo apt-get install -y -qq fonts-dejavu-core >/dev/null 2>&1 || true
+      - name: Пробы
+        env:
+          KINO_ARCHIV: ${{ github.workspace }}/messing/archiv
+        run: |
+          cd messing
+          mkdir -p "$GITHUB_WORKSPACE/listy"
+          python3 proby/proba.py "$GITHUB_WORKSPACE/listy/proby.jpg" ${{ github.event.inputs.proby }} 2>&1 | tee "$GITHUB_WORKSPACE/listy/proby.log"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: messing-proby
+          path: listy/*
           retention-days: 2
   shots:
     if: github.event.inputs.shots != ''
@@ -204,7 +237,7 @@ jobs:
           path: film.mp4
           retention-days: 3
   pack:
-    needs: [clip, transcribe, sborka, shots]
+    needs: [clip, transcribe, sborka, shots, proby]
     if: always()
     runs-on: ubuntu-latest
     steps:
