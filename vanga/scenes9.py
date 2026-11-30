@@ -18,8 +18,35 @@ from scenes import scene, NOVA, NOVA_BW
 from scenes2 import act, foto_kb, HRON, date_card
 from scenes4 import source_tag, bottom_shade
 from scenes5 import typed_lines
-from scenes7 import dry_bg, dossier, FE, FE_CROP, CAP_FE, CAP_MUZEY
+from scenes7 import dry_bg, dossier, FE, FE_CROP, CAP_FE, CAP_MUZEY, V5, PORTRETY, portret_k
 from scenes8 import shtamp
+
+# его замечание 30.11 п.9-11: портреты Путина и Пескова, фото Верицы, концовка живее — фото и видео фонами
+PORTRETY.update({
+    "putin_now": ("hronika/putin_portrait_2020s.jpg", ["Владимир Путин", "kremlin.ru", "CC BY 4.0"]),
+    "peskov": ("hronika/peskov_dmitry.jpg", ["Дмитрий Песков", "пресс-секретарь президента", "kremlin.ru · CC BY 4.0"]),
+    "verica": ("hronika/verica_v03_2s.jpg", ["Верица Обренович", "Белград · интервью 2019", "METANOJA TV"]),
+})
+HRON.update({
+    "rupite": ("hronika/Rupite_011.jpg", ("Рупите", "церковь Св. Петки у дома Ванги", "Викисклад · CC BY-SA 4.0")),
+    "sofia70v": ("hronika/Sofia_1970_view1.jpg", ("София", "около 1970", "Викисклад · CC BY-SA 3.0")),
+    "vanga_church": ("hronika/Vanga_church.jpg", ("Рупите", "церковь Св. Петки · дом-музей Ванги", "Викисклад · CC BY-SA 3.0")),
+})
+
+
+def foto_bg(key, tt, d, dark=0.32, cx=0.5, cy=0.45, zoom=0.05):
+    """фото фоном под текст: медленный наезд, притемнено, подпись источника"""
+    name, cap = HRON[key][0], HRON[key][-1]
+    img = C.kb(C.foto(name), tt / max(d, 0.1), zoom, cx, cy)
+    img = C.fade(V.grade(img, 0.5), dark)
+    return C.over(bottom_shade(V.top_shade(img, 260, 0.5), 300, 0.5), C.caption(*cap, k=C.seg(tt, 0.3, 0.9))).convert("RGB")
+
+
+def vid_bg(key, name, tt, src, cap, dark=0.35, **kw):
+    """кадр архивного видео фоном под текст: притемнён, подпись источника"""
+    fr = V.vanga(key, name, tt, src, push=0.02, hand=1.2, k_grade=0.75, **kw)
+    fr = C.fade(fr, dark)
+    return C.over(bottom_shade(V.top_shade(fr, 260, 0.5), 300, 0.5), C.caption(*cap, k=C.seg(tt, 0.3, 0.9))).convert("RGB")
 
 PARA = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "golos", "planeta1314", "planeta1314.txt"),
             encoding="utf-8").read().strip().split("\n\n")
@@ -57,7 +84,7 @@ def s136(t, dur):
         return flash(C.grain(img, t, 0.035), tt, 0.1, 0.5)
 
     def b_doska(tt, d):
-        img = dry_bg(tt, d, 110)
+        img = vid_bg("fin136", FE, tt, 62.0, CAP_FE, dark=0.30, bw=0.5, **FE_CROP)
         c0 = 2.5
         lays = [source_tag(CAP_DOBR, C.seg(tt, 0.2, 0.6)),
                 word("ВЕЛИЧКО ДОБРИЯНОВ", C.seg(tt, c_dobr - c0, c_dobr - c0 + 0.5), H * 0.30, 76, "head", C.WHITE, 0.12, x=SAFE_X, anchor="ls", rise=22),
@@ -110,7 +137,7 @@ def s137(t, dur):
 @scene("138")
 def s138(t, dur):
     c_pol, c_gad, c_pror, c_slova, c_ne = cue("138", "Чуть больше"), cue("138", "Для ярмарочной"), cue("138", "Для пророка"), cue("138", "И все эти слова"), cue("138", "Не о президентах")
-    img = dry_bg(t, dur, 112)
+    img = vid_bg("fin138", FE, t, 20.0, CAP_FE, dark=0.30, bw=0.4, zoom=1.15, cx=0.5, cy=0.5)
     ks = C.seg(t, c_slova, c_slova + 0.5)
     lays = [source_tag(CAP_DOBR, 1.0),
             C.big_number("54 %", None, "ВЕРНЫХ", C.seg(t, c_pol, c_pol + 1.0), cx=W / 2, cy=H * 0.42 - 80 * C.out_cubic(ks), px=300, count_from=0, color=C.WHITE, rings=False),
@@ -181,12 +208,17 @@ def s142(t, dur):
     k1, k2 = C.seg(t, c_fev, c_fev + 0.8), C.seg(t, c_pesk, c_pesk + 0.8)
     kd = C.seg(t, c_dok, c_dok + 0.5)
     lays = [label("И ДВОЙНИКИ", C.seg(t, 0.1, 0.5), 150, 36, x=SAFE_X, anchor="ls", track=0.3), red_line(C.seg(t, 0.1, 0.5), SAFE_X, SAFE_X + 70, 164, 3)]
+    pp, pk = portret_k("putin_now", 270, 340, cy_crop=0.1), portret_k("peskov", 270, 340, cy_crop=0.1)
     if k1 > 0:
         lays.append(V.card_layer(V.page_card("tass2020", (900, 540)), W * 0.30, H * 0.46 - (1 - C.out_cubic(k1)) * 40, scale=0.72 * (1 - 0.25 * kd), rot=-2.0, a=k1 * (1 - 0.6 * kd)))
+        if pp is not None:
+            lays.append(V.portret_layer(pp, W * 0.30 - 300, H * 0.46 + 290, C.seg(t, c_fev + 0.4, c_fev + 1.0), ang=-4.0, a=1 - 0.7 * kd))
         lays.append(V.outlet_tag("tass2020", C.seg(t, c_fev + 0.5, c_fev + 0.9) * (1 - kd), x=W * 0.30 + 300, y=H * 0.46 + 260))
         lays.append(label("«ПРЕДЛАГАЛИ… ОТКАЗАЛСЯ»", C.seg(t, c_otk, c_otk + 0.4) * (1 - kd), H * 0.46 + 330, 30, C.WHITE, x=W * 0.30))
     if k2 > 0:
         lays.append(V.card_layer(V.page_card("peskov2023", (900, 540)), W * 0.70, H * 0.46 - (1 - C.out_cubic(k2)) * 40, scale=0.72 * (1 - 0.25 * kd), rot=2.0, a=k2 * (1 - 0.6 * kd)))
+        if pk is not None:
+            lays.append(V.portret_layer(pk, W * 0.70 + 300, H * 0.46 + 290, C.seg(t, c_pesk + 0.4, c_pesk + 1.0), ang=4.0, a=1 - 0.7 * kd))
         lays.append(V.outlet_tag("peskov2023", C.seg(t, c_pesk + 0.5, c_pesk + 0.9) * (1 - kd), x=W * 0.70 + 300, y=H * 0.46 + 260))
         lays.append(label("«ПУТИН У НАС ОДИН»", C.seg(t, c_odin, c_odin + 0.4) * (1 - kd), H * 0.46 + 330, 30, C.WHITE, x=W * 0.70))
     lays.append(word("ДОКАЗАТЕЛЬСТВ ОБРАТНОГО НЕТ", kd, H * 0.46, 76, "head", C.WHITE, 0.12, rise=22))
@@ -219,7 +251,7 @@ def kvitanciya(k, x=W * 0.68, y=H * 0.30):
 @scene("143")
 def s143(t, dur):
     c_q = cue("143", "Если не дар")
-    img = dry_bg(t, dur, 117)
+    img = vid_bg("fin143", V5, t, 75.0, CAP_MUZEY, dark=0.30, zoom=1.2, cx=0.5, cy=0.5)
     lays = [label("ОСТАЛСЯ ПОСЛЕДНИЙ ВОПРОС", C.seg(t, 0.3, 0.7), 150, 36, x=SAFE_X, anchor="ls", track=0.3), red_line(C.seg(t, 0.3, 0.7), SAFE_X, SAFE_X + 70, 164, 3),
             kvitanciya(C.seg(t, 0.6, 1.4))]
     lays += typed_lines(["Если не дар, то что?"], [C.seg(t, c_q, c_q + 1.2)], t, y0=H * 0.46, px=80)
@@ -230,7 +262,7 @@ def s143(t, dur):
 @scene("144")
 def s144(t, dur):
     c_66, c_inst, c_67, c_kassa, c_kv, c_pech, c_10, c_in = cue("144", "Шестьдесят шестой"), cue("144", "институт"), cue("144", "С шестьдесят седьмого"), cue("144", "через кассу"), cue("144", "Квитанция"), cue("144", "Печать"), cue("144", "десять левов"), cue("144", "Иностранцам")
-    img = dry_bg(t, dur, 118)
+    img = foto_bg("vanga_church", t, dur, dark=0.28, cx=0.5, cy=0.4)
     lays = [kvitanciya(C.seg(t, c_kassa, c_kassa + 0.6)),
             word("1966", C.seg(t, c_66, c_66 + 0.5), H * 0.30, 120, "head", C.WHITE, 0.02, x=SAFE_X, anchor="ls", rise=24),
             label("ИНСТИТУТ ПО ЗАДАНИЮ ГОСУДАРСТВА · СОФИЯ", C.seg(t, c_inst, c_inst + 0.4), H * 0.30 + 46, 30, C.GREY, x=SAFE_X, anchor="ls", track=0.3),
@@ -247,7 +279,7 @@ def s144(t, dur):
 @scene("145")
 def s145(t, dur):
     c_9, c_pred = cue("145", "девяти миллионов"), cue("145", "государственным")
-    img = dry_bg(t, dur, 119)
+    img = foto_bg("rupite", t, dur, dark=0.30, cx=0.5, cy=0.5)
     kp = C.seg(t, c_pred, c_pred + 0.6)
     lays = [source_tag("пишут", C.seg(t, 0.2, 0.6)), label("ДО 1990 ГОДА КАЗНА ПОЛУЧИЛА С ЭТОЙ ОЧЕРЕДИ", C.seg(t, 0.3, 0.7), 150, 34, C.WHITE, x=SAFE_X, anchor="ls", track=0.3), red_line(C.seg(t, 0.3, 0.7), SAFE_X, SAFE_X + 70, 164, 3),
             C.big_number("9 000 000", None, "ЛЕВОВ", C.seg(t, c_9 - 0.8, c_9 + 1.0) * (1 - 0.5 * kp), cx=W / 2, cy=H * 0.46, px=260, count_from=0),
@@ -280,7 +312,7 @@ def s146(t, dur):
 @scene("147")
 def s147(t, dur):
     c_zar, c_tak, c_gor, c_sht = cue("147", "сообщали заранее"), cue("147", "Таксисты"), cue("147", "Горничные"), cue("147", "люди в штатском")
-    img = dry_bg(t, dur, 120)
+    img = foto_bg("sofia70v", t, dur, dark=0.30, cx=0.5, cy=0.55)
     lays = [source_tag("добавляют скептики", C.seg(t, 0.2, 0.6)), label("О ВАЖНЫХ ГОСТЯХ ЕЙ СООБЩАЛИ ЗАРАНЕЕ", C.seg(t, c_zar - 1.0, c_zar - 0.6), 150, 36, C.WHITE, x=SAFE_X, anchor="ls", track=0.3), red_line(C.seg(t, c_zar - 1.0, c_zar - 0.6), SAFE_X, SAFE_X + 70, 164, 3)]
     for txt, c, i, col in [("ТАКСИСТЫ", c_tak, 0, C.WHITE), ("ГОРНИЧНЫЕ ГОСТИНИЦЫ", c_gor, 1, C.WHITE), ("ЛЮДИ В ШТАТСКОМ", c_sht, 2, C.RED)]:
         lays.append(word(txt, C.seg(t, c, c + 0.45), H * 0.36 + i * 130, 80, "head", col, 0.12, x=SAFE_X + 40, anchor="ls", rise=22))
@@ -292,14 +324,18 @@ def s147(t, dur):
 def s148(t, dur):
     c_serb, c_oper, c_zdes, c_kassa, c_mil = cue("148", "сербской"), cue("148", "оператора"), cue("148", "Здесь"), cue("148", "кассу"), cue("148", "милицию")
     img = dry_bg(t, dur, 121)
+    pv = portret_k("verica", 300, 380, cy_crop=0.2)
+    xs = W * 0.34 if pv is not None else W * 0.28
     lays = [label("В ПРОШЛОМ ФИЛЬМЕ", C.seg(t, 0.1, 0.5), 150, 36, x=SAFE_X, anchor="ls", track=0.3), red_line(C.seg(t, 0.1, 0.5), SAFE_X, SAFE_X + 70, 164, 3),
-            label("СЕРБИЯ", C.seg(t, c_serb, c_serb + 0.4), H * 0.36, 40, C.GREY, x=W * 0.28),
-            word("ОПЕРАТОР", C.seg(t, c_oper, c_oper + 0.5), H * 0.36 + 90, 80, "head", C.WHITE, 0.12, x=W * 0.28, rise=22),
-            label("К ЯСНОВИДЯЩЕЙ ПРИСТАВИЛО ГОСУДАРСТВО", C.seg(t, c_oper + 0.5, c_oper + 0.9), H * 0.36 + 140, 26, C.GREY2, x=W * 0.28),
+            label("СЕРБИЯ", C.seg(t, c_serb, c_serb + 0.4), H * 0.36, 40, C.GREY, x=xs),
+            word("ОПЕРАТОР", C.seg(t, c_oper, c_oper + 0.5), H * 0.36 + 90, 80, "head", C.WHITE, 0.12, x=xs, rise=22, maxw=W * 0.26),
+            label("К ЯСНОВИДЯЩЕЙ ПРИСТАВИЛО ГОСУДАРСТВО", C.seg(t, c_oper + 0.5, c_oper + 0.9), H * 0.36 + 140, 26, C.GREY2, x=xs),
             label("БОЛГАРИЯ", C.seg(t, c_zdes, c_zdes + 0.4), H * 0.36, 40, C.GREY, x=W * 0.72),
             word("КАССА", C.seg(t, c_kassa, c_kassa + 0.5), H * 0.36 + 90, 80, "head", C.WHITE, 0.12, x=W * 0.72, rise=22),
             word("И МИЛИЦИЯ У КАЛИТКИ", C.seg(t, c_mil, c_mil + 0.5), H * 0.36 + 190, 56, "head", C.RED, 0.1, x=W * 0.72, rise=18),
             red_line(C.seg(t, c_zdes, c_zdes + 0.5), W / 2 - 2, W / 2 + 2, H * 0.30, 300)]
+    if pv is not None:
+        lays.append(V.portret_layer(pv, SAFE_X + 170, H * 0.36 + 70, C.seg(t, c_serb + 0.2, c_serb + 0.8), ang=-3.0))
     return C.finish(C.grain(C.over(img, *lays).convert("RGB"), t, 0.035), t, dur, fi=0.0, fo=0.0, grain_k=0.0, vig=0.3)
 
 
@@ -307,7 +343,7 @@ def s148(t, dur):
 @scene("149")
 def s149(t, dur):
     c_pod, c_ne, c_nos, c_gol = cue("149", "подозревают"), cue("149", "не пророки"), cue("149", "носители"), cue("149", "Голос")
-    img = dry_bg(t, dur, 122)
+    img = vid_bg("fin149", FE, t, 65.0, CAP_FE, dark=0.28, bw=0.6, **FE_CROP)
     kn = C.seg(t, c_nos, c_nos + 0.6)
     lays = [label("ИХ ВСЕХ ПОДОЗРЕВАЮТ В ОДНОМ", C.seg(t, c_pod - 0.5, c_pod - 0.1), 150, 36, x=SAFE_X, anchor="ls", track=0.3), red_line(C.seg(t, c_pod - 0.5, c_pod - 0.1), SAFE_X, SAFE_X + 70, 164, 3),
             word("НЕ ПРОРОКИ", C.seg(t, c_ne, c_ne + 0.5) * (1 - 0.5 * kn), H * 0.40, 96, "head", C.GREY, 0.12, rise=24),

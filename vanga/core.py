@@ -26,6 +26,7 @@ PAPER2 = (186, 175, 154)
 INK = (30, 28, 26)           # чернила на бумаге
 WHITE = (240, 238, 234)
 GREY = (150, 150, 154)
+GREY_L = (206, 206, 210)   # ярлыки поверх фото/видео: светлее серого, с тенью (его замечание 30.11)
 GREY2 = (96, 96, 100)
 GREY3 = (62, 62, 66)
 RED = (204, 34, 30)          # линия и числа — больше ничего
@@ -154,8 +155,9 @@ def tracked(d, x, y, text, fnt, fill, track=0.0, anchor="ls"):
     return tw
 
 
-def text_layer(lines, kind, px, color, x, y, anchor="ls", track=0.0, lead=1.2, a=1.0):
-    """строки текста слоем кадра; x,y в пикселях кадра; a — прозрачность"""
+def text_layer(lines, kind, px, color, x, y, anchor="ls", track=0.0, lead=1.2, a=1.0, halo=0.0):
+    """строки текста слоем кадра; x,y в пикселях кадра; a — прозрачность; halo — мягкая тёмная тень под буквами
+    (0 — нет; 0,6-0,9 — для надписей поверх фото и видео, на чёрном её не видно)"""
     im = layer()
     d = ImageDraw.Draw(im)
     f = font(kind, px * SS)
@@ -164,6 +166,15 @@ def text_layer(lines, kind, px, color, x, y, anchor="ls", track=0.0, lead=1.2, a
     for ln in lines:
         tracked(d, x * SS, yy, ln, f, col, track, anchor)
         yy += px * lead * SS
+    if halo > 0 and a > 0:
+        sh = layer()
+        ds = ImageDraw.Draw(sh)
+        yy = y * SS
+        for ln in lines:
+            tracked(ds, x * SS, yy, ln, f, (0, 0, 0, int(255 * clamp(a) * clamp(halo))), track, anchor)
+            yy += px * lead * SS
+        sh = sh.filter(ImageFilter.GaussianBlur(max(2.0, px * SS * 0.09)))
+        im = Image.alpha_composite(sh, im)
     return done(im)
 
 
@@ -331,10 +342,19 @@ def caption(place, date=None, source=None, k=1.0, y=H - 92, x=96):
     hh = int(46 * SS * smoother(k))
     d.rectangle([x * SS, (y - 36) * SS, (x + 3) * SS, (y - 36) * SS + hh],
                 fill=RED + (a,))
-    tracked(d, (x + 22) * SS, (y - 4) * SS, place.upper(), f1, WHITE + (a,), 0.12)
     sub = " · ".join(v for v in (date, source) if v)
+    # тень под подписью — поверх светлого или чёрно-белого кадра без неё не читалось (его замечание 30.11)
+    sh = layer()
+    ds = ImageDraw.Draw(sh)
+    tracked(ds, (x + 22) * SS, (y - 4) * SS, place.upper(), f1, (0, 0, 0, int(a * 0.85)), 0.12)
     if sub:
-        tracked(d, (x + 22) * SS, (y + 26) * SS, sub.upper(), f2, GREY + (a,), 0.14)
+        tracked(ds, (x + 22) * SS, (y + 26) * SS, sub.upper(), f2, (0, 0, 0, int(a * 0.85)), 0.14)
+    sh = sh.filter(ImageFilter.GaussianBlur(3.0 * SS))
+    im = Image.alpha_composite(sh, im)
+    d = ImageDraw.Draw(im)
+    tracked(d, (x + 22) * SS, (y - 4) * SS, place.upper(), f1, WHITE + (a,), 0.12)
+    if sub:
+        tracked(d, (x + 22) * SS, (y + 26) * SS, sub.upper(), f2, GREY_L + (a,), 0.14)
     return done(im)
 
 

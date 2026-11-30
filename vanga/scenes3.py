@@ -29,6 +29,8 @@ HRON.update({
     "sofia70": ("hronika/Sofia_1970_Konigschloss.jpg", ("София", "около 1970", "Викисклад · CC BY-SA 3.0")),
     "zhivkov": ("hronika/Todor_Zhivkov_1971_color.png", ("Тодор Живков", "1971", "Nationaal Archief · CC0")),
     "zhivkova": ("hronika/Zhivkova_Order_1976.jpg", ("Людмила Живкова", "София · 1976", "Викисклад · CC BY-SA 4.0")),
+    "rupite40": ("hronika/Rupite_011.jpg", ("Рупите", "церковь Св. Петки у дома Ванги", "Викисклад · CC BY-SA 4.0")),
+    "zhivkova77": ("hronika/Zhivkova_Elena_1977.jpg", ("Людмила Живкова и Елена Чаушеску", "1977", "Викисклад · public domain")),   # другой снимок для сцены 40 (его замечание 30.11 п.1); на Викискладе иных крупных нет
     "doc1980": ("hronika/wilson_1980.png", ("Политбюро ЦК БКП", "август 1980", "Wilson Center Digital Archive")),
     "stoyanov": ("hronika/Petar_Stoyanov_portrait.jpg", ("Пётр Стоянов", "президент Болгарии 1997–2002", "Викисклад · public domain")),
     "dver": ("hronika/vanga_house.jpg", ("Петрич", "дом Ванги", "Викисклад")),
@@ -163,7 +165,7 @@ def s32(t, dur):
     def a_shep(tt, d):
         img = foto_kb("zhivkova", 1.0 + tt, d + 1.0, 0.05, 0.32, 0.42, 0.5, 1.0)
         img = C.fade(img, 0.7)
-        lays = [label("В СОЦЛАГЕРЕ О НЕЙ ШЕПЧУТСЯ", C.seg(tt, 0.1, 0.5), 150, 40, x=SAFE_X, anchor="ls", track=0.3),
+        lays = [label("В СОЦЛАГЕРЕ О НЕЙ ШЕПЧУТСЯ", C.seg(tt, 0.1, 0.5), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.3),   # его замечание 27.11 №3: на светлом фото белым
                 red_line(C.seg(tt, 0.1, 0.5), SAFE_X, SAFE_X + 70, 164, 3)]
         for i, (w_, c) in enumerate((("ВОСТОК", c_vostok + 1.9), ("ИНДИЯ", c_ind), ("ТАЙНЫЕ УЧЕНИЯ", c_tayn))):
             lays.append(word(w_, C.seg(tt, c, c + 0.4), H * 0.45 + i * 130, 96, "head", C.WHITE, 0.12, x=W - SAFE_X, anchor="rs", rise=24))
@@ -202,7 +204,7 @@ def doc_card(k, t):
         d.text((SAFE_X + 60, H * 0.22), "ПРОТОКОЛ ЗАСЕДАНИЯ ПОЛИТБЮРО ЦК БКП", font=C.font("serif_b", 54), fill=(30, 30, 34))
         d.text((SAFE_X + 60, H * 0.22 + 80), "август 1980 · о встрече Т. Живкова с Л. И. Брежневым 7 августа 1980", font=C.font("serif", 40), fill=(60, 60, 64))
         d.text((SAFE_X + 60, H * 0.22 + 170), "Присутствовали: … Людмила Живкова …", font=C.font("serif", 44), fill=(30, 30, 34))
-        d.text((SAFE_X + 60, H * 0.70), "ОПИСЬ ПО ДОКУМЕНТУ WILSON CENTER DIGITAL ARCHIVE · ОФОРМЛЕНИЕ НАШЕ", font=C.font("head_l", 24), fill=(140, 140, 144))
+        d.text((SAFE_X + 60, H * 0.70), "ПО ДОКУМЕНТУ WILSON CENTER DIGITAL ARCHIVE", font=C.font("head_l", 24), fill=(140, 140, 144))
         img = C.vignette(img, 0.35)
     return C.over(V.top_shade(img, 240, 0.5), K.date_tag("АВГУСТ 1980", C.seg(k, 0.1, 0.5), sub="Политбюро ЦК БКП"),
                   C.caption(*cap, k=C.seg(k, 0.3, 0.8))).convert("RGB")
@@ -412,9 +414,13 @@ def s40(t, dur):
     c_shag = r("40", 199.8)
 
     def a_sredy(tt, d):
-        img = foto_kb("zhivkova", 2.0 + tt, d + 2.0, 0.05, 0.32, 0.42, 0.5, 1.0)
-        lays = [word("ПО СРЕДАМ", C.seg(tt, c_sredam, c_sredam + 0.4), H * 0.80, 110, "head", C.WHITE, 0.14, rise=26),
-                label("ДОЧЬ ПЕРВОГО ЧЕЛОВЕКА БОЛГАРИИ", C.seg(tt, c_doch + 0.2, c_doch + 0.6), 150, 36, x=SAFE_X, anchor="ls", track=0.3),
+        # снимок 1976 уже шёл в сценах 31-36 — здесь другой: фото 1977 отпечатком на фоне дома Ванги (его замечание 30.11 п.1); ярлык белым с тенью
+        img = foto_kb("rupite40", 2.0 + tt, d + 2.0, 0.06, 0.5, 0.5, 0.45, 1.0)
+        img = C.fade(img, 0.5)
+        pt = V.portret(HRON["zhivkova77"][0], 600, 560, ["Людмила Живкова (слева)", "с Еленой Чаушеску · 1977", "Викисклад · public domain"], bw=True, cy_crop=0.3)
+        lays = [V.portret_layer(pt, W * 0.68, H * 0.47, C.seg(tt, 0.2, 0.9), ang=-3.0),
+                word("ПО СРЕДАМ", C.seg(tt, c_sredam, c_sredam + 0.4), H * 0.80, 110, "head", C.WHITE, 0.14, x=W * 0.30, rise=26, maxw=W * 0.42),
+                label("ДОЧЬ ПЕРВОГО ЧЕЛОВЕКА БОЛГАРИИ", C.seg(tt, c_doch + 0.2, c_doch + 0.6), 150, 36, C.WHITE, x=SAFE_X, anchor="ls", track=0.3),
                 red_line(C.seg(tt, c_doch + 0.2, c_doch + 0.6), SAFE_X, SAFE_X + 70, 164, 3)]
         return C.over(img, *lays).convert("RGB")
 

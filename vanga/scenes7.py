@@ -50,6 +50,22 @@ V.SHOTS.update({
 V.SHOT_VIEW.update({"asianage": (800, 1100), "latintimes": (950, 1100), "bitterwinter": (650, 1000)})
 
 
+PORTRETY = {
+    "putin80": ("hronika/putin_young_1980.jpg", ["Владимир Путин", "в форме КГБ · 1980-е", "Викисклад · CC BY 4.0"]),
+    "sidorov": ("hronika/sidorov_valentin.jpg", ["Валентин Сидоров", "писатель · 1932–1999", "Викисклад"]),   # на Викискладе нет — карточка без фото
+    "roerich": ("hronika/roerich_nicholas.jpg", ["Николай Рерих", "рисунок Ф. Шаляпина · 1917", "Викисклад · public domain"]),   # его слово 30.11: рисунок годится
+    "zhivkova_p": ("hronika/Zhivkova_Order_1976.jpg", ["Людмила Живкова · 1976", "Викисклад · CC BY-SA 4.0"]),
+}
+
+
+def portret_k(key, w, h, bw=False, cy_crop=0.22):
+    """отпечаток по ключу PORTRETY; если файла нет — None (сцена собирается без него)"""
+    name, lines = PORTRETY[key]
+    if not os.path.exists(C.apath(name)):
+        return None
+    return V.portret(name, w, h, lines, bw=bw, cy_crop=cy_crop)
+
+
 def dry_bg(t, dur, seed=70):
     """часть вторая — суше: бумажный тон на тёмном"""
     return C.kb(dark_bg(seed, (16, 15, 14)), t / dur, 0.02, 0.5, 0.5)
@@ -234,16 +250,22 @@ def s112(t, dur):
     lays = [K.date_tag("1979", C.seg(t, 0.1, 0.5)),
             C.big_number("26", None, "ЛЕТ", C.seg(t, c_26, c_26 + 0.6) * (1 - kn), cx=W * 0.25, cy=H * 0.46, px=240, count_from=0, rings=False, color=C.WHITE),
             label("МЛАДШИЙ ОФИЦЕР · ЛЕНИНГРАД", C.seg(t, c_of, c_of + 0.4) * (1 - kn), H * 0.46 + 150, 34, C.GREY, x=W * 0.25)]
+    # справа — фото молодого Путина тех лет (его замечание 30.11 п.4); после «в книге его нет» отпечаток отходит в полутень
+    pt = portret_k("putin80", 400, 500, cy_crop=0.15)
+    if pt is not None:
+        lays.append(V.portret_layer(pt, W * 0.70, H * 0.47, C.seg(t, c_26 - 0.3, c_26 + 0.4), ang=-2.5, a=1 - 0.65 * kn))
+    xw = W * 0.40 if pt is not None else W / 2
     if kn > 0:
-        lays.append(word("В КНИГЕ СИДОРОВА ЕГО НЕТ", kn, H * 0.40, 86, "head", C.WHITE, 0.12, rise=24))
-        lays.append(label("НИ ФАМИЛИИ · НИ ОДНОЙ ДАТЫ", C.seg(t, c_fam, c_fam + 0.4), H * 0.40 + 60, 36, C.GREY))
-        lays.append(label("СЛОВА О ВЛАДЫКЕ — О ДУХОВНОЙ ВЛАСТИ РОССИИ", C.seg(t, c_vlad + 0.8, c_vlad + 1.2), H * 0.64, 34, C.WHITE))
-        lays.append(word("НЕ О ЧЕЛОВЕКЕ", C.seg(t, c_ne, c_ne + 0.5), H * 0.64 + 90, 70, "head", C.RED, 0.12, rise=20))
+        lays.append(word("В КНИГЕ СИДОРОВА ЕГО НЕТ", kn, H * 0.40, 86, "head", C.WHITE, 0.12, x=xw, rise=24, maxw=W * 0.58))
+        lays.append(label("НИ ФАМИЛИИ · НИ ОДНОЙ ДАТЫ", C.seg(t, c_fam, c_fam + 0.4), H * 0.40 + 60, 36, C.GREY, x=xw))
+        lays.append(label("СЛОВА О ВЛАДЫКЕ — О ДУХОВНОЙ ВЛАСТИ РОССИИ", C.seg(t, c_vlad + 0.8, c_vlad + 1.2), H * 0.64, 34, C.WHITE, x=xw))
+        lays.append(word("НЕ О ЧЕЛОВЕКЕ", C.seg(t, c_ne, c_ne + 0.5), H * 0.64 + 90, 70, "head", C.RED, 0.12, x=xw, rise=20))
     return C.finish(C.grain(C.over(img, *lays).convert("RGB"), t, 0.035), t, dur, fi=0.0, fo=0.0, grain_k=0.0, vig=0.3)
 
 
 # ═════════════════════════ 113 · Сидоров — Рерих — Живкова · «Людмила и Ванга» · узкий круг ═════════════════════════
-def dossier(x, y, w_, h_, title, lines, k, accent=False):
+def dossier(x, y, w_, h_, title, lines, k, accent=False, foto=None):
+    """карточка-досье; foto — ключ PORTRETY: снимок слева внутри карточки, текст сдвигается вправо (его замечание 30.11 п.5)"""
     lay = C.layer()
     d = ImageDraw.Draw(lay)
     s = SS
@@ -252,12 +274,29 @@ def dossier(x, y, w_, h_, title, lines, k, accent=False):
         return C.done(lay)
     d.rectangle([x * s, y * s, (x + w_) * s, (y + h_) * s], fill=(28, 27, 26, a), outline=(90, 88, 84, a), width=1 * s)
     d.rectangle([x * s, y * s, (x + 6) * s, (y + h_) * s], fill=(C.RED if accent else (120, 118, 114)) + (a,))
-    C.tracked(d, (x + 28) * s, (y + 52) * s, title.upper(), C.font("head", 40 * s), C.WHITE + (a,), 0.06, "ls")
+    tx = x + 28
+    ph = None
+    if foto is not None and foto in PORTRETY and os.path.exists(C.apath(PORTRETY[foto][0])):
+        pw = h_ - 36
+        ph = C.foto(PORTRETY[foto][0]).convert("RGB")
+        r = max(pw / ph.size[0], pw / ph.size[1])
+        ph = ph.resize((max(1, int(ph.size[0] * r)), max(1, int(ph.size[1] * r))), Image.LANCZOS)
+        x0 = (ph.size[0] - pw) // 2
+        y0 = int((ph.size[1] - pw) * 0.15)
+        ph = V.grade(ph.crop((x0, y0, x0 + pw, y0 + pw)), 0.7).resize((pw * s, pw * s), Image.LANCZOS)
+        d.rectangle([int((x + 22) * s), int((y + 18) * s), int((x + 22 + pw) * s), int((y + 18 + pw) * s)], outline=(110, 106, 100, a), width=1 * s)
+        tx = x + 22 + pw + 26
+    C.tracked(d, tx * s, (y + 52) * s, title.upper(), C.font("head", 40 * s), C.WHITE + (a,), 0.06, "ls")
     yy = y + 100
     for ln in lines:
-        C.tracked(d, (x + 28) * s, yy * s, ln.upper(), C.font("head_l", 26 * s), C.GREY + (a,), 0.22, "ls")
+        C.tracked(d, tx * s, yy * s, ln.upper(), C.font("head_l", 26 * s), C.GREY + (a,), 0.22, "ls")
         yy += 40
-    return C.done(lay)
+    out = C.done(lay)
+    if ph is not None:
+        phl = Image.new("RGBA", (W * s, H * s), (0, 0, 0, 0))
+        phl.paste(ph.convert("RGBA"), (int((x + 22) * s), int((y + 18) * s)))
+        out = Image.alpha_composite(C.alpha(C.done(phl), C.clamp(k)), out)
+    return out
 
 
 @scene("113")
@@ -265,17 +304,21 @@ def s113(t, dur):
     c_sid, c_zhiv, c_kniga, c_krug, c_veril = cue("113", "Сидоров возглавлял"), cue("113", "Людмила Живкова"), cue("113", "Его книга"), cue("113", "один узкий круг"), cue("113", "верил заранее")
     img = dry_bg(t, dur, 78)
     k1, k2, k3 = C.seg(t, c_sid, c_sid + 0.6), C.seg(t, c_zhiv, c_zhiv + 0.6), C.seg(t, c_kniga, c_kniga + 0.8)
-    cw, ch = 640, 240
+    cw, ch = 700, 240
     lays = [label("И ПОСМОТРИТЕ, КТО ОН", C.seg(t, 0.1, 0.5), 150, 36, x=SAFE_X, anchor="ls", track=0.3), red_line(C.seg(t, 0.1, 0.5), SAFE_X, SAFE_X + 70, 164, 3),
-            dossier(SAFE_X + 40, H * 0.26, cw, ch, "Валентин Сидоров", ["СССР · комиссия", "по наследию Рериха"], k1),
-            dossier(W - SAFE_X - 40 - cw, H * 0.26, cw, ch, "Людмила Живкова", ["Болгария · государственная", "программа имени Рериха"], k2)]
+            dossier(SAFE_X + 40, H * 0.26, cw, ch, "Валентин Сидоров", ["СССР · комиссия", "по наследию Рериха"], k1, foto="sidorov"),
+            dossier(W - SAFE_X - 40 - cw, H * 0.26, cw, ch, "Людмила Живкова", ["Болгария · государственная", "программа имени Рериха"], k2, foto="zhivkova_p")]
+    # Рерих — отпечаток между карточками, появляется с линией «книга» (его замечание 30.11 п.5: насытить сцену)
+    pr = portret_k("roerich", 230, 290, bw=True, cy_crop=0.1)
+    if pr is not None:
+        lays.append(V.portret_layer(pr, W / 2, H * 0.26 + ch / 2, C.seg(t, c_zhiv + 0.9, c_zhiv + 1.5), ang=3.0, rise=40))
     if k3 > 0:
         lay = C.layer()
         d = ImageDraw.Draw(lay)
         xa, xb, y = SAFE_X + 40 + cw, W - SAFE_X - 40 - cw, H * 0.26 + ch / 2
         d.line([(xa * SS, y * SS), ((xa + (xb - xa) * C.out_cubic(k3)) * SS, y * SS)], fill=C.RED + (255,), width=4 * SS)
         lays.append(C.done(lay))
-        lays.append(dossier(W / 2 - 300, H * 0.26 + ch + 50, 600, 170, "«Людмила и Ванга»", ["Валентин Сидоров · 1995"], C.seg(t, c_kniga + 0.6, c_kniga + 1.1), accent=True))
+        lays.append(dossier(W / 2 - 300, H * 0.26 + ch + 70, 600, 170, "«Людмила и Ванга»", ["Валентин Сидоров · 1995"], C.seg(t, c_kniga + 0.6, c_kniga + 1.1), accent=True))
     lays.append(word("ОДИН УЗКИЙ КРУГ ЛЮДЕЙ", C.seg(t, c_krug, c_krug + 0.5), H * 0.86, 64, "head", C.WHITE, 0.1, rise=20))
     lays.append(label("КОТОРЫЙ В ЭТУ СУДЬБУ ВЕРИЛ ЗАРАНЕЕ", C.seg(t, c_veril - 1.2, c_veril - 0.8), H * 0.86 + 50, 30, C.GREY))
     return C.finish(C.grain(C.over(img, *lays).convert("RGB"), t, 0.035), t, dur, fi=0.0, fo=0.0, grain_k=0.0, vig=0.3)

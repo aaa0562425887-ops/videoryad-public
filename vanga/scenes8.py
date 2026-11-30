@@ -18,7 +18,14 @@ from scenes import scene, NOVA
 from scenes2 import act, foto_kb, HRON, date_card, V0
 from scenes4 import source_tag, bottom_shade
 from scenes5 import typed_lines, lineyka, UKR, KREML, SROKI, LY
-from scenes7 import dry_bg
+from scenes7 import dry_bg, PORTRETY, portret_k
+
+# портреты к строкам таблицы (его замечание 30.11 п.7: при Брежневе и Ельцине — их фото, хотя бы кратко)
+PORTRETY.update({
+    "brezhnev_p": ("hronika/brezhnev_portrait.jpg", ["Леонид Брежнев", "фото В. Мусаэльяна · Anefo", "Nationaal Archief · CC0"]),
+    "yeltsin_p": ("hronika/yeltsin_portrait_1990s.jpg", ["Борис Ельцин · 1990-е", "kremlin.ru · CC BY 4.0"]),
+    "hitler_p": ("hronika/Hitler_Portrait_Bundesarchiv_S62600.jpg", ["Гитлер · 1941–1943", "Bundesarchiv, Bild 183", "CC BY-SA 3.0 de"]),
+})
 
 PARA = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "golos", "planeta1112", "planeta1112.txt"),
             encoding="utf-8").read().strip().split("\n\n")
@@ -130,12 +137,19 @@ def s122(t, dur):
     return C.finish(C.grain(C.over(img, *lays).convert("RGB"), t, 0.035), t, dur, fi=0.0, fo=0.0, grain_k=0.0, vig=0.3)
 
 
-def row_scene(sid, n, c_row, c_stamp, extra=None):
+def row_scene(sid, n, c_row, c_stamp, extra=None, foto=None):
+    """строка таблицы + штамп; foto — ключ PORTRETY: отпечаток справа внизу держится от появления строки до удара штампа,
+    потом уходит (на его месте ложится штамп следующей строки)"""
     def f(t, dur):
         img = dry_bg(t, dur, 90 + n)
         rk = rows_done(n - 1) + [C.seg(t, c_row(t), c_row(t) + 0.5)] + [0.0] * (6 - n)
-        sk = [1.0] * (n - 1) + [C.seg(t, c_stamp(t), c_stamp(t) + 0.45)] + [0.0] * (6 - n)
+        ks = C.seg(t, c_stamp(t), c_stamp(t) + 0.45)
+        sk = [1.0] * (n - 1) + [ks] + [0.0] * (6 - n)
         lays = [tablica(1.0, rk, sk)]
+        if foto is not None:
+            pt = portret_k(foto, 400, 500, bw=True, cy_crop=0.12)
+            if pt is not None:
+                lays.append(V.portret_layer(pt, W * 0.78, H * 0.70, C.seg(t, c_row(t) + 0.2, c_row(t) + 0.9), ang=-3.0 if n % 2 else 3.0, a=1 - C.seg(t, c_stamp(t) - 0.5, c_stamp(t) - 0.05)))
         if extra:
             lays += extra(t, dur)
         return C.finish(C.grain(C.over(img, *lays).convert("RGB"), t, 0.035), t, dur, fi=0.0, fo=0.0, grain_k=0.0, vig=0.3)
@@ -149,14 +163,14 @@ def s123(t, dur):
         c_il = cue("123", "А Илюмжинов")
         return [source_tag("по словам Кирсана Илюмжинова", C.seg(t, c_il, c_il + 0.4), H - 60),
                 label("НИ БРЕЖНЕВ, НИ ГОРБАЧЁВ С НЕЙ НЕ ВСТРЕЧАЛИСЬ", C.seg(t, cue("123", "ни Брежнев"), cue("123", "ни Брежнев") + 0.4), H - 110, 34, C.WHITE, x=SAFE_X, anchor="ls", track=0.3)]
-    return row_scene("123", 1, lambda t: 0.1, lambda t: cue("123", "Документов о визите нет"), extra)(t, dur)
+    return row_scene("123", 1, lambda t: 0.1, lambda t: cue("123", "Документов о визите нет"), extra, foto="brezhnev_p")(t, dur)
 
 
 @scene("124")
 def s124(t, dur):
     def extra(t, dur):
         return [label("ВЕСЬ ЭПИЗОД — ОТ ОДНОГО ЧЕЛОВЕКА", C.seg(t, cue("124", "от одного"), cue("124", "от одного") + 0.4), H - 110, 34, C.WHITE, x=SAFE_X, anchor="ls", track=0.3)]
-    return row_scene("124", 2, lambda t: 0.1, lambda t: cue("124", "Приезжал посланник"), extra)(t, dur)
+    return row_scene("124", 2, lambda t: 0.1, lambda t: cue("124", "Приезжал посланник"), extra, foto="yeltsin_p")(t, dur)
 
 
 @scene("125")
@@ -164,7 +178,7 @@ def s125(t, dur):
     def extra(t, dur):
         return [label("1943 · СТАВКА В ВОСТОЧНОЙ ПРУССИИ", C.seg(t, cue("125", "В сорок третьем"), cue("125", "В сорок третьем") + 0.4), H - 110, 34, C.WHITE, x=SAFE_X, anchor="ls", track=0.3),
                 label("ДАЖЕ ПЛЕМЯННИЦА О ТАКОМ ГОСТЕ НЕ ПИШЕТ", C.seg(t, cue("125", "даже её племянница"), cue("125", "даже её племянница") + 0.4), H - 66, 30, C.GREY, x=SAFE_X, anchor="ls", track=0.3)]
-    return row_scene("125", 3, lambda t: 0.1, lambda t: cue("125", "Следов поездки"), extra)(t, dur)
+    return row_scene("125", 3, lambda t: 0.1, lambda t: cue("125", "Следов поездки"), extra, foto="hitler_p")(t, dur)
 
 
 @scene("126")
@@ -262,8 +276,9 @@ def s131(t, dur):
 
 
 # ═════════════════════════ 132 · киевская версия · закон 3894-IX ═════════════════════════
+# снимок страницы закона — zakon.rada.gov.ua/laws/show/3894-20/print через Wayback Machine (снимок 20.04.2025; сам сайт из облака отдаёт 504), его замечание 30.11 п.8
 V.SHOTS.update({"zakon": ("shot_zakon.png", "ЗАКОН УКРАИНЫ № 3894-IX", "20 августа 2024 · в силе с 23 сентября 2024", "Про захист конституційного ладу у сфері діяльності релігійних організацій", "")})
-V.SHOT_VIEW.update({"zakon": (700, 1100)})
+V.SHOT_VIEW.update({"zakon": (430, 780)})
 
 
 @scene("132")
@@ -281,11 +296,11 @@ def s132(t, dur):
         img = dry_bg(tt, d, 101)
         kc = C.seg(tt, 0.0, 0.8)
         lays = [K.date_tag("20 АВГУСТА 2024", C.seg(tt, 0.1, 0.5), sub="Киев"),
-                V.card_layer(V.page_card("zakon", (1100, 660)), W * 0.30, H * 0.56 - (1 - C.out_cubic(kc)) * 40, scale=0.78, tilt=0.0, rot=-1.5, a=kc),
-                label("ЗАКОН № 3894-IX", C.seg(tt, c_zak - c_20, c_zak - c_20 + 0.4), H * 0.36, 40, C.WHITE, x=W * 0.74),
-                label("О ЗАПРЕТЕ РЕЛИГИОЗНЫХ ОРГАНИЗАЦИЙ,", C.seg(tt, c_zak - c_20 + 0.4, c_zak - c_20 + 0.8), H * 0.36 + 50, 28, C.GREY, x=W * 0.74),
-                label("СВЯЗАННЫХ С РУССКОЙ ПРАВОСЛАВНОЙ ЦЕРКОВЬЮ", C.seg(tt, c_zak - c_20 + 0.4, c_zak - c_20 + 0.8), H * 0.36 + 88, 28, C.GREY, x=W * 0.74),
-                label("В СИЛЕ С 23 СЕНТЯБРЯ 2024", C.seg(tt, c_23 - c_20, c_23 - c_20 + 0.4), H * 0.36 + 150, 34, C.RED, x=W * 0.74)]
+                V.card_layer(V.page_card("zakon", (1100, 660)), W * 0.31, H * 0.56 - (1 - C.out_cubic(kc)) * 40, scale=0.9, tilt=0.0, rot=-1.5, a=kc),
+                label("ЗАКОН УКРАИНЫ № 3894-IX", C.seg(tt, c_zak - c_20, c_zak - c_20 + 0.4), H * 0.36, 40, C.WHITE, x=W * 0.75),
+                label("О ЗАПРЕТЕ РЕЛИГИОЗНЫХ ОРГАНИЗАЦИЙ,", C.seg(tt, c_zak - c_20 + 0.4, c_zak - c_20 + 0.8), H * 0.36 + 56, 28, C.GREY, x=W * 0.75),
+                label("СВЯЗАННЫХ С РУССКОЙ ПРАВОСЛАВНОЙ ЦЕРКОВЬЮ", C.seg(tt, c_zak - c_20 + 0.4, c_zak - c_20 + 0.8), H * 0.36 + 98, 28, C.GREY, x=W * 0.75),
+                label("В СИЛЕ С 23 СЕНТЯБРЯ 2024", C.seg(tt, c_23 - c_20, c_23 - c_20 + 0.4), H * 0.36 + 164, 34, C.RED, x=W * 0.75)]
         return flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.035), tt, 0.08, 0.3)
 
     def c_ne_skl(tt, d):

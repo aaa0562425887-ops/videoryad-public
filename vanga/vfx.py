@@ -36,13 +36,17 @@ def word(text, k, y, px=160, kind="head", color=C.WHITE, track=0.06, x=W / 2, an
         return None
     px = fit_px(text, kind, px, maxw, track)
     kk = C.out_cubic(k)
-    return C.text_layer([text], kind, px, color, x, y + (1 - kk) * rise, anchor, track, a=C.clamp(k * 2))
+    return C.text_layer([text], kind, px, color, x, y + (1 - kk) * rise, anchor, track, a=C.clamp(k * 2), halo=0.7)
 
 
-def label(text, k, y, px=34, color=C.GREY, x=W / 2, anchor="ms", track=0.36):
+def label(text, k, y, px=34, color=C.GREY, x=W / 2, anchor="ms", track=0.36, halo=0.85):
+    """ярлык: серый по умолчанию светлеет до GREY_L и получает мягкую тень — поверх фото/видео читается,
+    на чёрном тень не видна (его замечание 30.11: серые надписи на ч/б фото не видны)"""
     if k <= 0:
         return None
-    return C.text_layer([text], "head_l", px, color, x, y, anchor, track, a=k)
+    if tuple(color) == tuple(C.GREY):
+        color = C.GREY_L
+    return C.text_layer([text], "head_l", px, color, x, y, anchor, track, a=k, halo=halo)
 
 
 def red_line(k, x0, x1, y, w=5, a=255):
@@ -268,8 +272,12 @@ def page_card(name, size=(1280, 760)):
         d = ImageDraw.Draw(card)
         d.rectangle([0, 0, cw, 92], fill=(22, 22, 26))
         d.text((48, 46), outlet, font=C.font("black", 44), fill=(245, 245, 245), anchor="lm")
-        d.text((cw - 48, 46), date.upper(), font=C.font("head_l", 30), fill=(190, 190, 190), anchor="rm")
         y = 150
+        if d.textlength(outlet, font=C.font("black", 44)) + d.textlength(date.upper(), font=C.font("head_l", 30)) < cw - 140:
+            d.text((cw - 48, 46), date.upper(), font=C.font("head_l", 30), fill=(190, 190, 190), anchor="rm")
+        else:   # дата не помещается в шапку — отдельной строкой под ней
+            d.text((48, 118), date.upper(), font=C.font("head_l", 28), fill=(110, 110, 114), anchor="lm")
+            y = 170
         for ln in _wrap(head, "sans_b", 54, cw - 96):
             d.text((48, y), ln, font=C.font("sans_b", 54), fill=(20, 20, 24))
             y += 66
@@ -279,7 +287,6 @@ def page_card(name, size=(1280, 760)):
         for ln in _wrap(line, "serif", 40, cw - 96):
             d.text((48, y), ln, font=C.font("serif", 40), fill=(40, 40, 44))
             y += 52
-        d.text((48, ch - 40), "ЦИТАТА СО СТРАНИЦЫ · ОФОРМЛЕНИЕ НАШЕ", font=C.font("head_l", 22), fill=(150, 150, 150), anchor="lm")
     _sh[key] = card
     return card
 
@@ -483,3 +490,59 @@ def big_quote_mark(k, x=SAFE_X - 10, y=H * 0.40 - 40, px=260):
     if k <= 0:
         return None
     return C.text_layer(["«"], "serif", px, C.GREY3, x, y + px * 0.72, "ls", 0.0, a=0.6 * k)
+
+
+# ─────────────────────────── портрет-отпечаток (приём Верицы: белое поле, снимок, подпись) ───────────────────────────
+_pt = {}
+
+
+def portret(name, w, h, lines, bw=False, cy_crop=0.22):
+    """фотоотпечаток: белое поле, снимок в кадре, подпись курсивом внизу; name — файл из archiv (как в HRON);
+    lines — строки подписи (кто · год · источник). Кеш по ключу."""
+    key = ("pt", name, w, h, tuple(lines), bw)
+    if key in _pt:
+        return _pt[key]
+    s = 2
+    m = 12 * s
+    px = max(13, int(w / 13))
+    cap_h = (int(px * 1.25) * len(lines) + 10) * s
+    W2, H2 = w * s, h * s
+    im = C.paper(W2, H2, seed=7 + len(name) + len(lines), tone=(236, 232, 222), dark=0.0).convert("RGBA")
+    d = ImageDraw.Draw(im)
+    box = (m, m, W2 - m, H2 - m - cap_h)
+    bw_, bh_ = box[2] - box[0], box[3] - box[1]
+    ph = C.foto(name).convert("RGB")
+    r = max(bw_ / ph.size[0], bh_ / ph.size[1])
+    ph = ph.resize((max(1, int(ph.size[0] * r)), max(1, int(ph.size[1] * r))), Image.LANCZOS)
+    x0 = (ph.size[0] - bw_) // 2
+    y0 = int((ph.size[1] - bh_) * cy_crop)
+    ph = ph.crop((x0, y0, x0 + bw_, y0 + bh_))
+    if bw:
+        ph = ph.convert("L").convert("RGB")
+    ph = grade(ph, 0.7)
+    im.paste(ph, (box[0], box[1]))
+    d.rectangle(box, outline=(120, 110, 95, 255), width=2)
+    y = H2 - m - cap_h + int(px * 1.15) * s
+    for ln in lines:
+        d.text((m + 4 * s, y), ln, font=C.font("serif_i", px * s), fill=(74, 66, 58, 255), anchor="ls")
+        y += int(px * 1.25) * s
+    out = im.resize((w, h), Image.LANCZOS)
+    _pt[key] = out
+    return out
+
+
+def portret_layer(tex, cx, cy, k, ang=0.0, rise=50.0, a=1.0):
+    """положить отпечаток на кадр: подъезжает снизу с масштабом 1,15→1, тень; k — появление, a — общая прозрачность"""
+    if k <= 0 or a <= 0:
+        return None
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    kk = C.out_cubic(C.clamp(k))
+    sc = 1.15 - 0.15 * kk
+    yy = cy + rise * (1 - kk)
+    t2 = tex.rotate(ang, Image.BICUBIC, expand=True) if abs(ang) > 1e-3 else tex
+    if abs(sc - 1.0) > 1e-3:
+        t2 = t2.resize((max(2, int(t2.size[0] * sc)), max(2, int(t2.size[1] * sc))), Image.LANCZOS)
+    sh, sx, sy = fx.shadow_of(t2.size, W / 2, -300.0, cx, yy, blur=18 + int(24 * (1 - kk)), a=int(180 * kk))
+    lay.alpha_composite(sh, (sx, sy))
+    lay.alpha_composite(t2, (int(cx - t2.size[0] / 2), int(yy - t2.size[1] / 2)))
+    return C.alpha(lay, C.clamp(k * 2) * C.clamp(a))

@@ -27,6 +27,7 @@ HRON.update({
     "yeltsin96b": ("hronika/yeltsin_1996_january_sf.jpg", ("Борис Ельцин", "Совет Федерации · январь 1996", "Совет Федерации · CC BY 4.0")),
     "yeltsin96p": ("hronika/Yeltsin_large.jpg", ("Борис Ельцин", "1996", "ИТАР-ТАСС · kremlin.ru · CC BY 4.0")),
     "zima": ("hronika/zima_nikolskaya_church.jpg", ("Суздаль", "Никольская церковь · зима", "фото Hamerani · CC BY-SA 4.0")),
+    "zima2": ("hronika/zima_russia2.jpg", ("Подмосковье", "Лобня · зима", "Викисклад · CC BY 3.0")),
 })
 # куски хроники без перекодирования (реальное начало в исходнике — в REESTR-HRONIKA.tsv)
 YELTSIN93 = ("hronika/yeltsin_vancouver_1993.webm", 0.0, ("Борис Ельцин", "Ванкувер · апрель 1993", "Белый дом · public domain"))
@@ -463,13 +464,16 @@ def sneg(tt, n=140, seed=4):
     return C.done(lay)
 
 
-def zima_fon(key, tt, dark=0.78):
-    """один длинный спокойный фон блока 4: Никольская церковь в снегу — медленный наезд сквозь все сцены 53-58,
-    притемнение, чтобы белые титры читались на снегу"""
-    name, cap = HRON["zima"][0], HRON["zima"][-1]
-    if "im" not in _zima_im:
-        _zima_im["im"] = C.foto(name)
-    fr = C.kb(_zima_im["im"], min(tt / 75.0, 1.0), 0.12, 0.52, 0.42)
+def zima_fon(key, tt, dark=0.78, foto="zima", cx=0.52, cy=0.42, T=75.0):
+    """спокойный зимний фон блока 4: медленный наезд, притемнение, чтобы белые титры читались на снегу.
+    Было одно фото на все сцены 53-58 (~60 с) — его замечание 30.11 п.3: «одна и та же фотография слишком долго»;
+    теперь фон чередуется: foto="zima" (Суздаль) / "zima2" (второй зимний пейзаж), ключ key — свой кеш и свой отсчёт."""
+    if foto not in HRON:
+        foto = "zima"
+    name, cap = HRON[foto][0], HRON[foto][-1]
+    if name not in _zima_im:
+        _zima_im[name] = C.foto(name)
+    fr = C.kb(_zima_im[name], min(tt / T, 1.0), 0.12, cx, cy)
     fr = V.grade(fr, 0.45)
     fr = C.fade(fr, dark)
     fr = bottom_shade(fr, 300, 0.55)
@@ -490,20 +494,28 @@ def s53(t, dur):
         img = C.fade(img, 1 - C.seg(tt, d - 0.5, d))
         return flash(C.grain(img, t, 0.035), tt, 0.1, 0.5)
 
+    T2 = c_lyubila - 1.6   # смена кадра перед «Россию она любила»
+
     def b_zima(tt, d):
         fr, cap = zima_fon("zima1", tt)
         lays = [C.caption(*cap, k=C.seg(tt, 0.5, 1.2)),
-                word("РОССИЮ ОНА ЛЮБИЛА", C.seg(tt, c_lyubila - 1.5, c_lyubila - 1.1), H * 0.80, 86, "head", C.WHITE, 0.12, rise=24),
-                label("ОСОБОЕ МЕСТО В ТОМ, ЧТО БУДЕТ С МИРОМ", C.seg(tt, c_mesto - 1.5 + 0.8, c_mesto - 1.5 + 1.2), H * 0.80 + 60, 34, C.WHITE)]
+                label("СЛОВА О СТРАНЕ", C.seg(tt, 1.0, 1.4), 150, 36, C.WHITE, x=SAFE_X, anchor="ls", track=0.3), red_line(C.seg(tt, 1.0, 1.4), SAFE_X, SAFE_X + 70, 164, 3)]
         return flash(C.over(fr, *lays).convert("RGB"), tt, 0.1, 0.5)
 
-    fn, tt, d = shots(t, [(0.0, a_title), (1.5, b_zima)], dur)
+    def c_zima2(tt, d):
+        fr, cap = zima_fon("zima1b", tt, foto="zima2", cx=0.45, cy=0.5, T=40.0)
+        lays = [C.caption(*cap, k=C.seg(tt, 0.3, 0.9)),
+                word("РОССИЮ ОНА ЛЮБИЛА", C.seg(tt, 0.1, 0.5), H * 0.80, 86, "head", C.WHITE, 0.12, rise=24),
+                label("ОСОБОЕ МЕСТО В ТОМ, ЧТО БУДЕТ С МИРОМ", C.seg(tt, c_mesto - T2 + 0.8, c_mesto - T2 + 1.2), H * 0.80 + 60, 34, C.WHITE)]
+        return flash(C.over(fr, *lays).convert("RGB"), tt, 0.1, 0.5)
+
+    fn, tt, d = shots(t, [(0.0, a_title), (1.5, b_zima), (T2, c_zima2)], dur)
     return C.finish(fn(tt, d), t, dur, fi=0.0, fo=0.0, grain_k=0.0, vig=0.3)
 
 
 @scene("54")
 def s54(t, dur):
-    fr, cap = zima_fon("zima2", t + 12.0)
+    fr, cap = zima_fon("zima1b", t + 8.0, foto="zima2", cx=0.45, cy=0.5, T=40.0)
     lays = [C.caption(*cap, k=1.0),
             label("ТАК, КАК ИХ ПЕРЕДАЮТ ТЕ, КТО СИДЕЛ НАПРОТИВ НЕЁ", C.seg(t, r2("54", 121.5), r2("54", 121.9)), H - 150, 34, C.WHITE)]
     return C.finish(C.over(fr, *lays).convert("RGB"), t, dur, fi=0.0, fo=0.0, grain_k=0.03, vig=0.3)
@@ -520,7 +532,12 @@ QUOTES4 = [
 
 @scene("55")
 def s55(t, dur):
-    fr, cap = zima_fon("zima3", t + 17.0, dark=0.55)
+    t_sw = r2("55", QUOTES4[2][3]) - 0.3   # смена фона перед третьей цитатой
+    if t < t_sw:
+        fr, cap = zima_fon("zima3", t + 5.0, dark=0.55, foto="zima", cx=0.30, cy=0.55, T=60.0)
+    else:
+        fr, cap = zima_fon("zima3b", t - t_sw + 3.0, dark=0.55, foto="zima2", cx=0.60, cy=0.40, T=50.0)
+        fr = flash(fr, t - t_sw, 0.1, 0.4)
     lays = [C.caption(*cap, k=1.0)]
     for i, (l1, l2, who, a, b) in enumerate(QUOTES4):
         ta, tb = r2("55", a), r2("55", b)
@@ -546,7 +563,7 @@ def s56(t, dur):
     c_posl = r2("56", 144.83)
     c_chetv = r2("56", 146.0)
     c_vostok = r2("56", 147.9)
-    fr, cap = zima_fon("zima4", t + 38.0, dark=0.55)
+    fr, cap = zima_fon("zima4", t + 20.0, dark=0.55, foto="zima", cx=0.62, cy=0.35, T=45.0)
     k1 = C.seg(t, c_chetv, c_chetv + 2.5)
     lays = [C.caption(*cap, k=1.0), label("И ПОСЛЕДНЕЕ", C.seg(t, c_posl, c_posl + 0.4), H * 0.40 - 90, 36, C.WHITE)]
     if k1 > 0:

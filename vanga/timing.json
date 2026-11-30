@@ -1135,21 +1135,21 @@
   {
    "id": "114",
    "voice_start": 868.2909999999999,
-   "voice_end": 881.669,
+   "voice_end": 881.93,
    "insert": 0.0,
    "mid": [],
-   "dur": 13.378,
+   "dur": 13.639,
    "film_start": 1165.234,
-   "film_end": 1178.612
+   "film_end": 1178.873
   },
   {
    "id": "115",
-   "voice_start": 881.669,
+   "voice_start": 881.93,
    "voice_end": 892.4209999999999,
    "insert": 1.5,
    "mid": [],
-   "dur": 12.252,
-   "film_start": 1178.612,
+   "dur": 11.991,
+   "film_start": 1178.873,
    "film_end": 1190.864
   },
   {
