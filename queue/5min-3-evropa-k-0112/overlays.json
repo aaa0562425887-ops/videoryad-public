@@ -1,0 +1,99 @@
+{
+ "anchor": "top",
+ "6": {
+  "text": {
+   "words": "МЕРЦ",
+   "color": "white",
+   "pos": "tl",
+   "font": "default",
+   "sound": "ding",
+   "at": 2.8,
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "8": {
+  "text": {
+   "words": "МЕЛАНШОН",
+   "color": "yellow",
+   "pos": "tr",
+   "font": "default",
+   "sound": "pop",
+   "at": 2.8,
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "13": {
+  "text": {
+   "words": "ЭСТОНИЯ",
+   "color": "orange",
+   "pos": "ml",
+   "font": "default",
+   "sound": "ding",
+   "at": 2.8,
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "17": {
+  "text": {
+   "words": "ТАЛЛИН",
+   "color": "white",
+   "pos": "mc",
+   "font": "default",
+   "sound": "zatvor",
+   "at": 2.8,
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "32": {
+  "text": {
+   "words": "ПОДЛОДКА",
+   "color": "green",
+   "pos": "tl",
+   "font": "default",
+   "sound": "ding",
+   "at": 2.8,
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "36": {
+  "text": {
+   "words": "НАТО",
+   "color": "red",
+   "pos": "tr",
+   "font": "default",
+   "sound": "pop",
+   "at": 2.8,
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "50": {
+  "text": {
+   "words": "ЛАВРОВ",
+   "color": "white",
+   "pos": "ml",
+   "font": "default",
+   "sound": "ding",
+   "at": 2.8,
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "58": {
+  "text": {
+   "words": "ФАЛЬК",
+   "color": "orange",
+   "pos": "mc",
+   "font": "default",
+   "sound": "zatvor",
+   "at": 2.8,
+   "scale": 1.0,
+   "approved": true
+  }
+ }
+}
