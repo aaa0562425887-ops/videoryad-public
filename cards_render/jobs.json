@@ -1,0 +1,59 @@
+[
+ {
+  "scene": 24,
+  "view": "vyrezka.gazeta",
+  "dur": 19.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "photo": "cards/photo/card_024.jpg",
+   "author": "ВАЛЕРИЙ ЗАЛУЖНЫЙ",
+   "role": "посол Украины в Британии",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 54,
+  "view": "quote",
+  "dur": 10.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "text": "Технологии нового века, а идея старая — рус, сдавайся",
+   "accent": "рус, сдавайся",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 61,
+  "view": "poster.poster",
+  "dur": 9.0,
+  "anim": 9.0,
+  "tail_zoom": 0.0,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "kick": "ИТОГ",
+   "title": "ПОСТОЯННЫЕ ИНСТРУМЕНТЫ ВОЙНЫ",
+   "hero_photo": "cards/photo/card_061.jpg",
+   "bottom": "Эти инструменты останутся даже после перемирия",
+   "features": [
+    {
+     "text": "Радиопропаганда"
+    },
+    {
+     "text": "Морские операции за линией фронта"
+    },
+    {
+     "text": "Командование дальнего действия"
+    }
+   ],
+   "watermark": "5 МИНУТ"
+  },
+  "mode": "frame"
+ }
+]
