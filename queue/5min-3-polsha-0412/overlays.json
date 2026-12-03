@@ -1,0 +1,123 @@
+{
+  "anchor": "top",
+  "1": {
+    "text": {
+      "words": "ОЧЕНЬ ОБЕСПОКОЕН",
+      "color": "yellow",
+      "pos": "tc",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.4,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "6": {
+    "text": {
+      "words": "КАК МЕТАСТАЗЫ",
+      "color": "white",
+      "pos": "tl",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.4,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "10": {
+    "text": {
+      "words": "РУБИО ОБЪЯВИЛ",
+      "color": "orange",
+      "pos": "tr",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.4,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "17": {
+    "text": {
+      "words": "ЕЩЁ НАД УКРАИНОЙ",
+      "color": "white",
+      "pos": "tc",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.4,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "24": {
+    "text": {
+      "words": "ПРОБЛЕМЫ НЕ ВИДИМ",
+      "color": "green",
+      "pos": "tr",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.4,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "27": {
+    "text": {
+      "words": "А ДАЛЬШЕ ЧТО",
+      "color": "yellow",
+      "pos": "ml",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.4,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "36": {
+    "text": {
+      "words": "ВОСТОЧНЫЙ ФЛАНГ",
+      "color": "red",
+      "pos": "tl",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.4,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "40": {
+    "text": {
+      "words": "«ПОЛЬСКОЕ МОРЕ»",
+      "color": "green",
+      "pos": "tr",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.4,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "48": {
+    "text": {
+      "words": "ЗАХАРОВА ОТВЕТИЛА",
+      "color": "white",
+      "pos": "tc",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.4,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "57": {
+    "text": {
+      "words": "КРАСНЫЕ ЛИНИИ",
+      "color": "yellow",
+      "pos": "ml",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.4,
+      "scale": 1.0,
+      "approved": true
+    }
+  }
+}
