@@ -347,7 +347,7 @@ jobs:
           retention-days: 3
   pack:
     needs: [clip, transcribe, sborka, shots, proby, hronika]
-    if: always()
+    if: ${{ always() && github.event.inputs.scenes != '[]' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
