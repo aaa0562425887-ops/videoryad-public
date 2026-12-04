@@ -1043,23 +1043,23 @@
    "part": "p9",
    "para": 0,
    "voice_start": 670.289,
-   "voice_end": 680.335,
+   "voice_end": 680.334,
    "insert": 1.5,
    "mid": [],
-   "dur": 11.546,
+   "dur": 11.545,
    "film_start": 731.789,
-   "film_end": 743.335
+   "film_end": 743.334
   },
   {
    "id": "87",
    "part": "p9",
    "para": 1,
-   "voice_start": 680.335,
+   "voice_start": 680.334,
    "voice_end": 693.569,
    "insert": 2.0,
    "mid": [],
-   "dur": 15.234,
-   "film_start": 743.335,
+   "dur": 15.235,
+   "film_start": 743.334,
    "film_end": 758.569
   },
   {

@@ -77,11 +77,11 @@ def s49(t, dur):
         dd = ImageDraw.Draw(lay)
         s = SS
         for x in (W * 0.3, W * 0.7):
-            r = 26 * s * C.out_cubic(kp)
+            r = 44 * s * C.out_cubic(kp)
             dd.ellipse([x * s - r, H * 0.46 * s - r, x * s + r, H * 0.46 * s + r], fill=C.WHITE + (int(255 * kp),))
         kg = C.seg(tt, c_vot - c_pol, c_vot - c_pol + 1.2)
         if kg > 0:
-            dd.ellipse([(W * 0.3 - 26) * s, (H * 0.46 - 26) * s, (W * 0.3 + 26) * s, (H * 0.46 + 26) * s], fill=(40, 40, 44, int(255 * kg)))
+            dd.ellipse([(W * 0.3 - 44) * s, (H * 0.46 - 44) * s, (W * 0.3 + 44) * s, (H * 0.46 + 44) * s], fill=(40, 40, 44, int(255 * kg)))
         lays = [C.done(lay), pod(k.POD_PERESKAZ, 1.0),
                 word("В МИРЕ ИСЧЕЗНУТ ДВА ПОЛЮСА", C.seg(tt, 0.3, 0.9), H * 0.66, 72, "head", C.WHITE, 0.1, rise=18),
                 label("ВОТ ОНО · ПРЕДСКАЗАЛ", C.seg(tt, c_vot - c_pol, c_vot - c_pol + 0.5), H * 0.66 + 60, 32, C.GREY_L, track=0.5),
@@ -201,19 +201,27 @@ def s63(t, dur):
 def s64(t, dur):
     c_zal = cue("64", "Зал записей")
     c_lapa = cue("64", "правой лапы")
-    img = foto_kb("sphinx_front_loc_03854.jpg", t, dur, k.CAP_SPHINX, zoom=0.07, cx=0.5, cy=0.55, bw=True)
+    img = bg(60, (11, 11, 13), t, dur)
+    cw = 760
+    card = k.foto_card("sphinx_34_single.jpg", C.seg(t, 0.1, 0.9), t, cx=W * 0.5, cy=H * 0.5, w=cw, cap="Сфинкс, Гиза, 1930-е", bw=True, rot=0.0)
     kl = C.seg(t, c_lapa, c_lapa + 0.9)
-    lays = [word("ЗАЛ ЗАПИСЕЙ", C.seg(t, c_zal, c_zal + 0.5), H * 0.14, 72, "head", C.WHITE, 0.1, rise=18)]
+    lays = [card, C.caption(*k.CAP_SPHINX, k=C.seg(t, 0.6, 1.2)),
+            word("ЗАЛ ЗАПИСЕЙ", C.seg(t, c_zal, c_zal + 0.5), H * 0.5 + 40, 72, "head", C.WHITE, 0.1, x=W * 0.82, rise=18)]
     if kl > 0:
+        # правая лапа Сфинкса — слева от зрителя: положение в долях снимка (0,37; 0,74), снимок в карточке шириной cw
+        im = C.foto("sphinx_34_single.jpg")
+        ch = int(im.size[1] * cw / im.size[0])
+        card_w, card_h = cw + 40, ch + 40 + 52
+        px_ = W * 0.5 - card_w / 2 + 20 + 0.37 * cw
+        py_ = H * 0.5 - card_h / 2 + 20 + 0.745 * ch
         g = C.layer()
         dg = ImageDraw.Draw(g)
         s = SS
         ang = int(360 * C.out_cubic(kl))
-        # правая лапа Сфинкса — слева для зрителя (вид спереди)
-        dg.arc([int(W * 0.30) * s, int(H * 0.60) * s, int(W * 0.50) * s, int(H * 0.84) * s], start=-90, end=-90 + ang, fill=C.RED + (255,), width=6 * s)
+        dg.arc([(px_ - 120) * s, (py_ - 55) * s, (px_ + 120) * s, (py_ + 55) * s], start=-90, end=-90 + ang, fill=C.RED + (255,), width=6 * s)
         lays.append(C.done(g))
-        lays.append(label("ВХОД СО СТОРОНЫ ПРАВОЙ ЛАПЫ", C.seg(t, c_lapa + 0.6, c_lapa + 1.1), H * 0.88, 32, C.GREY_L, x=W * 0.40, track=0.4))
-    return fin(C.over(img, *lays), t, dur, vig=0.25)
+        lays.append(label("ВХОД СО СТОРОНЫ ПРАВОЙ ЛАПЫ", C.seg(t, c_lapa + 0.6, c_lapa + 1.1), H * 0.5 + 110, 26, C.GREY_L, x=W * 0.80, track=0.3))
+    return fin(C.over(img, *lays), t, dur, vig=0.3)
 
 
 # ═════════════════════════ 65 · осень 2025 · дата · «в трансе» ═════════════════════════

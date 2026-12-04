@@ -880,19 +880,19 @@ def shkala(k, marks, x0=SAFE_X + 60, x1=W - SAFE_X - 60, y=H * 0.52, empty_from=
     kk = C.out_cubic(k)
     xe = x0 + (x1 - x0) * kk
     solid_to = x1 if empty_from is None else x0 + (x1 - x0) * empty_from
-    d.line([(x0 * s, y * s), (min(xe, solid_to) * s, y * s)], fill=C.GREY_L + (255,), width=3 * s)
+    d.line([(x0 * s, y * s), (min(xe, solid_to) * s, y * s)], fill=C.GREY_L + (255,), width=5 * s)
     if empty_from is not None and xe > solid_to:
         x = solid_to
         while x < xe:
-            d.line([(x * s, y * s), (min(x + 14, xe) * s, y * s)], fill=C.GREY2 + (255,), width=3 * s)
+            d.line([(x * s, y * s), (min(x + 14, xe) * s, y * s)], fill=C.GREY2 + (255,), width=5 * s)
             x += 26
-    f = C.font("head", 54 * s)
+    f = C.font("head", 96 * s)
     for frac, text in marks:
         xm = x0 + (x1 - x0) * frac
         if xm > xe:
             continue
-        d.line([(xm * s, (y - 22) * s), (xm * s, (y + 22) * s)], fill=C.RED + (255,), width=4 * s)
-        C.tracked(d, xm * s, (y - 44) * s, text, f, C.WHITE + (255,), 0.04, "ms")
+        d.line([(xm * s, (y - 34) * s), (xm * s, (y + 34) * s)], fill=C.RED + (255,), width=6 * s)
+        C.tracked(d, xm * s, (y - 64) * s, text, f, C.WHITE + (255,), 0.04, "ms")
     return C.done(lay)
 
 
@@ -996,3 +996,123 @@ def cia_panel_img(k_mark, size=(1600, 900)):
         kk = C.out_cubic(k_mark)
         d.rectangle([bx0 - 10, by0 - 6, bx0 - 10 + (bx1 - bx0 + 20) * kk, by1 + 6], outline=(204, 34, 30, 240), width=5)
     return out
+
+
+# ─────────────────────────── четвёртый отрезок: А9 · КТО ОН · поворот ───────────────────────────
+R442_PAGE = ["READING 442-2",
+             "",
+             "Shake these together each time before a small quantity",
+             "is poured to be massaged into this portion of the body as",
+             "indicated, from the 6th and 7th dorsal to the 1st and 2nd",
+             "cervical, and in that direction.  Not from the cervical area",
+             "towards the dorsal, but from the 6th and 7th dorsal towards",
+             "the cervical - just what the body will absorb, see?",
+             "We would also after such manipulation, then massage, after",
+             "the fourth or fifth treatment of this compound, use or make",
+             "corrective measures in the alignment along the cerebro-spinal",
+             "system."]
+CAP_442 = ("чтение 442-2", "1934 · запись A.R.E., 2008", "текст по базе A.R.E. · набор наш")
+CAP_NYT = ("The New York Times", "9 октября 1910 · SM11", "TimesMachine · общественное достояние")
+CAP_HK = ("Hopkinsville Kentuckian", "12 февраля 1901 · с. 8", "Библиотека Конгресса / archive.org · общественное достояние")
+CARD_NAMES = {1: "НАДЕЖДА МИРА", 2: "НОВЫЙ ЛИДЕР", 3: "БОЛЬШАЯ ВОЙНА", 4: "СМЕНА ВЛАСТИ", 5: "ТАЙНА ПОД СФИНКСОМ"}
+
+
+def spirit_card(size=CARD_SIZE):
+    """карточка «дух народа» — явная типографская карточка по пересказу (не документ)"""
+    key = ("spirit", size)
+    if key not in _gh:
+        w, h = size
+        card = C.paper(w, h, seed=9, tone=(214, 205, 186), dark=0.0)
+        d = ImageDraw.Draw(card)
+        y = 60
+        for ln, f, col in (("ПО ПЕРЕСКАЗАМ", C.font("head_l", 22), (120, 116, 110)), ("", None, None),
+                           ("Власть в России", C.font("serif", 34), (40, 38, 36)), ("будет меняться.", C.font("serif", 34), (40, 38, 36)),
+                           ("Флаги будут", C.font("serif", 34), (40, 38, 36)), ("меняться.", C.font("serif", 34), (40, 38, 36)), ("", None, None),
+                           ("А дух народа", C.font("serif_b", 34), (40, 38, 36)), ("останется прежним.", C.font("serif_b", 34), (40, 38, 36))):
+            if f:
+                d.text((w / 2, y), ln, font=f, fill=col, anchor="mm")
+            y += 44
+        _gh[key] = card
+    return _gh[key]
+
+
+def ghost_cards_v2():
+    """пять карточек стены по тексту А9: надежда мира · новый лидер · большая война · смена власти · тайна под Сфинксом"""
+    if "cards2" in _gh:
+        return _gh["cards2"]
+    cards = {}
+    cards[1] = page_card_img(PAGE1, CARD_SIZE, key="p1")
+    mp = map_base(RUS, "Russia", key="rus")
+    cards[2] = _fit_card(mp.crop((W // 2 - 420, H // 2 - 500, W // 2 + 420, H // 2 + 500)))
+    me = map_base(BV, "Egypt", key="bv", light=2.0)
+    cards[3] = _fit_card(me.crop((W // 2 - 420, H // 2 - 500, W // 2 + 420, H // 2 + 500)))
+    cards[4] = spirit_card()
+    sph = C.foto("sphinx_loc_17964.jpg")
+    sph = Image.fromarray(np.clip(np.asarray(sph, np.float32) * 1.25 + 10, 0, 255).astype(np.uint8), "RGB")
+    cards[5] = _fit_card(sph.crop((int(sph.size[0] * 0.15), 0, int(sph.size[0] * 0.85), sph.size[1])))
+    _gh["cards2"] = cards
+    return cards
+
+
+def wall_cards(ks, bright=None, blur=0.0, tone=0.85, a=1.0, names=None):
+    """стена А9: карточки v2 в полный тон; bright — номер карточки, которую подсветить (остальные притемнены);
+    names — {n: k} подписи-имена под карточками"""
+    cards = ghost_cards_v2()
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    for n in range(1, 6):
+        k = ks.get(n, 0.0)
+        if k <= 0:
+            continue
+        cx, cy, rot = CARDS[n]
+        kk = C.out_cubic(k)
+        im = cards[n] if n != 4 else cards[n]
+        tn = tone if bright is None or bright == n else tone * 0.45
+        arr = np.asarray(im.convert("RGB"), np.float32) * tn
+        im2 = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
+        sc = 1.0 if bright != n else 1.06
+        cl = V.card_layer(im2, cx, cy + (1 - kk) * 30, scale=sc, rot=rot, a=a * C.clamp(k * 2), shadow=True)
+        if blur > 0:
+            cl = _blur_fast(cl, blur)
+        lay.alpha_composite(cl)
+        if names and names.get(n, 0) > 0:
+            lb = label(CARD_NAMES[n], names[n], cy + CARD_SIZE[1] / 2 + 44, 26, C.GREY_L if bright != n else C.WHITE, x=cx, track=0.4)
+            if lb is not None:
+                lay.alpha_composite(lb)
+    return lay
+
+
+def scan_panel(name, box, size=(1600, 900)):
+    """участок скана как картинка контейнера: box — (x0, y0, x1, y1) в px скана, приводится к 16:9"""
+    key = ("scan", name, box, size)
+    if key not in _gh:
+        im = Image.open(C.apath(name)).convert("RGB")
+        x0, y0, x1, y1 = box
+        w = x1 - x0
+        h = int(w * size[1] / size[0])
+        cy = (y0 + y1) / 2
+        crop = im.crop((int(x0), int(cy - h / 2), int(x1), int(cy + h / 2))).resize(size, Image.LANCZOS)
+        arr = np.asarray(crop, np.float32) * 0.96
+        _gh[key] = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+    return _gh[key]
+
+
+def portret_in(k, t, cx=W * 0.72, cy=H * 0.5, h=640, ang_from=9.0):
+    """портрет въезжает справа сверху под углом ~9°, за время k 0→1 встаёт в рамку (его слово)"""
+    if k <= 0:
+        return None
+    key = ("portret_big", h)
+    if key not in _gh:
+        im = C.foto("cayce_1910.jpg").convert("L").convert("RGB")
+        r = h / im.size[1]
+        im = im.resize((int(im.size[0] * r), h), Image.LANCZOS)
+        w = im.size[0] + 44
+        card = Image.new("RGB", (w, h + 44 + 56), (232, 226, 212))
+        card.paste(im, (22, 22))
+        ImageDraw.Draw(card).text((w / 2, h + 44 + 22), "Эдгар Кейси, около 1910", font=C.font("serif_i", 28), fill=(60, 56, 52), anchor="mm")
+        _gh[key] = card
+    card = _gh[key]
+    kk = C.out_cubic(C.clamp(k))
+    x = C.lerp(W + 300, cx, kk)
+    y = C.lerp(-200, cy, kk)
+    ang = C.lerp(ang_from, 0.0, kk)
+    return V.card_layer(card, x, y, scale=1.0, rot=ang, a=1.0, shadow=True)

@@ -24,7 +24,7 @@ MUS = os.path.join(HERE, "zvuk", "music")
 SFX = os.path.join(HERE, "zvuk", "sfx")
 
 # «Эдгар Кейси 2027»: один трек на хук — «Missing Persons» (Jeremy Blake, его медиатека), тихо
-AKTY = [("01", "incoming"), ("08", "final"), ("09", "missing"), ("19", "topass"), ("26", "missing"), ("31", "topass"), ("40", "missing")]   # хук — «Incoming» тихо; титр — «Eyes of Glory»; А1 — «Missing Persons»
+AKTY = [("01", "incoming"), ("08", "final"), ("09", "missing"), ("19", "topass"), ("26", "missing"), ("31", "topass"), ("40", "missing"), ("46", "topass"), ("52", "missing"), ("63", "topass"), ("72", "final"), ("80", "missing"), ("84", "tishina"), ("87", "final"), ("88", "final")]   # хук — «Incoming» тихо; титр — «Eyes of Glory»; А1 — «Missing Persons»
 MUSIC_DB = -22.0   # «музыка еле слышно» — как у Киссинджера и Ванги
 MEAN = {"missing": -12.4, "final": -12.9, "topass": -13.9, "incoming": -17.2}
 SFX_DB = -20.0
