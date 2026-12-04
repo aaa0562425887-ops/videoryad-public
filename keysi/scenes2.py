@@ -73,7 +73,7 @@ def s21(t, dur):
     marks = [(14, "(A) On Russia's religious development will come the greater", C.seg(t, c_otv + 0.3, c_otv + 1.0)),
              (15, "hope of the world.", C.seg(t, c_rel, c_rel + 0.5))]
     img = k.page_panel(k.R10_PAGE, 13.5, 1.6, t, dur, marks=marks, key="p10f", title="чтение 3976-10", sub="8 февраля 1932",
-                       fly=(10.0, 2.6, 7.0, 2.45), back=k.PAGE1, back_key="p1")
+                       fly=(-10.0, 2.6, -7.0, 2.45), back=k.PAGE1, back_key="p1")
     return fin(C.over(img, C.caption(*k.CAP_R10, k=1.0)), t, dur, vig=0.0)
 
 
@@ -126,7 +126,7 @@ def s24(t, dur):
              (21, "other nations.", C.seg(t, c_syr + 0.4, c_syr + 0.8)),
              (22, "those in the United States are the farthest ahead.", C.seg(t, c_um, c_um + 0.7))]
     img = k.page_panel(k.R10_PAGE, 20.5, 1.6, t, dur, marks=marks, key="p10f", title="чтение 3976-10", sub="8 февраля 1932",
-                       fly=(5.0, 2.4, 3.0, 2.35), back=k.PAGE1, back_key="p1")
+                       fly=(-5.0, 2.4, -3.0, 2.35), back=k.PAGE1, back_key="p1")
     lays = [C.caption(*k.CAP_R10, k=1.0), label("СНОВА ТЕ ЖЕ ДВОЕ · СНОВА РЯДОМ", C.seg(t, c_ryad, c_ryad + 0.5), H * 0.10, 34, C.GREY_L, track=0.5)]
     return fin(C.over(img, *lays), t, dur, vig=0.0)
 
@@ -191,7 +191,7 @@ def s29(t, dur):
     c_fam = cue("29", "припишут фамилию")
     marks = [(17, "(A) Russia!", C.seg(t, 0.3, 0.9)), (16, "(Q) What is the name of that nation referred to?", C.seg(t, c_zap, c_zap + 0.6))]
     img = k.page_panel(k.R8_PAGE, 16.5, 2.0, t, dur, marks=marks, key="p8", title="чтение 3976-8", sub="15 января 1932",
-                       fly=(9.0, 2.55, 4.0, 2.3), back=k.R10_PAGE, back_key="p10f")
+                       fly=(-9.0, 2.55, -4.0, 2.3), back=k.R10_PAGE, back_key="p10f")
     lays = [C.caption(*k.CAP_R8, k=1.0),
             label("ОДНО СЛОВО · С ВОСКЛИЦАТЕЛЬНЫМ ЗНАКОМ", C.seg(t, c_zn, c_zn + 0.5), H * 0.10, 34, C.GREY_L, track=0.5),
             label("ЧЕРЕЗ ВОСЕМЬДЕСЯТ ЛЕТ К ЭТОМУ ОТВЕТУ ПРИПИШУТ ФАМИЛИЮ", C.seg(t, c_fam, c_fam + 0.6), H * 0.10 + 46, 30, C.GREY_L, track=0.4)]
@@ -333,7 +333,7 @@ def s37(t, dur):
         cov = Image.open(C.apath("rand_cover.png")).convert("RGB")
         cw = 1600
         cov = cov.resize((cw, int(cov.size[1] * cw / cov.size[0])), Image.LANCZOS).crop((0, 0, 1600, 900)).convert("RGBA")
-        img = k.panel_scene(cov, tt, c_not - 0.5, "RAND", "PEA5505-1 · 2026", fly=(26.0, 3.1, 9.0, 2.6), k_in=C.seg(tt, 0.0, 0.6), back=k.PAGE1, back_key="p1")
+        img = k.panel_scene(cov, tt, c_not - 0.5, "RAND", "PEA5505-1 · 2026", fly=(-26.0, 3.1, -9.0, 2.6), k_in=C.seg(tt, 0.0, 0.6), back=k.PAGE1, back_key="p1")
         lays = [C.caption("RAND Corporation", "PEA5505-1 · 2026", "отчёт, 56 страниц", k=C.seg(tt, 1.0, 1.6)),
                 word("ЯНВАРЬ 2027", C.seg(tt, c_jan - 1.0, c_jan - 0.4), H * 0.5 + 60, 160, "head", C.RED, 0.08, rise=34),
                 label("В КРЕМЛЕ СМЕНЯЕТСЯ ВЛАСТЬ · БЫВШИЙ ГЕНЕРАЛ ФСБ", C.seg(tt, c_fsb - 1.0, c_fsb - 0.4), H * 0.90, 30, C.GREY_L, track=0.4),
@@ -342,7 +342,7 @@ def s37(t, dur):
 
     def b_line(tt, d):
         km = C.seg(tt, 0.6, 1.4)
-        img = k.panel_scene(k.rand_line_img(km), tt, d, "RAND", "PEA5505-1 · страница 4", fly=(9.0, 2.9, 5.0, 2.75), back=k.PAGE1, back_key="p1")
+        img = k.panel_scene(k.rand_line_img(km), tt, d, "RAND", "PEA5505-1 · страница 4", fly=(-9.0, 2.9, -5.0, 2.75), back=k.PAGE1, back_key="p1")
         lays = [C.caption("RAND Corporation", "PEA5505-1 · страница 4", "«not a prediction»", k=C.seg(tt, 0.4, 1.0)),
                 word("ЭТО НЕ ПРЕДСКАЗАНИЕ · ЭТО УПРАЖНЕНИЕ", C.seg(tt, c_upr - c_not + 0.5, c_upr - c_not + 1.1), H * 0.90, 56, "head", C.WHITE, 0.1, rise=16)]
         return C.over(img, *lays).convert("RGB")
@@ -402,7 +402,7 @@ def s40(t, dur):
     marks = [(4, "New York, this 28th day of April, 1941", C.seg(t, c_date + 0.3, c_date + 1.0)),
              (3, "Bronxville,", C.seg(t, c_pearl, c_pearl + 0.5))]
     img = k.page_panel(k.R26_PAGE, 4.5, 1.45, t, dur, marks=marks, key="p26", title="чтение 3976-26", sub="28 апреля 1941",
-                       fly=(28.0, 3.2, 9.0, 2.55), k_in=C.seg(t, 0.0, 0.6), back=k.PAGE1, back_key="p1")
+                       fly=(-28.0, 3.2, -9.0, 2.55), k_in=C.seg(t, 0.0, 0.6), back=k.PAGE1, back_key="p1")
     lays = list(head("ВОЙНА", C.seg(t, 0.1, 0.7))) + [C.caption(*k.CAP_R26, k=C.seg(t, 1.0, 1.6)),
             label("АМЕРИКА ЕЩЁ НЕ ВОЮЕТ · ДО ПЁРЛ-ХАРБОРА БОЛЬШЕ СЕМИ МЕСЯЦЕВ", C.seg(t, c_pearl, c_pearl + 0.6), H * 0.90, 30, C.GREY_L, track=0.4)]
     return fin(C.over(img, *lays), t, dur, vig=0.0, fi=0.4)

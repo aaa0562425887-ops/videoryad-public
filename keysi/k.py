@@ -522,7 +522,7 @@ def page_panel(lines, cy, scale, t, d, marks=(), key=None, title="чтение 3
     lays = [floor_layer(t, pitch, dist, -0.56, a=C.clamp(k_in))]
     if back:
         bp = page_flat(back, 6.0, 1.3, key=back_key, size=(800, 450))
-        bl = panel3d(bp, t, yaw=yaw * 0.6, pitch=pitch, dist=dist + 2.6, a=0.42 * C.clamp(k_in), reflect=0.0, rim=0.5, ox=1.35, shadow=False, specular=False)
+        bl = panel3d(bp, t, yaw=yaw * 0.6, pitch=pitch, dist=dist + 2.6, a=0.42 * C.clamp(k_in), reflect=0.0, rim=0.5, ox=(1.35 if fly[0] >= 0 else -1.35), shadow=False, specular=False)
         lays.append(_blur_fast(bl, 7.0))
     pg = page_flat(lines, cy, scale, marks, drift=drift, key=key, size=size)
     lays.append(panel3d(pg, t, yaw=yaw, pitch=pitch, dist=dist, title=title, sub=sub, a=C.clamp(k_in)))
@@ -895,7 +895,7 @@ def panel_scene(img, t, d, title, sub, fly=(26.0, 3.0, 9.0, 2.6), k_in=1.0, back
     lays = [floor_layer(t, pitch, dist, -0.56, a=C.clamp(k_in))]
     bi = back_img if back_img is not None else (page_flat(back, 6.0, 1.3, key=back_key, size=(800, 450)) if back else None)
     if bi is not None:
-        bl = panel3d(bi, t, yaw=yaw * 0.6, pitch=pitch, dist=dist + 2.6, a=0.42 * C.clamp(k_in), reflect=0.0, rim=0.5, ox=1.35, shadow=False, specular=False)
+        bl = panel3d(bi, t, yaw=yaw * 0.6, pitch=pitch, dist=dist + 2.6, a=0.42 * C.clamp(k_in), reflect=0.0, rim=0.5, ox=(1.35 if fly[0] >= 0 else -1.35), shadow=False, specular=False)
         lays.append(_blur_fast(bl, 7.0))
     lays.append(panel3d(img, t, yaw=yaw, pitch=pitch, dist=dist, title=title, sub=sub, a=C.clamp(k_in)))
     lays.append(dust_layer(t, a=0.8 * C.clamp(k_in)))

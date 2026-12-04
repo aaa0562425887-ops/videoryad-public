@@ -552,7 +552,7 @@ def s67(t, dur):
     c_slova = cue("67", "стоят слова")
     km = C.seg(t, c_slova, c_slova + 0.8)
     img = k.panel_scene(k.cia_panel_img(km), t, dur, "ЦРУ · опись негативов", "форма 1952 · рассекречено 1999",
-                        fly=(26.0, 3.1, 8.0, 2.65), k_in=C.seg(t, 0.0, 0.6), back=k.PAGE1, back_key="p1")
+                        fly=(-26.0, 3.1, -8.0, 2.65), k_in=C.seg(t, 0.0, 0.6), back=k.PAGE1, back_key="p1")
     lays = [C.caption(*k.CAP_CIA, k=C.seg(t, 1.0, 1.6)),
             word("«ХРАМ ПОД СФИНКСОМ»", C.seg(t, c_slova + 0.6, c_slova + 1.2), H * 0.90, 64, "head", C.WHITE, 0.1, rise=16)]
     return fin(C.over(img, *lays), t, dur, vig=0.0, fi=0.4)

@@ -13,26 +13,93 @@ import karta as K
 import m
 import vfx as V
 from core import W, H, SS
-from m import SCENES, scene, cue, pod, head, foto_kb, foto_bg
+from m import SCENES, scene, cue, pod, head, foto_kb, foto_bg, hron, siluet
 from scenes import fin, bg, xfade, lerp_cy
 from vfx import SAFE_X, SAFE_Y, word, label, red_line, flash, shots, dark_bg, black, fit_px
 
 FULL = {n: 1.0 for n in range(1, 6)}
 
 
-def _wall_step(sid, n, lines, c_words):
-    """шаг А9: стена с подсвеченной карточкой n, нить до неё, две-три строки слов по репликам"""
+KENT = K.Okno(lon=(-91.5, -80.0), lat=(34.6, 40.6))     # Кентукки и соседи — для «фермы в Кентукки»
+K.CITIES.update({"Хопкинсвилл": (-87.49, 36.87), "Нашвилл": (-86.78, 36.16), "Луисвилл": (-85.76, 38.25), "Персидский залив": (51.5, 26.5)})
+CAP_PUTIN = ["Владимир Путин", "tatarstan.ru · CC BY 4.0"]
+
+
+def _lines_layers(sid, lines, t):
+    out = []
+    for i, (txt, c_word, px, col) in enumerate(lines):
+        c = cue(sid, c_word)
+        out.append(word(txt, C.seg(t, c, c + 0.5), H * 0.90, px, "head", col, 0.1, rise=16) if i == len(lines) - 1 or t < cue(sid, lines[i + 1][1]) else None)
+    return out
+
+
+def _wall_step(sid, n, lines, visual):
+    """шаг А9: стена с подсвеченной карточкой n и нитью, затем — живой кадр по теме шага (его слово 04.12: не одни слова)"""
     def s(t, dur):
-        img = C.over(k.wall(), k.wall_cards(FULL, bright=n, names={n: C.seg(t, 0.3, 0.8)})).convert("RGB")
-        order = [1, 2, 3, 5, 4]
-        frac = (order.index(n) + 1) / 5.0
-        lays = [k.thread_layer(frac * C.clamp(C.seg(t, 0.0, 0.6) + (1.0 if n > 1 else 0.0)) if n > 1 else frac * C.seg(t, 0.2, 1.0)),
-                label("ШАГ %s" % ("ПЕРВЫЙ", "ВТОРОЙ", "ТРЕТИЙ", "ЧЕТВЁРТЫЙ", "ПЯТЫЙ")[n - 1], C.seg(t, 0.1, 0.6), H * 0.10, 36, C.GREY_L, track=0.6)]
-        for i, (txt, c_word, px, col) in enumerate(lines):
-            c = cue(sid, c_word)
-            lays.append(word(txt, C.seg(t, c, c + 0.5), H * 0.90 - (len(lines) - 1 - i) * 0, px, "head", col, 0.1, rise=16) if i == len(lines) - 1 or t < cue(sid, lines[i + 1][1]) else None)
+        c_switch = cue(sid, lines[1][1]) - 0.6
+        if t < c_switch:
+            img = C.over(k.wall(), k.wall_cards(FULL, bright=n, names={n: C.seg(t, 0.3, 0.8)})).convert("RGB")
+            order = [1, 2, 3, 5, 4]
+            frac = (order.index(n) + 1) / 5.0
+            lays = [k.thread_layer(frac * C.clamp(C.seg(t, 0.0, 0.6) + (1.0 if n > 1 else 0.0)) if n > 1 else frac * C.seg(t, 0.2, 1.0))]
+        else:
+            img = visual(t - c_switch, dur - c_switch, t)
+            lays = []
+        lays.append(label("ШАГ %s" % ("ПЕРВЫЙ", "ВТОРОЙ", "ТРЕТИЙ", "ЧЕТВЁРТЫЙ", "ПЯТЫЙ")[n - 1], C.seg(t, 0.1, 0.6), H * 0.10, 36, C.GREY_L, track=0.6))
+        lays += _lines_layers(sid, lines, t)
         return fin(C.over(img, *[l for l in lays if l is not None]), t, dur, vig=0.35)
     return s
+
+
+def v73(tt, d, t):
+    """надежда из России: страница 3976-29, слово years подчёркнуто, шкала 1944 → 2027"""
+    img = k.page_view(k.PAGE_R, 7.0, 1.7, [(7, "years", C.seg(tt, 0.3, 0.9))], key="pr")
+    img = C.fade(img, 0.75)
+    return C.over(img, C.caption(*k.CAP_R29, k=C.seg(tt, 0.4, 1.0)),
+                  k.shkala(C.seg(tt, 0.6, 1.8), [(0.10, "1944"), (0.86, "2027")], empty_from=0.14, y=H * 0.30)).convert("RGB")
+
+
+def v74(tt, d, t):
+    """лидер с юга Сибири: карта, свет уходит за Урал, силуэт со знаком вопроса, Москва — январь"""
+    base = k.map_base(k.RUS, "Russia", key="rus")
+    xm, _ = k.RUS.xy(*K.CITIES["Москва"])
+    xs, ys = k.RUS.xy(*K.CITIES["Юг Сибири"])
+    img = k.light_sweep(base, tt, xm, xs, C.seg(tt, 0.3, d - 0.5), dark=0.6)
+    img = C.kb(img, tt / max(d, 0.1), 0.05, 0.55, 0.5)
+    lays = [K.city_layer(["Москва", "Новосибирск"], C.seg(tt, 0.2, 0.7), okno=k.RUS, px=30), k.pulse(k.RUS, "Юг Сибири", tt, C.seg(tt, 0.8, 1.4)),
+            siluet(C.seg(tt, 1.0, 1.8), xs, ys - 150, h=320, faceless=True), label("КАРТА УСЛОВНА", 1.0, H - 60, 22, C.GREY, x=W - SAFE_X, anchor="rs", track=0.4)]
+    return C.over(img, *[l for l in lays if l is not None]).convert("RGB")
+
+
+def v75(tt, d, t):
+    """война за ресурсы: Ливия, Сирия, Персидский залив — контуры стран подсвечены"""
+    base = k.map_base(k.BV, "Egypt", key="bv", light=2.0)
+    img = C.kb(base, tt / max(d, 0.1), 0.05, 0.5, 0.5)
+    lays = [k.country_layer(k.BV, ["Libya"], C.seg(tt, 0.1, 0.7), key="bv"), k.country_layer(k.BV, ["Syria"], C.seg(tt, 0.5, 1.1), key="bv"),
+            k.pulse(k.BV, "Ливия", tt, C.seg(tt, 0.1, 0.7)), k.pulse(k.BV, "Сирия", tt, C.seg(tt, 0.5, 1.1)), k.pulse(k.BV, "Персидский залив", tt, C.seg(tt, 0.9, 1.5)),
+            K.city_layer(["Ливия", "Сирия", "Персидский залив"], C.seg(tt, 0.8, 1.3), okno=k.BV, px=30),
+            label("КАРТА УСЛОВНА", 1.0, H - 60, 22, C.GREY, x=W - SAFE_X, anchor="rs", track=0.4)]
+    return C.over(img, *[l for l in lays if l is not None]).convert("RGB")
+
+
+def v76(tt, d, t):
+    """дух народа при смене власти: танки 1991 и портрет Путина к словам «после Путина»"""
+    img = foto_kb("tanki_1991_bely_dom.jpg", tt, d, ("Москва · август 1991", "танки у Белого дома", "фото Ole Husby · CC BY-SA 2.0"), zoom=0.08, cx=0.5, cy=0.5, bw=True)
+    c_p = cue("76", "после Путина")
+    pt = V.portret("putin.jpg", 380, 480, CAP_PUTIN, bw=True, cy_crop=0.15)
+    return C.over(img, V.portret_layer(pt, W * 0.80, H * 0.44, C.seg(t, c_p - 0.5, c_p + 0.3), ang=2.0)).convert("RGB")
+
+
+def v77(tt, d, t):
+    """зал записей: Сфинкс, дата перечёркнута и переносится"""
+    img = foto_kb("sphinx_front_single.jpg", tt, d, k.CAP_SPHINX, zoom=0.07, cx=0.5, cy=0.45, bw=True, k_grade=0.6)
+    img = C.fade(img, 0.8)
+    c_per = cue("77", "Их переносят")
+    k1 = C.seg(t, c_per - 0.2, c_per + 0.5)
+    lays = [word("20 МАРТА 2026", C.seg(tt, 0.2, 0.7), H * 0.44, 110, "head", C.GREY_L, 0.06, rise=20),
+            red_line(k1, W / 2 - 420, W / 2 + 420, H * 0.44 - 36, 9),
+            word("→ 2027", C.seg(t, c_per + 0.3, c_per + 0.8), H * 0.60, 110, "head", C.RED, 0.06, rise=20)]
+    return C.over(img, *[l for l in lays if l is not None]).convert("RGB")
 
 
 # ═════════════════════════ 72 · А9 · титр 2027 · стена целиком · пять шагов ═════════════════════════
@@ -47,15 +114,15 @@ def s72(t, dur):
 
 
 SCENES["73"] = _wall_step("73", 1, [("НАДЕЖДА ИЗ РОССИИ", "Надежда из России", 64, C.WHITE), ("СРОКА НЕТ — ПОДХОДИТ ЛЮБОЙ", "подходит любой", 56, C.WHITE),
-                                     ("2027 — ГОД, КОГДА ГОДЫ ИСТЕКАЮТ", "двадцать седьмой называют", 56, C.RED)], None)
+                                     ("2027 — ГОД, КОГДА ГОДЫ ИСТЕКАЮТ", "двадцать седьмой называют", 56, C.RED)], v73)
 SCENES["74"] = _wall_step("74", 2, [("ЛИДЕР С ЮГА СИБИРИ", "Лидер с юга", 64, C.WHITE), ("ВЛАСТЬ В КРЕМЛЕ МЕНЯЕТСЯ В ЯНВАРЕ", "меняется в январе", 52, C.WHITE),
-                                     ("СТАРОЕ УХОДИТ — НОВОЕ ПРИХОДИТ ИЗ-ЗА УРАЛА", "старое уходит", 52, C.RED)], None)
+                                     ("СТАРОЕ УХОДИТ — НОВОЕ ПРИХОДИТ ИЗ-ЗА УРАЛА", "старое уходит", 52, C.RED)], v74)
 SCENES["75"] = _wall_step("75", 3, [("ВОЙНА ЗА РЕСУРСЫ", "Война за ресурсы", 64, C.WHITE), ("ЛИВИЯ · СИРИЯ · ПЕРСИДСКИЙ ЗАЛИВ", "Ливия, Сирия", 52, C.WHITE),
-                                     ("ПОЛУЧАЕТСЯ: НАЧАЛОСЬ", "началось", 60, C.RED)], None)
+                                     ("ПОЛУЧАЕТСЯ: НАЧАЛОСЬ", "началось", 60, C.RED)], v75)
 SCENES["76"] = _wall_step("76", 4, [("ДУХ НАРОДА СОХРАНИТСЯ", "Дух народа", 64, C.WHITE), ("ВОПРОС, КОТОРЫЙ ЗАДАЮТ ВСЁ ЧАЩЕ", "который задают", 52, C.WHITE),
-                                     ("ВЛАСТЬ СМЕНИТСЯ — РОССИЯ ОСТАНЕТСЯ", "власть сменится", 56, C.RED)], None)
+                                     ("ВЛАСТЬ СМЕНИТСЯ — РОССИЯ ОСТАНЕТСЯ", "власть сменится", 56, C.RED)], v76)
 SCENES["77"] = _wall_step("77", 5, [("ЗАЛ ЗАПИСЕЙ · ДАТА ПРОШЛА", "Зал записей", 64, C.WHITE), ("ДАТЫ В ТАКИХ ИСТОРИЯХ НЕ УМИРАЮТ — ИХ ПЕРЕНОСЯТ", "Их переносят", 48, C.WHITE),
-                                     ("НЕ 2026 — ЗНАЧИТ, 2027", "значит, двадцать седьмой", 60, C.RED)], None)
+                                     ("НЕ 2026 — ЗНАЧИТ, 2027", "значит, двадцать седьмой", 60, C.RED)], v77)
 
 
 # ═════════════════════════ 78 · нить замыкается · 2027 в центре ═════════════════════════
@@ -116,8 +183,13 @@ def s81(t, dur):
     c_kl = cue("81", "Девять классов")
     c_gol = cue("81", "теряет голос")
     c_sh = cue("81", "только шёпотом")
-    img = bg(61, (11, 11, 13), t, dur)
-    lays = [k.portret_in(1.0, t, cx=W * 0.30, cy=H * 0.5, h=720),
+    base = k.map_base(KENT, "United States of America", key="kent", light=2.0)
+    img = C.fade(C.kb(base, t / max(dur, 1), 0.06, 0.45, 0.5), 0.75)
+    kh = C.seg(t, c_rod + 0.3, c_rod + 0.9)
+    lays = [k.pulse(KENT, "Хопкинсвилл", t, kh), K.city_layer(["Хопкинсвилл"], kh, okno=KENT, px=34, side={"Хопкинсвилл": "r"}, color=C.RED),
+            K.city_layer(["Нашвилл", "Луисвилл"], C.seg(t, 0.3, 0.8), okno=KENT, px=26),
+            label("КЕНТУККИ · КАРТА УСЛОВНА", 1.0, H - 60, 22, C.GREY, x=W - SAFE_X, anchor="rs", track=0.4),
+            k.portret_in(1.0, t, cx=W * 0.30, cy=H * 0.5, h=720),
             word("ЭДГАР КЕЙСИ", C.seg(t, 0.1, 0.7), H * 0.30, 96, "head", C.WHITE, 0.1, x=W * 0.68, rise=20),
             label("1877 · ФЕРМА В КЕНТУККИ", C.seg(t, c_rod, c_rod + 0.5), H * 0.30 + 70, 36, C.GREY_L, x=W * 0.68, track=0.5),
             label("ДЕВЯТЬ КЛАССОВ ШКОЛЫ", C.seg(t, c_kl, c_kl + 0.5), H * 0.30 + 130, 36, C.GREY_L, x=W * 0.68, track=0.5),
@@ -134,7 +206,7 @@ def s82(t, dur):
     c_gip = cue("82", "под гипнозом")
     c_diag = cue("82", "ставить диагнозы")
     img = k.panel_scene(k.scan_panel("hopkinsville_1901_p8.png", HK_BOX), t, dur, "Hopkinsville Kentuckian", "12 февраля 1901",
-                        fly=(24.0, 3.1, 7.0, 2.65), k_in=C.seg(t, 0.0, 0.6), back=k.PAGE1, back_key="p1")
+                        fly=(-24.0, 3.1, -7.0, 2.65), k_in=C.seg(t, 0.0, 0.6), back=k.PAGE1, back_key="p1")
     lays = [C.caption(*k.CAP_HK, k=C.seg(t, 1.0, 1.6)),
             word("«ГОЛОС ВЕРНУЛСЯ»", C.seg(t, c_ver, c_ver + 0.5), H * 0.92, 60, "head", C.WHITE, 0.1, rise=16) if t < c_diag else None,
             label("ВЕРНУЛ ЕГО ПОД ГИПНОЗОМ", C.seg(t, c_gip, c_gip + 0.5), H * 0.12, 34, C.GREY_L, track=0.5),
@@ -150,7 +222,7 @@ def s83(t, dur):
     c_gl = cue("83", "Гладис Дэвис")
     c_9 = cue("83", "Девять из десяти")
     c_ne = cue("83", "Не о политике")
-    img = k.wall()
+    img = C.kb(k.wall(), t / max(dur, 1), 0.04, 0.5, 0.45)
     n = int(C.lerp(0, 12, C.clamp((t - c_sor + 0.3) / 4.0)))
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     rng = np.random.default_rng(5)
@@ -210,7 +282,8 @@ def s86(t, dur):
     lays = [word("SEE?", C.seg(t, 0.0, 0.5) * (1 - C.seg(t, c_rec, c_rec + 0.4)), H * 0.62, 120, "head", C.WHITE, 0.1, rise=20),
             word("РЕЦЕПТ РАСТИРКИ", C.seg(t, c_rec, c_rec + 0.5), H * 0.62, 90, "head", C.WHITE, 0.1, rise=20) if t < c_ar else None,
             word("ДВАЖДЫ АРЕСТОВЫВАЛИ: ЗА ГАДАНИЕ И ЗА ЛЕЧЕНИЕ БЕЗ ДИПЛОМА", C.seg(t, c_ar, c_ar + 0.6), H * 0.62, 48, "head", C.WHITE, 0.1, rise=16) if c_ar <= t < c_um else None,
-            word("3 ЯНВАРЯ 1945", C.seg(t, c_um, c_um + 0.6), H * 0.62, 110, "head", C.WHITE, 0.08, rise=20) if t >= c_um else None]
+            word("3 ЯНВАРЯ 1945", C.seg(t, c_um, c_um + 0.6), H * 0.62, 110, "head", C.WHITE, 0.08, rise=20) if t >= c_um else None,
+            k.portret_center(C.seg(t, c_um - 0.2, c_um + 0.6), t, cx=W * 0.84, cy=H * 0.66, h=320, a=0.95, who="nyt")]
     return fin(C.over(img, *[l for l in lays if l is not None]), t, dur, vig=0.0, fo=0.6)
 
 
