@@ -21,6 +21,8 @@ from m import SCENES, scene, cue, pod, head, foto_kb, foto_bg, hron, siluet
 from scenes import fin, bg, xfade, lerp_cy
 from vfx import SAFE_X, SAFE_Y, word, label, red_line, flash, shots, dark_bg, black, fit_px
 
+MOSK = K.Okno(lon=(28.0, 48.0), lat=(50.5, 61.0))   # Москва и округа — для храма Христа Спасителя
+
 
 # ═════════════════════════ 19 · А2 · титр · карточка №2 · Депрессия ═════════════════════════
 @scene("19")
@@ -86,9 +88,16 @@ def s22(t, dur):
         return C.over(img, word("РЕЛИГИОЗНОГО", C.seg(tt, 0.0, 0.6), H * 0.5 + 50, 150, "head", C.WHITE, 0.08, rise=30)).convert("RGB")
 
     def b_hhs(tt, d):
-        img = foto_kb("hhs_destruction_1931.jpg", tt, d, k.CAP_HHS, zoom=0.12, cx=0.5, cy=0.4, bw=True, k_grade=0.6)
-        lays = [k.foto_card("hhs_explosion_1931.jpg", C.seg(tt, 0.9, 1.7), tt, cx=W * 0.74, cy=H * 0.42, w=640, cap="взрыв храма · 5 декабря 1931", rot=2.0),
-                word("МОСКВА · ДЕКАБРЬ 1931", C.seg(tt, 0.2, 0.8), H * 0.88, 60, "head", C.WHITE, 0.1, rise=16)]
+        # снимки 1931 года существуют только мелкие (800 px) — поэтому карта Москвы с кольцом, снимки карточками (правило: место = карта)
+        base = k.map_base(MOSK, "Russia", key="mosk", light=2.0)
+        img = C.kb(base, tt / max(d, 0.1), 0.06, 0.5, 0.5)
+        kp = C.seg(tt, 0.1, 0.7)
+        lays = [k.pulse(MOSK, "Москва", tt, kp), K.city_layer(["Москва"], kp, okno=MOSK, px=34, side={"Москва": "r"}, color=C.RED),
+                k.foto_card("hhs_destruction_1931.jpg", C.seg(tt, 0.4, 1.2), tt, cx=W * 0.24, cy=H * 0.46, w=520, cap="храм Христа Спасителя · 1931", rot=-2.0),
+                k.foto_card("hhs_explosion_1931.jpg", C.seg(tt, 1.0, 1.8), tt, cx=W * 0.77, cy=H * 0.44, w=600, cap="взрыв храма · 5 декабря 1931", rot=2.0),
+                C.caption(*k.CAP_HHS, k=C.seg(tt, 1.4, 2.0)),
+                word("МОСКВА · ДЕКАБРЬ 1931", C.seg(tt, 0.2, 0.8), H * 0.88, 60, "head", C.WHITE, 0.1, rise=16),
+                label("КАРТА УСЛОВНА", 1.0, H - 60, 22, C.GREY, x=W - SAFE_X, anchor="rs", track=0.4)]
         return C.over(img, *[l for l in lays if l is not None]).convert("RGB")
 
     fn, tt, d = shots(t, [(0.0, a_word), (c_mos - 1.2, b_hhs)], dur)
