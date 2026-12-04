@@ -55,17 +55,22 @@ world.add(key, key.target);
 const fill = new THREE.SpotLight(0x9fb8d8, 60, 40, Math.PI / 4, 0.6, 1.6); fill.position.set(5.5, 3.0, 3.0); fill.target.position.set(0.3, 0, 0); world.add(fill, fill.target);
 const rim = new THREE.PointLight(0xcfd8ff, 30, 30, 1.8); rim.position.set(0, 3.5, -7); world.add(rim);
 world.add(new THREE.HemisphereLight(0x34343c, 0x08080a, 0.9));
+// верхний свет чуть спереди: тень экрана ложится на пол под нижним ребром (его слово: «не отбрасывает тени»)
+const top = new THREE.DirectionalLight(0xfff1dc, 2.2); top.position.set(0.6, 7, 2.2); top.target.position.set(0, -0.5, -0.2);
+top.castShadow = true; top.shadow.mapSize.set(2048, 2048); top.shadow.bias = -0.0006; top.shadow.normalBias = 0.02; top.shadow.radius = 4;
+top.shadow.camera.left = -4; top.shadow.camera.right = 4; top.shadow.camera.top = 4; top.shadow.camera.bottom = -4; top.shadow.camera.near = 0.5; top.shadow.camera.far = 20;
+world.add(top, top.target);
 
 // ── пол: тёмный графит с лёгкой сеткой (как floor_layer), глянец и отражения
 function gridTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d');
-  g.fillStyle = '#0e0e12'; g.fillRect(0, 0, 1024, 1024);
-  g.strokeStyle = 'rgba(200,190,170,0.10)'; g.lineWidth = 2;
+  g.fillStyle = '#17171c'; g.fillRect(0, 0, 1024, 1024);
+  g.strokeStyle = 'rgba(210,200,180,0.26)'; g.lineWidth = 3;
   for (let i = 0; i <= 1024; i += 128) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 1024); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(1024, i); g.stroke(); }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(24, 24); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 const FLOOR_Y = SPEC.floor_y ?? -0.56;
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshPhysicalMaterial({ map: gridTexture(), color: 0x55575c, roughness: 0.38, metalness: 0.25, clearcoat: 0.45, clearcoatRoughness: 0.45, envMapIntensity: 0.7, transparent: true, opacity: 0.84 }));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshPhysicalMaterial({ map: gridTexture(), color: 0x8a8c92, roughness: 0.42, metalness: 0.2, clearcoat: 0.5, clearcoatRoughness: 0.4, envMapIntensity: 0.8, transparent: true, opacity: 0.9 }));
 floor.rotation.x = -Math.PI / 2; floor.position.y = FLOOR_Y; floor.receiveShadow = true; world.add(floor);
 for (let i = 0; i < 3; i++) {   // дымка у пола вдали
   const hz = new THREE.Mesh(new THREE.PlaneGeometry(80, 1.2), new THREE.MeshBasicMaterial({ color: 0x2a2a30, transparent: true, opacity: 0.05, depthWrite: false, blending: THREE.AdditiveBlending }));
@@ -101,7 +106,13 @@ function screen(url, w, h, opts = {}) {
   const halo = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.7, h + 0.7), new THREE.MeshBasicMaterial({ map: dotTex(), color: RIM, transparent: true, opacity: opts.halo ?? 0.22, blending: THREE.AdditiveBlending, depthWrite: false }));
   halo.position.z = -0.2; g.add(halo); mats.push(halo.material);
   if (opts.reflect) {
-    const refl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.2, toneMapped: false, depthWrite: false }));
+    const sc = document.createElement('canvas'); sc.width = 512; sc.height = 256; const sg = sc.getContext('2d');
+    const rg = sg.createRadialGradient(256, 128, 10, 256, 128, 250); rg.addColorStop(0, 'rgba(0,0,0,0.75)'); rg.addColorStop(0.55, 'rgba(0,0,0,0.35)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    sg.fillStyle = rg; sg.fillRect(0, 0, 512, 256);
+    const shT = new THREE.CanvasTexture(sc);
+    const shadow = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.9, 0.9), new THREE.MeshBasicMaterial({ map: shT, transparent: true, depthWrite: false, opacity: 0.9 }));
+    shadow.rotation.x = -Math.PI / 2; shadow.position.set(0, -(opts.y - FLOOR_Y) + 0.004, 0.12); g.add(shadow); mats.push(shadow.material);
+    const refl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.26, toneMapped: false, depthWrite: false }));
     refl.position.set(0, -(2 * (opts.y - FLOOR_Y)), 0.0); refl.scale.y = -1; g.add(refl); mats.push(refl.material);
     const rb = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.032, h + 0.032), new THREE.MeshBasicMaterial({ color: RIM, transparent: true, opacity: 0.18, toneMapped: false, depthWrite: false }));
     rb.position.set(0, -(2 * (opts.y - FLOOR_Y)), -0.003); rb.scale.y = -1; g.add(rb); mats.push(rb.material);
