@@ -74,6 +74,7 @@ CAP_BIMINI_NASA = ("Бимини · Багамы · снимок со спутн
 CAP_BIM_AERO = ("Бимини с воздуха", "фото Oscar Flowers", "CC BY-SA 3.0")
 CAP_BIM_OTMEL = ("отмель Большой Багамской банки у Бимини", "съёмка с воздуха, 2013 · фото LBM1948", "CC BY-SA 4.0")
 CAP_SPHINX_F = ("Сфинкс · Гиза", "1930-е", "Библиотека Конгресса · общественное достояние")
+CAP_GIZA31 = ("Гиза · кинохроника", "1931 · Bray Studios «Father Nile»", "Prelinger Archives · общественное достояние")
 
 # семь пунктов счёта: фото · подпись · кадрирование · ч/б
 SCHET_FOTO = [("birzha_1929.jpg", CAP_BIRZHA, 0.5, 0.45, True), ("reichstag_1945.jpg", CAP_REICHSTAG, 0.5, 0.4, True),
@@ -394,8 +395,7 @@ def s62(t, dur):
         return C.over(img, *[l for l in lays if l is not None]).convert("RGB")
 
     def b_data(tt, d):
-        img = foto_kb("sphinx_front_single.jpg", tt, d, CAP_SPHINX_F, zoom=0.08, cx=0.5, cy=0.45, bw=True, k_grade=0.6)
-        img = C.fade(img, 0.75)
+        img = hron("gp31", "giza_piramida_1931.mp4", tt, 0.0, cap=CAP_GIZA31, push=0.03, hand=1.5, k_grade=0.7, bw=1.0, dark=0.6, cap_k=C.seg(tt, 0.3, 0.9))
         lays = [label("А ПОКА — САМАЯ ГРОМКАЯ ИСТОРИЯ", C.seg(tt, 0.1, 0.6), H * 0.16, 34, C.GREY_L, track=0.5),
                 word("ТА, У КОТОРОЙ БЫЛА ТОЧНАЯ ДАТА", C.seg(tt, c_data - c_gr - 0.6, c_data - c_gr), H * 0.5 + 40, 72, "head", C.WHITE, 0.1, rise=18)]
         return C.over(img, *lays).convert("RGB")
@@ -437,7 +437,7 @@ def s63(t, dur):
 def s64(t, dur):
     c_zal = cue("64", "Зал записей")
     c_lapa = cue("64", "правой лапы")
-    img = foto_bg("sphinx_front_single.jpg", t, dur, None, dark=0.22, cx=0.5, cy=0.45, zoom=0.05, bw=True)
+    img = hron("sf31b", "sfinks_1931_b.mp4", t, 0.0, cap=CAP_GIZA31, push=0.02, hand=1.5, k_grade=0.7, bw=1.0, dark=0.45, cap_k=C.seg(t, 0.4, 1.0))
     cw = 820
     card = k.foto_card("sphinx_34_single.jpg", C.seg(t, 0.1, 0.9), t, cx=W * 0.42, cy=H * 0.5, w=cw, cap="Сфинкс, Гиза, 1930-е", bw=True, rot=0.0)
     kl = C.seg(t, c_lapa, c_lapa + 0.9)
@@ -496,7 +496,7 @@ def s65(t, dur):
     c_trans = cue("65", "увидел в трансе")
 
     def a_data(tt, d):
-        img = foto_bg("sphinx_front_single.jpg", tt, d, CAP_SPHINX_F, dark=0.30, cx=0.5, cy=0.45, zoom=0.06, bw=True)
+        img = hron("gl31", "giza_lyudi_1931.mp4", tt, 0.0, cap=CAP_GIZA31, push=0.02, hand=1.5, k_grade=0.7, bw=1.0, dark=0.38, cap_k=C.seg(tt, 0.4, 1.0))
         lays = [label("ОСЕНЬ 2025 · У ИСТОРИИ ПОЯВЛЯЕТСЯ ДАТА", C.seg(tt, 0.2, 0.8), H * 0.22, 34, C.GREY_L, track=0.5),
                 word("20 МАРТА 2026", C.seg(tt, c_data, c_data + 0.6), H * 0.50, 170, "head", C.WHITE, 0.06, rise=30),
                 label("ДЕНЬ ВЕСЕННЕГО РАВНОДЕНСТВИЯ", C.seg(tt, c_ravn, c_ravn + 0.5), H * 0.50 + 80, 36, C.GREY_L, track=0.5)]
@@ -599,7 +599,7 @@ def s69(t, dur):
 @scene("70")
 def s70(t, dur):
     c_nast = cue("70", "наступило")
-    img = foto_bg("sphinx_front_single.jpg", t, dur, None, dark=0.22, cx=0.5, cy=0.45, zoom=0.05, bw=True)
+    img = hron("gv31", "giza_verblyudy_1931.mp4", t, 0.0, cap=CAP_GIZA31, push=0.02, hand=1.5, k_grade=0.7, bw=1.0, dark=0.35, cap_k=C.seg(t, 0.3, 0.9))
     lays = [k.kalendar(C.seg(t, 0.1, 0.9), C.seg(t, 0.9, 1.9)),
             word("ДВАДЦАТОЕ МАРТА НАСТУПИЛО", C.seg(t, c_nast - 0.3, c_nast + 0.4), H * 0.92, 56, "head", C.WHITE, 0.1, rise=16)]
     return fin(C.over(img, *lays), t, dur, vig=0.3)
