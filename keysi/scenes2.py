@@ -17,7 +17,7 @@ import k
 import karta as K
 import vfx as V
 from core import W, H, SS
-from m import SCENES, scene, cue, pod, head, foto_kb, foto_bg
+from m import SCENES, scene, cue, pod, head, foto_kb, foto_bg, hron, siluet
 from scenes import fin, bg, xfade, lerp_cy
 from vfx import SAFE_X, SAFE_Y, word, label, red_line, flash, shots, dark_bg, black, fit_px
 
@@ -37,13 +37,14 @@ def s19(t, dur):
         return C.over(img, *head("ФЕВРАЛЬ ТРИДЦАТЬ ВТОРОГО", C.seg(tt, 0.1, 0.7))).convert("RGB")
 
     def b_soup(tt, d):
-        return foto_kb("soup_capone_1931.jpg", tt, d, k.CAP_SOUP, zoom=0.07, cy=0.45, bw=True)
+        # хроника: очередь безработных (Национальный архив США) — вместо фото
+        return hron("d_och", "depressiya_ochered.mp4", tt, 0.0, cap=k.CAP_OCHERED, push=0.03, hand=2.0, k_grade=0.8, bw=1.0)
 
     def c_bank_f(tt, d):
-        return foto_kb("bank_run_1931.jpg", tt, d, k.CAP_BANK, zoom=0.07, cy=0.4, bw=True)
+        return foto_kb("bank_run_1931.jpg", tt, d, k.CAP_BANK, zoom=0.10, cy=0.4, bw=True)
 
     def d_bread(tt, d):
-        img = foto_kb("breadline_nyc_nara.jpg", tt, d, k.CAP_BREAD, zoom=0.06, cx=0.5, cy=0.35, bw=True)
+        img = hron("d_och2", "depressiya_ochered2.mp4", tt, 0.0, cap=k.CAP_OCHERED2, push=0.03, hand=2.0, k_grade=0.8, bw=1.0)
         img = C.over(img, label("ЧТО БУДЕТ С ДЕНЬГАМИ · ЧТО БУДЕТ С МИРОМ", C.seg(tt, c_kush - c_bank + 2.0, c_kush - c_bank + 2.6), H * 0.12, 32, C.GREY_L, track=0.4)).convert("RGB")
         return img
 
@@ -85,11 +86,10 @@ def s22(t, dur):
         return C.over(img, word("РЕЛИГИОЗНОГО", C.seg(tt, 0.0, 0.6), H * 0.5 + 50, 150, "head", C.WHITE, 0.08, rise=30)).convert("RGB")
 
     def b_hhs(tt, d):
-        img = bg(31, (10, 10, 12), tt, d)
-        lays = [k.foto_card("hhs_destruction_1931.jpg", C.seg(tt, 0.0, 0.8), tt, cx=W * 0.36, cy=H * 0.5, w=760, cap="храм Христа Спасителя, 1931", rot=-2.0),
-                k.foto_card("hhs_explosion_1931.jpg", C.seg(tt, 0.7, 1.5), tt, cx=W * 0.68, cy=H * 0.48, w=860, cap="взрыв храма, 1931", rot=1.5),
-                C.caption(*k.CAP_HHS, k=C.seg(tt, 1.6, 2.2))]
-        return C.over(img, *lays).convert("RGB")
+        img = foto_kb("hhs_destruction_1931.jpg", tt, d, k.CAP_HHS, zoom=0.12, cx=0.5, cy=0.4, bw=True, k_grade=0.6)
+        lays = [k.foto_card("hhs_explosion_1931.jpg", C.seg(tt, 0.9, 1.7), tt, cx=W * 0.74, cy=H * 0.42, w=640, cap="взрыв храма · 5 декабря 1931", rot=2.0),
+                word("МОСКВА · ДЕКАБРЬ 1931", C.seg(tt, 0.2, 0.8), H * 0.88, 60, "head", C.WHITE, 0.1, rise=16)]
+        return C.over(img, *[l for l in lays if l is not None]).convert("RGB")
 
     fn, tt, d = shots(t, [(0.0, a_word), (c_mos - 1.2, b_hhs)], dur)
     return fin(fn(tt, d), t, dur, vig=0.3)
@@ -126,7 +126,8 @@ def s24(t, dur):
 @scene("25")
 def s25(t, dur):
     c_odn = cue("25", "Одним словом")
-    img = black()
+    # хроника 1932 года приглушённым фоном: флот США идёт на манёвры (Universal Newsreel)
+    img = hron("arm32", "armada_1932.mp4", t, 0.0, cap=k.CAP_ARMADA, push=0.02, hand=1.5, k_grade=0.7, bw=1.0, dark=0.42, cap_k=C.seg(t, 0.6, 1.2))
     lays = [word("1932", C.seg(t, 0.1, 0.8), H * 0.5 + 70, 230, "head", C.WHITE, 0.05, rise=20),
             label("ЕЩЁ РАЗ О РОССИИ", C.seg(t, 0.8, 1.3), H * 0.5 + 150, 34, C.GREY_L, track=0.5),
             word("ОДНИМ СЛОВОМ", C.seg(t, c_odn, c_odn + 0.5), H * 0.5 + 250, 64, "head", C.RED, 0.1, rise=16)]
@@ -243,6 +244,7 @@ def s33(t, dur):
     img = k.light_sweep(base, t, xs, xs, 1.0, rx=W * 0.3, ry=H * 0.6, dark=0.6)
     img = C.kb(img, t / max(dur, 1), 0.10, xs / W, ys / H)
     lays = [pod(k.POD_PERESKAZ, 1.0), k.pulse(k.RUS, "Юг Сибири", t, C.seg(t, c_dom, c_dom + 0.6)),
+            siluet(C.seg(t, 0.9, 1.7), W * 0.80, H * 0.46, h=430, faceless=True),
             label("ЮГ СИБИРИ · ПРИМЕРНО", C.seg(t, c_dom + 0.3, c_dom + 0.8), ys + 60, 28, C.GREY_L, x=xs, track=0.4),
             word("НОВЫЙ ЛИДЕР", C.seg(t, 0.9, 1.5), H * 0.88, 72, "head", C.WHITE, 0.1, rise=18),
             label("ДОЛГИЕ ГОДЫ О НЁМ НИКТО НЕ ЗНАЕТ", C.seg(t, c_svet - 1.2, c_svet - 0.6), H * 0.88 + 56, 30, C.GREY_L, track=0.4),
@@ -300,6 +302,11 @@ def s36(t, dur):
         lays.append(K.line_layer([K.CITIES["Москва"], K.CITIES["Новосибирск"]], kl, okno=k.RUS, width=5, dash=(18, 12), head=True))
     lays.append(word("ТРЕТЬЯ СТОЛИЦА — В СИБИРИ", C.seg(t, c_stol, c_stol + 0.5), H * 0.88, 72, "head", C.WHITE, 0.1, rise=18) if t >= c_stol else None)
     lays.append(label("СЕРГЕЙ КАРАГАНОВ · СЕРГЕЙ ШОЙГУ", C.seg(t, c_kar, c_kar + 0.6), H * 0.88 + 56, 32, C.GREY_L, track=0.4))
+    # портреты-отпечатки по краям карты, когда звучат фамилии (его слово 04.12)
+    pk = V.portret("karaganov.jpg", 400, 500, ["Сергей Караганов", "Chatham House · CC BY 2.0"], bw=True, cy_crop=0.15)
+    ps = V.portret("shoigu.jpg", 400, 500, ["Сергей Шойгу", "Минобороны России · CC BY 4.0"], bw=True, cy_crop=0.12)
+    lays.append(V.portret_layer(pk, W * 0.17, H * 0.47, C.seg(t, c_kar - 0.3, c_kar + 0.4), ang=-3.0))
+    lays.append(V.portret_layer(ps, W * 0.83, H * 0.47, C.seg(t, c_kar + 0.5, c_kar + 1.2), ang=2.5))
     lays.append(label("КАРТА УСЛОВНА", 1.0, H - 60, 22, C.GREY, x=W - SAFE_X, anchor="rs", track=0.4))
     return fin(C.over(img, *[l for l in lays if l is not None]), t, dur, vig=0.3)
 
@@ -319,8 +326,9 @@ def s37(t, dur):
         cov = cov.resize((cw, int(cov.size[1] * cw / cov.size[0])), Image.LANCZOS).crop((0, 0, 1600, 900)).convert("RGBA")
         img = k.panel_scene(cov, tt, c_not - 0.5, "RAND", "PEA5505-1 · 2026", fly=(26.0, 3.1, 9.0, 2.6), k_in=C.seg(tt, 0.0, 0.6), back=k.PAGE1, back_key="p1")
         lays = [C.caption("RAND Corporation", "PEA5505-1 · 2026", "отчёт, 56 страниц", k=C.seg(tt, 1.0, 1.6)),
-                word("ЯНВАРЬ 2027", C.seg(tt, c_jan - 1.0, c_jan - 0.4), H * 0.90, 72, "head", C.RED, 0.1, rise=16),
-                label("В КРЕМЛЕ СМЕНЯЕТСЯ ВЛАСТЬ · БЫВШИЙ ГЕНЕРАЛ ФСБ", C.seg(tt, c_fsb - 1.0, c_fsb - 0.4), H * 0.90 + 52, 30, C.GREY_L, track=0.4)]
+                word("ЯНВАРЬ 2027", C.seg(tt, c_jan - 1.0, c_jan - 0.4), H * 0.5 + 60, 160, "head", C.RED, 0.08, rise=34),
+                label("В КРЕМЛЕ СМЕНЯЕТСЯ ВЛАСТЬ · БЫВШИЙ ГЕНЕРАЛ ФСБ", C.seg(tt, c_fsb - 1.0, c_fsb - 0.4), H * 0.90, 30, C.GREY_L, track=0.4),
+                label("ВЫМЫШЛЕННЫЙ ПРЕЕМНИК ПО СЦЕНАРИЮ RAND · НЕ ПУТИН", C.seg(tt, c_fsb - 0.4, c_fsb + 0.2), H * 0.90 + 44, 28, C.GREY_L, track=0.4)]
         return C.over(img, *lays).convert("RGB")
 
     def b_line(tt, d):
@@ -359,6 +367,7 @@ def s38(t, dur):
     kt = C.seg(t, c_stol, c_stol + 1.2)
     if kt > 0:
         lays.append(red_line(kt, W * 0.24, W * 0.76, H * 0.46 + 330, 4))
+    lays.append(k.portret_center(C.seg(t, c_ne - 0.4, c_ne + 0.4), t, cx=W * 0.90, cy=H * 0.26, h=300, a=0.95))
     lays.append(word("КЕЙСИ ЭТОГО НЕ СВЯЗЫВАЛ", C.seg(t, c_ne, c_ne + 0.5), H * 0.90, 56, "head", C.WHITE, 0.1, rise=16))
     lays.append(label("ЭТО СВЯЗАЛИ ЗА НЕГО", C.seg(t, c_ne + 1.6, c_ne + 2.1), H * 0.90 + 52, 32, C.RED, track=0.5))
     return fin(C.over(img, *[l for l in lays if l is not None]), t, dur, vig=0.35)
@@ -467,8 +476,9 @@ def s43(t, dur):
 def s44(t, dur):
     c_pov = cue("44", "повторяют из года в год")
     base = k.map_base(k.BV, "Egypt", key="bv", light=2.0)
-    img = C.fade(C.kb(base, t / max(dur, 1), 0.03, 0.5, 0.5), 0.35)
-    lays = [word("ЭТО ТРАКТОВКА", C.seg(t, 0.1, 0.7), H * 0.5 + 50, 140, "head", C.WHITE, 0.08, rise=24),
+    img = C.fade(C.kb(base, t / max(dur, 1), 0.08, 0.55, 0.5), 0.5)
+    lays = [k.portret_center(C.seg(t, 0.1, 0.8), t, cx=W * 0.14, cy=H * 0.60, h=340, a=0.9),
+            word("ЭТО ТРАКТОВКА", C.seg(t, 0.1, 0.7), H * 0.5 + 50, 140, "head", C.WHITE, 0.08, rise=24),
             label("ЛОЖИТСЯ ТАК РОВНО, ЧТО ЕЁ ПОВТОРЯЮТ ИЗ ГОДА В ГОД", C.seg(t, c_pov - 1.0, c_pov - 0.4), H * 0.5 + 130, 32, C.GREY_L, track=0.4)]
     return fin(C.over(img, *lays), t, dur, vig=0.3)
 

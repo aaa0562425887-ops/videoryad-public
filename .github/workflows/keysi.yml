@@ -223,7 +223,9 @@ jobs:
           try: d=json.load(sys.stdin)
           except Exception: d={}
           fs=[x for x in d.get('files',[]) if x.get('name','').lower().endswith('.mp4')]
-          fs.sort(key=lambda x: -float(x.get('size',0))); print(fs[0]['name'] if fs else '')")
+          # самый крупный mp4, но не тяжелее 900 МБ (иначе час качается — таймаут задачи)
+          fs.sort(key=lambda x: -float(x.get('size',0))); ok=[x for x in fs if float(x.get('size',0)) < 9e8]
+          print((ok or fs[-1:])[0]['name'] if fs else '')")
                 [ -n "$f" ] && break; echo "metadata $id: попытка $try не удалась, жду"; sleep 20
               done
               [ -n "$f" ] || { echo "НЕ ВЫШЛО: $id (нет mp4 или archive.org не отвечает)"; continue; }
