@@ -20,7 +20,7 @@ from vfx import SAFE_X, SAFE_Y, word, label, red_line, flash, shots, dark_bg, bl
 FULL = {n: 1.0 for n in range(1, 6)}
 
 
-KENT = K.Okno(lon=(-91.5, -80.0), lat=(34.6, 40.6))     # Кентукки и соседи — для «фермы в Кентукки»
+KENT = K.Okno(lon=(-95.0, -81.0), lat=(33.4, 40.4))     # Кентукки и соседи — для «фермы в Кентукки»
 K.CITIES.update({"Хопкинсвилл": (-87.49, 36.87), "Нашвилл": (-86.78, 36.16), "Луисвилл": (-85.76, 38.25), "Персидский залив": (51.5, 26.5)})
 CAP_PUTIN = ["Владимир Путин", "tatarstan.ru · CC BY 4.0"]
 
@@ -184,10 +184,10 @@ def s81(t, dur):
     c_gol = cue("81", "теряет голос")
     c_sh = cue("81", "только шёпотом")
     base = k.map_base(KENT, "United States of America", key="kent", light=2.0)
-    img = C.fade(C.kb(base, t / max(dur, 1), 0.06, 0.45, 0.5), 0.75)
+    img = C.fade(C.kb(base, t / max(dur, 1), 0.06, 0.5, 0.5), 0.9)
     kh = C.seg(t, c_rod + 0.3, c_rod + 0.9)
-    lays = [k.pulse(KENT, "Хопкинсвилл", t, kh), K.city_layer(["Хопкинсвилл"], kh, okno=KENT, px=34, side={"Хопкинсвилл": "r"}, color=C.RED),
-            K.city_layer(["Нашвилл", "Луисвилл"], C.seg(t, 0.3, 0.8), okno=KENT, px=26),
+    lays = [k.country_layer(KENT, ["United States of America"], 0.0, key="kent"), k.pulse(KENT, "Хопкинсвилл", t, kh),
+            K.city_layer(["Хопкинсвилл"], kh, okno=KENT, px=32, side={"Хопкинсвилл": "t"}, color=C.RED),
             label("КЕНТУККИ · КАРТА УСЛОВНА", 1.0, H - 60, 22, C.GREY, x=W - SAFE_X, anchor="rs", track=0.4),
             k.portret_in(1.0, t, cx=W * 0.30, cy=H * 0.5, h=720),
             word("ЭДГАР КЕЙСИ", C.seg(t, 0.1, 0.7), H * 0.30, 96, "head", C.WHITE, 0.1, x=W * 0.68, rise=20),
