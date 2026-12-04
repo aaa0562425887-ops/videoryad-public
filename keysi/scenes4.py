@@ -75,12 +75,10 @@ def v75(tt, d, t):
     """война за ресурсы: карта СЕГОДНЯШНИХ войн (его слово 04.12) — Иран, Израиль, Саудовская Аравия, залив; Ливия/Сирия из слов диктора — тонким контуром"""
     base = k.map_base(k.BV, "Iran", key="bv_iran", light=2.0)
     img = C.kb(base, tt / max(d, 0.1), 0.05, 0.55, 0.5)
-    lays = [k.country_layer(k.BV, ["Libya", "Syria"], C.seg(tt, 0.1, 0.7), color=C.GREY_L, fill_a=22, key="bv_dim"),
-            k.country_layer(k.BV, ["Iran"], C.seg(tt, 0.4, 1.0), key="bv"), k.country_layer(k.BV, ["Israel"], C.seg(tt, 0.7, 1.3), key="bv"),
-            k.country_layer(k.BV, ["Saudi Arabia"], C.seg(tt, 1.0, 1.6), key="bv"),
-            k.pulse(k.BV, "Персидский залив", tt, C.seg(tt, 1.2, 1.8)),
-            K.city_layer(["Иран", "Израиль", "Саудовская Аравия", "Персидский залив"], C.seg(tt, 1.0, 1.6), okno=k.BV, px=30, side={"Израиль": "l"}),
-            label("СЕГОДНЯШНИЕ ВОЙНЫ · ИРАН · ИЗРАИЛЬ · ЗАЛИВ", C.seg(tt, 1.6, 2.1), H * 0.16, 30, C.GREY_L, track=0.5),
+    lays = [k.country_layer(k.BV, ["Iran"], C.seg(tt, 0.2, 0.8), key="bv"), k.country_layer(k.BV, ["Israel"], C.seg(tt, 0.6, 1.2), key="bv"),
+            k.pulse(k.BV, "Персидский залив", tt, C.seg(tt, 1.0, 1.6)),
+            K.city_layer(["Иран", "Израиль", "Персидский залив"], C.seg(tt, 0.9, 1.4), okno=k.BV, px=32, side={"Израиль": "l"}),
+            label("СЕГОДНЯШНЯЯ ВОЙНА · ИРАН · ИЗРАИЛЬ · ЗАЛИВ", C.seg(tt, 1.4, 1.9), H * 0.16, 30, C.GREY_L, track=0.5),
             label("КАРТА УСЛОВНА", 1.0, H - 60, 22, C.GREY, x=W - SAFE_X, anchor="rs", track=0.4)]
     return C.over(img, *[l for l in lays if l is not None]).convert("RGB")
 
