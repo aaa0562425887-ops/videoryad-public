@@ -252,7 +252,7 @@ def s104(t, dur):
 # ═════════════════════════ 105 · Б3 · ДАТА, КОТОРОЙ НЕ БЫЛО · шкала ═════════════════════════
 @scene("105")
 def s105(t, dur):
-    img = bg(73, (10, 10, 12), t, dur, zoom=0.0)
+    img = hron("sf31b_105", "sfinks_1931_b.mp4", t, 0.0, cap=("Сфинкс · кинохроника", "1931 · «Father Nile»", "Prelinger Archives · общественное достояние"), push=0.02, hand=1.5, k_grade=0.7, bw=1.0, dark=0.4, cap_k=C.seg(t, 0.3, 0.9))
     lays = list(head("ДАТА, КОТОРОЙ НЕ БЫЛО", C.seg(t, 0.1, 0.7))) + [k.shkala(C.seg(t, 0.4, 1.6), [], empty_from=None),
             label("ИДЁМ ПО СЛЕДУ · ОТ НАЧАЛА", C.seg(t, 0.8, 1.3), H * 0.52 + 70, 34, C.GREY_L, track=0.5)]
     return fin(C.over(img, *lays), t, dur, vig=0.3)
@@ -268,8 +268,10 @@ def s106(t, dur):
     img = C.kb(base, t / max(dur, 1), 0.04, 0.5, 0.5)
     lays = [K.date_tag("20 ДЕКАБРЯ 1933", C.seg(t, 0.1, 0.6), sub="чтение о трёх хранилищах", px=48)]
     kk = C.seg(t, c_bim, c_bim + 0.8)
+    lays.append(k.portret_center(C.seg(t, 0.2, 0.9), t, cx=W * 0.50, cy=H * 0.50, h=320, a=0.9, who="kushetka"))
     if kk > 0:
-        for city in ("Бимини", "Юкатан", "Гиза"):
+        for city, strana in (("Бимини", "The Bahamas"), ("Юкатан", "Mexico"), ("Гиза", "Egypt")):
+            lays.append(k.country_layer(k.WORLD3, [strana], kk, key="w3"))
             lays.append(k.pulse(k.WORLD3, city, t, kk))
         lays.append(K.city_layer(["Бимини", "Юкатан", "Гиза"], kk, okno=k.WORLD3, px=32))
     lays.append(word("ОНО НАСТОЯЩЕЕ", C.seg(t, c_nast, c_nast + 0.5), H * 0.88, 64, "head", C.WHITE, 0.1, rise=16) if t < c_net - 0.3 else None)
@@ -285,7 +287,7 @@ def s107(t, dur):
     c_zak = cue("107", "Окно закрылось")
     c_rad = cue("107", "работал радар")
     c_tr = cue("107", "Обычные трещины")
-    img = bg(74, (10, 10, 12), t, dur, zoom=0.0)
+    img = hron("gl31_107", "giza_lyudi_1931.mp4", t, 0.0, cap=("Гиза · кинохроника", "1931 · «Father Nile»", "Prelinger Archives · общественное достояние"), push=0.02, hand=1.5, k_grade=0.7, bw=1.0, dark=0.38, cap_k=C.seg(t, 0.3, 0.9))
     lays = [k.shkala(C.seg(t, c_okno - 0.3, c_okno + 1.2), [(0.15, "1958"), (0.5, "1978"), (0.85, "1998")], empty_from=None),
             label("ОКНО: С 1958 ПО 1998", C.seg(t, c_okno + 0.6, c_okno + 1.1), H * 0.52 + 70, 34, C.GREY_L, track=0.5) if t < c_zak else None,
             word("ОКНО ЗАКРЫЛОСЬ", C.seg(t, c_zak, c_zak + 0.5), H * 0.52 + 100, 56, "head", C.WHITE, 0.1, rise=14) if c_zak <= t < c_rad else None,
@@ -302,7 +304,7 @@ def s108(t, dur):
     c_plan = cue("108", "Расположение планет")
     c_den = cue("108", "Так появляется день")
     img = k.panel_scene(k.shot_img("shot_are2016.png", top=0), t, dur, "edgarcayce.org · блог A.R.E.", "18 марта 2016",
-                        fly=(26.0, 3.1, 8.0, 2.65), k_in=C.seg(t, 0.0, 0.6), back=k.PAGE1, back_key="p1")
+                        fly=(-26.0, 3.1, -8.0, 2.65), k_in=C.seg(t, 0.0, 0.6), back=k.PAGE1, back_key="p1")
     lays = [C.caption(*k.CAP_ARE, k=C.seg(t, 1.0, 1.6)),
             word("18 МАРТА 2016", C.seg(t, 0.2, 0.8), H * 0.90, 64, "head", C.WHITE, 0.1, rise=14) if t < c_astr else None,
             label("ЧТЕНИЕ, В КОТОРОМ СРОКА ТОЖЕ НЕТ", C.seg(t, c_sait + 1.0, c_sait + 1.5), H * 0.12, 32, C.GREY_L, track=0.5),
@@ -315,8 +317,9 @@ def s108(t, dur):
 @scene("109")
 def s109(t, dur):
     c_astr = cue("109", "Это астролог")
-    img = black()
-    lays = [word("ЭТО НЕ КЕЙСИ", C.seg(t, 0.1, 0.7), H * 0.44, 120, "head", C.WHITE, 0.1, rise=24),
+    img = foto_bg("shot_are2016.png", t, dur, None, dark=0.22, cx=0.5, cy=0.3, zoom=0.08, bw=True, k_grade=0.4)
+    lays = [k.portret_center(C.seg(t, 0.0, 0.6) * (1.0 - C.seg(t, c_astr - 0.3, c_astr + 0.3)), t, cx=W * 0.16, cy=H * 0.52, h=340, a=0.9, who="molodoy"),
+            word("ЭТО НЕ КЕЙСИ", C.seg(t, 0.1, 0.7), H * 0.44, 120, "head", C.WHITE, 0.1, rise=24),
             word("ЭТО АСТРОЛОГ, КОТОРЫЙ ПИШЕТ О КЕЙСИ", C.seg(t, c_astr, c_astr + 0.6), H * 0.64, 72, "head", C.RED, 0.1, rise=18)]
     return fin(C.over(img, *lays), t, dur, vig=0.0)
 
@@ -325,7 +328,7 @@ def s109(t, dur):
 @scene("110")
 def s110(t, dur):
     c_6 = cue("110", "за шесть дней")
-    img = bg(75, (10, 10, 12), t, dur, zoom=0.0)
+    img = foto_bg("shot_tyla.png", t, dur, None, dark=0.22, cx=0.5, cy=0.3, zoom=0.08, bw=True, k_grade=0.4)
     lays = [k.shkala(C.seg(t, 0.2, 1.4), [(0.12, "2016"), (0.78, "2025")], empty_from=None),
             label("ДЕВЯТЬ ЛЕТ ДАТА ЛЕЖИТ ТИХО", C.seg(t, 0.8, 1.3), H * 0.52 + 70, 34, C.GREY_L, track=0.5),
             word("ПОТОМ — ЗА ШЕСТЬ ДНЕЙ", C.seg(t, c_6 - 0.4, c_6 + 0.2), H * 0.80, 72, "head", C.WHITE, 0.1, rise=16)]
@@ -335,7 +338,8 @@ def s110(t, dur):
 def _press_step(sid, name, title, sub, date_word, c_word, extra=None):
     def s(t, dur):
         c = cue(sid, c_word) if c_word else 0.3
-        img = k.panel_scene(k.shot_img(name, top=0), t, dur, title, sub, fly=(22.0, 3.0, 8.0, 2.65), k_in=C.seg(t, 0.0, 0.5), back=k.PAGE1, back_key="p1")
+        sgn = -1.0 if sid in ("112", "114") else 1.0
+        img = k.panel_scene(k.shot_img(name, top=0), t, dur, title, sub, fly=(22.0 * sgn, 3.0, 8.0 * sgn, 2.65), k_in=C.seg(t, 0.0, 0.5), back=k.PAGE1, back_key="p1")
         lays = [C.caption(title, sub, "снимок страницы", k=C.seg(t, 0.8, 1.4)),
                 word(date_word, C.seg(t, 0.1, 0.6), H * 0.90, 64, "head", C.WHITE, 0.1, rise=14)]
         if extra:
@@ -364,7 +368,7 @@ def s115(t, dur):
     c3 = cue("115", "Пересказ.")
     c4 = cue("115", "Пересказ пересказа")
     c5 = cue("115", "слова спящего пророка")
-    img = bg(76, (10, 10, 12), t, dur, zoom=0.0)
+    img = arhiv_fon(t, dur)
     ks = [C.seg(t, c1, c1 + 0.5), C.seg(t, c2, c2 + 0.5), C.seg(t, c3, c3 + 0.5), C.seg(t, c4, c4 + 0.5), C.seg(t, c5 - 0.4, c5 + 0.2)]
     lays = [k.chain(["чтение без даты", "астролог", "пересказ", "пересказ пересказа", "«слова спящего пророка»"], ks, y=H * 0.5, px=30, gap=46),
             label("ЧЕТЫРЕ ШАГА", C.seg(t, c4 + 0.6, c4 + 1.1), H * 0.5 + 90, 34, C.GREY_L, track=0.6)]
@@ -377,7 +381,7 @@ def s116(t, dur):
     c_ne = cue("116", "не открылся")
     c_nik = cue("116", "Никто его не нашёл")
     c_arh = cue("116", "Ни один археолог")
-    img = bg(59, (11, 11, 13), t, dur)
+    img = hron("sf31b_116", "sfinks_1931_b.mp4", t, 2.0, cap=("Сфинкс · кинохроника", "1931 · «Father Nile»", "Prelinger Archives · общественное достояние"), push=0.02, hand=1.5, k_grade=0.7, bw=1.0, dark=0.35, cap_k=C.seg(t, 0.3, 0.9))
     lays = [k.kalendar(C.seg(t, 0.1, 0.9), 1.0),
             word("ЗАЛ ЗАПИСЕЙ НЕ ОТКРЫЛСЯ", C.seg(t, c_ne - 0.3, c_ne + 0.3), H * 0.92, 56, "head", C.WHITE, 0.1, rise=16) if t < c_nik else None,
             word("НИКТО ЕГО НЕ НАШЁЛ", C.seg(t, c_nik, c_nik + 0.5), H * 0.92, 56, "head", C.WHITE, 0.1, rise=16) if c_nik <= t < c_arh else None,
@@ -423,7 +427,7 @@ def s118(t, dur):
 def s119(t, dur):
     c_pr = cue("119", "пришла, прошла")
     c_per = cue("119", "уже переносят")
-    img = black()
+    img = hron("gp31_119", "giza_piramida_1931.mp4", t, 0.0, cap=("Гиза · кинохроника", "1931 · «Father Nile»", "Prelinger Archives · общественное достояние"), push=0.03, hand=1.5, k_grade=0.7, bw=1.0, dark=0.4, cap_k=C.seg(t, 0.5, 1.1))
     k1 = C.seg(t, c_pr, c_pr + 0.6)
     lays = [word("20 МАРТА 2026", C.seg(t, 0.1, 0.7), H * 0.46, 150, "head", C.WHITE, 0.06, rise=24),
             red_line(k1, W / 2 - 520, W / 2 + 520, H * 0.46 - 50, 10),
