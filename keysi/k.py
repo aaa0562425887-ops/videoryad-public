@@ -575,10 +575,10 @@ def ghost_cards():
 
 def ghost_layer(ks, blur=6.0, tone=0.55, a=0.75):
     """карточки-призраки на стене: в расфокусе и полутоне, проявляются по ks[n]"""
-    key = ("ghost", tuple(round(ks.get(n, 0), 2) for n in range(1, 6)), blur, tone, a)
+    key = ("ghost2", tuple(round(ks.get(n, 0), 2) for n in range(1, 6)), blur, tone, a)
     if key in _gh:
         return _gh[key]
-    cards = ghost_cards()
+    cards = ghost_cards_v2()   # набор по тексту А9: надежда · лидер · война · смена власти · Сфинкс
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     for n in range(1, 6):
         k = ks.get(n, 0.0)
