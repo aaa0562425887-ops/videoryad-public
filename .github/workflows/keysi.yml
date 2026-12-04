@@ -216,10 +216,18 @@ jobs:
           for it in $CUT; do
             IFS=: read -r id st du name <<< "$it"
             if [ ! -f "src_$id.mp4" ]; then
-              f=$(curl -s -A "$UA" "https://archive.org/metadata/$id" | python3 -c "
-          import json,sys; d=json.load(sys.stdin); fs=[x for x in d.get('files',[]) if x.get('name','').lower().endswith('.mp4')]
+              f=""
+              for try in 1 2 3 4 5; do
+                f=$(curl -s -A "$UA" "https://archive.org/metadata/$id" | python3 -c "
+          import json,sys
+          try: d=json.load(sys.stdin)
+          except Exception: d={}
+          fs=[x for x in d.get('files',[]) if x.get('name','').lower().endswith('.mp4')]
           fs.sort(key=lambda x: -float(x.get('size',0))); print(fs[0]['name'] if fs else '')")
-              curl -sL -A "$UA" -o "src_$id.mp4" "https://archive.org/download/$id/$f"
+                [ -n "$f" ] && break; echo "metadata $id: попытка $try не удалась, жду"; sleep 20
+              done
+              [ -n "$f" ] || { echo "НЕ ВЫШЛО: $id (нет mp4 или archive.org не отвечает)"; continue; }
+              curl -sL -A "$UA" --retry 3 -o "src_$id.mp4" "https://archive.org/download/$id/$f" || { echo "не скачалось: $id"; rm -f "src_$id.mp4"; continue; }
             fi
             $FF -nostdin -v error -y -ss "$st" -t "$du" -i "src_$id.mp4" -vf "scale=1920:-2:flags=lanczos" -an -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p "keysi/archiv/video/$name.mp4"
             echo "$name.mp4 · archive.org/$id · $st+$du с · общественное достояние" >> keysi/archiv/REESTR-HRONIKA.txt
