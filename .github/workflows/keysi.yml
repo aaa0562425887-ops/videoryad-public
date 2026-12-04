@@ -236,8 +236,17 @@ jobs:
             ls -la "keysi/archiv/video/$name.mp4"
           done
           git config user.name keysi-bot; git config user.email keysi@bot
-          git add -f keysi/archiv/video/*.mp4 keysi/archiv/REESTR-HRONIKA.txt
-          git commit -m "Кейси 2027: хроника с archive.org (вырезка в облаке)" && git pull --rebase && git push
+          # коммит поверх СВЕЖЕГО main: наши файлы — в сторону, ветка — на origin/main, файлы — обратно (иначе rebase бьётся на одинаковых mp4)
+          mkdir -p /tmp/cutout && cp keysi/archiv/video/*.mp4 /tmp/cutout/ && cp keysi/archiv/REESTR-HRONIKA.txt /tmp/cutout/REESTR-HRONIKA.txt
+          for try in 1 2 3 4; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            mkdir -p keysi/archiv/video && cp /tmp/cutout/*.mp4 keysi/archiv/video/
+            touch keysi/archiv/REESTR-HRONIKA.txt; cat /tmp/cutout/REESTR-HRONIKA.txt >> keysi/archiv/REESTR-HRONIKA.txt; sort -u keysi/archiv/REESTR-HRONIKA.txt -o keysi/archiv/REESTR-HRONIKA.txt
+            git add -f keysi/archiv/video/*.mp4 keysi/archiv/REESTR-HRONIKA.txt
+            git commit -q -m "Кейси 2027: хроника с archive.org (вырезка в облаке)" || { echo "нечего коммитить"; break; }
+            git push -q && break
+            echo "push не прошёл, попытка $try"; sleep 15
+          done
   transcribe:
     if: github.event.inputs.transcribe != ''
     runs-on: ubuntu-latest
