@@ -13,16 +13,25 @@ import karta as K
 import m
 import vfx as V
 from core import W, H, SS
-from m import SCENES, scene, cue, pod, head, foto_kb, foto_bg
+from m import SCENES, scene, cue, pod, head, foto_kb, foto_bg, hron, siluet
 from scenes import fin, bg, xfade, lerp_cy
 from scenes4 import FULL
 from vfx import SAFE_X, SAFE_Y, word, label, red_line, flash, shots, dark_bg, black, fit_px
+
+CAP_ARHIV_FON = ("Эдгар Кейси на кушетке", "1930-е · архив фонда A.R.E.", "edgarcayce.org")
+CAP_STUDIYA = ("Кейси в своей фотостудии", "1910-е · архив фонда A.R.E.", "edgarcayce.org")
+CAP_PUTIN = ["Владимир Путин", "tatarstan.ru · CC BY 4.0"]
+
+
+def arhiv_fon(t, dur, cap=None):
+    """фон для сцен поиска по архиву: Кейси на кушетке, притемнено (правило: ни одной сцены на пустом фоне)"""
+    return foto_bg("cayce_kushetka.jpg", t, dur, cap, dark=0.26, cx=0.5, cy=0.45, zoom=0.05, bw=True, k_grade=0.5)
 
 
 def _search(sid, text, c_word, n_found=None, c_found=None, color=C.WHITE, extra=None):
     def s(t, dur):
         c = cue(sid, c_word) if c_word else 0.2
-        img = bg(70, (10, 10, 12), t, dur, zoom=0.0)
+        img = arhiv_fon(t, dur)
         lays = [k.search_field(text, C.seg(t, c, c + max(0.6, 0.12 * len(text))), t)]
         if n_found is not None:
             cf = cue(sid, c_found) if c_found else c + 1.0
@@ -38,7 +47,7 @@ def _search(sid, text, c_word, n_found=None, c_found=None, color=C.WHITE, extra=
 def s89(t, dur):
     c_dve = cue("89", "две независимые")
     c_tri = cue("89", "три слова")
-    img = bg(70, (10, 10, 12), t, dur, zoom=0.0)
+    img = arhiv_fon(t, dur, CAP_ARHIV_FON)
     lays = list(head("НОЛЬ", C.seg(t, 0.1, 0.7))) + [k.search_field("", 0.0, t),
             label("КОПИЯ АРХИВА 1 · БОЛЬШЕ 14 000 ФАЙЛОВ", C.seg(t, c_dve, c_dve + 0.5), H * 0.62, 32, C.GREY_L, track=0.4),
             label("КОПИЯ АРХИВА 2 · БОЛЬШЕ 14 000 ФАЙЛОВ", C.seg(t, c_dve + 0.4, c_dve + 0.9), H * 0.62 + 48, 32, C.GREY_L, track=0.4),
@@ -77,7 +86,7 @@ def s95(t, dur):
     c_ni = cue("95", "Ни лидера")
 
     def a_count(tt, d):
-        img = bg(70, (10, 10, 12), tt, d, zoom=0.0)
+        img = arhiv_fon(tt, d)
         return C.over(img, k.search_field("Сибирь", 1.0, tt), k.found(1, C.seg(tt, 0.1, 0.6))).convert("RGB")
 
     def b_page(tt, d):
@@ -99,7 +108,10 @@ def s96(t, dur):
     c_orig = cue("96", "Английского оригинала")
     c_nom = cue("96", "Номера чтения нет")
     c_per = cue("96", "называет свой текст пересказом")
-    img = bg(71, (10, 10, 12), t, dur, zoom=0.0)
+    img = foto_bg("cayce_fotostudiya.jpg", t, dur, CAP_STUDIYA, dark=0.30, cx=0.5, cy=0.5, zoom=0.06, bw=True, k_grade=0.5)
+    kr = C.seg(t, c_2010 - 0.4, c_2010 + 0.4)
+    if kr > 0:
+        img = C.over(img, V.card_layer(k.shot_img("rambler_sibir.png", size=(520, 640), top=0).convert("RGB"), W * 0.80, H * 0.50 + (1 - C.out_cubic(kr)) * 40, scale=1.0, rot=2.0, a=C.clamp(kr * 2), shadow=True)).convert("RGB")
     k1, k2 = C.seg(t, 0.0, 0.6), C.seg(t, 0.4, 1.0)
     lays = [word("ПУТИН", 1.0, H * 0.40, 120, "head", C.WHITE, 0.1, x=W * 0.33, rise=0),
             word("2027", 1.0, H * 0.40, 120, "head", C.WHITE, 0.1, x=W * 0.67, rise=0),
@@ -124,7 +136,9 @@ def s97(t, dur):
     marks = [(16, "vibrations of nations", C.seg(t, c_gert, c_gert + 0.6))]
     img = k.page_view(k.PAGE1, cy, 1.5, marks, drift=(0.0, 4.0 * math.sin(t * 0.3)), key="p1")
     img = C.fade(img, 1 - 0.55 * C.seg(t, c_ni - 0.3, c_ni + 0.3))
+    pg = V.portret("gertruda.jpg", 330, 420, ["Гертруда Кейси", "около 1903 · архив A.R.E."], bw=True, cy_crop=0.05)
     lays = [C.caption(*k.CAP_R29, k=C.seg(t, 0.3, 0.9)),
+            V.portret_layer(pg, W * 0.86, H * 0.42, C.seg(t, c_gert - 0.3, c_gert + 0.5) * (1.0 - C.seg(t, c_ni - 0.6, c_ni)), ang=2.5),
             label("ИЮНЬ СОРОК ЧЕТВЁРТОГО · ПРОЧТИТЕ ЕЁ ЦЕЛИКОМ", C.seg(t, 0.5, 1.0), H * 0.12, 34, C.GREY_L, track=0.5),
             label("НАДЕЖДА — НЕ ЧЕЛОВЕК", C.seg(t, c_nad, c_nad + 0.5), H * 0.12 + 46, 32, C.GREY_L, track=0.5),
             word("НИ ВОЖДЯ · НИ ИМЕНИ · НИ СРОКА", C.seg(t, c_ni, c_ni + 0.6), H * 0.5 + 40, 90, "head", C.WHITE, 0.1, rise=20)]
@@ -136,7 +150,7 @@ def s97(t, dur):
 def s98(t, dur):
     c_zag = cue("98", "Но заголовок")
     c_otk = cue("98", "Откуда")
-    img = black()
+    img = foto_bg("shot_bin.png", t, dur, None, dark=0.22, cx=0.5, cy=0.3, zoom=0.08, bw=True, k_grade=0.4)
     lays = [word("ИМЕНИ НЕТ", C.seg(t, 0.1, 0.7), H * 0.42, 120, "head", C.WHITE, 0.1, rise=24),
             word("НО ЗАГОЛОВОК С ИМЕНЕМ ЕСТЬ", C.seg(t, c_zag, c_zag + 0.5), H * 0.60, 72, "head", C.GREY_L, 0.1, rise=18),
             word("ОТКУДА?", C.seg(t, c_otk, c_otk + 0.5), H * 0.78, 96, "head", C.RED, 0.1, rise=20)]
@@ -149,7 +163,7 @@ def s99(t, dur):
     c_zag = cue("99", "с заголовком")
     c_80 = cue("99", "Восемьдесят лет назад")
     img = k.panel_scene(k.shot_img("shot_bin.png", top=0), t, dur, "Before It's News", "блог · 2015",
-                        fly=(26.0, 3.1, 8.0, 2.65), k_in=C.seg(t, 0.0, 0.6), back=k.R8_PAGE, back_key="p8")
+                        fly=(-26.0, 3.1, -8.0, 2.65), k_in=C.seg(t, 0.0, 0.6), back=k.R8_PAGE, back_key="p8")
     lays = list(head("ОТКУДА ФАМИЛИЯ", C.seg(t, 0.1, 0.7))) + [C.caption(*k.CAP_BIN, k=C.seg(t, 1.0, 1.6)),
             word("«ЭДГАР КЕЙСИ ПРЕДСКАЗАЛ РОЛЬ ПУТИНА…»", C.seg(t, c_zag + 0.3, c_zag + 0.9), H * 0.90, 48, "head", C.WHITE, 0.1, rise=14) if t < c_80 else None,
             word("«…ВОСЕМЬДЕСЯТ ЛЕТ НАЗАД»", C.seg(t, c_80, c_80 + 0.5), H * 0.90, 56, "head", C.WHITE, 0.1, rise=14) if t >= c_80 else None]
@@ -197,8 +211,10 @@ def s102(t, dur):
     c_tm = cue("102", "Третьей мировой")
     c_zag = cue("102", "только в заголовке")
     c_osh = cue("102", "ошибся и в годе смерти")
-    img = black()
-    lays = [word("1932", C.seg(t, 0.1, 0.7), H * 0.30, 150, "head", C.WHITE, 0.06, rise=24),
+    img = hron("fl32", "flot_1932.mp4", t, 0.0, cap=("Флот США на манёврах", "февраль 1932 · Universal Newsreel", "archive.org · общественное достояние"), push=0.02, hand=1.5, k_grade=0.7, bw=1.0, dark=0.35, cap_k=C.seg(t, 0.5, 1.1))
+    pt = V.portret("putin.jpg", 360, 450, CAP_PUTIN, bw=True, cy_crop=0.15)
+    lays = [V.portret_layer(pt, W * 0.84, H * 0.40, C.seg(t, c_20 - 0.8, c_20) * (1.0 - C.seg(t, c_net + 0.6, c_net + 1.2)), ang=2.0),
+            word("1932", C.seg(t, 0.1, 0.7), H * 0.30, 150, "head", C.WHITE, 0.06, rise=24),
             label("ДО РОЖДЕНИЯ ВЛАДИМИРА ПУТИНА — ДВАДЦАТЬ ЛЕТ", C.seg(t, c_20 - 0.5, c_20), H * 0.30 + 70, 34, C.GREY_L, track=0.5),
             word("ЕГО НЕТ В ЧТЕНИИ", C.seg(t, c_net, c_net + 0.5), H * 0.52, 64, "head", C.WHITE, 0.1, rise=16),
             word("ТРЕТЬЕЙ МИРОВОЙ В ЧТЕНИИ НЕТ", C.seg(t, c_tm, c_tm + 0.5), H * 0.63, 64, "head", C.WHITE, 0.1, rise=16),
@@ -213,7 +229,7 @@ def s103(t, dur):
     c_slovo = cue("103", "Слово «Россия»")
     c_zag = cue("103", "заголовок")
     c_fakt = cue("103", "перепечатывают как факт")
-    img = bg(72, (10, 10, 12), t, dur, zoom=0.0)
+    img = foto_bg("cayce_fotostudiya.jpg", t, dur, None, dark=0.24, cx=0.4, cy=0.5, zoom=0.06, bw=True, k_grade=0.5)
     ks = [C.seg(t, c_slovo, c_slovo + 0.6), C.seg(t, c_zag - 0.2, c_zag + 0.4), C.seg(t, c_fakt - 0.3, c_fakt + 0.3)]
     lays = [label("ВОТ И ВЕСЬ ПУТЬ", C.seg(t, 0.1, 0.6), H * 0.30, 40, C.GREY_L, track=0.6),
             k.chain(["«Россия» · 1932", "заголовок · 2015", "перепечатки «как факт»"], ks, y=H * 0.5, px=40),
@@ -226,7 +242,7 @@ def s103(t, dur):
 def s104(t, dur):
     c_data = cue("104", "Теперь дата")
     c_20 = cue("104", "двадцатое марта")
-    img = black()
+    img = hron("sf31a", "sfinks_1931_a.mp4", t, 0.0, cap=("Сфинкс · кинохроника", "1931 · «Father Nile»", "Prelinger Archives · общественное достояние"), push=0.03, hand=1.5, k_grade=0.7, bw=1.0, dark=0.4, cap_k=C.seg(t, 0.5, 1.1))
     lays = [word("С ФАМИЛИЕЙ ЯСНО", C.seg(t, 0.1, 0.7), H * 0.42, 96, "head", C.GREY_L, 0.1, rise=20),
             word("ТЕПЕРЬ ДАТА", C.seg(t, c_data, c_data + 0.5), H * 0.60, 120, "head", C.WHITE, 0.1, rise=24),
             label("ЧЕМ КОНЧИЛОСЬ ДВАДЦАТОЕ МАРТА", C.seg(t, c_20 - 0.4, c_20 + 0.2), H * 0.76, 36, C.GREY_L, track=0.5)]

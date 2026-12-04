@@ -622,7 +622,11 @@ def thread_layer(k, color=C.RED, width=4):
 
 PORTRETY = {"studio": ("cayce_1910.jpg", "Эдгар Кейси, около 1910"),
             "nyt": ("cayce_nyt_1910.jpg", "Эдгар Кейси · «Нью-Йорк Таймс», 1910"),
-            "face": ("cayce_1910_face.jpg", "Эдгар Кейси · 1910, фрагмент")}
+            "face": ("cayce_1910_face.jpg", "Эдгар Кейси · 1910, фрагмент"),
+            "molodoy": ("cayce_molodoy.jpg", "Эдгар Кейси, около 1903"),
+            "kushetka": ("cayce_kushetka.jpg", "Эдгар Кейси на кушетке, 1930-е"),
+            "studiya": ("cayce_fotostudiya.jpg", "Кейси в своей фотостудии"),
+            "gertruda": ("gertruda.jpg", "Гертруда Кейси, около 1903")}
 
 
 def portret_center(k, t, cx=W / 2, cy=H * 0.56, h=560, a=1.0, who="studio"):
