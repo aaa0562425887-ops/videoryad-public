@@ -25,7 +25,7 @@ CAP_PUTIN = ["Владимир Путин", "tatarstan.ru · CC BY 4.0"]
 
 def arhiv_fon(t, dur, cap=None):
     """фон для сцен поиска по архиву: Кейси на кушетке, притемнено (правило: ни одной сцены на пустом фоне)"""
-    return foto_bg("cayce_kushetka.jpg", t, dur, cap, dark=0.26, cx=0.5, cy=0.45, zoom=0.05, bw=True, k_grade=0.5)
+    return foto_bg("cayce_kushetka.jpg", t, dur, cap, dark=0.44, cx=0.5, cy=0.45, zoom=0.05, bw=True, k_grade=0.5)
 
 
 def _search(sid, text, c_word, n_found=None, c_found=None, color=C.WHITE, extra=None):
@@ -108,10 +108,10 @@ def s96(t, dur):
     c_orig = cue("96", "Английского оригинала")
     c_nom = cue("96", "Номера чтения нет")
     c_per = cue("96", "называет свой текст пересказом")
-    img = foto_bg("cayce_fotostudiya.jpg", t, dur, CAP_STUDIYA, dark=0.30, cx=0.5, cy=0.5, zoom=0.06, bw=True, k_grade=0.5)
+    img = foto_bg("cayce_fotostudiya.jpg", t, dur, CAP_STUDIYA, dark=0.42, cx=0.5, cy=0.5, zoom=0.06, bw=True, k_grade=0.5)
     kr = C.seg(t, c_2010 - 0.4, c_2010 + 0.4)
     if kr > 0:
-        img = C.over(img, V.card_layer(k.shot_img("rambler_sibir.png", size=(520, 640), top=0).convert("RGB"), W * 0.80, H * 0.50 + (1 - C.out_cubic(kr)) * 40, scale=1.0, rot=2.0, a=C.clamp(kr * 2), shadow=True)).convert("RGB")
+        img = C.over(img, V.card_layer(k.shot_img("rambler_sibir.png", size=(400, 500), top=0).convert("RGB"), W * 0.86, H * 0.42 + (1 - C.out_cubic(kr)) * 40, scale=1.0, rot=2.0, a=C.clamp(kr * 2), shadow=True)).convert("RGB")
     k1, k2 = C.seg(t, 0.0, 0.6), C.seg(t, 0.4, 1.0)
     lays = [word("ПУТИН", 1.0, H * 0.40, 120, "head", C.WHITE, 0.1, x=W * 0.33, rise=0),
             word("2027", 1.0, H * 0.40, 120, "head", C.WHITE, 0.1, x=W * 0.67, rise=0),
@@ -136,9 +136,9 @@ def s97(t, dur):
     marks = [(16, "vibrations of nations", C.seg(t, c_gert, c_gert + 0.6))]
     img = k.page_view(k.PAGE1, cy, 1.5, marks, drift=(0.0, 4.0 * math.sin(t * 0.3)), key="p1")
     img = C.fade(img, 1 - 0.55 * C.seg(t, c_ni - 0.3, c_ni + 0.3))
-    pg = V.portret("gertruda.jpg", 330, 420, ["Гертруда Кейси", "около 1903 · архив A.R.E."], bw=True, cy_crop=0.05)
+    pg = V.portret("gertruda.jpg", 270, 350, ["Гертруда Кейси", "около 1903"], bw=True, cy_crop=0.05)
     lays = [C.caption(*k.CAP_R29, k=C.seg(t, 0.3, 0.9)),
-            V.portret_layer(pg, W * 0.86, H * 0.42, C.seg(t, c_gert - 0.3, c_gert + 0.5) * (1.0 - C.seg(t, c_ni - 0.6, c_ni)), ang=2.5),
+            V.portret_layer(pg, W * 0.90, H * 0.28, C.seg(t, c_gert - 0.3, c_gert + 0.5) * (1.0 - C.seg(t, c_ni - 0.6, c_ni)), ang=2.5),
             label("ИЮНЬ СОРОК ЧЕТВЁРТОГО · ПРОЧТИТЕ ЕЁ ЦЕЛИКОМ", C.seg(t, 0.5, 1.0), H * 0.12, 34, C.GREY_L, track=0.5),
             label("НАДЕЖДА — НЕ ЧЕЛОВЕК", C.seg(t, c_nad, c_nad + 0.5), H * 0.12 + 46, 32, C.GREY_L, track=0.5),
             word("НИ ВОЖДЯ · НИ ИМЕНИ · НИ СРОКА", C.seg(t, c_ni, c_ni + 0.6), H * 0.5 + 40, 90, "head", C.WHITE, 0.1, rise=20)]
@@ -229,7 +229,7 @@ def s103(t, dur):
     c_slovo = cue("103", "Слово «Россия»")
     c_zag = cue("103", "заголовок")
     c_fakt = cue("103", "перепечатывают как факт")
-    img = foto_bg("cayce_fotostudiya.jpg", t, dur, None, dark=0.24, cx=0.4, cy=0.5, zoom=0.06, bw=True, k_grade=0.5)
+    img = foto_bg("cayce_fotostudiya.jpg", t, dur, None, dark=0.36, cx=0.4, cy=0.5, zoom=0.06, bw=True, k_grade=0.5)
     ks = [C.seg(t, c_slovo, c_slovo + 0.6), C.seg(t, c_zag - 0.2, c_zag + 0.4), C.seg(t, c_fakt - 0.3, c_fakt + 0.3)]
     lays = [label("ВОТ И ВЕСЬ ПУТЬ", C.seg(t, 0.1, 0.6), H * 0.30, 40, C.GREY_L, track=0.6),
             k.chain(["«Россия» · 1932", "заголовок · 2015", "перепечатки «как факт»"], ks, y=H * 0.5, px=40),
