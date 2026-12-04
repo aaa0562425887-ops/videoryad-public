@@ -357,4 +357,4 @@ jobs:
           rm -f clips/film.mp4
           ls -la clips
           tag="keysi-${{ github.run_id }}"
-          gh release create "$tag" clips/* -R "${{ github.repository }}" -t "$tag" -n "Клипы сцен фильма."
+          gh release create "$tag" clips/keysi_*.mp4 -R "${{ github.repository }}" -t "$tag" -n "Клипы сцен фильма."
