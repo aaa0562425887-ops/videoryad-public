@@ -528,3 +528,134 @@ def page_panel(lines, cy, scale, t, d, marks=(), key=None, title="чтение 3
     lays.append(dust_layer(t, a=0.8 * C.clamp(k_in)))
     out = C.over(img, *lays).convert("RGB")
     return C.vignette(out, 0.3)
+
+
+# ─────────────────────────── стена: карточки-призраки того, что ляжет дальше (его замечание 04.12: «пусто, слабо») ───────────────────────────
+R10_HEAD = ["READING 3976-10",
+            "",
+            "This Psychic Reading given by Edgar Cayce at his office,",
+            "105th St. & Ocean, Virginia Beach, Va., this 8th day of",
+            "February, 1932, in accordance with request made by [943]",
+            "and [2119], Active Members of the Ass'n for Research &",
+            "Enlightenment, Inc.",
+            "",
+            "Present: Edgar Cayce; Gertrude Cayce, Conductor; Gladys Davis, Steno."]
+_gh = {}
+
+
+def _fit_card(im, size=CARD_SIZE):
+    """картинка в размер карточки с обрезкой по центру верха"""
+    w, h = size
+    r = max(w / im.size[0], h / im.size[1])
+    im = im.resize((max(1, int(im.size[0] * r)), max(1, int(im.size[1] * r))), Image.LANCZOS)
+    x0 = (im.size[0] - w) // 2
+    return im.crop((x0, 0, x0 + w, h))
+
+
+def ghost_cards():
+    """пять настоящих материалов стены: страница 3976-29, страница 3976-10 (1932), карта Сибири, обложка RAND, Сфинкс LOC"""
+    if "cards" in _gh:
+        return _gh["cards"]
+    import karta as K
+    cards = {}
+    cards[1] = page_card_img(PAGE1, CARD_SIZE, key="p1")
+    cards[2] = page_card_img(R10_HEAD + ["", "TEXT"], CARD_SIZE, key="p10")
+    ok = K.Okno(lon=(28.0, 142.0), lat=(41.0, 76.0))
+    mp = K.base(ok, hot="Russia", size=(W, H))
+    mp = Image.fromarray(np.clip(np.asarray(mp, np.float32) * 2.1 + 20, 0, 255).astype(np.uint8), "RGB")
+    cards[3] = _fit_card(mp.crop((W // 2 - 420, H // 2 - 500, W // 2 + 420, H // 2 + 500)))
+    cards[4] = _fit_card(C.foto("rand_cover.png"))
+    sph = C.foto("sphinx_loc_17964.jpg")
+    sph = Image.fromarray(np.clip(np.asarray(sph, np.float32) * 1.25 + 10, 0, 255).astype(np.uint8), "RGB")
+    cards[5] = _fit_card(sph.crop((int(sph.size[0] * 0.15), 0, int(sph.size[0] * 0.85), sph.size[1])))
+    _gh["cards"] = cards
+    return cards
+
+
+def ghost_layer(ks, blur=6.0, tone=0.55, a=0.75):
+    """карточки-призраки на стене: в расфокусе и полутоне, проявляются по ks[n]"""
+    key = ("ghost", tuple(round(ks.get(n, 0), 2) for n in range(1, 6)), blur, tone, a)
+    if key in _gh:
+        return _gh[key]
+    cards = ghost_cards()
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    for n in range(1, 6):
+        k = ks.get(n, 0.0)
+        if k <= 0:
+            continue
+        cx, cy, rot = CARDS[n]
+        kk = C.out_cubic(k)
+        im = cards[n].convert("L").convert("RGB")
+        arr = np.asarray(im, np.float32) * tone
+        im = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
+        cl = V.card_layer(im, cx, cy + (1 - kk) * 30, scale=1.0, rot=rot, a=a * C.clamp(k * 2), shadow=True)
+        if blur > 0:
+            cl = _blur_fast(cl, blur)
+        lay.alpha_composite(cl)
+    _gh[key] = lay
+    return lay
+
+
+def thread_layer(k, color=C.RED, width=4):
+    """красная нить по карточкам 1→2→3→5→4→1 и к центру; k — доля пройденного пути"""
+    if k <= 0:
+        return None
+    pts = [CARDS[n][:2] for n in (1, 2, 3, 5, 4, 1)]
+    total = sum(math.dist(pts[i], pts[i + 1]) for i in range(len(pts) - 1))
+    left = total * C.clamp(k)
+    s = SS
+    g = Image.new("RGBA", (W * s, H * s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(g)
+    for i in range(len(pts) - 1):
+        a, b = pts[i], pts[i + 1]
+        L = math.dist(a, b)
+        if left <= 0:
+            break
+        f = min(1.0, left / L)
+        e = (a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f)
+        d.line([(a[0] * s, a[1] * s), (e[0] * s, e[1] * s)], fill=color + (230,), width=width * s)
+        d.ellipse([(a[0] - 7) * s, (a[1] - 7) * s, (a[0] + 7) * s, (a[1] + 7) * s], fill=color + (255,))
+        left -= L
+    return g.resize((W, H), Image.LANCZOS)
+
+
+def portret_center(k, t, cx=W / 2, cy=H * 0.56, h=560, a=1.0):
+    """портрет Кейси 1910 года в центре стены — фотоотпечаток с подписью (приём Верицы)"""
+    if k <= 0:
+        return None
+    key = ("portret", h)
+    if key not in _gh:
+        im = C.foto("cayce_1910.jpg").convert("L").convert("RGB")
+        r = h / im.size[1]
+        im = im.resize((int(im.size[0] * r), h), Image.LANCZOS)
+        w = im.size[0] + 44
+        card = Image.new("RGB", (w, h + 44 + 56), (232, 226, 212))
+        card.paste(im, (22, 22))
+        d = ImageDraw.Draw(card)
+        d.text((w / 2, h + 44 + 22), "Эдгар Кейси, около 1910", font=C.font("serif_i", 26), fill=(60, 56, 52), anchor="mm")
+        _gh[key] = card
+    card = _gh[key]
+    kk = C.out_cubic(k)
+    return V.card_layer(card, cx, cy + (1 - kk) * 40, scale=0.94 + 0.06 * kk, rot=-1.5, a=a * C.clamp(k * 2), shadow=True)
+
+
+def coin_photo(size=900):
+    """фото монеты (вырезка с прозрачным фоном) → RGBA нужного размера с мягкой тенью по краю и тёплым светом"""
+    key = ("coin", size)
+    if key not in _gh:
+        im = Image.open(C.apath("coin_dime_1943.png")).convert("RGBA")
+        im = im.resize((size, size), Image.LANCZOS)
+        arr = np.asarray(im, np.float32)
+        # тёплый свет слева сверху, мягкая тень справа снизу
+        yy, xx = np.mgrid[0:size, 0:size].astype(np.float32) / size
+        lt = 1.0 + 0.14 * np.exp(-(((xx - 0.3) / 0.5) ** 2 + ((yy - 0.25) / 0.5) ** 2)) - 0.10 * np.clip((xx + yy - 1.1), 0, 1)
+        arr[:, :, :3] = np.clip(arr[:, :, :3] * lt[:, :, None], 0, 255)
+        im = Image.fromarray(arr.astype(np.uint8), "RGBA")
+        sh = Image.new("RGBA", (size + 80, size + 80), (0, 0, 0, 0))
+        ImageDraw.Draw(sh).ellipse([40, 60, size + 40, size + 70], fill=(0, 0, 0, 150))
+        sh = sh.filter(ImageFilter.GaussianBlur(22))
+        out = Image.new("RGBA", (size + 80, size + 80), (0, 0, 0, 0))
+        out.alpha_composite(sh)
+        out.alpha_composite(im, (40, 40))
+        _gh[key] = out
+    return _gh[key]

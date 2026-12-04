@@ -58,7 +58,7 @@ def s01(t, dur):
     lays = []
     kc = C.seg(t, 1.0, 1.5)
     if kc > 0:
-        cur = k.krivaya(t - 1.0, k.HOOK_AT, 3.0, y=H * 0.46, h=150, window=5.0)
+        cur = k.krivaya(t - 1.0, k.HOOK_AT, 6.0, y=H * 0.46, h=150, window=7.0)
         lays.append(C.alpha(cur, kc))
     lays.append(C.caption("Эдгар Кейси", "запись 1934 года", "A.R.E.", k=C.seg(t, 1.8, 2.5)))
     lays.append(label("ГОВОРИТ В ТРАНСЕ", C.seg(t, c_trans, c_trans + 0.5), H * 0.70, 34, C.GREY_L, track=0.5))
@@ -156,14 +156,19 @@ def s06(t, dur):
 def s07(t, dur):
     c_sob = cue("07", "Соберём всё")
     c_pot = cue("07", "Потом откроем")
+    c_srok = cue("07", "Один срок")
     kw = C.seg(t, 0.0, 1.2)
     img = xfade(black(), k.wall(), kw)
-    lays = [V.cifry(1.0, t, px=440, text="2027", a=0.9 * (1 - C.seg(t, 0.0, 1.0)) + 0.08, glow=0.5)]
+    lays = [V.cifry(1.0, t, px=440, text="2027", a=0.9 * (1 - C.seg(t, 0.0, 1.0)) + 0.06, glow=0.5)]
     img = C.over(img, *lays).convert("RGB")
-    ks = {n: C.seg(t, c_sob + 0.2 + (n - 1) * 0.32, c_sob + 0.9 + (n - 1) * 0.32) for n in range(1, 6)}
-    img = k.empty_slots(img, ks)
-    lays = [label("ВСЁ, ЧТО ЕМУ ПРИПИСЫВАЮТ", C.seg(t, c_sob + 1.8, c_sob + 2.4), H * 0.12, 34, C.GREY_L, track=0.5),
-            label("ПОТОМ — ПРОВЕРИМ", C.seg(t, c_pot, c_pot + 0.5), H * 0.12 + 46, 30, C.GREY_L, track=0.5)]
+    # карточки-призраки настоящего материала проявляются по одной, портрет — в центре; на «проверим» — красная нить
+    ks = {n: C.seg(t, c_sob + 0.2 + (n - 1) * 0.45, c_sob + 1.1 + (n - 1) * 0.45) for n in range(1, 6)}
+    lays = [k.ghost_layer(ks, blur=2.6, tone=0.82, a=0.9),
+            k.portret_center(C.seg(t, c_sob + 2.6, c_sob + 3.4), t, h=520),
+            k.thread_layer(C.seg(t, c_pot, c_pot + 2.2)),
+            label("ВСЁ, ЧТО ЕМУ ПРИПИСЫВАЮТ", C.seg(t, c_sob + 1.8, c_sob + 2.4), H * 0.10, 34, C.GREY_L, track=0.5),
+            label("ПОТОМ — ПРОВЕРИМ КАЖДОЕ СЛОВО", C.seg(t, c_pot, c_pot + 0.5), H * 0.10 + 46, 30, C.GREY_L, track=0.5),
+            label("ОДИН СРОК УЖЕ НАСТУПИЛ", C.seg(t, c_srok, c_srok + 0.5), H * 0.92, 34, C.GREY_L, track=0.5)]
     return fin(C.over(img, *lays), t, dur, vig=0.35, fo=0.6)
 
 
@@ -191,8 +196,8 @@ def s09(t, dur):
     c_str = cue("09", "С той самой страницы")
     img = k.wall()
     kc = C.seg(t, c_str - 0.1, c_str + 0.8)
+    img = C.over(img, k.ghost_layer({n: 1.0 for n in range(2, 6)}, blur=4.0, tone=0.6, a=0.75)).convert("RGB")
     img = k.card_on_wall(img, 1, kc, k.page_card_img(k.PAGE1, key="p1"), "чтение 3976-29 · 22 июня 1944", C.seg(t, c_str + 0.7, c_str + 1.2))
-    img = k.empty_slots(img, {n: 0.35 for n in range(2, 6)}, a=0.35)
     lays = head("ИЮНЬ СОРОК ЧЕТВЁРТОГО", C.seg(t, 0.1, 0.7))
     return fin(C.over(img, *lays), t, dur, vig=0.35, fi=0.4)
 
@@ -310,11 +315,22 @@ def s17(t, dur):
     c_soyuz = cue("17", "Русские и американцы")
     c_ryad = cue("17", "ставит их рядом")
     img = bg(23, (11, 11, 13), t, dur)
-    lays = [k.coin(C.seg(t, 0.1, 1.0), t, cx=W / 2, cy=H * 0.47, r=300),
-            label("«НА БОГА УПОВАЕМ»", C.seg(t, 0.8, 1.3), H * 0.47 + 390, 34, C.GREY_L, track=0.5),
-            word("РОССИЯ", C.seg(t, c_soyuz, c_soyuz + 0.6), H * 0.5 + 40, 96, "head", C.WHITE, 0.1, x=W * 0.19, rise=20),
-            word("АМЕРИКА", C.seg(t, c_soyuz + 0.25, c_soyuz + 0.85), H * 0.5 + 40, 96, "head", C.WHITE, 0.1, x=W * 0.81, rise=20),
-            red_line(C.seg(t, c_ryad, c_ryad + 0.7), W * 0.19 - 150, W * 0.81 + 150, H * 0.5 + 72, 5)]
+    # настоящая монета (его слово 04.12): десятицентовик США 1943 года, аверс, надпись IN GOD WE TRUST слева от профиля
+    kc = C.seg(t, 0.1, 1.0)
+    if kc > 0:
+        coin = k.coin_photo()
+        kk = C.out_cubic(kc)
+        # лёгкий наезд к надписи за время сцены
+        u = C.smoother(C.clamp((t - 1.0) / max(dur - 1.0, 1)))
+        sc = C.lerp(0.78, 0.92, u) * (0.9 + 0.1 * kk)
+        cx = C.lerp(W / 2, W * 0.56, u)
+        lays = [V.card_layer(coin, cx, H * 0.48, scale=sc, rot=0.0, a=C.clamp(kc * 2), shadow=False)]
+    else:
+        lays = []
+    lays += [C.caption("десятицентовик США, 1943", "аверс", "Викисклад · общественное достояние", k=C.seg(t, 0.8, 1.4)),
+             word("РОССИЯ", C.seg(t, c_soyuz, c_soyuz + 0.6), H * 0.5 + 40, 96, "head", C.WHITE, 0.1, x=W * 0.17, rise=20),
+             word("АМЕРИКА", C.seg(t, c_soyuz + 0.25, c_soyuz + 0.85), H * 0.5 + 40, 96, "head", C.WHITE, 0.1, x=W * 0.83, rise=20),
+             red_line(C.seg(t, c_ryad, c_ryad + 0.7), W * 0.17 - 150, W * 0.83 + 150, H * 0.5 + 72, 5)]
     return fin(C.over(img, *lays), t, dur, vig=0.3, fi=0.4)
 
 
@@ -323,9 +339,10 @@ def s17(t, dur):
 def s18(t, dur):
     c_perv = cue("18", "не было первым")
     c_12 = cue("18", "на двенадцать лет раньше")
-    img = k.card_on_wall(k.wall(), 1, 1.0, k.page_card_img(k.PAGE1, key="p1"), "чтение 3976-29 · 22 июня 1944", 1.0)
-    pulse = 0.35 + 0.25 * (0.5 + 0.5 * math.sin(t * 3.0)) * C.seg(t, c_perv, c_perv + 0.6)
-    img = k.empty_slots(img, {2: pulse, 3: 0.3, 4: 0.3, 5: 0.3}, a=1.0)
+    pulse = 0.42 + 0.3 * (0.5 + 0.5 * math.sin(t * 3.0)) * C.seg(t, c_perv, c_perv + 0.6)
+    img = C.over(k.wall(), k.ghost_layer({2: 1.0, 3: 1.0, 4: 1.0, 5: 1.0}, blur=4.0, tone=0.6, a=0.75)).convert("RGB")
+    img = k.card_on_wall(img, 1, 1.0, k.page_card_img(k.PAGE1, key="p1"), "чтение 3976-29 · 22 июня 1944", 1.0)
+    img = k.empty_slots(img, {2: pulse}, a=1.0)
     years = ["%d" % y for y in range(1944, 1931, -1)]
     kf = C.seg(t, c_12, c_12 + 1.4)
     lays = []
