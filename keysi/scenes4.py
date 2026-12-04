@@ -170,7 +170,7 @@ def s80(t, dur):
     img = k.panel_scene(k.scan_panel("nyt_1910_sm11.png", NYT_BOX), t, dur, "The New York Times", "9 октября 1910",
                         fly=(26.0, 3.2, 8.0, 2.7), k_in=C.seg(t, 0.0, 0.6), back=k.PAGE1, back_key="p1")
     kp = C.seg(t, c_nyt + 0.4, c_nyt + 2.0)
-    lays = [k.portret_in(kp, t, cx=W * 0.76, cy=H * 0.52, h=600),
+    lays = [k.portret_in(kp, t, cx=W * 0.76, cy=H * 0.52, h=600, who="nyt"),
             m.shtamp("АРХИВ", C.seg(t, c_nyt + 2.2, c_nyt + 2.7), W * 0.76 + 160, H * 0.52 + 300, angle=-12.0, px=60),
             C.caption(*k.CAP_NYT, k=C.seg(t, 1.0, 1.6)),
             word("НЕГРАМОТНЫЙ ЧЕЛОВЕК ПОД ГИПНОЗОМ СТАНОВИТСЯ ВРАЧОМ", C.seg(t, c_zag + 0.3, c_zag + 0.9), H * 0.92, 44, "head", C.WHITE, 0.1, rise=14)]
@@ -284,7 +284,7 @@ def s86(t, dur):
             word("РЕЦЕПТ РАСТИРКИ", C.seg(t, c_rec, c_rec + 0.5), H * 0.62, 90, "head", C.WHITE, 0.1, rise=20) if t < c_ar else None,
             word("ДВАЖДЫ АРЕСТОВЫВАЛИ: ЗА ГАДАНИЕ И ЗА ЛЕЧЕНИЕ БЕЗ ДИПЛОМА", C.seg(t, c_ar, c_ar + 0.6), H * 0.62, 48, "head", C.WHITE, 0.1, rise=16) if c_ar <= t < c_um else None,
             word("3 ЯНВАРЯ 1945", C.seg(t, c_um, c_um + 0.6), H * 0.62, 110, "head", C.WHITE, 0.08, rise=20) if t >= c_um else None,
-            k.portret_center(C.seg(t, c_um - 0.2, c_um + 0.6), t, cx=W * 0.84, cy=H * 0.66, h=320, a=0.95, who="nyt")]
+            k.portret_center(C.seg(t, c_um - 0.2, c_um + 0.6), t, cx=W * 0.84, cy=H * 0.66, h=320, a=0.95, who="face")]
     return fin(C.over(img, *[l for l in lays if l is not None]), t, dur, vig=0.0, fo=0.6)
 
 

@@ -621,7 +621,8 @@ def thread_layer(k, color=C.RED, width=4):
 
 
 PORTRETY = {"studio": ("cayce_1910.jpg", "Эдгар Кейси, около 1910"),
-            "nyt": ("cayce_nyt_1910.jpg", "Эдгар Кейси · «Нью-Йорк Таймс», 1910")}
+            "nyt": ("cayce_nyt_1910.jpg", "Эдгар Кейси · «Нью-Йорк Таймс», 1910"),
+            "face": ("cayce_1910_face.jpg", "Эдгар Кейси · 1910, фрагмент")}
 
 
 def portret_center(k, t, cx=W / 2, cy=H * 0.56, h=560, a=1.0, who="studio"):
@@ -631,7 +632,7 @@ def portret_center(k, t, cx=W / 2, cy=H * 0.56, h=560, a=1.0, who="studio"):
     key = ("portret", h, who)
     if key not in _gh:
         fname, cap_txt = PORTRETY[who]
-        im = C.foto(fname).convert("L").convert("RGB")
+        im = C.foto(fname).convert("RGB") if who == "face" else C.foto(fname).convert("L").convert("RGB")
         r = h / im.size[1]
         im = im.resize((int(im.size[0] * r), h), Image.LANCZOS)
         w = im.size[0] + 44
@@ -1146,19 +1147,24 @@ def scan_panel(name, box, size=(1600, 900)):
     return _gh[key]
 
 
-def portret_in(k, t, cx=W * 0.72, cy=H * 0.5, h=640, ang_from=9.0):
-    """портрет въезжает справа сверху под углом ~9°, за время k 0→1 встаёт в рамку (его слово)"""
+def portret_in(k, t, cx=W * 0.72, cy=H * 0.5, h=640, ang_from=9.0, who="studio"):
+    """портрет въезжает справа сверху под углом ~9°, за время k 0→1 встаёт в рамку (его слово); who — какой снимок"""
     if k <= 0:
         return None
-    key = ("portret_big", h)
+    key = ("portret_big", h, who)
     if key not in _gh:
-        im = C.foto("cayce_1910.jpg").convert("L").convert("RGB")
+        fname, cap_txt = PORTRETY[who]
+        im = C.foto(fname).convert("RGB") if who == "face" else C.foto(fname).convert("L").convert("RGB")
         r = h / im.size[1]
         im = im.resize((int(im.size[0] * r), h), Image.LANCZOS)
         w = im.size[0] + 44
         card = Image.new("RGB", (w, h + 44 + 56), (232, 226, 212))
         card.paste(im, (22, 22))
-        ImageDraw.Draw(card).text((w / 2, h + 44 + 22), "Эдгар Кейси, около 1910", font=C.font("serif_i", 28), fill=(60, 56, 52), anchor="mm")
+        dcap = ImageDraw.Draw(card)
+        px = 28
+        while px > 12 and dcap.textlength(cap_txt, font=C.font("serif_i", px)) > w - 24:
+            px -= 1
+        dcap.text((w / 2, h + 44 + 22), cap_txt, font=C.font("serif_i", px), fill=(60, 56, 52), anchor="mm")
         _gh[key] = card
     card = _gh[key]
     kk = C.out_cubic(C.clamp(k))

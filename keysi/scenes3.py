@@ -200,7 +200,7 @@ def s51(t, dur):
     c_dl = cue("51", "счёт у них длинный")
     img = C.over(k.wall(), k.ghost_layer({1: 1.0, 2: 1.0, 3: 1.0, 5: 1.0}, blur=4.0, tone=0.6, a=0.75)).convert("RGB")
     img = k.card_on_wall(img, 1, 1.0, k.page_card_img(k.PAGE1, key="p1"))
-    lays = [k.portret_center(C.seg(t, 0.0, 0.6), t, cx=W * 0.80, cy=H * 0.5, h=460, a=0.9),
+    lays = [k.portret_center(C.seg(t, 0.0, 0.6), t, cx=W * 0.80, cy=H * 0.5, h=460, a=0.9, who="face"),
             word("СЧЁТ", C.seg(t, 0.2, 0.8), H * 0.5 + 60, 200, "head", C.WHITE, 0.08, x=W * 0.42, rise=26),
             label("И СЧЁТ У НИХ ДЛИННЫЙ", C.seg(t, c_dl, c_dl + 0.5), H * 0.5 + 150, 36, C.GREY_L, x=W * 0.42, track=0.5)]
     return fin(C.over(img, *[l for l in lays if l is not None]), t, dur, vig=0.35)
