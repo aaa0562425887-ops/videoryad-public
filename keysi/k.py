@@ -16,7 +16,7 @@ import core as C
 import fx
 import vfx as V
 from core import W, H, SS
-from vfx import SAFE_X, SAFE_Y, word, label, red_line
+from vfx import SAFE_X, SAFE_Y, word, label, red_line, black
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -859,3 +859,140 @@ def panel_scene(img, t, d, title, sub, fly=(26.0, 3.0, 9.0, 2.6), k_in=1.0, back
     lays.append(panel3d(img, t, yaw=yaw, pitch=pitch, dist=dist, title=title, sub=sub, a=C.clamp(k_in)))
     lays.append(dust_layer(t, a=0.8 * C.clamp(k_in)))
     return C.vignette(C.over(base, *lays).convert("RGB"), 0.3)
+
+
+# ─────────────────────────── третий отрезок: шкала, распад, список, календарь, ЦРУ, карта трёх точек ───────────────────────────
+CAP_QUMRAN = ("Кумран · вид из пещеры 4", "коллекция Мэтсона, 1950-е", "Библиотека Конгресса · общественное достояние")
+CAP_BIMINI = ("Бимини · Багамы", "снимок NASA", "общественное достояние")
+CAP_SPHINX = ("Сфинкс · Гиза", "1930-е", "Библиотека Конгресса · общественное достояние")
+CAP_CIA = ("документ ЦРУ", "CIA-RDP83-00423R000100200001-7 · 1952", "опись негативов · рассекречено 1999")
+WORLD3 = K.Okno(lon=(-100.0, 45.0), lat=(5.0, 50.0))
+K.CITIES.update({"Бимини": (-79.3, 25.7), "Юкатан": (-89.0, 20.5), "Гиза": (31.13, 29.98)})
+
+
+def shkala(k, marks, x0=SAFE_X + 60, x1=W - SAFE_X - 60, y=H * 0.52, empty_from=None):
+    """шкала времени (D16 без миниатюр): линия, засечки с годами; empty_from — доля, после которой линия пунктиром «пусто»"""
+    if k <= 0:
+        return None
+    lay = C.layer()
+    d = ImageDraw.Draw(lay)
+    s = SS
+    kk = C.out_cubic(k)
+    xe = x0 + (x1 - x0) * kk
+    solid_to = x1 if empty_from is None else x0 + (x1 - x0) * empty_from
+    d.line([(x0 * s, y * s), (min(xe, solid_to) * s, y * s)], fill=C.GREY_L + (255,), width=3 * s)
+    if empty_from is not None and xe > solid_to:
+        x = solid_to
+        while x < xe:
+            d.line([(x * s, y * s), (min(x + 14, xe) * s, y * s)], fill=C.GREY2 + (255,), width=3 * s)
+            x += 26
+    f = C.font("head", 54 * s)
+    for frac, text in marks:
+        xm = x0 + (x1 - x0) * frac
+        if xm > xe:
+            continue
+        d.line([(xm * s, (y - 22) * s), (xm * s, (y + 22) * s)], fill=C.RED + (255,), width=4 * s)
+        C.tracked(d, xm * s, (y - 44) * s, text, f, C.WHITE + (255,), 0.04, "ms")
+    return C.done(lay)
+
+
+_rs = {}
+
+
+def raspad_word(text, k_show, k_rasp, px=300, y=H * 0.5):
+    """слово появляется и рассыпается (fx.raspad) — «Советского Союза больше нет»"""
+    key = (text, px)
+    if key not in _rs:
+        _rs[key] = C.over(black(), word(text, 1.0, y + px * 0.36, px, "head", C.WHITE, 0.08, rise=0)).convert("RGB")
+    frozen = _rs[key]
+    if k_rasp > 0:
+        return fx.raspad(frozen, k_rasp)
+    if k_show < 1:
+        return C.over(black(), word(text, k_show, y + px * 0.36, px, "head", C.WHITE, 0.08, rise=30)).convert("RGB")
+    return frozen
+
+
+SCHET_ITEMS = ["Крах биржи 1929 года", "Обе мировые войны и победа СССР", "Смерть Рузвельта в 1945-м", "Убийство Кеннеди",
+               "Государство Израиль", "Лазер", "Ураган «Катрина»"]
+
+
+def schet_list(n_shown, k_last, x=SAFE_X + 40, y=200, px=46):
+    """нумерованные тезисы (D10): показано n_shown пунктов, последний появляется по k_last; у каждого подпись «по пересказу»"""
+    lay = C.layer()
+    d = ImageDraw.Draw(lay)
+    s = SS
+    fn = C.font("head_l", int(px * 0.7) * s)
+    ft = C.font("head_r", px * s)
+    fp = C.font("head_l", 22 * s)
+    for i in range(n_shown):
+        k = k_last if i == n_shown - 1 else 1.0
+        if k <= 0:
+            continue
+        a = int(255 * (1.0 if i == n_shown - 1 else 0.62) * C.smoother(k))
+        dx = (1 - C.out_cubic(k)) * 40
+        yy = (y + i * px * 1.75) * s
+        C.tracked(d, (x + dx) * s, yy, "%02d" % (i + 1), fn, C.RED + (a,), 0.1)
+        C.tracked(d, (x + 70 + dx) * s, yy, SCHET_ITEMS[i], ft, C.WHITE + (a,), 0.04)
+        C.tracked(d, (x + 70 + dx) * s, yy + 30 * s, "ПО ПЕРЕСКАЗУ", fp, C.GREY + (a,), 0.36)
+    return C.done(lay)
+
+
+def kalendar(k, k_circle, year="2026", month="МАРТ", day=20, cx=W / 2, cy=H * 0.52):
+    """лист календаря: месяц, сетка дней, нужный день обведён красным (растёт по k_circle)"""
+    if k <= 0:
+        return None
+    key = ("kal", year, month)
+    if key not in _gh:
+        w, h = 900, 760
+        card = Image.new("RGB", (w, h), (236, 232, 222))
+        d = ImageDraw.Draw(card)
+        d.rectangle([0, 0, w, 120], fill=(22, 22, 26))
+        d.text((w / 2, 60), "%s %s" % (month, year), font=C.font("head", 60), fill=(240, 238, 234), anchor="mm")
+        days = ["ПН", "ВТ", "СР", "ЧТ", "ПТ", "СБ", "ВС"]
+        for i, nm in enumerate(days):
+            d.text((70 + i * 110 + 55, 160), nm, font=C.font("head_l", 26), fill=(120, 120, 126), anchor="mm")
+        # март 2026 начинается с воскресенья
+        start = 6
+        n = 1
+        for r in range(6):
+            for c in range(7):
+                if (r == 0 and c < start) or n > 31:
+                    continue
+                d.text((70 + c * 110 + 55, 230 + r * 90), str(n), font=C.font("head_r", 40), fill=(40, 40, 44), anchor="mm")
+                if n == day:
+                    _gh[("kal_day", year, month)] = (70 + c * 110 + 55, 230 + r * 90)
+                n += 1
+        _gh[key] = card
+    card = _gh[key]
+    dx, dy = _gh[("kal_day", year, month)]
+    kk = C.out_cubic(k)
+    lay = V.card_layer(card, cx, cy + (1 - kk) * 40, scale=0.98 + 0.02 * kk, rot=-1.0, a=C.clamp(k * 2), shadow=True)
+    if k_circle > 0:
+        w, h = card.size
+        px_, py_ = cx - w / 2 + dx, cy - h / 2 + dy
+        g = C.layer()
+        dg = ImageDraw.Draw(g)
+        s = SS
+        ang = int(360 * C.out_cubic(k_circle))
+        dg.arc([(px_ - 46) * s, (py_ - 46) * s, (px_ + 46) * s, (py_ + 46) * s], start=-90, end=-90 + ang, fill=C.RED + (255,), width=6 * s)
+        lay = Image.alpha_composite(lay, C.done(g))
+    return lay
+
+
+def cia_panel_img(k_mark, size=(1600, 900)):
+    """страница 2 описи ЦРУ: участок со строкой 15, рамка строки растёт по k_mark"""
+    key = ("cia", size)
+    if key not in _gh:
+        im = Image.open(C.apath("cia_p02.png")).convert("RGB")
+        iw, ih = im.size
+        # участок страницы вокруг строк 11–18 (координаты по снимку 935×1210)
+        y0, y1 = 380, 380 + int(iw * size[1] / size[0])
+        _gh[key] = (im.crop((0, y0, iw, y1)).resize(size, Image.LANCZOS), (0, y0, iw / size[0]))
+    crop, (x0, y0, sc) = _gh[key]
+    out = crop.convert("RGBA")
+    if k_mark > 0:
+        d = ImageDraw.Draw(out)
+        bx0, by0, bx1, by1 = (205 - x0) / sc, (510 - y0) / sc, (520 - x0) / sc, (540 - y0) / sc
+        kk = C.out_cubic(k_mark)
+        d.rectangle([bx0 - 10, by0 - 6, bx0 - 10 + (bx1 - bx0 + 20) * kk, by1 + 6], outline=(204, 34, 30, 240), width=5)
+    return out
