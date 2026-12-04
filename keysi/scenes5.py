@@ -557,10 +557,10 @@ def s134(t, dur):
     img = bg(79, (10, 10, 12), t, dur, zoom=0.0)
     lays = [word("ДЖЕЙМС РЭНДИ", C.seg(t, c_r, c_r + 0.5), H * 0.22, 72, "head", C.WHITE, 0.1, rise=16),
             label("ОБРАТИЛ ВНИМАНИЕ НА ЯЗЫК", C.seg(t, c_r + 0.4, c_r + 0.9), H * 0.22 + 56, 30, C.GREY_L, track=0.5),
-            word("«ВОЗМОЖНО»", C.seg(t, c1, c1 + 0.4), H * 0.46, 80, "head", C.GREY_L, 0.1, x=W * 0.25, rise=14),
-            word("«Я ЧУВСТВУЮ»", C.seg(t, c2, c2 + 0.4), H * 0.46, 80, "head", C.GREY_L, 0.1, x=W * 0.52, rise=14),
-            word("«МОЖЕТ БЫТЬ»", C.seg(t, c3, c3 + 0.4), H * 0.46, 80, "head", C.GREY_L, 0.1, x=W * 0.79, rise=14),
-            word("ТАКУЮ ФРАЗУ НЕЛЬЗЯ ПОЙМАТЬ НА ОШИБКЕ", C.seg(t, c_ne - 0.5, c_ne + 0.1), H * 0.72, 60, "head", C.WHITE, 0.1, rise=16)]
+            word("«ВОЗМОЖНО»", C.seg(t, c1, c1 + 0.4), H * 0.40, 72, "head", C.GREY_L, 0.1, rise=14),
+            word("«Я ЧУВСТВУЮ»", C.seg(t, c2, c2 + 0.4), H * 0.51, 72, "head", C.GREY_L, 0.1, rise=14),
+            word("«МОЖЕТ БЫТЬ»", C.seg(t, c3, c3 + 0.4), H * 0.62, 72, "head", C.GREY_L, 0.1, rise=14),
+            word("ТАКУЮ ФРАЗУ НЕЛЬЗЯ ПОЙМАТЬ НА ОШИБКЕ", C.seg(t, c_ne - 0.5, c_ne + 0.1), H * 0.80, 56, "head", C.WHITE, 0.1, rise=16)]
     return fin(C.over(img, *lays), t, dur, vig=0.3)
 
 

@@ -1042,9 +1042,11 @@ def ghost_cards_v2():
         return _gh["cards2"]
     cards = {}
     cards[1] = page_card_img(PAGE1, CARD_SIZE, key="p1")
-    mp = map_base(RUS, "Russia", key="rus")
+    def lighten(im, k_=1.9, add=34):
+        return Image.fromarray(np.clip(np.asarray(im, np.float32) * k_ + add, 0, 255).astype(np.uint8), "RGB")
+    mp = lighten(map_base(RUS, "Russia", key="rus"))
     cards[2] = _fit_card(mp.crop((W // 2 - 420, H // 2 - 500, W // 2 + 420, H // 2 + 500)))
-    me = map_base(BV, "Egypt", key="bv", light=2.0)
+    me = lighten(map_base(BV, "Egypt", key="bv", light=2.0))
     cards[3] = _fit_card(me.crop((W // 2 - 420, H // 2 - 500, W // 2 + 420, H // 2 + 500)))
     cards[4] = spirit_card()
     sph = C.foto("sphinx_loc_17964.jpg")
@@ -1074,6 +1076,13 @@ def wall_cards(ks, bright=None, blur=0.0, tone=0.85, a=1.0, names=None):
         if blur > 0:
             cl = _blur_fast(cl, blur)
         lay.alpha_composite(cl)
+        if bright == n:
+            # красная рамка вокруг подсвеченной карточки
+            w_, h_ = CARD_SIZE[0] * sc + 24, CARD_SIZE[1] * sc + 24
+            fr = Image.new("RGBA", (int(w_) + 8, int(h_) + 8), (0, 0, 0, 0))
+            ImageDraw.Draw(fr).rectangle([4, 4, int(w_) + 3, int(h_) + 3], outline=(204, 34, 30, 235), width=5)
+            fr = fr.rotate(-rot, Image.BICUBIC, expand=True)
+            lay.alpha_composite(fr, (int(cx - fr.size[0] / 2), int(cy + (1 - kk) * 30 - fr.size[1] / 2)))
         if names and names.get(n, 0) > 0:
             lb = label(CARD_NAMES[n], names[n], cy + CARD_SIZE[1] / 2 + 44, 26, C.GREY_L if bright != n else C.WHITE, x=cx, track=0.4)
             if lb is not None:
