@@ -350,3 +350,6 @@ def s18(t, dur):
         lays.append(C.alpha(fx.flip_number(years, kf, W * 0.5, H * 0.38, px=210), C.clamp(kf * 4)))
         lays.append(label("НА ДВЕНАДЦАТЬ ЛЕТ РАНЬШЕ", C.seg(t, c_12 + 1.2, c_12 + 1.7), H * 0.38 + 150, 32, C.GREY_L, track=0.5))
     return fin(C.over(img, *lays), t, dur, vig=0.35, fo=0.6)
+
+
+import scenes2  # noqa: E402,F401  — второй отрезок (сцены 19–45) регистрируется в SCENES

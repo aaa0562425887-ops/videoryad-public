@@ -659,3 +659,202 @@ def coin_photo(size=900):
         out.alpha_composite(im, (40, 40))
         _gh[key] = out
     return _gh[key]
+
+
+# ─────────────────────────── второй отрезок: страницы других чтений, карты, фотокарточки ───────────────────────────
+R10_PAGE = R10_HEAD + ["", "TEXT", "",
+                       "(Q) What should be the attitude of so-called capitalist",
+                       "nations toward Russia?",
+                       "(A) On Russia's religious development will come the greater",
+                       "hope of the world.  Then that one, or group, that is the",
+                       "closer in its relationships, may fare the better in the",
+                       "gradual changes and final settlement of conditions as to",
+                       "the rule of the world.",
+                       "",
+                       "...As for those of raw resources, Russia surpasses all",
+                       "other nations.  As for abilities for development of same,",
+                       "those in the United States are the farthest ahead."]
+# индексы: шапка 0–8, TEXT 10, вопрос 12–13, ответ 14–18, сырьё 20–22
+R8_PAGE = ["READING 3976-8",
+           "",
+           "This psychic reading given by Edgar Cayce at his office,",
+           "105th St. & Ocean, Va. Beach, Va., this 15th day of January,",
+           "1932, in accordance with request made by those present...",
+           "",
+           "(Q) What can be expected in the trend of events in the",
+           "political and economic conditions in Europe?",
+           "(A) Europe is as a house broken up.  Some years ago there",
+           "was the experience of a mighty peoples being overridden for",
+           "the gratification and satisfaction of a few, IRRESPECTIVE of",
+           "any other man's right.  That peoples are going through the",
+           "experience of being born again, and is the thorn in the flesh",
+           "to many a political and financial nation in Europe, in the",
+           "world...",
+           "",
+           "(Q) What is the name of that nation referred to?",
+           "(A) Russia!"]
+# индексы: house broken up 8, born again 11–12, thorn 12–13, вопрос 16, Russia! 17
+R26_PAGE = ["READING 3976-26",
+            "",
+            "This psychic reading given by Edgar Cayce at the home of Mr.",
+            "and Mrs. Milton W. Harrison, 56 Highland Circle, Bronxville,",
+            "New York, this 28th day of April, 1941, in accordance",
+            "with request made by those present...",
+            "",
+            "Present: Edgar Cayce; Gertrude Cayce, Conductor; Gladys Davis, Steno.",
+            "",
+            "TEXT",
+            "",
+            "...Strifes will arise through the period.  Watch for them near",
+            "Davis Strait in the attempts there for the keeping of the",
+            "life line to a land open.  Watch for them in Libya and in",
+            "Egypt, in Ankara and in Syria, through the straits about",
+            "those areas above Australia, in the Indian Ocean and the",
+            "Persian Gulf."]
+# индексы: дата 4, Strifes 11, Libya/Egypt 13–14, Ankara/Syria 14, straits 14–16
+CAP_R10 = ("чтение 3976-10", "8 февраля 1932", "текст по базе A.R.E. · набор наш")
+CAP_R8 = ("чтение 3976-8", "15 января 1932", "текст по базе A.R.E. · набор наш")
+CAP_R26 = ("чтение 3976-26", "28 апреля 1941", "текст по базе A.R.E. · набор наш")
+CAP_SOUP = ("Чикаго · очередь за супом", "февраль 1931", "Национальный архив США · общественное достояние")
+CAP_BANK = ("Нью-Йорк · толпа у банка", "1931", "Национальный архив США · общественное достояние")
+CAP_BREAD = ("Нью-Йорк · очередь за хлебом", "Великая депрессия", "Национальный архив США · общественное достояние")
+CAP_HHS = ("Москва · храм Христа Спасителя", "декабрь 1931", "Викисклад · общественное достояние")
+CAP_HHS2 = ("Москва · снос храма", "1931 · фото Ильи Ильфа", "Викисклад · общественное достояние")
+POD_PERESKAZ = "в пересказах"
+
+
+def foto_card(name, k, t, cx=W / 2, cy=H * 0.5, w=1100, cap=None, bw=True, rot=0.0, rise=36):
+    """слабое (мелкое) фото — только небольшим: отпечаток с белым полем и подписью, не на весь кадр"""
+    if k <= 0:
+        return None
+    key = ("fc", name, w)
+    if key not in _gh:
+        im = C.foto(name)
+        if bw:
+            im = im.convert("L").convert("RGB")
+        r = w / im.size[0]
+        im = im.resize((w, int(im.size[1] * r)), Image.LANCZOS)
+        card = Image.new("RGB", (w + 40, im.size[1] + 40 + (52 if cap else 0)), (232, 226, 212))
+        card.paste(im, (20, 20))
+        if cap:
+            ImageDraw.Draw(card).text((card.size[0] / 2, im.size[1] + 40 + 18), cap, font=C.font("serif_i", 26), fill=(60, 56, 52), anchor="mm")
+        _gh[key] = card
+    card = _gh[key]
+    kk = C.out_cubic(k)
+    return V.card_layer(card, cx, cy + (1 - kk) * rise, scale=0.96 + 0.04 * kk, rot=rot, a=C.clamp(k * 2), shadow=True)
+
+
+def three_pages(ks, dim=1.0):
+    """три страницы чтений в ряд (3976-29 · 3976-10 · 3976-8) с подписями; ks — появление каждой"""
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    items = [(PAGE1, "p1", "3976-29 · 22 июня 1944"), (R10_PAGE, "p10f", "3976-10 · 8 февраля 1932"), (R8_PAGE, "p8", "3976-8 · 15 января 1932")]
+    xs = [W * 0.24, W * 0.5, W * 0.76]
+    for (lines, key, cap), x, k in zip(items, xs, ks):
+        if k <= 0:
+            continue
+        card = page_card_img(lines, (380, 480), key=key)
+        if dim < 1.0:
+            card = Image.fromarray(np.clip(np.asarray(card, np.float32) * dim, 0, 255).astype(np.uint8), "RGB")
+        kk = C.out_cubic(k)
+        lay.alpha_composite(V.card_layer(card, x, H * 0.47 + (1 - kk) * 40, scale=1.0, rot=(-1.5, 1.0, -0.8)[xs.index(x)], a=C.clamp(k * 2), shadow=True))
+        lab = label(cap, k, H * 0.47 + 300, 26, C.GREY_L, x=x, track=0.3)
+        if lab is not None:
+            lay.alpha_composite(lab)
+    return lay
+
+
+# карты: окна и точки (координаты условные — наглядность, не картография)
+import karta as K
+RUS = K.Okno(lon=(26.0, 150.0), lat=(40.0, 77.0))
+EUR = K.Okno(lon=(-11.0, 60.0), lat=(34.0, 66.0))
+BV = K.Okno(lon=(8.0, 66.0), lat=(9.0, 46.0))
+K.CITIES.update({"Москва": (37.62, 55.75), "Урал": (59.5, 57.0), "Юг Сибири": (84.5, 53.0), "Новосибирск": (82.9, 55.0),
+                 "Ливия": (17.5, 27.0), "Египет": (30.5, 26.5), "Сирия": (38.5, 35.0), "Анкара": (32.9, 39.9),
+                 "Персидский залив": (51.5, 26.5), "Ормузский пролив": (56.3, 26.6)})
+
+
+def map_base(okno, hot, size=(W, H), light=1.6, key=None):
+    k = ("map", key or hot, okno.lon, okno.lat)
+    if k not in _gh:
+        mp = K.base(okno, hot=hot, size=size)
+        _gh[k] = Image.fromarray(np.clip(np.asarray(mp, np.float32) * light, 0, 255).astype(np.uint8), "RGB")
+    return _gh[k]
+
+
+def light_sweep(img, t, x_from, x_to, k, ry=H * 0.9, rx=W * 0.42, dark=0.55):
+    """свет медленно уходит: пятно света движется по карте, остальное темнеет"""
+    x = C.lerp(x_from, x_to, C.smoother(C.clamp(k)))
+    yy, xx = np.mgrid[0:H // 4, 0:W // 4].astype(np.float32) * 4
+    spot = np.exp(-(((xx - x) / rx) ** 2 + ((yy - H * 0.5) / ry) ** 2))
+    m = Image.fromarray(np.clip(255 * ((1 - dark) + dark * spot), 0, 255).astype(np.uint8), "L").resize((W, H), Image.BILINEAR)
+    arr = np.asarray(img, np.float32) * (np.asarray(m, np.float32)[:, :, None] / 255.0)
+    return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
+
+
+def pulse(okno, name, t, k=1.0, color=C.RED, n=3):
+    """кольцо-пульс на точке карты (D19)"""
+    if k <= 0:
+        return None
+    x, y = okno.xy(*K.CITIES[name])
+    lay = C.layer()
+    d = ImageDraw.Draw(lay)
+    for j in range(n):
+        ph = (t * 0.8 + j / n) % 1.0
+        r = (10 + 150 * ph) * SS
+        d.ellipse([x * SS - r, y * SS - r, x * SS + r, y * SS + r], outline=color + (int(220 * (1 - ph) * k),), width=3 * SS)
+    d.ellipse([(x - 9) * SS, (y - 9) * SS, (x + 9) * SS, (y + 9) * SS], fill=color + (int(255 * k),))
+    return C.done(lay)
+
+
+def rand_line_card(size=(1600, 900)):
+    """страница RAND со строкой «not a prediction»: кроп вокруг строки, рамка строки в px карточки"""
+    key = ("rand_line", size)
+    if key not in _gh:
+        import json as _json
+        meta = _json.load(open(C.apath("rand_notprediction.json")))
+        im = Image.open(C.apath("rand_notprediction.png")).convert("RGB")
+        x0, y0, x1, y1 = meta["box_px"]
+        cw, ch = size
+        sc = cw / (im.size[0] * 0.82)
+        vw, vh = cw / sc, ch / sc
+        cx0 = min(max(0, (x0 + x1) / 2 - vw / 2), max(0, im.size[0] - vw))
+        cy0 = min(max(0, (y0 + y1) / 2 - vh * 0.5), max(0, im.size[1] - vh))
+        crop = im.crop((int(cx0), int(cy0), int(cx0 + vw), int(cy0 + vh))).resize(size, Image.LANCZOS)
+        box = ((x0 - cx0) * sc, (y0 - cy0) * sc, (x1 - cx0) * sc, (y1 - cy0) * sc)
+        _gh[key] = (crop, box)
+    return _gh[key]
+
+
+def rand_line_img(k_mark, size=(1600, 900)):
+    crop, (x0, y0, x1, y1) = rand_line_card(size)
+    out = crop.convert("RGBA")
+    if k_mark > 0:
+        d = ImageDraw.Draw(out)
+        d.rectangle([x0 - 6, y1 + 2, x0 - 6 + (x1 - x0 + 12) * C.out_cubic(k_mark), y1 + 7], fill=(204, 34, 30, 235))
+    return out
+
+
+def shot_img(name, size=(1600, 900), top=0):
+    """верх снимка страницы издания как картинка панели 16:9"""
+    key = ("shot", name, size, top)
+    if key not in _gh:
+        im = Image.open(C.apath(name)).convert("RGB")
+        w = im.size[0]
+        h = int(w * size[1] / size[0])
+        _gh[key] = im.crop((0, top, w, top + h)).resize(size, Image.LANCZOS).convert("RGBA")
+    return _gh[key]
+
+
+def panel_scene(img, t, d, title, sub, fly=(26.0, 3.0, 9.0, 2.6), k_in=1.0, back=None, back_key=None, back_img=None):
+    """любая картинка в экране-контейнере с подлётом (обёртка page_panel для не-страниц)"""
+    u = C.smoother(C.clamp(t / max(d, 0.1)))
+    yaw, dist, pitch = C.lerp(fly[0], fly[2], u), C.lerp(fly[1], fly[3], u), 3.0
+    base = space_bg(t, d)
+    lays = [floor_layer(t, pitch, dist, -0.56, a=C.clamp(k_in))]
+    bi = back_img if back_img is not None else (page_flat(back, 6.0, 1.3, key=back_key, size=(800, 450)) if back else None)
+    if bi is not None:
+        bl = panel3d(bi, t, yaw=yaw * 0.6, pitch=pitch, dist=dist + 2.6, a=0.42 * C.clamp(k_in), reflect=0.0, rim=0.5, ox=1.35, shadow=False, specular=False)
+        lays.append(_blur_fast(bl, 7.0))
+    lays.append(panel3d(img, t, yaw=yaw, pitch=pitch, dist=dist, title=title, sub=sub, a=C.clamp(k_in)))
+    lays.append(dust_layer(t, a=0.8 * C.clamp(k_in)))
+    return C.vignette(C.over(base, *lays).convert("RGB"), 0.3)
