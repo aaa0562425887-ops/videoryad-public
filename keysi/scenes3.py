@@ -116,7 +116,7 @@ def s48(t, dur):
 
     def a_vlast(tt, d):
         img = C.kb(k.wall(), tt / max(d, 0.1), 0.03, 0.5, 0.5)
-        ps = V.portret("stalin.jpg", 400, 520, ["Иосиф Сталин", "общественное достояние"], bw=True, cy_crop=0.1)
+        ps = V.portret("stalin.jpg", 400, 520, ["Иосиф Сталин"], bw=True, cy_crop=0.1)   # его слово 04.12: «общественное достояние» на отпечатках не писать
         pe = V.portret("yeltsin_1991.jpg", 620, 430, ["Борис Ельцин · август 1991", "ИТАР-ТАСС · CC BY 4.0"], bw=True, cy_crop=0.3)
         lays = [V.portret_layer(ps, W * 0.27, H * 0.46, C.seg(tt, 0.0, 0.7), ang=-2.5),
                 V.portret_layer(pe, W * 0.70, H * 0.46, C.seg(tt, 0.5, 1.2), ang=2.0),
