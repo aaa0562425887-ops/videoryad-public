@@ -298,3 +298,136 @@ def coin(k, t, cx=W / 2, cy=H * 0.5, r=330):
         lay.alpha_composite(g, (int(px_ * s - 60 * s), int(py_ * s - 60 * s)))
     out = C.done(lay)
     return out
+
+
+# ─────────────────────────── ЭКРАН-КОНТЕЙНЕР (косая рамка из «Животных», доведённая) ───────────────────────────
+# Плоскость 16:9 стоит в тёмном пространстве под углом к камере: тонкая светлая кромка, плашка названия над верхним
+# ребром, отражение в полу, камера подлетает (yaw и дистанция меняются по времени). Всё — проекция честной перспективы.
+def _coeffs(dst, src):
+    """коэффициенты PIL PERSPECTIVE: 4 точки назначения ← 4 точки исходника"""
+    A = []
+    for (X, Y), (x, y) in zip(dst, src):
+        A.append([x, y, 1, 0, 0, 0, -X * x, -X * y])
+        A.append([0, 0, 0, x, y, 1, -Y * x, -Y * y])
+    B = np.array([v for p in dst for v in p], np.float64)
+    return np.linalg.solve(np.array(A, np.float64), B).tolist()
+
+
+def _project(pts3, yaw, pitch, dist, f, cx, cy, S):
+    """точки (x, y, z) в плоскости панели → px кадра; yaw — поворот вокруг вертикали, pitch — наклон, dist — удаление"""
+    cy_, sy_ = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    cp, sp = math.cos(math.radians(pitch)), math.sin(math.radians(pitch))
+    out = []
+    for x, y, z in pts3:
+        x1, z1 = x * cy_ - z * sy_, x * sy_ + z * cy_
+        y2, z2 = y * cp - z1 * sp, y * sp + z1 * cp
+        d = dist + z2
+        out.append((cx + f * x1 / d * S, cy - f * y2 / d * S))
+    return out
+
+
+def panel3d(img, t, yaw=18.0, pitch=4.0, dist=2.35, cx=W / 2, cy=H * 0.5, title=None, sub=None, a=1.0,
+            reflect=0.22, rim=1.0, w=1.6, h=0.9, floor_y=-0.56):
+    """img — картинка панели (любого размера, кладётся как 16:9). Возвращает RGBA-слой: панель, кромка, плашка, отражение."""
+    f, S = 1.9, 1120.0
+    cw, ch = img.size
+    P = lambda pts: _project(pts, yaw, pitch, dist, f, cx, cy, S)
+    quad = P([(-w / 2, h / 2, 0), (w / 2, h / 2, 0), (w / 2, -h / 2, 0), (-w / 2, -h / 2, 0)])
+    lay = C.layer()
+    src = [(0, 0), (cw, 0), (cw, ch), (0, ch)]
+    # отражение в полу: панель зеркально под плоскостью пола, гаснет книзу
+    if reflect > 0:
+        yr = 2 * floor_y
+        rq = P([(-w / 2, yr - h / 2, 0), (w / 2, yr - h / 2, 0), (w / 2, yr + h / 2, 0), (-w / 2, yr + h / 2, 0)])
+        refl = img.convert("RGBA").transpose(Image.FLIP_TOP_BOTTOM)
+        rl = refl.transform((W, H), Image.PERSPECTIVE, _coeffs(rq, src), Image.BILINEAR)
+        ys = np.linspace(0, 1, H, dtype=np.float32)
+        top = min(p[1] for p in rq)
+        bot = max(p[1] for p in rq)
+        grad = np.clip(1 - (np.arange(H) - top) / max(1, bot - top), 0, 1) ** 1.6
+        al = np.asarray(rl.getchannel("A"), np.float32) * grad[:, None] * reflect * a
+        rl.putalpha(Image.fromarray(np.clip(al, 0, 255).astype(np.uint8), "L"))
+        rl = rl.filter(ImageFilter.GaussianBlur(2.5))
+        lay.alpha_composite(rl)
+    # сама панель
+    pan = img.convert("RGBA").transform((W, H), Image.PERSPECTIVE, _coeffs(quad, src), Image.BICUBIC)
+    if a < 1:
+        pan = C.alpha(pan, a)
+    lay.alpha_composite(pan)
+    # кромка: мягкое свечение + тонкая линия цвета бумаги
+    if rim > 0:
+        s = SS
+        g = Image.new("RGBA", (W * s, H * s), (0, 0, 0, 0))
+        dg = ImageDraw.Draw(g)
+        qq = [(x * s, y * s) for x, y in quad]
+        dg.polygon(qq, outline=(226, 214, 186, int(150 * a * rim)), width=6 * s)
+        g = g.resize((W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(7))
+        lay.alpha_composite(g)
+        ln = Image.new("RGBA", (W * s, H * s), (0, 0, 0, 0))
+        ImageDraw.Draw(ln).polygon(qq, outline=(236, 228, 206, int(235 * a * rim)), width=2 * s)
+        lay.alpha_composite(ln.resize((W, H), Image.LANCZOS))
+    # плашка названия над верхним ребром, в той же плоскости
+    if title:
+        ph = 0.11
+        pq = P([(-w / 2, h / 2 + 0.025 + ph, 0), (w / 2 * 0.62, h / 2 + 0.025 + ph, 0), (w / 2 * 0.62, h / 2 + 0.025, 0), (-w / 2, h / 2 + 0.025, 0)])
+        pw_, ph_ = 1200, 110
+        plate = Image.new("RGBA", (pw_, ph_), (14, 14, 17, 236))
+        dp = ImageDraw.Draw(plate)
+        dp.rectangle([0, ph_ - 4, pw_, ph_], fill=(204, 34, 30, 255))
+        fnt = C.font("head", 50)
+        dp.text((36, ph_ * 0.5 - (8 if sub else 0)), title.upper(), font=fnt, fill=(240, 238, 234, 255), anchor="lm")
+        if sub:
+            dp.text((36 + dp.textlength(title.upper(), font=fnt) + 30, ph_ * 0.5 - 8), sub.upper(), font=C.font("head_l", 30), fill=(206, 206, 210, 255), anchor="lm")
+        pl = plate.transform((W, H), Image.PERSPECTIVE, _coeffs(pq, [(0, 0), (pw_, 0), (pw_, ph_), (0, ph_)]), Image.BICUBIC)
+        lay.alpha_composite(C.alpha(pl, a) if a < 1 else pl)
+    return lay
+
+
+def space_bg(t, d, seed=5):
+    """тёмное пространство под контейнер: графит, пятно света сверху, мягкий пол"""
+    key = ("space", seed)
+    if key not in _wall:
+        im = C.paper(W, H, seed=seed, tone=(16, 16, 20), dark=0.0)
+        arr = np.asarray(im, np.float32)
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+        top = np.exp(-(((xx - W * 0.5) / (W * 0.55)) ** 2 + ((yy - H * 0.1) / (H * 0.7)) ** 2))
+        floor = np.clip((yy - H * 0.62) / (H * 0.38), 0, 1) ** 1.5 * np.exp(-((xx - W * 0.5) / (W * 0.45)) ** 2)
+        arr = arr * (0.5 + 0.9 * top[:, :, None]) + 26.0 * floor[:, :, None]
+        _wall[key] = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
+    return C.kb(_wall[key], t / max(d, 0.1), 0.02, 0.5, 0.5)
+
+
+def page_flat(lines, cy, scale, marks=(), drift=(0.0, 0.0), key=None, size=(1600, 900)):
+    """картинка страницы для контейнера (без виньетки кадра): участок листа размером size"""
+    im, boxes = page(lines, key=key)
+    pw, ph = im.size
+    vw, vh = size[0] / scale, size[1] / scale
+    yc = 120 + cy * LINE_H + MONO_PX * 0.6 + drift[1]
+    xc = pw / 2 + drift[0]
+    x0 = min(max(0, xc - vw / 2), max(0, pw - vw))
+    y0 = min(max(0, yc - vh / 2), max(0, ph - vh))
+    crop = im.crop((int(x0), int(y0), int(x0 + vw) + 1, int(y0 + vh) + 1)).resize(size, Image.LANCZOS)
+    arr = np.asarray(crop, np.float32) * 0.97
+    arr[:, :, 2] *= 0.93
+    out = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").convert("RGBA")
+    d = ImageDraw.Draw(out)
+    for li, sub, k in marks:
+        if k <= 0:
+            continue
+        b = _sub_box(lines, li, sub)
+        fx0, fx1 = (b[0] - x0) * scale, (b[2] - x0) * scale
+        fy = (b[3] - y0) * scale - 2
+        d.rectangle([fx0 - 6, fy, fx0 - 6 + (fx1 - fx0 + 12) * C.out_cubic(k), fy + max(3, int(scale * 3.2))], fill=(204, 34, 30, 235))
+    return out
+
+
+def page_panel(lines, cy, scale, t, d, marks=(), key=None, title="чтение 3976-29", sub="22 июня 1944",
+               fly=(26.0, 2.9, 9.0, 2.25), k_in=1.0, drift=(0.0, 0.0), size=(1600, 900)):
+    """страница в контейнере с подлётом камеры: fly=(yaw0, dist0, yaw1, dist1) за время d; k_in — появление"""
+    pg = page_flat(lines, cy, scale, marks, drift=drift, key=key, size=size)
+    u = C.smoother(C.clamp(t / max(d, 0.1)))
+    yaw = C.lerp(fly[0], fly[2], u)
+    dist = C.lerp(fly[1], fly[3], u)
+    img = space_bg(t, d)
+    lay = panel3d(pg, t, yaw=yaw, pitch=3.0, dist=dist, title=title, sub=sub, a=C.clamp(k_in))
+    return C.over(img, lay).convert("RGB")

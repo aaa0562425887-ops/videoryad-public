@@ -84,14 +84,17 @@ def para_starts(part):
                 starts.append(None)
                 continue
             acc = 0
-            for t, c in cues:
+            for j, (t, c) in enumerate(cues):
                 acc_next = acc + len(norm(c)) + 1
                 if acc_next > i:
-                    starts.append(t)
+                    # положение внутри реплики — по доле знаков (реплики .srt режут абзацы посередине)
+                    t_next = cues[j + 1][0] if j + 1 < len(cues) else t + 3.0
+                    starts.append(t + (t_next - t) * (i - acc) / max(1, acc_next - acc))
                     break
                 acc = acc_next
             pos = i + len(key)
         starts = [s if s is not None else (starts[i - 1] if i else 0.0) for i, s in enumerate(starts)]
+        starts[0] = 0.0
         return starts, ffdur(os.path.join(G, part + ".mp3"))
     starts, t = [], 0.0
     for p in ps:
@@ -109,6 +112,21 @@ def main():
         starts[part] = st + [L]
         total += L
     voice_end = total
+    # граница сцены — по тишине (silencedetect −38 дБ, 0,15 с): срез за 0,15 с до следующего слова
+    sil = []
+    sp = os.path.join(G, "silences.txt")
+    if real and os.path.exists(sp):
+        sil = [tuple(map(float, ln.split())) for ln in open(sp) if ln.strip()]
+    def snap(t):
+        best = None
+        for a, b in sil:
+            if t - 1.0 <= b <= t + 0.7 and (best is None or abs(b - t) < abs(best - t)):
+                best = b
+        return max(0.0, best - 0.15) if best is not None else t
+    if sil:
+        for part in PARTS:
+            st = starts[part]
+            starts[part] = [st[0]] + [snap(offs[part] + x) - offs[part] for x in st[1:-1]] + [st[-1]]
     out, film = [], 0.0
     for sid, part, pidx, ins in SCENES:
         if part is None:
