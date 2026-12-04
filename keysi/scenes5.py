@@ -455,7 +455,7 @@ ROWS = [("1933 → 1936", "землетрясение в Сан-Франциск
 
 def _doska_scene(sid, n_rows, k_stamps=None, head_text=None):
     def s(t, dur):
-        img = bg(77, (10, 10, 12), t, dur, zoom=0.0)
+        img = arhiv_fon(t, dur)
         ks = [1.0] * (n_rows - 1) + [C.seg(t, 0.1, 0.6)] if n_rows > 0 else []
         ks += [0.0] * (5 - len(ks))
         stamps = [0.0] * 5
@@ -492,7 +492,7 @@ def s128(t, dur):
     c_nom = cue("128", "не прикладывают номер")
     c_str = cue("128", "Нет страницы")
     c_per = cue("128", "Есть только пересказ")
-    img = bg(56, (11, 11, 13), t, dur, zoom=0.0)
+    img = foto_bg("cayce_fotostudiya.jpg", t, dur, None, dark=0.34, cx=0.6, cy=0.5, zoom=0.05, bw=True, k_grade=0.5)
     lays = list(head("СПИСОК ПОКЛОННИКОВ", C.seg(t, 0.1, 0.7))) + [C.alpha(k.schet_list(7, 1.0, px=36, y=150), 0.6 if t < c_beda else 0.3),
             label("У ЭТИХ ПУНКТОВ ОБЩАЯ БЕДА", C.seg(t, c_beda, c_beda + 0.5), H * 0.5 + 30, 34, C.GREY_L, x=W * 0.70, track=0.5),
             word("НОМЕРА ЧТЕНИЯ НЕТ", C.seg(t, c_nom, c_nom + 0.5), H * 0.5 + 110, 60, "head", C.WHITE, 0.1, x=W * 0.70, rise=14),
@@ -506,7 +506,7 @@ def s128(t, dur):
 def s129(t, dur):
     c_ed = cue("129", "единственный случай")
     c_odin = cue("129", "Один.")
-    img = foto_kb("qumran_cave4_loc.jpg", t, dur, k.CAP_QUMRAN, zoom=0.05, cx=0.5, cy=0.5, bw=True)
+    img = foto_kb("qumran_ruiny.jpg", t, dur, ("Кумран · руины поселения ессеев", "фото Денниса Джарвиса", "CC BY-SA 2.0"), zoom=0.07, cx=0.5, cy=0.5, bw=False, k_grade=0.5)
     img = C.fade(img, 0.7)
     lays = [word("КУМРАН", C.seg(t, 0.2, 0.8), H * 0.14, 72, "head", C.WHITE, 0.1, rise=18),
             label("ЕДИНСТВЕННЫЙ СЛУЧАЙ, КОТОРЫЙ СПРАВОЧНИКИ НАЗЫВАЮТ ПОДТВЕРЖДЕНИЕМ", C.seg(t, c_ed, c_ed + 0.6), H * 0.14 + 60, 30, C.GREY_L, track=0.4),
@@ -521,7 +521,7 @@ def s130(t, dur):
     c_dve = cue("130", "две вещи")
     c_more = cue("130", "люди или море")
     c_del = cue("130", "деловые связи")
-    img = C.fade(foto_kb("bimini_island.jpg", t, dur, k.CAP_BIMINI, zoom=0.05, cx=0.5, cy=0.5, bw=False), 0.6)
+    img = C.fade(foto_kb("bimini_nasa.jpg", t, dur, ("Бимини · Багамы · снимок со спутника", "NASA / USGS", "общественное достояние"), zoom=0.08, cx=0.42, cy=0.42, bw=False, k_grade=0.4), 0.65)
     lays = [word("БИМИНИ · 1968", C.seg(t, 0.2, 0.8), H * 0.14, 72, "head", C.WHITE, 0.1, rise=18),
             label("КРИТИКИ НАПОМИНАЮТ ДВЕ ВЕЩИ", C.seg(t, c_dve, c_dve + 0.5), H * 0.14 + 60, 32, C.GREY_L, track=0.5),
             word("КТО СЛОЖИЛ ПЛИТЫ: ЛЮДИ ИЛИ МОРЕ?", C.seg(t, c_more - 0.6, c_more), H * 0.56, 56, "head", C.WHITE, 0.1, rise=16),
@@ -534,7 +534,7 @@ def s130(t, dur):
 def s131(t, dur):
     c_god = cue("131", "называл год")
     c_str = cue("131", "нет страницы")
-    img = black()
+    img = foto_bg("cayce_fotostudiya.jpg", t, dur, None, dark=0.28, cx=0.5, cy=0.5, zoom=0.06, bw=True, k_grade=0.5)
     lays = [label("СЧЁТ ВЫХОДИТ ТАКОЙ", C.seg(t, 0.1, 0.6), H * 0.28, 40, C.GREY_L, track=0.6),
             word("ТАМ, ГДЕ ОН НАЗЫВАЛ ГОД, — ОШИБАЛСЯ", C.seg(t, c_god - 0.5, c_god + 0.1), H * 0.46, 64, "head", C.WHITE, 0.1, rise=16),
             word("ТАМ, ГДЕ ЗАСЧИТЫВАЮТ ПОПАДАНИЕ, — НЕТ СТРАНИЦЫ", C.seg(t, c_str - 0.5, c_str + 0.1), H * 0.64, 64, "head", C.WHITE, 0.1, rise=16)]
@@ -545,7 +545,7 @@ def s131(t, dur):
 @scene("132")
 def s132(t, dur):
     c_otv = cue("132", "есть ответ")
-    img = black()
+    img = foto_bg("kushetka_are.jpg", t, dur, ("Та самая кушетка", "библиотека A.R.E., Вирджиния-Бич", "edgarcayce.org"), dark=0.4, cx=0.4, cy=0.5, zoom=0.08, bw=False, k_grade=0.5)
     lays = [word("КАК ЖЕ ТОГДА ЭТО РАБОТАЕТ?", C.seg(t, 0.1, 0.7), H * 0.46, 90, "head", C.WHITE, 0.1, rise=20),
             label("У КРИТИКОВ ЕСТЬ ОТВЕТ", C.seg(t, c_otv - 0.4, c_otv + 0.2), H * 0.62, 40, C.GREY_L, track=0.6)]
     return fin(C.over(img, *lays), t, dur, vig=0.0)
@@ -557,8 +557,10 @@ def s133(t, dur):
     c_gard = cue("133", "Мартин Гарднер")
     c_kn = cue("133", "В книгах")
     c_per = cue("133", "Он это пересказывал")
-    img = bg(78, (10, 10, 12), t, dur, zoom=0.0)
+    img = foto_bg("cayce_fotostudiya.jpg", t, dur, None, dark=0.26, cx=0.5, cy=0.5, zoom=0.05, bw=True, k_grade=0.5)
+    pg = V.portret("gardner.jpg", 300, 380, ["Мартин Гарднер", "1979 · CC BY-SA 3.0"], bw=True, cy_crop=0.1)
     lays = list(head("МЕТОД", C.seg(t, 0.1, 0.7))) + [k.books(C.seg(t, c_kn, c_kn + 1.6), cx=W * 0.36),
+            V.portret_layer(pg, W * 0.90, H * 0.30, C.seg(t, c_gard - 0.3, c_gard + 0.5), ang=2.0),
             word("МАРТИН ГАРДНЕР", C.seg(t, c_gard, c_gard + 0.5), H * 0.36, 72, "head", C.WHITE, 0.1, x=W * 0.72, rise=16),
             label("ОДИН ИЗ ГЛАВНЫХ РАЗОБЛАЧИТЕЛЕЙ XX ВЕКА", C.seg(t, c_gard + 0.4, c_gard + 0.9), H * 0.36 + 56, 28, C.GREY_L, x=W * 0.72, track=0.4),
             label("ВСЁ, ЧТО ОН ГОВОРИЛ ВО СНЕ, МОЖНО БЫЛО ПРОЧИТАТЬ НАЯВУ", C.seg(t, c_kn - 0.4, c_kn + 0.2), H * 0.56, 28, C.GREY_L, x=W * 0.72, track=0.3),
@@ -574,8 +576,10 @@ def s134(t, dur):
     c2 = cue("134", "«Я чувствую»")
     c3 = cue("134", "«Может быть»")
     c_ne = cue("134", "нельзя поймать")
-    img = bg(79, (10, 10, 12), t, dur, zoom=0.0)
-    lays = [word("ДЖЕЙМС РЭНДИ", C.seg(t, c_r, c_r + 0.5), H * 0.22, 72, "head", C.WHITE, 0.1, rise=16),
+    img = arhiv_fon(t, dur)
+    pr = V.portret("randi.jpg", 340, 430, ["Джеймс Рэнди", "фото JREF · CC BY-SA 3.0"], bw=True, cy_crop=0.1)
+    lays = [V.portret_layer(pr, W * 0.16, H * 0.48, C.seg(t, c_r - 0.3, c_r + 0.5), ang=-2.5),
+            word("ДЖЕЙМС РЭНДИ", C.seg(t, c_r, c_r + 0.5), H * 0.22, 72, "head", C.WHITE, 0.1, rise=16),
             label("ОБРАТИЛ ВНИМАНИЕ НА ЯЗЫК", C.seg(t, c_r + 0.4, c_r + 0.9), H * 0.22 + 56, 30, C.GREY_L, track=0.5),
             word("«ВОЗМОЖНО»", C.seg(t, c1, c1 + 0.4), H * 0.40, 72, "head", C.GREY_L, 0.1, rise=14),
             word("«Я ЧУВСТВУЮ»", C.seg(t, c2, c2 + 0.4), H * 0.51, 72, "head", C.GREY_L, 0.1, rise=14),
@@ -590,8 +594,10 @@ def s135(t, dur):
     c_n = cue("135", "Джо Никелл")
     c_nik = cue("135", "не проверял никто")
     c_diag = cue("135", "часть своих диагнозов")
-    img = bg(80, (10, 10, 12), t, dur, zoom=0.0)
-    lays = [word("ДЖО НИКЕЛЛ", C.seg(t, c_n, c_n + 0.5), H * 0.26, 72, "head", C.WHITE, 0.1, rise=16),
+    img = foto_bg("cayce_fotostudiya.jpg", t, dur, None, dark=0.26, cx=0.4, cy=0.5, zoom=0.05, bw=True, k_grade=0.5)
+    pn = V.portret("nickell.jpg", 320, 420, ["Джо Никелл", "2018 · CC BY-SA 4.0"], bw=True, cy_crop=0.1)
+    lays = [V.portret_layer(pn, W * 0.86, H * 0.46, C.seg(t, 0.1, 0.8), ang=2.0),
+            word("ДЖО НИКЕЛЛ", C.seg(t, c_n, c_n + 0.5), H * 0.26, 72, "head", C.WHITE, 0.1, rise=16),
             word("В СТРОГИХ УСЛОВИЯХ ЕГО НЕ ПРОВЕРЯЛ НИКТО", C.seg(t, c_nik - 0.6, c_nik), H * 0.48, 64, "head", C.WHITE, 0.1, rise=16),
             label("ЧАСТЬ ДИАГНОЗОВ — ЛЮДЯМ, КОТОРЫХ К ЭТОМУ ЧАСУ УЖЕ НЕ БЫЛО В ЖИВЫХ", C.seg(t, c_diag + 0.4, c_diag + 1.0), H * 0.66, 30, C.GREY_L, track=0.4)]
     return fin(C.over(img, *lays), t, dur, vig=0.3)
@@ -603,7 +609,7 @@ def s136(t, dur):
     c_28 = cue("136", "двадцать восемь")
     c_14 = cue("136", "четырнадцати тысяч")
     c_pr = cue("136", "Две десятых процента")
-    img = black()
+    img = arhiv_fon(t, dur)
     lays = [label("ГЛАВНАЯ ЦИФРА · ЧТЕНИЙ О МИРОВЫХ СОБЫТИЯХ", C.seg(t, 0.2, 0.8), H * 0.22, 34, C.GREY_L, track=0.5),
             k.schet(28, C.seg(t, c_28, c_28 + 1.0), cx=W * 0.34, cy=H * 0.48, px=260, color=C.RED),
             label("ИЗ", C.seg(t, c_14 - 0.2, c_14 + 0.3), H * 0.48 + 90, 44, C.GREY_L, x=W * 0.5, track=0.6),
@@ -633,7 +639,7 @@ def s138(t, dur):
     c_luch = cue("138", "Лучшее из них")
     c_poz = cue("138", "Это позиция")
     c_prav = cue("138", "пророк прав всегда")
-    img = black()
+    img = foto_bg("cayce_gertruda.jpg", t, dur, ("Эдгар и Гертруда Кейси", "около 1903 · архив фонда A.R.E.", "edgarcayce.org"), dark=0.3, cx=0.5, cy=0.3, zoom=0.06, bw=True, k_grade=0.5)
     lays = [label("У ПОКЛОННИКОВ СВОЙ ОТВЕТ", C.seg(t, 0.2, 0.7), H * 0.24, 40, C.GREY_L, track=0.6),
             word("ПРОРОЧЕСТВО — ЭТО ПРЕДУПРЕЖДЕНИЕ", C.seg(t, c_pred - 0.5, c_pred + 0.1), H * 0.42, 64, "head", C.WHITE, 0.1, rise=16),
             word("ЛУЧШЕЕ — ТО, ЧТО НЕ СБЫЛОСЬ", C.seg(t, c_luch, c_luch + 0.5), H * 0.56, 64, "head", C.WHITE, 0.1, rise=16),
@@ -720,7 +726,7 @@ def s146(t, dur):
     c3 = cue("146", "Потом пересказ")
     c4 = cue("146", "Потом заголовок")
     c5 = cue("146", "чего на странице не было")
-    img = bg(81, (10, 10, 12), t, dur, zoom=0.0)
+    img = foto_bg("cayce_fotostudiya.jpg", t, dur, None, dark=0.26, cx=0.5, cy=0.5, zoom=0.05, bw=True, k_grade=0.5)
     lays = [label("ПОД ЕГО ИМЕНЕМ ЕЩЁ НАПИШУТ МНОГО СТРОК", C.seg(t, 0.2, 0.7), H * 0.26, 34, C.GREY_L, track=0.5),
             label("ТЕПЕРЬ ВЫ ЗНАЕТЕ, КАК ЭТО ДЕЛАЕТСЯ", C.seg(t, c1 - 1.0, c1 - 0.4), H * 0.26 + 46, 34, C.GREY_L, track=0.5),
             k.chain(["страница без срока", "расчёт", "пересказ", "заголовок"], [C.seg(t, c1, c1 + 0.5), C.seg(t, c2, c2 + 0.5), C.seg(t, c3, c3 + 0.5), C.seg(t, c4, c4 + 0.5)], y=H * 0.52, px=36, gap=56),
