@@ -355,3 +355,4 @@ def s18(t, dur):
 import scenes2  # noqa: E402,F401  — второй отрезок (сцены 19–45) регистрируется в SCENES
 import scenes3  # noqa: E402,F401  — третий отрезок (сцены 46–71)
 import scenes4  # noqa: E402,F401  — четвёртый отрезок (сцены 72–88)
+import scenes5  # noqa: E402,F401  — часть вторая (сцены 89–148)

@@ -1116,3 +1116,143 @@ def portret_in(k, t, cx=W * 0.72, cy=H * 0.5, h=640, ang_from=9.0):
     y = C.lerp(-200, cy, kk)
     ang = C.lerp(ang_from, 0.0, kk)
     return V.card_layer(card, x, y, scale=1.0, rot=ang, a=1.0, shadow=True)
+
+
+# ─────────────────────────── часть вторая: поиск по архиву, строки корпуса, цепочки, доска, книги, титры ───────────────────────────
+R2027_PAGE = ["READING 2027-1", "", "Yes, we have the body here, [2027].", "",
+              "Now as we find, there are disturbing conditions and",
+              "influences in the physical forces of the body..."]
+R364_PAGE = ["READING 364-4", "", "...those in what is NOW as Siberia - or that as of Hudson",
+             "Bay - was rather in that region of the tropics, or those", "regions of the tropical..."]
+CAP_2027 = ("чтение 2027-1", "номер клиента", "текст по базе A.R.E. · набор наш")
+CAP_364 = ("чтение 364-4", "география древнего мира", "текст по базе A.R.E. · набор наш")
+CAP_BIN = ("beforeitsnews.com", "блог · 2015", "снимок страницы")
+CAP_ARE = ("edgarcayce.org · блог A.R.E.", "18 марта 2016 · Кирк Нельсон", "снимок страницы")
+
+
+def search_field(text, k_type, t, y=H * 0.40, w=1300, px=64):
+    """строка поиска по архиву: тёмное поле со скруглением, лупа, текст набирается по буквам, курсор"""
+    lay = C.layer()
+    d = ImageDraw.Draw(lay)
+    s = SS
+    x0, x1 = W / 2 - w / 2, W / 2 + w / 2
+    d.rounded_rectangle([x0 * s, (y - 60) * s, x1 * s, (y + 60) * s], radius=16 * s, fill=(22, 22, 26, 255), outline=(90, 90, 96, 255), width=2 * s)
+    # лупа
+    lx, ly = x0 + 64, y
+    d.ellipse([(lx - 16) * s, (ly - 16) * s, (lx + 16) * s, (ly + 16) * s], outline=C.GREY_L + (255,), width=4 * s)
+    d.line([((lx + 12) * s, (ly + 12) * s), ((lx + 26) * s, (ly + 26) * s)], fill=C.GREY_L + (255,), width=5 * s)
+    out = C.done(lay)
+    typed = fx.typed(text, k_type, "head_r", px, C.WHITE, x0 + 120, y + px * 0.36, 0.02, True, t)
+    return C.over(out, typed) if typed is not None else out
+
+
+def found(n, k, y=H * 0.62, color=C.WHITE, px=200):
+    """НАЙДЕНО: N — крупно под строкой поиска"""
+    if k <= 0:
+        return None
+    lay = C.layer()
+    d = ImageDraw.Draw(lay)
+    s = SS
+    a = int(255 * C.clamp(k * 2))
+    C.tracked(d, W / 2 * s, (y - 20) * s, "НАЙДЕНО", C.font("head_l", 30 * s), C.GREY_L + (a,), 0.5, "ms")
+    C.tracked(d, W / 2 * s, (y + px * 0.9) * s, str(n), C.font("head", px * s), color + (a,), 0.03, "ms")
+    return C.done(lay)
+
+
+def chain(items, ks, y=H * 0.5, px=34, gap=60):
+    """цепочка: ПЛАШКА → ПЛАШКА → … ; ks — появление каждой; стрелки растут между ними"""
+    lay = C.layer()
+    d = ImageDraw.Draw(lay)
+    s = SS
+    f = C.font("head", px * s)
+    d0 = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    widths = [C.text_w(d0, it.upper(), f, 0.08) / s + 56 for it in items]
+    total = sum(widths) + gap * (len(items) - 1)
+    x = W / 2 - total / 2
+    for i, (it, k) in enumerate(zip(items, ks)):
+        w = widths[i]
+        if k > 0:
+            a = int(255 * C.clamp(k * 2))
+            dy = (1 - C.out_cubic(k)) * 20
+            d.rounded_rectangle([x * s, (y - 36 + dy) * s, (x + w) * s, (y + 36 + dy) * s], radius=10 * s, outline=C.GREY_L + (a,), width=2 * s, fill=(18, 18, 22, a))
+            C.tracked(d, (x + w / 2) * s, (y + px * 0.36 + dy) * s, it.upper(), f, C.WHITE + (a,), 0.08, "ms")
+        if i < len(items) - 1 and k > 0:
+            ka = C.clamp((k - 0.5) * 2)
+            if ka > 0:
+                ax0, ax1 = x + w + 10, x + w + gap - 10
+                ex = ax0 + (ax1 - ax0) * C.out_cubic(ka)
+                d.line([(ax0 * s, y * s), (ex * s, y * s)], fill=C.RED + (255,), width=4 * s)
+                if ka >= 0.99:
+                    d.polygon([(ex * s, y * s), ((ex - 14) * s, (y - 9) * s), ((ex - 14) * s, (y + 9) * s)], fill=C.RED + (255,))
+        x += w + gap
+    return C.done(lay)
+
+
+def books(k, titles=("АТЛАНТИДА", "ТАЙНЫЕ УЧЕНИЯ ВОСТОКА", "ПРОШЛЫЕ ЖИЗНИ"), cx=W * 0.5, cy=H * 0.5):
+    """стопка книг начала века — явная плоская графика: три корешка с названиями тем"""
+    if k <= 0:
+        return None
+    lay = C.layer()
+    d = ImageDraw.Draw(lay)
+    s = SS
+    cols = [(92, 62, 48), (56, 64, 84), (74, 56, 56)]
+    bw, bh = 820, 84
+    for i, (tt, col) in enumerate(zip(titles, cols)):
+        kk = C.seg(k, i * 0.25, i * 0.25 + 0.5)
+        if kk <= 0:
+            continue
+        a = int(255 * C.clamp(kk * 2))
+        y = cy + 120 - i * (bh + 6) - (1 - C.out_cubic(kk)) * 40
+        x0 = cx - bw / 2 + (i % 2) * 30
+        d.rectangle([x0 * s, (y - bh / 2) * s, (x0 + bw) * s, (y + bh / 2) * s], fill=col + (a,), outline=(20, 18, 16, a), width=2 * s)
+        d.rectangle([(x0 + 14) * s, (y - bh / 2 + 10) * s, (x0 + bw - 14) * s, (y - bh / 2 + 13) * s], fill=(214, 196, 150, a))
+        d.rectangle([(x0 + 14) * s, (y + bh / 2 - 13) * s, (x0 + bw - 14) * s, (y + bh / 2 - 10) * s], fill=(214, 196, 150, a))
+        C.tracked(d, (x0 + bw / 2) * s, (y + 14) * s, tt, C.font("serif_b", 38 * s), (232, 222, 196, a), 0.14, "ms")
+    return C.done(lay)
+
+
+TITRY = [
+    "ИСТОЧНИКИ",
+    "",
+    "Чтения Эдгара Кейси 3976-29 (22.06.1944), 3976-10 (08.02.1932), 3976-8 (15.01.1932),",
+    "3976-26 (28.04.1941), 442-2 (1934), 2027-1, 364-4 — тексты по базе A.R.E. (Edgar Cayce Foundation), набор наш",
+    "Голос Эдгара Кейси: запись 1934 года, чтение 442-2 — A.R.E., YouTube, 2008",
+    "",
+    "The New York Times, 9 октября 1910, SM11 — TimesMachine · общественное достояние",
+    "Hopkinsville Kentuckian, 12 февраля 1901, с. 8 — Библиотека Конгресса / archive.org · общественное достояние",
+    "Фото Эдгара Кейси, около 1910 — Wikimedia Commons · общественное достояние",
+    "Сфинкс, Гиза, 1930-е — коллекция Мэтсона, Библиотека Конгресса · общественное достояние",
+    "Кумран, вид из пещеры 4, 1950-е — коллекция Мэтсона, Библиотека Конгресса · общественное достояние",
+    "Бимини, снимок NASA — общественное достояние",
+    "Очереди за супом и хлебом, толпа у банка, 1931 — Национальный архив США · общественное достояние",
+    "Снос храма Христа Спасителя, 1931 — Wikimedia Commons · общественное достояние",
+    "Десятицентовик США 1943 года — Wikimedia Commons (BrandonBigheart) · общественное достояние",
+    "",
+    "RAND Corporation, PEA5505-1, 2026 — отчёт, стр. 4",
+    "Документ ЦРУ CIA-RDP83-00423R000100200001-7, форма 1952 — рассекречен в 1999",
+    "Снимки страниц: Tyla, УНИАН, Life.ru, Рамблер, Before It's News, Ancient Origins, блог A.R.E.",
+    "",
+    "Карты условны, границы современные. Нарисованное — наша графика.",
+    "Музыка: Eyes of Glory · Inception · Immortality · To Pass",
+    "",
+    "Диктор — ПЛАНЕТА. Перевод слов Кейси — ОЛЬГА.",
+]
+
+
+def titry_layer(t, dur, lines=TITRY, px=30, speed=None):
+    """титры источников бегут снизу вверх"""
+    lay = C.layer()
+    d = ImageDraw.Draw(lay)
+    s = SS
+    lh = px * 1.6
+    total = len(lines) * lh
+    v = (total + H) / max(dur - 1.0, 1.0) if speed is None else speed
+    y = H + 40 - v * max(0.0, t - 0.5)
+    for i, ln in enumerate(lines):
+        yy = y + i * lh
+        if -lh < yy < H + lh:
+            if i == 0:
+                C.tracked(d, W / 2 * s, yy * s, ln, C.font("head", 44 * s), C.WHITE + (255,), 0.3, "ms")
+            else:
+                C.tracked(d, W / 2 * s, yy * s, ln, C.font("head_l", px * s), C.GREY_L + (255,), 0.08, "ms")
+    return C.done(lay)

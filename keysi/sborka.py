@@ -30,6 +30,8 @@ INSERT_AUDIO = {
     "85": {"layers": [{"file": "audio/cayce_442-2.m4a", "start": 89.0, "at": 0.0, "dur": 2.0, "target": -16.0, "fade_in": 0.05, "fade_out": 0.1}]},
     # последнее слово «See?» в полную громкость
     "86": {"layers": [{"file": "audio/cayce_442-2.m4a", "start": 90.6, "at": 0.0, "dur": 1.5, "target": -16.0, "fade_in": 0.02, "fade_out": 0.3}]},
+    # финал: «See?» тихо, потом тишина и титры
+    "148": {"layers": [{"file": "audio/cayce_442-2.m4a", "start": 90.6, "at": 0.0, "dur": 1.6, "target": -22.0, "fade_in": 0.05, "fade_out": 0.4}]},
 }
 
 
