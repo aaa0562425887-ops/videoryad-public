@@ -24,6 +24,12 @@ on:
       proby:
         description: "пробы кадров: сцена:t1,t2 через пробел (пусто — нет); лист уезжает артефактом keysi-proby"
         default: ""
+      harvest:
+        description: "хроника: идентификаторы archive.org через пробел — контактные листы артефактом keysi-harvest"
+        default: ""
+      cut:
+        description: "хроника: id:начало:длина:имя через пробел — куски в keysi/archiv/video и коммит"
+        default: ""
 concurrency:
   group: keysi-${{ github.run_id }}
   cancel-in-progress: false
@@ -158,6 +164,70 @@ jobs:
           name: keysi-shots
           path: shots/*.png
           retention-days: 3
+  hronika:
+    if: github.event.inputs.harvest != '' || github.event.inputs.cut != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: keysi
+      - run: pip install --quiet imageio-ffmpeg
+      - name: ffmpeg
+        run: |
+          python3 - <<'EOF'
+          import imageio_ffmpeg, os
+          p = imageio_ffmpeg.get_ffmpeg_exe()
+          os.makedirs(os.path.expanduser("~/.local/bin"), exist_ok=True)
+          os.symlink(p, os.path.expanduser("~/.local/bin/ffmpeg"))
+          EOF
+      - name: Контактные листы (harvest = идентификаторы archive.org через пробел)
+        if: github.event.inputs.harvest != ''
+        env:
+          HARVEST: ${{ github.event.inputs.harvest }}
+        run: |
+          mkdir -p listy; UA="keysi-film/1.0 (cptand@gmail.com)"; FF=~/.local/bin/ffmpeg
+          for id in $HARVEST; do
+            f=$(curl -s -A "$UA" "https://archive.org/metadata/$id" | python3 -c "
+          import json,sys; d=json.load(sys.stdin); fs=[x for x in d.get('files',[]) if x.get('name','').lower().endswith('.mp4')]
+          fs.sort(key=lambda x: float(x.get('size',0))); print(fs[0]['name'] if fs else '')")
+            [ -n "$f" ] || { echo "нет mp4: $id"; continue; }
+            curl -sL -A "$UA" -o "src_$id.mp4" "https://archive.org/download/$id/$f" || { echo "не скачалось: $id"; continue; }
+            L=$($FF -i "src_$id.mp4" 2>&1 | grep -oE "Duration: [0-9:.]+" | head -1); echo "$id $f $L" | tee -a listy/harvest.txt
+            # лист: кадр каждые 4 с, плитка 8x, ряды по 160 кадров на лист — с тайм-кодом
+            $FF -nostdin -v error -y -i "src_$id.mp4" -vf "fps=1/4,scale=320:-1,drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='%{pts\:hms}':x=6:y=6:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.5,tile=8x12" "listy/${id}_%02d.jpg" || true
+            rm -f "src_$id.mp4"
+          done
+          ls listy
+      - uses: actions/upload-artifact@v4
+        if: github.event.inputs.harvest != ''
+        with:
+          name: keysi-harvest
+          path: listy/*
+          retention-days: 3
+      - name: Вырезка (cut = id:начало:длина:имя через пробел; начало в секундах)
+        if: github.event.inputs.cut != ''
+        env:
+          CUT: ${{ github.event.inputs.cut }}
+        run: |
+          UA="keysi-film/1.0 (cptand@gmail.com)"; FF=~/.local/bin/ffmpeg; mkdir -p keysi/archiv/video
+          for it in $CUT; do
+            IFS=: read -r id st du name <<< "$it"
+            if [ ! -f "src_$id.mp4" ]; then
+              f=$(curl -s -A "$UA" "https://archive.org/metadata/$id" | python3 -c "
+          import json,sys; d=json.load(sys.stdin); fs=[x for x in d.get('files',[]) if x.get('name','').lower().endswith('.mp4')]
+          fs.sort(key=lambda x: -float(x.get('size',0))); print(fs[0]['name'] if fs else '')")
+              curl -sL -A "$UA" -o "src_$id.mp4" "https://archive.org/download/$id/$f"
+            fi
+            $FF -nostdin -v error -y -ss "$st" -t "$du" -i "src_$id.mp4" -vf "scale=1920:-2:flags=lanczos" -an -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p "keysi/archiv/video/$name.mp4"
+            echo "$name.mp4 · archive.org/$id · $st+$du с · общественное достояние" >> keysi/archiv/REESTR-HRONIKA.txt
+            ls -la "keysi/archiv/video/$name.mp4"
+          done
+          git config user.name keysi-bot; git config user.email keysi@bot
+          git add -f keysi/archiv/video/*.mp4 keysi/archiv/REESTR-HRONIKA.txt
+          git commit -m "Кейси 2027: хроника с archive.org (вырезка в облаке)" && git pull --rebase && git push
   transcribe:
     if: github.event.inputs.transcribe != ''
     runs-on: ubuntu-latest
@@ -212,11 +282,12 @@ jobs:
           for r in "${RUNS[@]}"; do
             [ "$r" = "self" ] && continue
             rm -rf tmpdl; mkdir tmpdl
-            gh run download "$r" -R "${{ github.repository }}" -D tmpdl || true
-            # артефакты живут 2-3 дня; если пусто — клипы из релиза keysi-<run_id>
-            if [ -z "$(find tmpdl -name 'keysi_*.mp4' | head -1)" ]; then
-              echo "артефакт $r пуст — беру релиз keysi-$r"
-              gh release download "keysi-$r" -R "${{ github.repository }}" -p 'keysi_*.mp4' -D tmpdl || true
+            # сначала релиз keysi-<run_id> (не считается в лимит скачивания артефактов), артефакты — если релиза нет
+            if gh release view "keysi-$r" -R "${{ github.repository }}" >/dev/null 2>&1; then
+              echo "беру релиз keysi-$r"
+              for i in 1 2 3; do gh release download "keysi-$r" -R "${{ github.repository }}" -p 'keysi_*.mp4' -D tmpdl --clobber && break; sleep 20; done
+            else
+              for i in 1 2 3; do gh run download "$r" -R "${{ github.repository }}" -p 'keysi-[0-9]*' -D tmpdl && break; echo "повтор $i"; sleep 30; done || true
             fi
             find tmpdl -name 'keysi_*.mp4' -exec cp -f {} clips/ \;
           done
@@ -256,7 +327,7 @@ jobs:
           path: check/*
           retention-days: 3
   pack:
-    needs: [clip, transcribe, sborka, shots, proby]
+    needs: [clip, transcribe, sborka, shots, proby, hronika]
     if: always()
     runs-on: ubuntu-latest
     steps:
