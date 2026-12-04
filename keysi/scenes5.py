@@ -242,7 +242,7 @@ def s103(t, dur):
 def s104(t, dur):
     c_data = cue("104", "Теперь дата")
     c_20 = cue("104", "двадцатое марта")
-    img = hron("sf31a", "sfinks_1931_a.mp4", t, 0.0, cap=("Сфинкс · кинохроника", "1931 · «Father Nile»", "Prelinger Archives · общественное достояние"), push=0.03, hand=1.5, k_grade=0.7, bw=1.0, dark=0.4, cap_k=C.seg(t, 0.5, 1.1))
+    img = hron("sf31a", "sfinks_1931_b.mp4", t, 4.0, cap=("Сфинкс · кинохроника", "1931 · «Father Nile»", "Prelinger Archives · общественное достояние"), push=0.03, hand=1.5, k_grade=0.7, bw=1.0, dark=0.4, cap_k=C.seg(t, 0.5, 1.1))   # без интертитра в начале клипа
     lays = [word("С ФАМИЛИЕЙ ЯСНО", C.seg(t, 0.1, 0.7), H * 0.42, 96, "head", C.GREY_L, 0.1, rise=20),
             word("ТЕПЕРЬ ДАТА", C.seg(t, c_data, c_data + 0.5), H * 0.60, 120, "head", C.WHITE, 0.1, rise=24),
             label("ЧЕМ КОНЧИЛОСЬ ДВАДЦАТОЕ МАРТА", C.seg(t, c_20 - 0.4, c_20 + 0.2), H * 0.76, 36, C.GREY_L, track=0.5)]
