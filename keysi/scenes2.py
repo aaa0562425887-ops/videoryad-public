@@ -477,7 +477,7 @@ def s44(t, dur):
     c_pov = cue("44", "повторяют из года в год")
     base = k.map_base(k.BV, "Egypt", key="bv", light=2.0)
     img = C.fade(C.kb(base, t / max(dur, 1), 0.08, 0.55, 0.5), 0.5)
-    lays = [k.portret_center(C.seg(t, 0.1, 0.8), t, cx=W * 0.14, cy=H * 0.60, h=340, a=0.9),
+    lays = [k.portret_center(C.seg(t, 0.1, 0.8), t, cx=W * 0.10, cy=H * 0.62, h=300, a=0.9),
             word("ЭТО ТРАКТОВКА", C.seg(t, 0.1, 0.7), H * 0.5 + 50, 140, "head", C.WHITE, 0.08, rise=24),
             label("ЛОЖИТСЯ ТАК РОВНО, ЧТО ЕЁ ПОВТОРЯЮТ ИЗ ГОДА В ГОД", C.seg(t, c_pov - 1.0, c_pov - 0.4), H * 0.5 + 130, 32, C.GREY_L, track=0.4)]
     return fin(C.over(img, *lays), t, dur, vig=0.3)

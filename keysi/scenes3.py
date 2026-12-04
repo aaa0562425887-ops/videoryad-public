@@ -68,6 +68,7 @@ CAP_LASER = ("Лазер обсерватории Джемини", "NOIRLab", "C
 CAP_KATRINA = ("Ураган «Катрина» · снимок со спутника", "28 августа 2005 · NASA", "общественное достояние")
 CAP_QRUINY = ("Кумран · руины поселения ессеев", "фото Денниса Джарвиса", "CC BY-SA 2.0")
 CAP_QPESH = ("Кумран · пещеры свитков", "фото Tamarah", "CC BY-SA 2.5")
+CAP_SVITOK2 = ("Большой свиток Исайи · Кумран, пещера 1", "около II века до н. э.", "Google Art Project · общественное достояние")
 CAP_SVITOK = ("Свиток Исайи · Храм Книги, Иерусалим", "фото Денниса Джарвиса", "CC BY-SA 2.0")
 CAP_BIMINI_NASA = ("Бимини · Багамы · снимок со спутника", "NASA / USGS", "общественное достояние")
 CAP_DOROGA = ("дорога Бимини · схема", "ряд плит на дне, около километра", "рисунок по описаниям")
@@ -115,8 +116,8 @@ def s48(t, dur):
 
     def a_vlast(tt, d):
         img = C.kb(k.wall(), tt / max(d, 0.1), 0.03, 0.5, 0.5)
-        ps = V.portret("stalin.jpg", 400, 520, ["Иосиф Сталин", "официальный портрет · общественное достояние"], bw=True, cy_crop=0.1)
-        pe = V.portret("yeltsin_1991.jpg", 620, 430, ["Борис Ельцин · 22 августа 1991", "ИТАР-ТАСС · CC BY 4.0"], bw=True, cy_crop=0.3)
+        ps = V.portret("stalin.jpg", 400, 520, ["Иосиф Сталин", "общественное достояние"], bw=True, cy_crop=0.1)
+        pe = V.portret("yeltsin_1991.jpg", 620, 430, ["Борис Ельцин · август 1991", "ИТАР-ТАСС · CC BY 4.0"], bw=True, cy_crop=0.3)
         lays = [V.portret_layer(ps, W * 0.27, H * 0.46, C.seg(tt, 0.0, 0.7), ang=-2.5),
                 V.portret_layer(pe, W * 0.70, H * 0.46, C.seg(tt, 0.5, 1.2), ang=2.0),
                 pod(k.POD_PERESKAZ, 1.0), label("ВТОРАЯ", C.seg(tt, 0.1, 0.6), H * 0.14, 40, C.GREY_L, track=0.6),
@@ -128,7 +129,7 @@ def s48(t, dur):
         return C.over(img, word("ФЛАГИ БУДУТ МЕНЯТЬСЯ", C.seg(tt, 0.1, 0.7), H * 0.88, 72, "head", C.WHITE, 0.1, rise=18)).convert("RGB")
 
     def c_duh_f(tt, d):
-        img = foto_kb("tanki_1991_barrikady.jpg", tt, d, CAP_BARR, zoom=0.09, cx=0.5, cy=0.45, bw=True)
+        img = foto_kb("tanki_1991_barrikady.jpg", tt, d, CAP_BARR, zoom=0.09, cx=0.5, cy=0.12, bw=True)
         lays = [word("ДУХ НАРОДА ОСТАНЕТСЯ ПРЕЖНИМ", C.seg(tt, 0.1, 0.7), H * 0.88, 76, "head", C.WHITE, 0.1, rise=22),
                 red_line(C.seg(tt, 0.6, 1.2), W / 2 - 300, W / 2 + 300, H * 0.88 + 24, 5)]
         return C.over(img, *lays).convert("RGB")
@@ -249,7 +250,7 @@ def s60(t, dur):
         return C.over(img, *[l for l in lays if l is not None]).convert("RGB")
 
     def c_svitki(tt, d):
-        img = foto_kb("svitok_isaii_muzey.jpg", tt, d, CAP_SVITOK, zoom=0.10, cx=0.5, cy=0.4, bw=False, k_grade=0.5)
+        img = foto_kb("svitok_isaii.jpg", tt, d, CAP_SVITOK2, zoom=0.12, cx=0.35, cy=0.5, bw=False, k_grade=0.5)
         lays = [word("СВИТКИ МЁРТВОГО МОРЯ", C.seg(tt, 0.1, 0.6), H * 0.86, 64, "head", C.WHITE, 0.1, rise=18),
                 label("ЧЕРЕЗ ДВА ГОДА ПОСЛЕ ЕГО СМЕРТИ", C.seg(tt, c_dva - c_kum - 1.0, c_dva - c_kum - 0.5), H * 0.86 + 56, 30, C.GREY_L, track=0.4)]
         return C.over(img, *lays).convert("RGB")
@@ -263,48 +264,66 @@ _dor = {}
 
 
 def doroga_bimini(k_show, t):
-    """схема «дороги Бимини»: тёмная вода с бликами, ряд прямоугольных плит уходит вдаль, лёгкая рябь"""
+    """схема «дороги Бимини»: вид сверху под углом — один ряд крупных плоских плит уходит вдаль наискось,
+    тёмная вода, песок между плитами, плывущие блики каустики, редкие пузырьки"""
     if k_show <= 0:
         return None
-    key = "dor"
+    key = "dor2"
     if key not in _dor:
         s = 2
-        im = Image.new("RGB", (W * s, H * s), (6, 18, 30))
+        im = Image.new("RGB", (W * s, H * s), (8, 26, 44))
         a = np.asarray(im, np.float32)
         yy, xx = np.mgrid[0:H * s, 0:W * s].astype(np.float32)
-        a[:, :, 1] += 26 * (yy / (H * s))
-        a[:, :, 2] += 46 * (yy / (H * s))
+        # дно: песок светлее к низу, глубже и синее к верху
+        depth = yy / (H * s)
+        a[:, :, 0] += 46 * depth
+        a[:, :, 1] += 52 * depth
+        a[:, :, 2] += 40 * depth
+        rng = np.random.RandomState(3)
+        a += rng.normal(0, 4.0, a.shape[:2])[:, :, None]
         im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
         d = ImageDraw.Draw(im)
-        # плиты: перспектива — ряд от ближнего края вдаль, два неровных ряда
-        rng = np.random.RandomState(5)
-        for i in range(26):
-            u = i / 26.0
-            yb = (H * 0.92 - (H * 0.92 - H * 0.42) * (1 - (1 - u) ** 2.2)) * s
-            wpl = (260 - 220 * u) * s
-            hpl = (110 - 92 * u) * s
-            for col in (-0.5, 0.5):
-                xc = (W * 0.5 + col * (300 - 250 * u)) * s + rng.uniform(-8, 8) * s
-                tone = int(70 + 60 * (1 - u))
-                poly = [(xc - wpl / 2 + rng.uniform(-6, 6) * s, yb - hpl), (xc + wpl / 2 + rng.uniform(-6, 6) * s, yb - hpl),
-                        (xc + wpl / 2 + rng.uniform(-6, 6) * s, yb), (xc - wpl / 2 + rng.uniform(-6, 6) * s, yb)]
-                d.polygon(poly, fill=(tone, tone + 14, tone + 18), outline=(tone + 40, tone + 50, tone + 52))
-        im = im.filter(ImageFilter.GaussianBlur(1.2)).resize((W, H), Image.LANCZOS)
-        _dor[key] = im
+        x0, y0, x1, y1 = W * 0.08, H * 0.98, W * 0.86, H * 0.40
+        n = 15
+        for i in range(n):
+            u = i / (n - 1)
+            cx = C.lerp(x0, x1, u) + rng.uniform(-10, 10)
+            cy = C.lerp(y0, y1, u ** 0.85)
+            wpl = C.lerp(430, 70, u)
+            hpl = C.lerp(190, 28, u)
+            sk = C.lerp(90, 14, u)          # скос — плита лежит плоско, видна под углом
+            tone = int(C.lerp(132, 72, u))
+            poly = [(cx - wpl / 2 + sk + rng.uniform(-9, 9), cy - hpl), (cx + wpl / 2 + sk + rng.uniform(-9, 9), cy - hpl),
+                    (cx + wpl / 2 + rng.uniform(-9, 9), cy), (cx - wpl / 2 + rng.uniform(-9, 9), cy)]
+            poly = [(x * s, y * s) for x, y in poly]
+            d.polygon(poly, fill=(tone, tone + 8, tone - 4), outline=(tone + 36, tone + 44, tone + 30))
+            # трещина/шов поперёк плиты
+            mx = (poly[0][0] + poly[1][0]) / 2 + rng.uniform(-30, 30) * s
+            d.line([(mx, poly[0][1]), (mx - sk * 0.6 * s, poly[3][1])], fill=(tone - 30, tone - 24, tone - 30), width=max(1, int(2 * s * (1 - u) + 1)))
+        im = im.filter(ImageFilter.GaussianBlur(1.0)).resize((W, H), Image.LANCZOS)
+        # толща воды: синеватая дымка к горизонту
+        arr = np.asarray(im, np.float32)
+        haze = np.clip(1.0 - np.mgrid[0:H, 0:W][0] / (H * 0.75), 0, 1)[:, :, None] ** 1.6
+        arr = arr * (1 - 0.55 * haze) + np.array([10, 40, 70], np.float32) * 0.55 * haze
+        _dor[key] = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
     im = _dor[key]
-    # живые блики: светлые пятна каустики плывут
     lay = C.layer()
     d = ImageDraw.Draw(lay)
     rng = np.random.RandomState(9)
-    for i in range(70):
-        x = (rng.uniform(0, W) + 30 * math.sin(t * 0.7 + i)) * SS
-        y = (rng.uniform(H * 0.30, H) + 14 * math.cos(t * 0.9 + i * 0.7)) * SS
-        r = rng.uniform(18, 60) * SS
-        al = int(22 + 18 * math.sin(t * 1.6 + i))
-        d.ellipse([x - r, y - r * 0.45, x + r, y + r * 0.45], fill=(180, 220, 240, max(0, al)))
-    caust = C.done(lay).filter(ImageFilter.GaussianBlur(6))
+    for i in range(80):
+        x = (rng.uniform(0, W) + 26 * math.sin(t * 0.7 + i)) * SS
+        y = (rng.uniform(H * 0.25, H) + 12 * math.cos(t * 0.9 + i * 0.7)) * SS
+        r = rng.uniform(22, 70) * SS
+        al = int(20 + 16 * math.sin(t * 1.6 + i))
+        d.ellipse([x - r, y - r * 0.4, x + r, y + r * 0.4], fill=(190, 225, 240, max(0, al)))
+    for i in range(14):   # пузырьки
+        x = (rng.uniform(W * 0.2, W * 0.8) + 8 * math.sin(t * 2 + i)) * SS
+        y = ((rng.uniform(0, H) - t * 40 * (1 + i % 3)) % H) * SS
+        r = (3 + i % 4) * SS
+        d.ellipse([x - r, y - r, x + r, y + r], outline=(210, 235, 245, 120), width=SS)
+    caust = C.done(lay).filter(ImageFilter.GaussianBlur(5))
     out = C.over(im, caust).convert("RGB")
-    out = V.top_shade(out, 240, 0.6)
+    out = V.top_shade(out, 220, 0.5)
     return C.alpha(out.convert("RGBA"), C.clamp(k_show * 2)) if k_show < 0.5 else out.convert("RGBA")
 
 
