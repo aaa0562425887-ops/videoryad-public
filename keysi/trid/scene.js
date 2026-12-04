@@ -7,7 +7,9 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const Q = new URLSearchParams(location.search);
-const SPEC = await (await fetch(Q.get('spec') || './spec.json')).json();
+const SPEC_URL = Q.get('spec') || './spec.json';
+const SPEC = await (await fetch(SPEC_URL)).json();
+const BASE = SPEC_URL.slice(0, SPEC_URL.lastIndexOf('/') + 1);   // текстуры лежат рядом со spec.json
 const W = 1920, H = 1080, FPS = SPEC.fps || 30;
 const FCAM = 1.9, SCAM = 1120.0, FOC = FCAM * SCAM;          // px на единицу при d = 1 — как в k._project
 const CY = SPEC.cy_px ?? H * 0.545;
@@ -107,10 +109,10 @@ function screen(url, w, h, opts = {}) {
   world.add(g); return { g, mats };
 }
 const PW = SPEC.w ?? 1.6, PH = SPEC.h ?? 0.9;
-const front = screen(SPEC.face, PW, PH, { reflect: true, y: 0.0 });
+const front = screen(BASE + SPEC.face, PW, PH, { reflect: true, y: 0.0 });
 let back = null;
 if (SPEC.back) {
-  back = screen(SPEC.back, PW * 0.9, PH * 0.9, { reflect: false, rim: 0.45, halo: 0.1 });
+  back = screen(BASE + SPEC.back, PW * 0.9, PH * 0.9, { reflect: false, rim: 0.45, halo: 0.1 });
   back.g.position.set(SPEC.ox_back ?? 1.35, 0.0, -2.6);     // дальше от камеры (в PIL dist + 2.6)
   back.mats.forEach(m => { m.opacity = 0.5; });
 }
@@ -166,5 +168,5 @@ window.renderFrame = function (n) {
   renderer.render(scene, camera);
   return renderer.domElement.toDataURL('image/jpeg', 0.93);
 };
-await new Promise(r => setTimeout(r, 1500));   // текстуры
+await new Promise(r => setTimeout(r, 4000));   // текстуры
 window.READY = true;
