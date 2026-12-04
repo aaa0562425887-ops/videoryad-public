@@ -71,7 +71,8 @@ CAP_QPESH = ("Кумран · пещеры свитков", "фото Tamarah", 
 CAP_SVITOK2 = ("Большой свиток Исайи · Кумран, пещера 1", "около II века до н. э.", "Google Art Project · общественное достояние")
 CAP_SVITOK = ("Свиток Исайи · Храм Книги, Иерусалим", "фото Денниса Джарвиса", "CC BY-SA 2.0")
 CAP_BIMINI_NASA = ("Бимини · Багамы · снимок со спутника", "NASA / USGS", "общественное достояние")
-CAP_DOROGA = ("дорога Бимини · схема", "ряд плит на дне, около километра", "рисунок по описаниям")
+CAP_BIM_AERO = ("Бимини с воздуха", "фото Oscar Flowers", "CC BY-SA 3.0")
+CAP_BIM_OTMEL = ("отмель Большой Багамской банки у Бимини", "съёмка с воздуха, 2013 · фото LBM1948", "CC BY-SA 4.0")
 CAP_SPHINX_F = ("Сфинкс · Гиза", "1930-е", "Библиотека Конгресса · общественное достояние")
 
 # семь пунктов счёта: фото · подпись · кадрирование · ч/б
@@ -160,7 +161,7 @@ def s49(t, dur):
     def c_slova(tt, d):
         img = C.kb(k.wall(), tt / max(d, 0.1), 0.03, 0.5, 0.5)
         img = k.card_on_wall(img, 1, 1.0, k.page_card_img(k.PAGE1, key="p1"))
-        lays = [k.portret_center(C.seg(tt, 0.0, 0.7), tt, cx=W * 0.74, cy=H * 0.52, h=520),
+        lays = [k.portret_center(C.seg(tt, 0.0, 0.7), tt, cx=W * 0.74, cy=H * 0.52, h=520, who="nyt"),
                 label("ПОКЛОННИКИ ОТКРЫВАЮТ ЕГО СЛОВА", C.seg(tt, 0.3, 0.8), H * 0.12, 34, C.GREY_L, track=0.5)]
         return C.over(img, *[l for l in lays if l is not None]).convert("RGB")
 
@@ -351,13 +352,19 @@ def s61(t, dur):
         return C.over(img, *lays).convert("RGB")
 
     def c_doroga(tt, d):
-        img = doroga_bimini(C.seg(tt, 0.0, 0.8), tt)
-        lays = [C.caption(*CAP_DOROGA, k=C.seg(tt, 0.6, 1.2)),
-                label("РОВНАЯ ПОЛОСА КАМЕННЫХ ПЛИТ НА ДНЕ · 1968", C.seg(tt, 0.3, 0.9), H * 0.14, 32, C.GREY_L, track=0.5),
-                word("«ДОРОГА БИМИНИ»", C.seg(tt, c_dor - c_68 + 0.3, c_dor - c_68 + 0.9), H * 0.88, 76, "head", C.WHITE, 0.1, rise=18)]
+        # его слово 04.12: рисунок убрать — настоящая съёмка: Бимини с воздуха (дорога лежит у северной оконечности) и отмель Багамской банки
+        img = foto_kb("bimini_panoramio.jpg", tt, d, CAP_BIM_AERO, zoom=0.14, cx=0.62, cy=0.40, bw=False, k_grade=0.5)
+        lays = [label("ПОД ВОДОЙ У СЕВЕРНОЙ ОКОНЕЧНОСТИ ОСТРОВА · ГЛУБИНА ОКОЛО ПЯТИ МЕТРОВ", C.seg(tt, 0.3, 0.9), H * 0.14, 30, C.GREY_L, track=0.4),
+                label("РОВНАЯ ПОЛОСА КАМЕННЫХ ПЛИТ НА ДНЕ · 1968", C.seg(tt, 0.8, 1.3), H * 0.14 + 44, 32, C.GREY_L, track=0.5)]
         return C.over(img, *lays).convert("RGB")
 
-    fn, tt, d = shots(t, [(0.0, a_karta), (3.4, b_nasa), (c_68 - 0.5, c_doroga)], dur)
+    def d_otmel(tt, d):
+        img = foto_kb("bimini_aero_otmel.jpg", tt, d, CAP_BIM_OTMEL, zoom=0.12, cx=0.5, cy=0.5, bw=False, k_grade=0.5)
+        lays = [word("«ДОРОГА БИМИНИ»", C.seg(tt, 0.2, 0.8), H * 0.88, 76, "head", C.WHITE, 0.1, rise=18),
+                label("ПОДВОДНЫХ СНИМКОВ В ОТКРЫТЫХ АРХИВАХ НЕТ · ВИД С ВОЗДУХА", C.seg(tt, 0.8, 1.3), H * 0.88 + 56, 26, C.GREY, track=0.4)]
+        return C.over(img, *lays).convert("RGB")
+
+    fn, tt, d = shots(t, [(0.0, a_karta), (3.4, b_nasa), (c_68 - 0.5, c_doroga), (c_dor - 1.2, d_otmel)], dur)
     return fin(fn(tt, d), t, dur, vig=0.25)
 
 
@@ -406,7 +413,7 @@ def s63(t, dur):
     base = k.map_base(k.WORLD3, "Egypt", key="w3", light=2.0)
     img = C.kb(base, t / max(dur, 1), 0.05, 0.5, 0.5)
     lays = list(head("20 МАРТА 2026", C.seg(t, 0.1, 0.7))) + [pod("чтения 1933 года", C.seg(t, 0.3, 0.8)),
-            k.portret_center(C.seg(t, 0.2, 0.9), t, cx=W * 0.12, cy=H * 0.62, h=300, a=0.85)]
+            k.portret_center(C.seg(t, 0.2, 0.9), t, cx=W * 0.50, cy=H * 0.50, h=340, a=0.9, who="nyt")]   # его слово: в центре, точки не закрывать
     names = []
     for wrd, city, c, strana in (("Бимини", "Бимини", c_bim, "The Bahamas"), ("Юкатан", "Юкатан", c_yuk, "Mexico"), ("Гиза", "Гиза", c_eg, "Egypt")):
         kk = C.seg(t, c, c + 0.6)
@@ -418,8 +425,8 @@ def s63(t, dur):
         lays.append(K.city_layer(names, 1.0, okno=k.WORLD3, px=32))
     xb, yb = k.WORLD3.xy(*K.CITIES["Бимини"])
     xg, yg = k.WORLD3.xy(*K.CITIES["Гиза"])
-    lays.append(k.foto_card("bimini_nasa.jpg", C.seg(t, c_bim + 0.4, c_bim + 1.0), t, cx=xb - 40, cy=yb - 230, w=260, cap="Бимини", bw=False, rot=-2.0))
-    lays.append(k.foto_card("sphinx_34_single.jpg", C.seg(t, c_eg + 0.4, c_eg + 1.0), t, cx=xg + 60, cy=yg - 230, w=300, cap="Гиза · Сфинкс", bw=True, rot=1.5))
+    lays.append(k.foto_card("bimini_nasa.jpg", C.seg(t, c_bim + 0.4, c_bim + 1.0), t, cx=xb + 250, cy=yb - 150, w=260, cap="Бимини", bw=False, rot=-2.0))
+    lays.append(k.foto_card("sphinx_34_single.jpg", C.seg(t, c_eg + 0.4, c_eg + 1.0), t, cx=xg + 90, cy=yg - 250, w=300, cap="Гиза · Сфинкс", bw=True, rot=1.5))
     lays.append(word("ТРИ ХРАНИЛИЩА", C.seg(t, c_bim - 1.0, c_bim - 0.4), H * 0.88, 64, "head", C.WHITE, 0.1, rise=18))
     lays.append(karta_usl())
     return fin(C.over(img, *[l for l in lays if l is not None]), t, dur, vig=0.3)

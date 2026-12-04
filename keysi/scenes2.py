@@ -376,7 +376,7 @@ def s38(t, dur):
     kt = C.seg(t, c_stol, c_stol + 1.2)
     if kt > 0:
         lays.append(red_line(kt, W * 0.24, W * 0.76, H * 0.46 + 330, 4))
-    lays.append(k.portret_center(C.seg(t, c_ne - 0.4, c_ne + 0.4), t, cx=W * 0.90, cy=H * 0.26, h=300, a=0.95))
+    lays.append(k.portret_center(C.seg(t, c_ne - 0.4, c_ne + 0.4), t, cx=W * 0.90, cy=H * 0.26, h=300, a=0.95, who="nyt"))
     lays.append(word("КЕЙСИ ЭТОГО НЕ СВЯЗЫВАЛ", C.seg(t, c_ne, c_ne + 0.5), H * 0.90, 56, "head", C.WHITE, 0.1, rise=16))
     lays.append(label("ЭТО СВЯЗАЛИ ЗА НЕГО", C.seg(t, c_ne + 1.6, c_ne + 2.1), H * 0.90 + 52, 32, C.RED, track=0.5))
     return fin(C.over(img, *[l for l in lays if l is not None]), t, dur, vig=0.35)

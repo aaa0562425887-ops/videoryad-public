@@ -620,20 +620,24 @@ def thread_layer(k, color=C.RED, width=4):
     return g.resize((W, H), Image.LANCZOS)
 
 
-def portret_center(k, t, cx=W / 2, cy=H * 0.56, h=560, a=1.0):
-    """портрет Кейси 1910 года в центре стены — фотоотпечаток с подписью (приём Верицы)"""
+PORTRETY = {"studio": ("cayce_1910.jpg", "Эдгар Кейси, около 1910"),
+            "nyt": ("cayce_nyt_1910.jpg", "Эдгар Кейси · «Нью-Йорк Таймс», 1910")}
+
+
+def portret_center(k, t, cx=W / 2, cy=H * 0.56, h=560, a=1.0, who="studio"):
+    """портрет Кейси — фотоотпечаток с подписью (приём Верицы); who — какой снимок (его слово 04.12: не один и тот же подряд)"""
     if k <= 0:
         return None
-    key = ("portret", h)
+    key = ("portret", h, who)
     if key not in _gh:
-        im = C.foto("cayce_1910.jpg").convert("L").convert("RGB")
+        fname, cap_txt = PORTRETY[who]
+        im = C.foto(fname).convert("L").convert("RGB")
         r = h / im.size[1]
         im = im.resize((int(im.size[0] * r), h), Image.LANCZOS)
         w = im.size[0] + 44
         card = Image.new("RGB", (w, h + 44 + 56), (232, 226, 212))
         card.paste(im, (22, 22))
         d = ImageDraw.Draw(card)
-        cap_txt = "Эдгар Кейси, около 1910"
         px = 26
         while px > 12 and d.textlength(cap_txt, font=C.font("serif_i", px)) > w - 24:   # его слово 04.12: подпись не влезала в узкую карточку
             px -= 1
