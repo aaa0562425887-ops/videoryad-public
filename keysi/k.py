@@ -412,9 +412,10 @@ def dust_layer(t, n=70, seed=11, a=1.0):
 
 
 def panel3d(img, t, yaw=18.0, pitch=4.0, dist=2.35, title=None, sub=None, a=1.0, reflect=0.26, rim=1.0,
-            w=1.6, h=0.9, floor_y=-0.56, ox=0.0, shadow=True, specular=True):
+            w=1.6, h=0.9, floor_y=-0.56, ox=0.0, shadow=True, specular=True, cy=H * 0.545):
     """img — картинка панели (кладётся как 16:9). RGBA-слой: тень, отражение, панель, кромка, плашка."""
-    P = lambda pts: _project(pts, yaw, pitch, dist, ox=ox)
+    dist = max(dist, 2.62)
+    P = lambda pts: _project(pts, yaw, pitch, dist, cy=cy, ox=ox)
     quad = P([(-w / 2, h / 2, 0), (w / 2, h / 2, 0), (w / 2, -h / 2, 0), (-w / 2, -h / 2, 0)])
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     card = _rounded(img, 18)
@@ -491,8 +492,8 @@ def page_flat(lines, cy, scale, marks=(), drift=(0.0, 0.0), key=None, size=(1600
     pw, ph = im.size
     vw, vh = size[0] / scale, size[1] / scale
     yc = 120 + cy * LINE_H + MONO_PX * 0.6 + drift[1]
-    xc = pw / 2 + drift[0]
-    x0 = min(max(0, xc - vw / 2), max(0, pw - vw))
+    # окно по горизонтали — от левого поля листа (текст начинается с 110 px), не от центра
+    x0 = min(max(0, 70 + drift[0]), max(0, pw - vw))
     y0 = min(max(0, yc - vh / 2), max(0, ph - vh))
     crop = im.crop((int(x0), int(y0), int(x0 + vw) + 1, int(y0 + vh) + 1)).resize(size, Image.LANCZOS)
     arr = np.asarray(crop, np.float32) * 0.97
@@ -752,12 +753,12 @@ def three_pages(ks, dim=1.0):
     for (lines, key, cap), x, k in zip(items, xs, ks):
         if k <= 0:
             continue
-        card = page_card_img(lines, (380, 480), key=key)
+        card = page_card_img(lines, (440, 560), key=key)
         if dim < 1.0:
             card = Image.fromarray(np.clip(np.asarray(card, np.float32) * dim, 0, 255).astype(np.uint8), "RGB")
         kk = C.out_cubic(k)
-        lay.alpha_composite(V.card_layer(card, x, H * 0.47 + (1 - kk) * 40, scale=1.0, rot=(-1.5, 1.0, -0.8)[xs.index(x)], a=C.clamp(k * 2), shadow=True))
-        lab = label(cap, k, H * 0.47 + 300, 26, C.GREY_L, x=x, track=0.3)
+        lay.alpha_composite(V.card_layer(card, x, H * 0.46 + (1 - kk) * 40, scale=1.0, rot=(-1.5, 1.0, -0.8)[xs.index(x)], a=C.clamp(k * 2), shadow=True))
+        lab = label(cap, k, H * 0.46 + 340, 26, C.GREY_L, x=x, track=0.3)
         if lab is not None:
             lay.alpha_composite(lab)
     return lay
@@ -773,7 +774,7 @@ K.CITIES.update({"Москва": (37.62, 55.75), "Урал": (59.5, 57.0), "Юг
                  "Персидский залив": (51.5, 26.5), "Ормузский пролив": (56.3, 26.6)})
 
 
-def map_base(okno, hot, size=(W, H), light=1.6, key=None):
+def map_base(okno, hot, size=(W, H), light=2.1, key=None):
     k = ("map", key or hot, okno.lon, okno.lat)
     if k not in _gh:
         mp = K.base(okno, hot=hot, size=size)

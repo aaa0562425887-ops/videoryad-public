@@ -87,7 +87,7 @@ def s22(t, dur):
     def b_hhs(tt, d):
         img = bg(31, (10, 10, 12), tt, d)
         lays = [k.foto_card("hhs_destruction_1931.jpg", C.seg(tt, 0.0, 0.8), tt, cx=W * 0.36, cy=H * 0.5, w=760, cap="храм Христа Спасителя, 1931", rot=-2.0),
-                k.foto_card("hhs_explosion_1931.jpg", C.seg(tt, 0.7, 1.5), tt, cx=W * 0.68, cy=H * 0.48, w=860, cap="взрыв, 5 декабря 1931", rot=1.5),
+                k.foto_card("hhs_explosion_1931.jpg", C.seg(tt, 0.7, 1.5), tt, cx=W * 0.68, cy=H * 0.48, w=860, cap="взрыв храма, 1931", rot=1.5),
                 C.caption(*k.CAP_HHS, k=C.seg(tt, 1.6, 2.2))]
         return C.over(img, *lays).convert("RGB")
 
@@ -145,7 +145,7 @@ def s26(t, dur):
     kz = C.seg(t, c_nar, c_nar + 1.2)
     lays = list(head("ЗАНОЗА", C.seg(t, 0.1, 0.7)))
     lays.append(K.date_tag("1932", C.seg(t, 0.2, 0.7), sub="карта условна · границы современные"))
-    lays.append(word("ДОМ, В КОТОРОМ ВСЁ ПЕРЕЛОМАНО", C.seg(t, c_dom + 0.6, c_dom + 1.2), H * 0.86, 52, "head", C.WHITE, 0.1, rise=16))
+    lays.append(word("ДОМ, В КОТОРОМ ВСЁ ПЕРЕЛОМАНО", C.seg(t, c_dom + 0.6, c_dom + 1.2) * (1 - C.seg(t, c_zan - 0.3, c_zan)), H * 0.86, 52, "head", C.WHITE, 0.1, rise=16))
     if kz > 0:
         lays.append(k.pulse(k.EUR, "Москва", t, kz))
     lays.append(word("ЗАНОЗА", C.seg(t, c_zan, c_zan + 0.5), H * 0.86, 90, "head", C.RED, 0.1, rise=20) if t >= c_zan else None)
@@ -325,7 +325,7 @@ def s37(t, dur):
 
     def b_line(tt, d):
         km = C.seg(tt, 0.6, 1.4)
-        img = k.panel_scene(k.rand_line_img(km), tt, d, "RAND", "PEA5505-1 · страница 4", fly=(9.0, 2.6, 5.0, 2.4), back=k.PAGE1, back_key="p1")
+        img = k.panel_scene(k.rand_line_img(km), tt, d, "RAND", "PEA5505-1 · страница 4", fly=(9.0, 2.9, 5.0, 2.75), back=k.PAGE1, back_key="p1")
         lays = [C.caption("RAND Corporation", "PEA5505-1 · страница 4", "«not a prediction»", k=C.seg(tt, 0.4, 1.0)),
                 word("ЭТО НЕ ПРЕДСКАЗАНИЕ · ЭТО УПРАЖНЕНИЕ", C.seg(tt, c_upr - c_not + 0.5, c_upr - c_not + 1.1), H * 0.90, 56, "head", C.WHITE, 0.1, rise=16)]
         return C.over(img, *lays).convert("RGB")
@@ -396,7 +396,7 @@ PTS41 = [("Ливия", "Ливия"), ("Египет", "Египет"), ("Си�
 
 @scene("41")
 def s41(t, dur):
-    base = k.map_base(k.BV, "Egypt", key="bv", light=1.5)
+    base = k.map_base(k.BV, "Egypt", key="bv", light=2.0)
     img = C.kb(base, t / max(dur, 1), 0.05, 0.5, 0.5)
     lays = [pod("чтение 3976-26 · 28 апреля 1941", C.seg(t, 0.3, 0.8))]
     names = []
@@ -418,7 +418,7 @@ def s42(t, dur):
     c_imya = cue("42", "громкое имя")
 
     def a_word(tt, d):
-        img = black()
+        img = C.fade(C.kb(k.map_base(k.BV, "Egypt", key="bv", light=2.0), tt / max(d, 0.1), 0.03, 0.5, 0.5), 0.3)
         lays = [pod(k.POD_PERESKAZ, C.seg(tt, 0.2, 0.7)),
                 word("«ВЕЛИКАЯ ВОЙНА ЗА РЕСУРСЫ»", C.seg(tt, c_imya - 0.3, c_imya + 0.3), H * 0.5 + 40, 110, "head", C.WHITE, 0.08, rise=24),
                 label("ТАК ЭТО ЧТЕНИЕ НАЗЫВАЮТ В ПЕРЕСКАЗАХ", C.seg(tt, c_imya + 0.6, c_imya + 1.1), H * 0.5 + 120, 32, C.GREY_L, track=0.4)]
@@ -446,7 +446,7 @@ def s43(t, dur):
     c_gaz = cue("43", "Газ")
     c_pro = cue("43", "Проливы, через")
     c_svod = cue("43", "читают как сводку")
-    base = k.map_base(k.BV, "Egypt", key="bv", light=1.5)
+    base = k.map_base(k.BV, "Egypt", key="bv", light=2.0)
     img = C.kb(base, t / max(dur, 1), 0.08, 0.6, 0.5)
     lays = [pod("сегодня", C.seg(t, c_seg, c_seg + 0.5)),
             K.city_layer([c for _, c in PTS41], 1.0, okno=k.BV, px=30),
@@ -466,7 +466,7 @@ def s43(t, dur):
 @scene("44")
 def s44(t, dur):
     c_pov = cue("44", "повторяют из года в год")
-    base = k.map_base(k.BV, "Egypt", key="bv", light=1.5)
+    base = k.map_base(k.BV, "Egypt", key="bv", light=2.0)
     img = C.fade(C.kb(base, t / max(dur, 1), 0.03, 0.5, 0.5), 0.35)
     lays = [word("ЭТО ТРАКТОВКА", C.seg(t, 0.1, 0.7), H * 0.5 + 50, 140, "head", C.WHITE, 0.08, rise=24),
             label("ЛОЖИТСЯ ТАК РОВНО, ЧТО ЕЁ ПОВТОРЯЮТ ИЗ ГОДА В ГОД", C.seg(t, c_pov - 1.0, c_pov - 0.4), H * 0.5 + 130, 32, C.GREY_L, track=0.4)]

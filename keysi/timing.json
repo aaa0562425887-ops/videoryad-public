@@ -1,5 +1,5 @@
 {
- "voice_end": 366.281,
+ "voice_end": 693.569,
  "real_voice": true,
  "parts": [
   "p1",
@@ -10,7 +10,11 @@
   "p4",
   "p5",
   "o3",
-  "p6"
+  "p6",
+  "p7",
+  "p8",
+  "o4",
+  "p9"
  ],
  "cuts": [],
  "scenes": [
