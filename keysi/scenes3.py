@@ -408,9 +408,10 @@ def s63(t, dur):
     lays = list(head("20 МАРТА 2026", C.seg(t, 0.1, 0.7))) + [pod("чтения 1933 года", C.seg(t, 0.3, 0.8)),
             k.portret_center(C.seg(t, 0.2, 0.9), t, cx=W * 0.12, cy=H * 0.62, h=300, a=0.85)]
     names = []
-    for wrd, city, c in (("Бимини", "Бимини", c_bim), ("Юкатан", "Юкатан", c_yuk), ("Гиза", "Гиза", c_eg)):
+    for wrd, city, c, strana in (("Бимини", "Бимини", c_bim, "The Bahamas"), ("Юкатан", "Юкатан", c_yuk, "Mexico"), ("Гиза", "Гиза", c_eg, "Egypt")):
         kk = C.seg(t, c, c + 0.6)
         if kk > 0:
+            lays.append(k.country_layer(k.WORLD3, [strana], kk, key="w3"))
             lays.append(k.pulse(k.WORLD3, city, t, kk))
             names.append(city)
     if names:

@@ -633,7 +633,11 @@ def portret_center(k, t, cx=W / 2, cy=H * 0.56, h=560, a=1.0):
         card = Image.new("RGB", (w, h + 44 + 56), (232, 226, 212))
         card.paste(im, (22, 22))
         d = ImageDraw.Draw(card)
-        d.text((w / 2, h + 44 + 22), "Эдгар Кейси, около 1910", font=C.font("serif_i", 26), fill=(60, 56, 52), anchor="mm")
+        cap_txt = "Эдгар Кейси, около 1910"
+        px = 26
+        while px > 12 and d.textlength(cap_txt, font=C.font("serif_i", px)) > w - 24:   # его слово 04.12: подпись не влезала в узкую карточку
+            px -= 1
+        d.text((w / 2, h + 44 + 22), cap_txt, font=C.font("serif_i", px), fill=(60, 56, 52), anchor="mm")
         _gh[key] = card
     card = _gh[key]
     kk = C.out_cubic(k)
@@ -793,6 +797,36 @@ def light_sweep(img, t, x_from, x_to, k, ry=H * 0.9, rx=W * 0.42, dark=0.55):
     m = Image.fromarray(np.clip(255 * ((1 - dark) + dark * spot), 0, 255).astype(np.uint8), "L").resize((W, H), Image.BILINEAR)
     arr = np.asarray(img, np.float32) * (np.asarray(m, np.float32)[:, :, None] / 255.0)
     return Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
+
+
+_cl = {}
+
+
+def country_layer(okno, names, k=1.0, color=C.RED, fill_a=70, key=None):
+    """страны по именам Natural Earth (ADMIN) — заливка светлее и красная кромка со свечением; k — появление"""
+    if k <= 0:
+        return None
+    ck = (tuple(names), okno.lon, okno.lat, color, key)
+    if ck not in _cl:
+        lay = C.layer()
+        d = ImageDraw.Draw(lay)
+        glow = C.layer()
+        dg = ImageDraw.Draw(glow)
+        want = set(names)
+        for ft in K.feats():
+            if K.name_of(ft) not in want:
+                continue
+            for ring in K.rings(ft):
+                pts = okno.pts(ring, SS)
+                if len(pts) < 3:
+                    continue
+                d.polygon(pts, fill=color + (fill_a,))
+                d.line(pts + [pts[0]], fill=color + (255,), width=3 * SS)
+                dg.line(pts + [pts[0]], fill=color + (160,), width=12 * SS)
+        g = C.done(glow).filter(ImageFilter.GaussianBlur(10))
+        _cl[ck] = Image.alpha_composite(g, C.done(lay))
+    lay = _cl[ck]
+    return C.alpha(lay, C.clamp(k)) if k < 1 else lay
 
 
 def pulse(okno, name, t, k=1.0, color=C.RED, n=3):
