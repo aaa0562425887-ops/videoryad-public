@@ -510,6 +510,50 @@ def page_flat(lines, cy, scale, marks=(), drift=(0.0, 0.0), key=None, size=(1600
     return out
 
 
+# ─────────────────────────── 3D-контейнер (Three.js, облако): экспорт спецификаций и подмена фона ───────────────────────────
+CUR_SID = None            # выставляют shard.py / proby / trid/export.py
+_vid3d = {}
+
+
+def _trid_key(title, sub):
+    import hashlib
+    return hashlib.md5(("%s|%s|%s" % (CUR_SID, title or "", sub or "")).encode("utf-8")).hexdigest()[:8]
+
+
+def _trid_export(key, d, fly, title, sub, face, back_img, k_in):
+    """режим KINO_3D_EXPORT: сохранить текстуры и спецификацию для рендера Three.js"""
+    out = os.path.join(os.environ["KINO_3D_EXPORT"], key)
+    if os.path.exists(os.path.join(out, "spec.json")):
+        return
+    os.makedirs(out, exist_ok=True)
+    face.convert("RGB").save(os.path.join(out, "face.png"))
+    if back_img is not None:
+        _blur_fast(back_img.convert("RGBA"), 2.0).convert("RGB").save(os.path.join(out, "back.png"))
+    import json as _json
+    spec = {"sid": CUR_SID, "key": key, "dur": round(float(d), 3), "fps": C.FPS, "fly": [float(x) for x in fly], "pitch": 3.0,
+            "w": 1.6, "h": 0.9, "floor_y": -0.56, "cy_px": H * 0.545, "title": title, "sub": sub,
+            "face": "face.png", "back": "back.png" if back_img is not None else None,
+            "ox_back": (1.35 if fly[0] >= 0 else -1.35), "fade_in": 0.6 if k_in < 1.0 else 0.0}
+    _json.dump(spec, open(os.path.join(out, "spec.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def _trid_video(key):
+    """видео 3D-пространства для контейнера, если оно посчитано (archiv/video/3d_<key>.mp4), иначе None"""
+    if os.environ.get("KINO_3D_EXPORT") or os.environ.get("KINO_NO_3D"):
+        return None
+    if key not in _vid3d:
+        p = C.apath("3d_%s.mp4" % key)
+        _vid3d[key] = C.Vid("3d_%s.mp4" % key, 0.0) if os.path.exists(p) else None
+    return _vid3d[key]
+
+
+def _trid_compose(vid, pg, t, yaw, pitch, dist, k_in):
+    """кадр 3D-пространства + живая страница (с подчёркиваниями) в тот же четырёхугольник, что считала камера Three.js"""
+    base = vid.at(t)
+    face = panel3d(pg, t, yaw=yaw, pitch=pitch, dist=dist, title=None, a=C.clamp(k_in), reflect=0.0, rim=0.0, shadow=False, specular=False)
+    return C.vignette(C.over(base, face).convert("RGB"), 0.3)
+
+
 def page_panel(lines, cy, scale, t, d, marks=(), key=None, title="чтение 3976-29", sub="22 июня 1944",
                fly=(26.0, 3.0, 9.0, 2.6), k_in=1.0, drift=(0.0, 0.0), size=(1600, 900), back=None, back_key=None):
     """страница в контейнере с подлётом камеры: fly=(yaw0, dist0, yaw1, dist1) за время d; k_in — появление;
@@ -518,13 +562,20 @@ def page_panel(lines, cy, scale, t, d, marks=(), key=None, title="чтение 3
     yaw = C.lerp(fly[0], fly[2], u)
     dist = C.lerp(fly[1], fly[3], u)
     pitch = 3.0
+    pg = page_flat(lines, cy, scale, marks, drift=drift, key=key, size=size)
+    tk = _trid_key(title, sub)
+    if os.environ.get("KINO_3D_EXPORT"):
+        _trid_export(tk, d, fly, title, sub, page_flat(lines, cy, scale, (), drift=drift, key=key, size=size),
+                     page_flat(back, 6.0, 1.3, key=back_key, size=(800, 450)) if back else None, k_in)
+    v3 = _trid_video(tk)
+    if v3 is not None:
+        return _trid_compose(v3, pg, t, yaw, pitch, dist, k_in)
     img = space_bg(t, d)
     lays = [floor_layer(t, pitch, dist, -0.56, a=C.clamp(k_in))]
     if back:
         bp = page_flat(back, 6.0, 1.3, key=back_key, size=(800, 450))
         bl = panel3d(bp, t, yaw=yaw * 0.6, pitch=pitch, dist=dist + 2.6, a=0.42 * C.clamp(k_in), reflect=0.0, rim=0.5, ox=(1.35 if fly[0] >= 0 else -1.35), shadow=False, specular=False)
         lays.append(_blur_fast(bl, 7.0))
-    pg = page_flat(lines, cy, scale, marks, drift=drift, key=key, size=size)
     lays.append(panel3d(pg, t, yaw=yaw, pitch=pitch, dist=dist, title=title, sub=sub, a=C.clamp(k_in)))
     lays.append(dust_layer(t, a=0.8 * C.clamp(k_in)))
     out = C.over(img, *lays).convert("RGB")
@@ -896,9 +947,15 @@ def panel_scene(img, t, d, title, sub, fly=(26.0, 3.0, 9.0, 2.6), k_in=1.0, back
     """любая картинка в экране-контейнере с подлётом (обёртка page_panel для не-страниц)"""
     u = C.smoother(C.clamp(t / max(d, 0.1)))
     yaw, dist, pitch = C.lerp(fly[0], fly[2], u), C.lerp(fly[1], fly[3], u), 3.0
+    bi = back_img if back_img is not None else (page_flat(back, 6.0, 1.3, key=back_key, size=(800, 450)) if back else None)
+    tk = _trid_key(title, sub)
+    if os.environ.get("KINO_3D_EXPORT"):
+        _trid_export(tk, d, fly, title, sub, img, bi, k_in)
+    v3 = _trid_video(tk)
+    if v3 is not None:
+        return _trid_compose(v3, img, t, yaw, pitch, dist, k_in)
     base = space_bg(t, d)
     lays = [floor_layer(t, pitch, dist, -0.56, a=C.clamp(k_in))]
-    bi = back_img if back_img is not None else (page_flat(back, 6.0, 1.3, key=back_key, size=(800, 450)) if back else None)
     if bi is not None:
         bl = panel3d(bi, t, yaw=yaw * 0.6, pitch=pitch, dist=dist + 2.6, a=0.42 * C.clamp(k_in), reflect=0.0, rim=0.5, ox=(1.35 if fly[0] >= 0 else -1.35), shadow=False, specular=False)
         lays.append(_blur_fast(bl, 7.0))

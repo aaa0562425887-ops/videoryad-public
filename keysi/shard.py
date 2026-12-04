@@ -32,6 +32,8 @@ def _load():
 def _render_chunk(args):
     sid, i0, i1, dur, tmp = args
     S = _load()
+    import k as _k
+    _k.CUR_SID = sid
     fn = S[sid]
     t0 = time.time()
     for i in range(i0, i1):
@@ -51,6 +53,8 @@ def main():
     if "--frame" in sys.argv:
         t = float(sys.argv[sys.argv.index("--frame") + 1])
         S = _load()
+        import k as _k
+        _k.CUR_SID = sid
         S[sid](min(t, dur - 1e-3), dur).convert("RGB").save(out, quality=92)
         print("кадр:", out)
         return

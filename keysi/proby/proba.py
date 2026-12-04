@@ -6,6 +6,7 @@ os.environ.setdefault("KINO_ARCHIV", os.path.join(os.path.dirname(os.path.dirnam
 from PIL import Image, ImageDraw, ImageFont
 import core as C
 import scenes
+import k as _k
 out = sys.argv[1]
 specs = sys.argv[2:]
 tiles = []
@@ -17,6 +18,7 @@ for sp in specs:
         t = float(t)
         t0 = time.time()
         try:
+            _k.CUR_SID = sid
             im = scenes.SCENES[sid](min(t, dur - 1e-3), dur).convert("RGB")
         except Exception:
             traceback.print_exc()

@@ -30,6 +30,9 @@ on:
       cut:
         description: "хроника: id:начало:длина:имя через пробел — куски в keysi/archiv/video и коммит"
         default: ""
+      trid:
+        description: "3D-контейнер: сцены списком JSON — рендер Three.js в облаке, видео в релиз keysi-3d"
+        default: ""
 concurrency:
   group: keysi-${{ github.run_id }}
   cancel-in-progress: false
@@ -60,6 +63,9 @@ jobs:
           os.symlink(p, os.path.expanduser("~/.local/bin/ffmpeg"))
           print(p)
           EOF
+      - name: 3D-фоны контейнеров (релиз keysi-3d)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release download keysi-3d -R "${{ github.repository }}" -p '3d_*.mp4' -D keysi/archiv/video --clobber 2>/dev/null && ls keysi/archiv/video | grep -c '^3d_' || echo "3D-фонов нет"
       - name: Клип сцены
         env:
           KINO_ARCHIV: ${{ github.workspace }}/keysi/archiv
@@ -89,6 +95,9 @@ jobs:
           os.symlink(p, os.path.expanduser("~/.local/bin/ffmpeg"))
           EOF
           sudo apt-get install -y -qq fonts-dejavu-core >/dev/null 2>&1 || true
+      - name: 3D-фоны контейнеров (релиз keysi-3d)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: gh release download keysi-3d -R "${{ github.repository }}" -p '3d_*.mp4' -D keysi/archiv/video --clobber 2>/dev/null && ls keysi/archiv/video | grep -c '^3d_' || echo "3D-фонов нет"
       - name: Пробы
         env:
           KINO_ARCHIV: ${{ github.workspace }}/keysi/archiv
@@ -247,6 +256,64 @@ jobs:
             git push -q && break
             echo "push не прошёл, попытка $try"; sleep 15
           done
+  trid:
+    if: github.event.inputs.trid != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        scene: ${{ fromJSON(github.event.inputs.trid) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: keysi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Библиотеки
+        run: |
+          pip install --quiet --upgrade numpy pillow imageio-ffmpeg
+          sudo apt-get install -y -qq fonts-dejavu-core fonts-ubuntu >/dev/null 2>&1 || (sudo apt-get update -y -qq && sudo apt-get install -y -qq fonts-dejavu-core fonts-ubuntu)
+          cd keysi && npm init -y >/dev/null && npm i puppeteer@23 >/dev/null 2>&1 && echo "puppeteer есть"
+      - name: Спецификации (PIL → текстуры страниц)
+        env:
+          KINO_ARCHIV: ${{ github.workspace }}/keysi/archiv
+        run: |
+          cd keysi
+          python3 trid/export.py "${{ matrix.scene }}" "$PWD/trid/out"
+          ls trid/out
+      - name: Рендер Three.js
+        run: |
+          cd keysi
+          python3 -m http.server 8000 >/dev/null 2>&1 &
+          sleep 2
+          for d in trid/out/*/; do
+            key=$(basename "$d")
+            KEY="$key" SPEC="/trid/out/$key/spec.json" node trid/render.mjs
+          done
+      - name: Кодирование и релиз
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          cd keysi
+          FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
+          mkdir -p trid/mp4
+          for d in trid/frames/*/; do
+            key=$(basename "$d")
+            $FF -nostdin -v error -y -framerate 30 -i "$d/%05d.jpg" -c:v libx264 -preset medium -crf 16 -pix_fmt yuv420p -movflags +faststart "trid/mp4/3d_$key.mp4"
+            $FF -nostdin -v error -y -i "trid/mp4/3d_$key.mp4" -vf "fps=1,scale=480:-1,tile=4x4" -frames:v 1 "trid/mp4/list_$key.jpg" || true
+            ls -la "trid/mp4/3d_$key.mp4"
+          done
+          gh release view keysi-3d -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create keysi-3d -R "${{ github.repository }}" -t "keysi-3d" -n "3D-фоны контейнеров (Three.js)."
+          gh release upload keysi-3d trid/mp4/3d_*.mp4 -R "${{ github.repository }}" --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: keysi-3d-${{ matrix.scene }}
+          path: keysi/trid/mp4/*
+          retention-days: 3
   transcribe:
     if: github.event.inputs.transcribe != ''
     runs-on: ubuntu-latest
@@ -346,7 +413,7 @@ jobs:
           path: check/*
           retention-days: 3
   pack:
-    needs: [clip, transcribe, sborka, shots, proby, hronika]
+    needs: [clip, transcribe, sborka, shots, proby, hronika, trid]
     if: ${{ always() && github.event.inputs.scenes != '[]' }}
     runs-on: ubuntu-latest
     steps:
