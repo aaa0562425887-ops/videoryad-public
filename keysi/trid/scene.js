@@ -22,7 +22,7 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
-scene.fog = new THREE.FogExp2(0x0b0b0e, 0.07);
+scene.fog = new THREE.FogExp2(0x0b0b0e, 0.05);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
@@ -49,12 +49,12 @@ const PITCH = THREE.MathUtils.degToRad(SPEC.pitch ?? 3.0);
 world.rotation.x = -PITCH;
 
 // ── свет: тёплый ключ слева-сверху с тенями, холодная заливка справа, контровой сзади
-const key = new THREE.SpotLight(0xffd9a8, 180, 40, Math.PI / 5, 0.5, 1.6); key.position.set(-4.5, 5.5, 4.5); key.target.position.set(0, 0, 0);
+const key = new THREE.SpotLight(0xffd9a8, 120, 40, Math.PI / 4.5, 0.6, 1.6); key.position.set(-5.0, 6.0, 4.0); key.target.position.set(0, 0, 0);
 key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.radius = 5; key.shadow.camera.near = 1; key.shadow.camera.far = 30;
 world.add(key, key.target);
 const fill = new THREE.SpotLight(0x9fb8d8, 60, 40, Math.PI / 4, 0.6, 1.6); fill.position.set(5.5, 3.0, 3.0); fill.target.position.set(0.3, 0, 0); world.add(fill, fill.target);
 const rim = new THREE.PointLight(0xcfd8ff, 30, 30, 1.8); rim.position.set(0, 3.5, -7); world.add(rim);
-world.add(new THREE.HemisphereLight(0x2a2a30, 0x050506, 0.6));
+world.add(new THREE.HemisphereLight(0x34343c, 0x08080a, 0.9));
 
 // ── пол: тёмный графит с лёгкой сеткой (как floor_layer), глянец и отражения
 function gridTexture() {
@@ -65,7 +65,7 @@ function gridTexture() {
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(24, 24); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 const FLOOR_Y = SPEC.floor_y ?? -0.56;
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshPhysicalMaterial({ map: gridTexture(), color: 0x55575c, roughness: 0.22, metalness: 0.3, clearcoat: 0.7, clearcoatRoughness: 0.3, envMapIntensity: 0.9, transparent: true, opacity: 0.82 }));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshPhysicalMaterial({ map: gridTexture(), color: 0x55575c, roughness: 0.38, metalness: 0.25, clearcoat: 0.45, clearcoatRoughness: 0.45, envMapIntensity: 0.7, transparent: true, opacity: 0.84 }));
 floor.rotation.x = -Math.PI / 2; floor.position.y = FLOOR_Y; floor.receiveShadow = true; world.add(floor);
 for (let i = 0; i < 3; i++) {   // дымка у пола вдали
   const hz = new THREE.Mesh(new THREE.PlaneGeometry(80, 1.2), new THREE.MeshBasicMaterial({ color: 0x2a2a30, transparent: true, opacity: 0.05, depthWrite: false, blending: THREE.AdditiveBlending }));
