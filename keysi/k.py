@@ -137,10 +137,10 @@ def page_view(lines, cy, scale, marks=(), focus=None, t=0.0, light=1.0, drift=(0
     x0 = min(max(0, xc - vw / 2), max(0, pw - vw))
     y0 = min(max(0, yc - vh / 2), max(0, ph - vh))
     crop = im.crop((int(x0), int(y0), int(x0 + vw) + 1, int(y0 + vh) + 1)).resize((W, H), Image.LANCZOS)
-    arr = np.asarray(crop, np.float32) * (0.82 * light)
-    arr[:, :, 2] *= 0.96
+    arr = np.asarray(crop, np.float32) * (0.95 * light)
+    arr[:, :, 2] *= 0.93
     out = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB")
-    out = C.vignette(out, 0.45)
+    out = C.vignette(out, 0.4)
     lays = []
     for li, sub, k in marks:
         if k <= 0:
@@ -206,7 +206,7 @@ def card_on_wall(img, n, k, card_img=None, label_text=None, label_k=None, a=1.0)
     return out.convert("RGB")
 
 
-def empty_slots(img, ks, a=0.55):
+def empty_slots(img, ks, a=0.9):
     """контуры пустых мест под карточки (пунктир) — «соберём всё»"""
     lay = C.layer()
     d = ImageDraw.Draw(lay)
@@ -233,10 +233,10 @@ def empty_slots(img, ks, a=0.55):
             for j in range(segs):
                 ta, tb = j / max(1, segs) * f, (j + 0.55) / max(1, segs) * f
                 d.line([((ax + (bx - ax) * ta) * s, (ay + (by - ay) * ta) * s), ((ax + (bx - ax) * tb) * s, (ay + (by - ay) * tb) * s)],
-                       fill=(150, 150, 156, al), width=2 * s)
+                       fill=(182, 182, 188, al), width=3 * s)
             left -= L
-        f2 = C.font("head_l", 30 * s)
-        d.text((cx * s, cy * s), "№%d" % n, font=f2, fill=(120, 120, 126, int(al * 0.9)), anchor="mm")
+        f2 = C.font("head_l", 34 * s)
+        d.text((cx * s, cy * s), "№%d" % n, font=f2, fill=(160, 160, 166, int(al * 0.9)), anchor="mm")
     return C.over(img, C.done(lay)).convert("RGB")
 
 

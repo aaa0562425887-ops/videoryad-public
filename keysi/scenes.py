@@ -75,7 +75,7 @@ def s02(t, dur):
     c_zhena = cue("02", "Жена задаёт")
     c_steno = cue("02", "Стенографистка")
     cy = lerp_cy(t, [(0, 3.2), (c_zhena - 0.3, 7.0)])
-    sc = C.lerp(1.42, 1.50, t / max(dur, 1))
+    sc = C.lerp(1.52, 1.60, t / max(dur, 1))
     marks = [(4, "22nd day of June, 1944", C.seg(t, c_date, c_date + 0.7)),
              (3, "Virginia Beach, Va.", C.seg(t, c_vb, c_vb + 0.6)),
              (8, "Gertrude Cayce, Conductor", C.seg(t, c_zhena, c_zhena + 0.6)),
@@ -97,7 +97,7 @@ def s02(t, dur):
 @scene("03")
 def s03(t, dur):
     marks = [(8, "Russia comes again the hope of the world.", C.seg(t, 0.15, 1.1))]
-    img = k.page_view(k.PAGE_R, 8.0, 2.05, marks, focus=(8, "Russia comes again the hope of the world."), key="pr")
+    img = k.page_view(k.PAGE_R, 8.0, 1.72, marks, key="pr")
     lays = [C.caption("чтение 3976-29", "22 июня 1944", "текст по базе A.R.E.", k=C.seg(t, 0.2, 0.8))]
     return fin(C.over(img, *lays), t, dur, vig=0.25)
 
@@ -208,7 +208,7 @@ def s10(t, dur):
     marks = [(8, "Gertrude Cayce, Conductor", C.seg(t, c_zhena, c_zhena + 0.6)),
              (16, "vibrations of nations", C.seg(t, c_nar, c_nar + 0.6)),
              (20, "seven sins and twelve virtues", C.seg(t, c_zhd, c_zhd + 0.6))]
-    pg = k.page_view(k.PAGE1, cy, 1.45, marks, drift=(0.0, 5.0 * math.sin(t * 0.27)), key="p1")
+    pg = k.page_view(k.PAGE1, cy, 1.55, marks, drift=(0.0, 5.0 * math.sin(t * 0.27)), key="p1")
     img = xfade(wall, pg, C.seg(t, 0.3, 1.1))
     lays = [C.caption(*k.CAP_R29, k=C.seg(t, 1.0, 1.6))]
     return fin(C.over(img, *lays), t, dur, vig=0.25)
@@ -241,7 +241,7 @@ def s11(t, dur):
 def s12(t, dur):
     marks = [(3, "In Russia there comes the hope of the", C.seg(t, 0.9, 1.7)),
              (4, "world", C.seg(t, 1.6, 1.9))]
-    img = k.page_view(k.PAGE_R, 3.5, 2.05, marks, focus=(3, "In Russia there comes the hope of the"), key="pr")
+    img = k.page_view(k.PAGE_R, 3.5, 1.72, marks, key="pr")
     lays = [C.caption("чтение 3976-29", "22 июня 1944", "текст по базе A.R.E.", k=C.seg(t, 0.3, 0.9))]
     return fin(C.over(img, *lays), t, dur, vig=0.25, fi=0.5)
 
