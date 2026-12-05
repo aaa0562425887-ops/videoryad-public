@@ -105,7 +105,7 @@ const FLOOR_Y = SPEC.floor_y ?? -0.56;
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshPhysicalMaterial({ map: gridTexture(), color: 0x262d33, roughness: 0.18, metalness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.22, envMapIntensity: 0.8 }));
 floor.rotation.x = -Math.PI / 2; floor.position.y = FLOOR_Y; floor.receiveShadow = true; world.add(floor);
 // настоящее зеркало поверх пола: отражает экран, страницу и свет (аддитивно — глянец, а не стекло)
-const mirror = new Reflector(new THREE.PlaneGeometry(60, 60), { clipBias: 0.003, textureWidth: 1280, textureHeight: 720, color: 0x5a646b });
+const mirror = new Reflector(new THREE.PlaneGeometry(60, 60), { clipBias: 0.003, textureWidth: 1280, textureHeight: 720, color: 0x8a949b });
 mirror.rotation.x = -Math.PI / 2; mirror.position.y = FLOOR_Y + 0.004; mirror.material.transparent = true; mirror.material.blending = THREE.AdditiveBlending; mirror.material.depthWrite = false; world.add(mirror);
 for (let i = 0; i < 4; i++) {   // дымка у пола вдали
   const hz = new THREE.Mesh(new THREE.PlaneGeometry(80, 1.4), new THREE.MeshBasicMaterial({ color: 0x1a3b45, transparent: true, opacity: 0.06, depthWrite: false, blending: THREE.AdditiveBlending }));

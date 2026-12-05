@@ -512,6 +512,8 @@ def page_flat(lines, cy, scale, marks=(), drift=(0.0, 0.0), key=None, size=(1600
 
 # ─────────────────────────── 3D-контейнер (Three.js, облако): экспорт спецификаций и подмена фона ───────────────────────────
 CUR_SID = None            # выставляют shard.py / proby / trid/export.py
+# геометрия 3D-экрана (Нострадамус, 05.12): экран чуть меньше и выше в кадре — под ним видна полоса зеркального пола с отражением
+PW3D, PH3D, CY3D = 1.5, 0.84, H * 0.47
 _vid3d = {}
 
 
@@ -531,7 +533,7 @@ def _trid_export(key, d, fly, title, sub, face, back_img, k_in):
         _blur_fast(back_img.convert("RGBA"), 2.0).convert("RGB").save(os.path.join(out, "back.png"))
     import json as _json
     spec = {"sid": CUR_SID, "key": key, "dur": round(float(d), 3), "fps": C.FPS, "fly": [float(x) for x in fly], "pitch": 3.0,
-            "w": 1.6, "h": 0.9, "floor_y": -0.56, "cy_px": H * 0.545, "title": title, "sub": sub,
+            "w": PW3D, "h": PH3D, "floor_y": -0.56, "cy_px": CY3D, "title": title, "sub": sub,
             "face": "face.png", "back": "back.png" if back_img is not None else None,
             "ox_back": (1.35 if fly[0] >= 0 else -1.35), "fade_in": 0.6 if k_in < 1.0 else 0.0}
     _json.dump(spec, open(os.path.join(out, "spec.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -550,7 +552,7 @@ def _trid_video(key):
 def _trid_compose(vid, pg, t, yaw, pitch, dist, k_in):
     """кадр 3D-пространства + живая страница (с подчёркиваниями) в тот же четырёхугольник, что считала камера Three.js"""
     base = vid.at(t)
-    face = panel3d(pg, t, yaw=yaw, pitch=pitch, dist=dist, title=None, a=C.clamp(k_in), reflect=0.0, rim=0.0, shadow=False, specular=False)
+    face = panel3d(pg, t, yaw=yaw, pitch=pitch, dist=dist, title=None, a=C.clamp(k_in), reflect=0.0, rim=0.0, shadow=False, specular=False, w=PW3D, h=PH3D, cy=CY3D)
     return C.vignette(C.over(base, face).convert("RGB"), 0.3)
 
 
@@ -959,7 +961,7 @@ def panel_scene(img, t, d, title, sub, fly=(26.0, 3.0, 9.0, 2.6), k_in=1.0, back
     if bi is not None:
         bl = panel3d(bi, t, yaw=yaw * 0.6, pitch=pitch, dist=dist + 2.6, a=0.42 * C.clamp(k_in), reflect=0.0, rim=0.5, ox=(1.35 if fly[0] >= 0 else -1.35), shadow=False, specular=False)
         lays.append(_blur_fast(bl, 7.0))
-    lays.append(panel3d(img, t, yaw=yaw, pitch=pitch, dist=dist, title=title, sub=sub, a=C.clamp(k_in)))
+    lays.append(panel3d(img, t, yaw=yaw, pitch=pitch, dist=dist, title=title, sub=sub, a=C.clamp(k_in), w=PW3D, h=PH3D, cy=CY3D))
     lays.append(dust_layer(t, a=0.8 * C.clamp(k_in)))
     return C.vignette(C.over(base, *lays).convert("RGB"), 0.3)
 
