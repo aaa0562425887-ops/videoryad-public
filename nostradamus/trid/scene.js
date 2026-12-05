@@ -24,7 +24,7 @@ window.TOTAL_FRAMES = Math.max(1, Math.round(SPEC.dur * FPS));
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
 renderer.setSize(W, H, false); renderer.setPixelRatio(1);
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.92;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
 
@@ -36,11 +36,11 @@ scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 // ── купол: графит с бирюзой у горизонта и янтарным пятном справа (как в пилоте), не «чёрный экран»
 function domeTexture() {
   const c = document.createElement('canvas'); c.width = 2048; c.height = 1024; const g = c.getContext('2d');
-  const v = g.createLinearGradient(0, 0, 0, 1024); v.addColorStop(0, '#05070b'); v.addColorStop(0.5, '#0b141a'); v.addColorStop(0.72, '#122a32'); v.addColorStop(1, '#0a171c');
+  const v = g.createLinearGradient(0, 0, 0, 1024); v.addColorStop(0, '#04060a'); v.addColorStop(0.5, '#090f14'); v.addColorStop(0.72, '#0d1d23'); v.addColorStop(1, '#081115');
   g.fillStyle = v; g.fillRect(0, 0, 2048, 1024);
-  const a = g.createRadialGradient(1480, 600, 10, 1480, 600, 760); a.addColorStop(0, 'rgba(255,150,70,0.40)'); a.addColorStop(1, 'rgba(255,150,70,0)');
+  const a = g.createRadialGradient(1480, 600, 10, 1480, 600, 760); a.addColorStop(0, 'rgba(255,150,70,0.20)'); a.addColorStop(1, 'rgba(255,150,70,0)');
   g.fillStyle = a; g.fillRect(0, 0, 2048, 1024);
-  const b = g.createRadialGradient(480, 540, 10, 480, 540, 820); b.addColorStop(0, 'rgba(60,220,200,0.32)'); b.addColorStop(1, 'rgba(60,220,200,0)');
+  const b = g.createRadialGradient(480, 540, 10, 480, 540, 820); b.addColorStop(0, 'rgba(60,220,200,0.16)'); b.addColorStop(1, 'rgba(60,220,200,0)');
   g.fillStyle = b; g.fillRect(0, 0, 2048, 1024);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.mapping = THREE.EquirectangularReflectionMapping; return t;
 }
@@ -57,13 +57,13 @@ const PITCH = THREE.MathUtils.degToRad(SPEC.pitch ?? 3.0);
 world.rotation.x = -PITCH;
 
 // ── свет: бирюзовый ключ слева-сверху (с тенями), янтарная заливка справа, холодный контровой, верхний свет с тенью под экран
-const key = new THREE.SpotLight(0x46e0cc, 360, 60, Math.PI / 4.6, 0.55, 1.5); key.position.set(-6.0, 6.5, 4.5); key.target.position.set(0, 0, 0);
+const key = new THREE.SpotLight(0x46e0cc, 220, 60, Math.PI / 4.6, 0.55, 1.5); key.position.set(-6.0, 6.5, 4.5); key.target.position.set(0, 0, 0);
 key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.bias = -0.0004; key.shadow.radius = 6; key.shadow.camera.near = 1; key.shadow.camera.far = 40;
 world.add(key, key.target);
-const fill = new THREE.SpotLight(0xffa247, 230, 60, Math.PI / 4.4, 0.6, 1.5); fill.position.set(6.5, 4.0, 1.5); fill.target.position.set(0.3, -0.2, 0); world.add(fill, fill.target);
-const rim = new THREE.PointLight(0xa8d8ff, 50, 40, 1.7); rim.position.set(0, 4.0, -8); world.add(rim);
-world.add(new THREE.HemisphereLight(0x1d3a44, 0x07090c, 0.55));
-const top = new THREE.DirectionalLight(0xfff1dc, 2.6); top.position.set(0.6, 7, 2.2); top.target.position.set(0, -0.5, -0.2);
+const fill = new THREE.SpotLight(0xffa247, 140, 60, Math.PI / 4.4, 0.6, 1.5); fill.position.set(6.5, 4.0, 1.5); fill.target.position.set(0.3, -0.2, 0); world.add(fill, fill.target);
+const rim = new THREE.PointLight(0xa8d8ff, 30, 40, 1.7); rim.position.set(0, 4.0, -8); world.add(rim);
+world.add(new THREE.HemisphereLight(0x1d3a44, 0x07090c, 0.35));
+const top = new THREE.DirectionalLight(0xfff1dc, 1.8); top.position.set(0.6, 7, 2.2); top.target.position.set(0, -0.5, -0.2);
 top.castShadow = true; top.shadow.mapSize.set(2048, 2048); top.shadow.bias = -0.0006; top.shadow.normalBias = 0.02; top.shadow.radius = 4;
 top.shadow.camera.left = -4; top.shadow.camera.right = 4; top.shadow.camera.top = 4; top.shadow.camera.bottom = -4; top.shadow.camera.near = 0.5; top.shadow.camera.far = 20;
 world.add(top, top.target);
@@ -88,8 +88,8 @@ function cone(color, from, to, r, op) {
   const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: true }));
   m.position.copy(from); m.lookAt(to); m.rotateX(-Math.PI / 2); world.add(m); return m;
 }
-cone(0x2fb9aa, key.position.clone(), new THREE.Vector3(-0.8, -0.9, 0.4), 2.8, 0.040);
-cone(0xff9a4a, fill.position.clone(), new THREE.Vector3(1.2, -0.9, -0.3), 3.0, 0.032);
+cone(0x2fb9aa, key.position.clone(), new THREE.Vector3(-0.8, -0.9, 0.4), 2.8, 0.028);
+cone(0xff9a4a, fill.position.clone(), new THREE.Vector3(1.2, -0.9, -0.3), 3.0, 0.022);
 
 // ── пол: тёмный глянец-зеркало с сеткой (отражает экран и картинку)
 function gridTexture() {
@@ -102,7 +102,7 @@ function gridTexture() {
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(24, 24); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 const FLOOR_Y = SPEC.floor_y ?? -0.56;
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshPhysicalMaterial({ map: gridTexture(), color: 0x3a444d, roughness: 0.16, metalness: 0.35, clearcoat: 0.7, clearcoatRoughness: 0.2, envMapIntensity: 1.2 }));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshPhysicalMaterial({ map: gridTexture(), color: 0x262d33, roughness: 0.18, metalness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.22, envMapIntensity: 0.8 }));
 floor.rotation.x = -Math.PI / 2; floor.position.y = FLOOR_Y; floor.receiveShadow = true; world.add(floor);
 for (let i = 0; i < 4; i++) {   // дымка у пола вдали
   const hz = new THREE.Mesh(new THREE.PlaneGeometry(80, 1.4), new THREE.MeshBasicMaterial({ color: 0x1a3b45, transparent: true, opacity: 0.06, depthWrite: false, blending: THREE.AdditiveBlending }));
@@ -127,12 +127,12 @@ function screen(url, w, h, opts = {}) {
   const body = new THREE.Mesh(new RoundedBoxGeometry(w + 0.12, h + 0.12, 0.10, 4, 0.035), new THREE.MeshPhysicalMaterial({ color: 0x14181d, roughness: 0.3, metalness: 0.6, clearcoat: 0.8, clearcoatRoughness: 0.2, transparent: true }));
   body.position.z = -0.06; body.castShadow = true; g.add(body); mats.push(body.material);
   const glow = opts.glow ?? GLOW;
-  const bez = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.05, h + 0.05), new THREE.MeshBasicMaterial({ color: glow, toneMapped: false, transparent: true, opacity: opts.rim ?? 1.0 }));
+  const bez = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.05, h + 0.05), new THREE.MeshBasicMaterial({ color: glow, toneMapped: false, transparent: true, opacity: opts.rim ?? 0.85 }));
   bez.position.z = -0.003; g.add(bez); mats.push(bez.material);
   const t = tex(url);
   const pic = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, toneMapped: false, transparent: true })); g.add(pic); mats.push(pic.material);
   const gc = new THREE.Color(glow);
-  const halo = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.8, h + 0.8), new THREE.MeshBasicMaterial({ map: flareTex(Math.round(gc.r * 255), Math.round(gc.g * 255), Math.round(gc.b * 255)), transparent: true, opacity: opts.halo ?? 0.30, blending: THREE.AdditiveBlending, depthWrite: false }));
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.8, h + 0.8), new THREE.MeshBasicMaterial({ map: flareTex(Math.round(gc.r * 255), Math.round(gc.g * 255), Math.round(gc.b * 255)), transparent: true, opacity: opts.halo ?? 0.16, blending: THREE.AdditiveBlending, depthWrite: false }));
   halo.position.z = -0.22; g.add(halo); mats.push(halo.material);
   if (opts.reflect) {
     // контактная тень на полу и отражение САМОЙ КАРТИНКИ в зеркальном полу
@@ -141,7 +141,7 @@ function screen(url, w, h, opts = {}) {
     sg.fillStyle = rg; sg.fillRect(0, 0, 512, 256);
     const shadow = new THREE.Mesh(new THREE.PlaneGeometry(w + 1.3, 1.4), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
     shadow.rotation.x = -Math.PI / 2; shadow.position.set(0.05, -(opts.y - FLOOR_Y) + 0.004, 0.22); g.add(shadow); mats.push(shadow.material);
-    const refl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.34, toneMapped: false, depthWrite: false }));
+    const refl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.28, toneMapped: false, depthWrite: false }));
     refl.position.set(0, -(2 * (opts.y - FLOOR_Y)), 0.0); refl.scale.y = -1; g.add(refl); mats.push(refl.material);
     const rb = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.05, h + 0.05), new THREE.MeshBasicMaterial({ color: glow, transparent: true, opacity: 0.26, toneMapped: false, depthWrite: false }));
     rb.position.set(0, -(2 * (opts.y - FLOOR_Y)), -0.003); rb.scale.y = -1; g.add(rb); mats.push(rb.material);
@@ -176,7 +176,7 @@ if (SPEC.title) { const pl = plate(SPEC.title, SPEC.sub); front.g.add(pl); front
 // ── пост-обработка: bloom (свечение кромки, бликов)
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
-composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.42, 0.7, 0.62));
+composer.addPass(new UnrealBloomPass(new THREE.Vector2(W, H), 0.26, 0.45, 0.93));
 composer.addPass(new OutputPass());
 
 // ── движение: yaw/dist по fly (smoother как в PIL), появление k_in — прозрачность экрана
@@ -196,8 +196,8 @@ function setFrame(t) {
   const kin = SPEC.fade_in > 0 ? clamp(t / SPEC.fade_in) : 1.0;
   front.mats.forEach(m => { if (m.userData.base === undefined) m.userData.base = m.opacity ?? 1; m.opacity = m.userData.base * kin; });
   // свет живой: лёгкое дыхание прожекторов, кромка чуть пульсирует
-  key.intensity = 360 + Math.sin(t * 1.3) * 22; fill.intensity = 230 + Math.sin(t * 0.9 + 1) * 14;
-  front.halo.material.opacity = (0.30 + 0.05 * Math.sin(t * 1.7)) * kin;
+  key.intensity = 220 + Math.sin(t * 1.3) * 14; fill.intensity = 140 + Math.sin(t * 0.9 + 1) * 9;
+  front.halo.material.opacity = (0.16 + 0.03 * Math.sin(t * 1.7)) * kin;
   const pos = dust.geometry.attributes.position.array;
   for (let i = 0; i < N; i++) { const sd = seedv[i]; pos[i * 3] = basePos[i * 3] + Math.sin(t * 0.25 + sd * 9) * 0.12; pos[i * 3 + 1] = basePos[i * 3 + 1] + Math.sin(t * 0.18 + sd * 7) * 0.08 + t * 0.012 * (0.3 + sd); pos[i * 3 + 2] = basePos[i * 3 + 2] + Math.cos(t * 0.2 + sd * 5) * 0.1; }
   dust.geometry.attributes.position.needsUpdate = true;
