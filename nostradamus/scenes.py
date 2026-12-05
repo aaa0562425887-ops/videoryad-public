@@ -68,8 +68,8 @@ def s02(t, dur):
     img = n.scan_panel(n.P85, vw, t, dur, marks, title="Издание 1557 · Утрехт", sub="Центурия V · страница 85",
                        fly=(12.0, 2.75, 10.0, 2.70))
     # герой фильма проявляется за страницей (портрет 1666) — слева, где свободно
-    lays = [n.portret("nostr1666", C.seg(t, 0.1, 0.9), t, cx=W * 0.115, cy=H * 0.55, h=560, ang=-2.0),
-            n.plate("«СМЕНЯТ ПРАВИТЕЛЯ»", C.seg(t, c_sm, c_sm + 0.5), W * 0.66, H * 0.86, px=60, sub="катрен XXVI · строка 3"),
+    lays = [n.portret("nostr1666", C.seg(t, 0.1, 0.9), t, cx=W * 0.89, cy=H * 0.54, h=520, ang=2.0),
+            n.plate("«СМЕНЯТ ПРАВИТЕЛЯ»", C.seg(t, c_sm, c_sm + 0.5), W * 0.5, H * 0.925, px=56, sub="катрен XXVI · строка 3"),
             C.caption(*CAP85, k=1.0)]
     return fin(lays_over(img, lays), t, dur)
 
@@ -85,7 +85,7 @@ def s03(t, dur):
              ("perse", C.seg(t, c_pers, c_pers + 0.4)), ("trebisonde", C.seg(t, c_trap, c_trap + 0.5))]
     page = n.scan_panel(n.P85, vw, t, dur, marks, title="Издание 1557 · Утрехт", sub="Центурия V · страница 85",
                         fly=(10.0, 2.70, 7.0, 2.66))
-    page = lays_over(page, [n.portret("nostr1666", 1.0, t, cx=W * 0.115, cy=H * 0.55, h=560, ang=-2.0, a=1 - C.seg(t, c_more - 0.6, c_more)),
+    page = lays_over(page, [n.portret("nostr1666", 1.0, t, cx=W * 0.89, cy=H * 0.54, h=520, ang=2.0, a=1 - C.seg(t, c_more - 0.6, c_more)),
                             C.caption(*CAP85, k=1.0)])
     # карта: Чёрное море, Трапезунд кольцом, стрелка из Ирана
     tm = t - (c_more - 0.3)
@@ -129,8 +129,8 @@ def s04(t, dur):
             n.metka("толкование", "Л. Шольверон · astrologie-mondiale.com · 4.08.2026", C.seg(t, c_no, c_no + 0.6)),
             n.plate("2026", C.seg(t, c_per, c_per + 0.5), W * 0.105, H * 0.36, px=110, sub="катрен XXVI"),
             n.plate("2027", C.seg(t, c_vt, c_vt + 0.5), W * 0.105, H * 0.62, px=110, sub="катрен XXVII"),
-            n.portret("putin", C.seg(t, c_naz, c_naz + 0.8), t, cx=W * 0.875, cy=H * 0.54, h=560, ang=1.5),
-            label("«ЧЬЯ ЭТО МОЖЕТ БЫТЬ ПОБЕДА»", C.seg(t, c_put, c_put + 0.5), H * 0.90, 30, C.GREY_L, x=W * 0.875, track=0.4),
+            n.portret("putin", C.seg(t, c_naz, c_naz + 0.8), t, cx=W * 0.905, cy=H * 0.54, h=470, ang=1.5),
+            label("«ЧЬЯ ЭТО МОЖЕТ БЫТЬ ПОБЕДА»", C.seg(t, c_put, c_put + 0.5), H * 0.90, 26, C.GREY_L, x=W * 0.905, track=0.4),
             C.caption(*CAP85, k=1.0)]
     return fin(lays_over(img, lays), t, dur)
 
@@ -148,8 +148,8 @@ def s05(t, dur):
                        title="Издание 1557 · Утрехт", sub="Центурия V · страница 85 · строка 3",
                        fly=(-6.0, 2.66, -2.0, 2.62))
     kv = C.seg(t, c_vid, c_vid + 0.6)
-    lays = [n.plate("NAI", kv, W * 0.30, H * 0.17, px=84, sub="начало читается"),
-            n.plate("RE", C.seg(t, c_vid + 0.4, c_vid + 1.0), W * 0.70, H * 0.17, px=84, sub="конец читается"),
+    lays = [n.plate("NAI", kv, W * 0.70, H * 0.15, px=84, sub="начало читается"),
+            n.plate("RE", C.seg(t, c_vid + 0.4, c_vid + 1.0), W * 0.88, H * 0.15, px=84, sub="конец читается"),
             word("?", C.seg(t, c_izd, c_izd + 0.5), H * 0.56 + 60, 180, "head", C.RED, 0.0, rise=20),
             label("ИЗДАТЕЛИ ЧИТАЮТ ПО-РАЗНОМУ", C.seg(t, c_izd + 0.2, c_izd + 0.8), H * 0.90, 34, C.GREY_L, track=0.5),
             n.metka("текст", "издание 1557 · стр. 85", C.seg(t, c_sm, c_sm + 0.5)),
