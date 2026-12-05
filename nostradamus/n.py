@@ -321,3 +321,87 @@ def perevod(text, k, t, y=H - 150, px=44, head="ПЕРЕВОД НАШ, ДОСЛ�
     px = fit_px(text, "head_r", px, W - 2 * SAFE_X, 0.02)
     return [C.text_layer([head], "head_l", 22, C.GREY_L, SAFE_X, y - 52, "ls", 0.3, a=C.clamp(k * 3), halo=0.8),
             fx.typed(text, k, "head_r", px, C.WHITE, SAFE_X, y, 0.02, True, t)]
+
+
+# ─────────────────────────── ВРЕЗКИ ЭПОХИ (его слово 05.12: «иллюстрации этого года, рыцари, завоеватели») ───────────────────────────
+# файл → (что, дата/автор, права). Подписи честные: это картины и гравюры XVI века, не «кадры 1557 года».
+EPOHA = {
+    "karl5_titian.jpg": ("Карл V в битве при Мюльберге", "Тициан, 1548 · Прадо", "общественное достояние"),
+    "landsknecht.jpg": ("Битва ландскнехтов", "Бургкмайр, «Вайскуниг», ок. 1516", "общественное достояние"),
+    "marciano_vasari.jpg": ("Битва при Марчано, 1554", "Вазари, фреска 1570 · Флоренция", "общественное достояние"),
+    "turnir_1559.jpg": ("Турнир в Париже, 1559", "гравюра Тортореля и Перрисена, 1570", "CC0 · Викисклад"),
+    "pechat_stradanus.jpg": ("Печатня XVI века", "Страданус, рисунок ок. 1590 · Виндзор", "общественное достояние"),
+    "karta_1570.jpg": ("Карта мира Ортелия", "Хогенберг, 1570", "общественное достояние"),
+    "karta_1569.jpg": ("Карта мира Меркатора", "1569", "общественное достояние"),
+    "lepanto_1571.jpg": ("Битва при Лепанто, 1571", "Ян Петерс, XVII век", "общественное достояние"),
+    "chaldiran_1525.jpg": ("Битва при Чалдыране, 1514", "османская миниатюра, 1525", "общественное достояние"),
+    "persia_gayumars.jpg": ("Двор Гаюмарса", "персидская миниатюра, ок. 1525", "общественное достояние"),
+    "salon_dom.jpg": ("Дом Нострадамуса", "Салон-де-Прованс", "CC BY-SA 4.0 · Paul Hermans"),
+}
+# короткие подписи для карточек (одна строка под отпечатком; полные — в EPOHA и реестре)
+EPOHA_CARD = {
+    "karl5_titian.jpg": "Тициан, 1548",
+    "marciano_vasari.jpg": "Вазари, фреска 1570",
+    "lepanto_1571.jpg": "Лепанто, 1571 · Ян Петерс",
+    "persia_gayumars.jpg": "Персия, ок. 1525",
+    "chaldiran_1525.jpg": "миниатюра, 1525",
+    "landsknecht.jpg": "Бургкмайр, ок. 1516",
+}
+_ep = {}
+
+
+def _epoha_img(name):
+    """картина эпохи: уменьшена до рабочего размера, чуть притемнена и согрета (строй фильма)"""
+    if name not in _ep:
+        im = C.foto(name)
+        r = max(W * 1.5 / im.size[0], H * 1.5 / im.size[1])
+        if r < 1.0:
+            im = im.resize((int(im.size[0] * r), int(im.size[1] * r)), Image.LANCZOS)
+        a = np.asarray(im, np.float32)
+        a = a * 0.86
+        a[:, :, 2] *= 0.92
+        _ep[name] = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), "RGB")
+    return _ep[name]
+
+
+def epoha(name, tt, d, zoom=0.22, cx=0.5, cy=0.5, pan=0.0, cap=True, cap_k=1.0, dark=0.0):
+    """полнокадровая врезка эпохи: быстрый наезд (zoom за d секунд) и сдвиг pan (доля ширины), подпись источника"""
+    im = _epoha_img(name)
+    u = C.clamp(tt / max(d, 0.1))
+    ccx = C.clamp(cx + pan * u, 0.0, 1.0)
+    fr = C.kb(im, u, zoom, ccx, cy)
+    if dark > 0:
+        fr = shade(fr, dark)
+    if cap and name in EPOHA:
+        fr = C.over(fr, C.caption(*EPOHA[name], k=cap_k)).convert("RGB")
+    return fr
+
+
+def hit(img, tt, d=0.16, a=0.55, jolt=0.045):
+    """удар на стыке: белая вспышка и толчок камеры (кадр чуть крупнее и садится назад)"""
+    if tt >= d or tt < 0:
+        return img
+    u = 1 - tt / d
+    out = V.zoom_at(img, 1.0 + jolt * u, W / 2, H / 2)
+    return Image.blend(out.convert("RGB"), Image.new("RGB", out.size, C.WHITE), a * u)
+
+
+def epoha_card(name, kk, t, cx=W * 0.80, cy=H * 0.50, w=560, rot=0.0, rise=60.0):
+    """картина эпохи карточкой-отпечатком на кадре (цветная, с подписью), подъезжает снизу"""
+    if kk <= 0 or name not in EPOHA:
+        return None
+    cap = EPOHA_CARD.get(name, EPOHA[name][0])
+    return k.foto_card(name, kk, t, cx=cx, cy=cy, w=w, cap=cap, bw=False, rot=rot, rise=rise)
+
+
+def slam(text, k, y, px=120, color=C.WHITE, x=W / 2, track=0.08):
+    """слово-удар: прилетает крупнее и садится в кегль (вместо подъёма)"""
+    if k <= 0:
+        return None
+    kk = C.out_cubic(C.clamp(k))
+    lay = word(text, 1.0, y, int(px * (1.0 + 0.35 * (1 - kk))), "head", color, track, x=x, rise=0)
+    return C.alpha(lay, C.clamp(k * 3)) if lay is not None else None
+
+
+FRA = K.Okno(lon=(-14.0, 34.0), lat=(34.0, 60.0))          # Франция в Европе — «французский толкователь»
+K.CITIES.update({"Париж": (2.35, 48.86), "Салон-де-Прованс": (5.10, 43.64)})

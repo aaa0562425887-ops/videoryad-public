@@ -15,7 +15,9 @@ import k
 import scenes
 k.CUR_SID = sid
 dur = C.dur_of(sid)
-for t in (0.0, 0.45, 0.5 * dur, max(0.0, dur - 0.3)):
+# сцена обходится шагом 0,25 с: контейнер может появляться не с нуля и не один раз (кадры-врезки между 3D-планами)
+ts = [0.0, 0.45] + [i * 0.25 for i in range(1, int(dur / 0.25) + 1)] + [max(0.0, dur - 0.3)]
+for t in sorted(set(round(x, 3) for x in ts)):
     scenes.SCENES[sid](min(t, dur - 1e-3), dur)
 keys = [d for d in os.listdir(outdir) if os.path.exists(os.path.join(outdir, d, "spec.json"))]
 print("сцена %s: спецификаций %d → %s" % (sid, len(keys), ", ".join(keys)))
