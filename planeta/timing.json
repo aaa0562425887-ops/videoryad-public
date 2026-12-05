@@ -1,0 +1,172 @@
+{
+ "scenes": [
+  {
+   "id": "01",
+   "part": "01",
+   "para": 0,
+   "insert": 0.0,
+   "voice_start": 0.0,
+   "voice_end": 1.863,
+   "film_start": 0.0,
+   "film_end": 1.863,
+   "dur": 1.863,
+   "first": "Ну что, припекло"
+  },
+  {
+   "id": "02",
+   "part": "01",
+   "para": 1,
+   "insert": 0.0,
+   "voice_start": 1.863,
+   "voice_end": 9.4,
+   "film_start": 1.863,
+   "film_end": 9.4,
+   "dur": 7.537,
+   "first": "Европейцы требуют от Москвы"
+  },
+  {
+   "id": "03",
+   "part": "01",
+   "para": 1,
+   "insert": 0.0,
+   "voice_start": 9.4,
+   "voice_end": 13.13,
+   "film_start": 9.4,
+   "film_end": 13.13,
+   "dur": 3.73,
+   "first": "Американцы, правда"
+  },
+  {
+   "id": "04",
+   "part": "01",
+   "para": 1,
+   "insert": 0.0,
+   "voice_start": 13.13,
+   "voice_end": 17.24,
+   "film_start": 13.13,
+   "film_end": 17.24,
+   "dur": 4.11,
+   "first": "подумаешь, такая маленькая"
+  },
+  {
+   "id": "05",
+   "part": "01",
+   "para": 1,
+   "insert": 0.0,
+   "voice_start": 17.24,
+   "voice_end": 23.625,
+   "film_start": 17.24,
+   "film_end": 23.625,
+   "dur": 6.385,
+   "first": "такая спешка и куда"
+  },
+  {
+   "id": "06",
+   "part": "01",
+   "para": 2,
+   "insert": 0.0,
+   "voice_start": 23.625,
+   "voice_end": 28.114,
+   "film_start": 23.625,
+   "film_end": 28.114,
+   "dur": 4.489,
+   "first": "Потому что в те же"
+  },
+  {
+   "id": "07",
+   "part": "01",
+   "para": 2,
+   "insert": 0.0,
+   "voice_start": 28.114,
+   "voice_end": 34.44,
+   "film_start": 28.114,
+   "film_end": 34.44,
+   "dur": 6.326,
+   "first": "что денег на противостояние"
+  },
+  {
+   "id": "08",
+   "part": "01",
+   "para": 2,
+   "insert": 0.0,
+   "voice_start": 34.44,
+   "voice_end": 38.759,
+   "film_start": 34.44,
+   "film_end": 38.759,
+   "dur": 4.319,
+   "first": "армию за трое суток"
+  },
+  {
+   "id": "09",
+   "part": "01",
+   "para": 2,
+   "insert": 0.0,
+   "voice_start": 38.759,
+   "voice_end": 41.88,
+   "film_start": 38.759,
+   "film_end": 41.88,
+   "dur": 3.121,
+   "first": "а Варшава срочно"
+  },
+  {
+   "id": "10",
+   "part": "01",
+   "para": 2,
+   "insert": 0.0,
+   "voice_start": 41.88,
+   "voice_end": 47.4,
+   "film_start": 41.88,
+   "film_end": 47.4,
+   "dur": 5.52,
+   "first": "Эстония примеряются"
+  },
+  {
+   "id": "11",
+   "part": "01",
+   "para": 2,
+   "insert": 0.0,
+   "voice_start": 47.4,
+   "voice_end": 50.92,
+   "film_start": 47.4,
+   "film_end": 50.92,
+   "dur": 3.52,
+   "first": "космосе. А на Южном"
+  },
+  {
+   "id": "12",
+   "part": "01",
+   "para": 2,
+   "insert": 0.0,
+   "voice_start": 50.92,
+   "voice_end": 54.003,
+   "film_start": 50.92,
+   "film_end": 54.003,
+   "dur": 3.083,
+   "first": "на место Москвы"
+  },
+  {
+   "id": "13",
+   "part": "01",
+   "para": 3,
+   "insert": 0.0,
+   "voice_start": 54.003,
+   "voice_end": 57.08,
+   "film_start": 54.003,
+   "film_end": 57.08,
+   "dur": 3.077,
+   "first": "Так готовятся к чему"
+  },
+  {
+   "id": "14",
+   "part": "01",
+   "para": 3,
+   "insert": 0.0,
+   "voice_start": 57.08,
+   "voice_end": 62.14,
+   "film_start": 57.08,
+   "film_end": 62.14,
+   "dur": 5.06,
+   "first": "станет понятно к концу"
+  }
+ ]
+}
