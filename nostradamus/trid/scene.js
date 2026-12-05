@@ -12,6 +12,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { Lensflare, LensflareElement } from 'three/addons/objects/Lensflare.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
 
 const Q = new URLSearchParams(location.search);
 const SPEC_URL = Q.get('spec') || './spec.json';
@@ -88,8 +89,7 @@ function cone(color, from, to, r, op) {
   const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: op, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: true }));
   m.position.copy(from); m.lookAt(to); m.rotateX(-Math.PI / 2); world.add(m); return m;
 }
-cone(0x2fb9aa, key.position.clone(), new THREE.Vector3(-0.8, -0.9, 0.4), 2.8, 0.028);
-cone(0xff9a4a, fill.position.clone(), new THREE.Vector3(1.2, -0.9, -0.3), 3.0, 0.022);
+// конусы света сняты: камера стоит внутри них и видит гранёные плоскости (проба 05.12); объём даёт дымка и пыль
 
 // ── пол: тёмный глянец-зеркало с сеткой (отражает экран и картинку)
 function gridTexture() {
@@ -102,8 +102,11 @@ function gridTexture() {
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(24, 24); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 const FLOOR_Y = SPEC.floor_y ?? -0.56;
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshPhysicalMaterial({ map: gridTexture(), color: 0x262d33, roughness: 0.18, metalness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.22, envMapIntensity: 0.8, transparent: true, opacity: 0.78 }));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshPhysicalMaterial({ map: gridTexture(), color: 0x262d33, roughness: 0.18, metalness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.22, envMapIntensity: 0.8 }));
 floor.rotation.x = -Math.PI / 2; floor.position.y = FLOOR_Y; floor.receiveShadow = true; world.add(floor);
+// настоящее зеркало поверх пола: отражает экран, страницу и свет (аддитивно — глянец, а не стекло)
+const mirror = new Reflector(new THREE.PlaneGeometry(60, 60), { clipBias: 0.003, textureWidth: 1280, textureHeight: 720, color: 0x5a646b });
+mirror.rotation.x = -Math.PI / 2; mirror.position.y = FLOOR_Y + 0.004; mirror.material.transparent = true; mirror.material.blending = THREE.AdditiveBlending; mirror.material.depthWrite = false; world.add(mirror);
 for (let i = 0; i < 4; i++) {   // дымка у пола вдали
   const hz = new THREE.Mesh(new THREE.PlaneGeometry(80, 1.4), new THREE.MeshBasicMaterial({ color: 0x1a3b45, transparent: true, opacity: 0.06, depthWrite: false, blending: THREE.AdditiveBlending }));
   hz.position.set(0, FLOOR_Y + 0.3 + i * 0.22, -7 - i * 2.5); world.add(hz);
@@ -141,10 +144,6 @@ function screen(url, w, h, opts = {}) {
     sg.fillStyle = rg; sg.fillRect(0, 0, 512, 256);
     const shadow = new THREE.Mesh(new THREE.PlaneGeometry(w + 1.3, 1.4), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
     shadow.rotation.x = -Math.PI / 2; shadow.position.set(0.05, -(opts.y - FLOOR_Y) + 0.004, 0.22); g.add(shadow); mats.push(shadow.material);
-    const refl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.75, toneMapped: false, depthWrite: false }));
-    refl.position.set(0, -(2 * (opts.y - FLOOR_Y)), 0.0); refl.scale.y = -1; g.add(refl); mats.push(refl.material);
-    const rb = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.028, h + 0.028), new THREE.MeshBasicMaterial({ color: glow, transparent: true, opacity: 0.5, toneMapped: false, depthWrite: false }));
-    rb.position.set(0, -(2 * (opts.y - FLOOR_Y)), -0.003); rb.scale.y = -1; g.add(rb); mats.push(rb.material);
   }
   world.add(g); return { g, mats, bez, halo };
 }
