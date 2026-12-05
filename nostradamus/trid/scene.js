@@ -44,7 +44,7 @@ function domeTexture() {
   g.fillStyle = b; g.fillRect(0, 0, 2048, 1024);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.mapping = THREE.EquirectangularReflectionMapping; return t;
 }
-scene.background = domeTexture();
+{ const dt = domeTexture(); dt.mapping = THREE.UVMapping; const dome = new THREE.Mesh(new THREE.SphereGeometry(90, 64, 32), new THREE.MeshBasicMaterial({ map: dt, side: THREE.BackSide, fog: false, toneMapped: false })); dome.rotation.y = Math.PI * 0.5; scene.add(dome); }
 
 // ── камера: та же проекция, что в PIL
 const fov = 2 * Math.atan((H / 2) / FOC) * 180 / Math.PI;
@@ -102,7 +102,7 @@ function gridTexture() {
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(24, 24); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 const FLOOR_Y = SPEC.floor_y ?? -0.56;
-const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshPhysicalMaterial({ map: gridTexture(), color: 0x262d33, roughness: 0.18, metalness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.22, envMapIntensity: 0.8 }));
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(200, 200), new THREE.MeshPhysicalMaterial({ map: gridTexture(), color: 0x262d33, roughness: 0.18, metalness: 0.3, clearcoat: 0.6, clearcoatRoughness: 0.22, envMapIntensity: 0.8, transparent: true, opacity: 0.78 }));
 floor.rotation.x = -Math.PI / 2; floor.position.y = FLOOR_Y; floor.receiveShadow = true; world.add(floor);
 for (let i = 0; i < 4; i++) {   // дымка у пола вдали
   const hz = new THREE.Mesh(new THREE.PlaneGeometry(80, 1.4), new THREE.MeshBasicMaterial({ color: 0x1a3b45, transparent: true, opacity: 0.06, depthWrite: false, blending: THREE.AdditiveBlending }));
@@ -127,7 +127,7 @@ function screen(url, w, h, opts = {}) {
   const body = new THREE.Mesh(new RoundedBoxGeometry(w + 0.12, h + 0.12, 0.10, 4, 0.035), new THREE.MeshPhysicalMaterial({ color: 0x14181d, roughness: 0.3, metalness: 0.6, clearcoat: 0.8, clearcoatRoughness: 0.2, transparent: true }));
   body.position.z = -0.06; body.castShadow = true; g.add(body); mats.push(body.material);
   const glow = opts.glow ?? GLOW;
-  const bez = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.05, h + 0.05), new THREE.MeshBasicMaterial({ color: glow, toneMapped: false, transparent: true, opacity: opts.rim ?? 0.85 }));
+  const bez = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.028, h + 0.028), new THREE.MeshBasicMaterial({ color: glow, toneMapped: false, transparent: true, opacity: opts.rim ?? 0.75 }));
   bez.position.z = -0.003; g.add(bez); mats.push(bez.material);
   const t = tex(url);
   const pic = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, toneMapped: false, transparent: true })); g.add(pic); mats.push(pic.material);
@@ -141,9 +141,9 @@ function screen(url, w, h, opts = {}) {
     sg.fillStyle = rg; sg.fillRect(0, 0, 512, 256);
     const shadow = new THREE.Mesh(new THREE.PlaneGeometry(w + 1.3, 1.4), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
     shadow.rotation.x = -Math.PI / 2; shadow.position.set(0.05, -(opts.y - FLOOR_Y) + 0.004, 0.22); g.add(shadow); mats.push(shadow.material);
-    const refl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.28, toneMapped: false, depthWrite: false }));
+    const refl = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0.75, toneMapped: false, depthWrite: false }));
     refl.position.set(0, -(2 * (opts.y - FLOOR_Y)), 0.0); refl.scale.y = -1; g.add(refl); mats.push(refl.material);
-    const rb = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.05, h + 0.05), new THREE.MeshBasicMaterial({ color: glow, transparent: true, opacity: 0.26, toneMapped: false, depthWrite: false }));
+    const rb = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.028, h + 0.028), new THREE.MeshBasicMaterial({ color: glow, transparent: true, opacity: 0.5, toneMapped: false, depthWrite: false }));
     rb.position.set(0, -(2 * (opts.y - FLOOR_Y)), -0.003); rb.scale.y = -1; g.add(rb); mats.push(rb.material);
   }
   world.add(g); return { g, mats, bez, halo };
