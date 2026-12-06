@@ -489,21 +489,25 @@ def s15(t, dur):
             return lo(img, lays)
         return _f
 
+    def chasy_beat(tt, d):
+        img = C.kb(WALL(), 0.45, 0.06, 0.5, 0.5)
+        return lo(img, [k.dust_layer(t), p.sekundomer(t, C.seg(tt, 0.0, 0.4), speed=1.0)])
+
     def kremlin_beat(tt, d):
         img = p.foto("foto/baza/МОСКОВСКИЙ-КРЕМЛЬ-СО/01_2000x1325.jpg", tt, d,
                      cap=("Москва", "сначала перемирие, потом разговор", None), zoom=0.18, cy=0.42, dark=0.55)
         return C.over(img, k.dust_layer(t)).convert("RGB")
 
     def uslov_beat(tt, d):
-        img = p.foto("foto/baza/МОСКОВСКИЙ-КРЕМЛЬ-СО/03_3000x1601.jpg", tt, d,
-                     cap=None, zoom=0.14, cy=0.45, dark=0.6)
-        lays = [k.dust_layer(t),
-                word("ВЫПОЛНИТЕ УСЛОВИЯ", C.seg(tt, 0.0, 0.25), H * 0.84, 54, "head", C.GREY_L, 0.1, rise=20)]
-        return lo(img, lays)
+        ins = [C.seg(tt, i * 0.2, 0.2 + i * 0.2) for i in range(4)]
+        strk = [C.seg(tt, 0.85 + i * 0.1, 1.05 + i * 0.1) for i in range(4)]
+        img = C.kb(WALL(), 0.55, 0.05, 0.5, 0.5)
+        lays = [k.dust_layer(t)] + p.usloviya(ins, strk, t)
+        return hits(lo(img, lays), tt, [(i * 0.2, 0.25) for i in range(4)])
 
     beats = [
         (0.0, beat("ЧТО ЗА СПЕШКА?", C.WHITE)),
-        (c_chto - 0.05, beat("ЧТО СЛУЧИЛОСЬ-ТО?", C.WHITE, big=False)),
+        (c_chto - 0.05, chasy_beat),
         (c_mosk - 0.2, kremlin_beat),
         (c_vypoln - 0.15, uslov_beat),
         (c_teper - 0.05, beat("А ТЕПЕРЬ ЧТО?", C.RED)),
@@ -521,10 +525,18 @@ def s16(t, dur):
     c_sovet = cue("16", "Семейный совет")
     c_konstr = cue("16", "Очень удобная конструкция")
     c_resh = cue("16", "решила не подписывать")
+    c_pozicii = cue("16", "полностью согласовали")
 
     def intro(tt, d):
         img = C.kb(WALL(), C.clamp(tt / max(d, 0.1)), 0.07, 0.5, 0.5)
         return lo(img, [k.dust_layer(t), n.slam("САМОЕ ВЕСЁЛОЕ", C.seg(tt, 0.0, 0.3), H * 0.5, 100, C.WHITE)])
+
+    def zayavlenie(tt, d):
+        img = C.kb(WALL(), 0.35, 0.05, 0.5, 0.5)
+        lays = [k.dust_layer(t),
+                p.otpechatok("dailymail", C.seg(tt, 0.0, 0.4), t, cx=W * 0.5, cy=H * 0.5, w=820, rot=-1.5, cap=False),
+                label("ЗАЯВЛЕНИЕ", C.seg(tt, 0.1, 0.4), H * 0.14, 48, C.GREY_L, track=0.4)]
+        return hits(lo(img, lays), tt, [(0.0, 0.3)])
 
     def soglasovano(tt, d):
         img = C.kb(WALL(), 0.4, 0.06, 0.5, 0.5)
@@ -560,7 +572,7 @@ def s16(t, dur):
                 word("СЕМЕЙНЫЙ СОВЕТ", C.seg(t, c_sovet, c_sovet + 0.3), H * 0.60, 64, "head", C.WHITE, 0.1, rise=20)]
         return hits(lo(img, lays), tt, [(0.0, 0.3), (0.1, 0.3), (0.2, 0.3), (0.3, 0.3), (0.4, 0.3)])
 
-    beats = [(0.0, intro), (c_zaya - 0.1, soglasovano), (c_vash - 0.1, ne_podpisalsya),
+    beats = [(0.0, intro), (c_zaya - 0.1, zayavlenie), (c_pozicii - 0.1, soglasovano), (c_vash - 0.1, ne_podpisalsya),
               (c_konstr - 0.1, konstr_beat), (c_resh - 0.1, resh_beat), (c_sovet - 0.6, semya2)]
     fn, tt, d = shots(t, beats, dur)
     img = fn(tt, d)
