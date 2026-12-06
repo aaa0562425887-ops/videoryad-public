@@ -494,7 +494,7 @@ def s15(t, dur):
         return lo(img, [k.dust_layer(t), p.sekundomer(t, C.seg(tt, 0.0, 0.4), speed=1.0)])
 
     def kremlin_beat(tt, d):
-        img = p.foto("foto/baza/МОСКОВСКИЙ-КРЕМЛЬ-СО/01_2000x1325.jpg", tt, d,
+        img = p.foto("foto/baza/МОСКОВСКИЙ-КРЕМЛЬ-СО/06_4912x3264.jpg", tt, d,
                      cap=("Москва", "сначала перемирие, потом разговор", None), zoom=0.18, cy=0.42, dark=0.55)
         return C.over(img, k.dust_layer(t)).convert("RGB")
 
@@ -534,7 +534,7 @@ def s16(t, dur):
     def zayavlenie(tt, d):
         img = C.kb(WALL(), 0.35, 0.05, 0.5, 0.5)
         lays = [k.dust_layer(t),
-                p.otpechatok("dailymail", C.seg(tt, 0.0, 0.4), t, cx=W * 0.5, cy=H * 0.5, w=820, rot=-1.5, cap=False),
+                p.otpechatok("zayavlenie", C.seg(tt, 0.0, 0.4), t, cx=W * 0.5, cy=H * 0.5, w=820, rot=-1.5, cap=True),
                 label("ЗАЯВЛЕНИЕ", C.seg(tt, 0.1, 0.4), H * 0.14, 48, C.GREY_L, track=0.4)]
         return hits(lo(img, lays), tt, [(0.0, 0.3)])
 
