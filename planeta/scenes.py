@@ -469,68 +469,126 @@ def s14(t, dur):
     return fin(hits(img, t, [(0.0, 0.45), (c_nach - 0.05, 0.55), (c_gr - 0.1, 0.4)]), t, dur, fo=0.4)
 
 
-# ═══════════ 15 · «что за спешка?» — вопрос, условия вычёркиваются, «а теперь что?» (минута 2, образец) ═══════════
+
+# ═══════════ 15 · «что за спешка?» — вопрос дробится на 5 коротких ударов, не держится дольше 5 сек (минута 2 v2) ═══════════
 @scene("15")
 def s15(t, dur):
+    c_chto = cue("15", "Что случилось")
     c_mosk = cue("15", "Москва сначала")
+    c_vypoln = cue("15", "выполнить предварительные")
     c_teper = cue("15", "А теперь что")
 
-    def vopros(tt, d):
-        img = C.kb(WALL(), C.clamp(tt / max(d, 0.1)), 0.06, 0.5, 0.5)
-        return lo(img, [n.slam("ЧТО ЗА СПЕШКА?", C.seg(tt, 0.1, 0.4), H * 0.14, 110, C.WHITE)])
+    def beat(label_text, color, big=True):
+        def _f(tt, d):
+            img = C.kb(WALL(), 0.3 + 0.25 * C.clamp(tt / max(d, 0.1)), 0.08, 0.5, 0.5)
+            lays = [k.dust_layer(t)]
+            if big:
+                lays.append(n.slam(label_text, C.seg(tt, 0.0, 0.3), H * 0.5, 100, color))
+            else:
+                lays.append(word(label_text, C.seg(tt, 0.0, 0.3), H * 0.14, 56, "head", color, 0.1, rise=20))
+            return lo(img, lays)
+        return _f
 
-    def usloviya2(tt, d):
+    def kremlin_beat(tt, d):
         img = p.foto("foto/baza/МОСКОВСКИЙ-КРЕМЛЬ-СО/01_2000x1325.jpg", tt, d,
-                     cap=("Москва", "сначала перемирие, потом разговор", None), zoom=0.14, cy=0.42, dark=0.55)
-        return img
+                     cap=("Москва", "сначала перемирие, потом разговор", None), zoom=0.18, cy=0.42, dark=0.55)
+        return C.over(img, k.dust_layer(t)).convert("RGB")
 
-    def teper(tt, d):
-        img = C.kb(WALL(), 0.5, 0.05, 0.5, 0.5)
-        return lo(img, [n.slam("А ТЕПЕРЬ ЧТО?", C.seg(t, c_teper, c_teper + 0.3), H * 0.86, 100, C.RED)])
+    def uslov_beat(tt, d):
+        img = p.foto("foto/baza/МОСКОВСКИЙ-КРЕМЛЬ-СО/03_3000x1601.jpg", tt, d,
+                     cap=None, zoom=0.14, cy=0.45, dark=0.6)
+        lays = [k.dust_layer(t),
+                word("ВЫПОЛНИТЕ УСЛОВИЯ", C.seg(tt, 0.0, 0.25), H * 0.84, 54, "head", C.GREY_L, 0.1, rise=20)]
+        return lo(img, lays)
 
-    fn, tt, d = shots(t, [(0.0, vopros), (c_mosk - 0.3, usloviya2), (c_teper - 0.05, teper)], dur)
+    beats = [
+        (0.0, beat("ЧТО ЗА СПЕШКА?", C.WHITE)),
+        (c_chto - 0.05, beat("ЧТО СЛУЧИЛОСЬ-ТО?", C.WHITE, big=False)),
+        (c_mosk - 0.2, kremlin_beat),
+        (c_vypoln - 0.15, uslov_beat),
+        (c_teper - 0.05, beat("А ТЕПЕРЬ ЧТО?", C.RED)),
+    ]
+    fn, tt, d = shots(t, beats, dur)
     img = fn(tt, d)
-    return fin(hits(img, t, [(0.0, 0.4), (c_mosk - 0.3, 0.45), (c_teper - 0.05, 0.55)]), t, dur)
+    return fin(hits(img, t, [(c, 0.4) for c, _ in beats]), t, dur)
 
 
-# ═══════════ 16 · «семейный совет» — те же пять лиц, Вашингтон не подписался (минута 2, образец) ═══════════
+# ═══════════ 16 · «семейный совет» — лица влетают по одному каждые ~4 сек, подпись не поставлена (минута 2 v2) ═══════════
 @scene("16")
 def s16(t, dur):
+    c_zaya = cue("16", "В заявлении говорится")
+    c_vash = cue("16", "представители Вашингтона")
     c_sovet = cue("16", "Семейный совет")
+    c_konstr = cue("16", "Очень удобная конструкция")
+    c_resh = cue("16", "решила не подписывать")
 
-    fn, tt, d = shots(t, [(0.0, lambda tt, d: _s16_semya(tt, d, t, c_sovet))], dur)
+    def intro(tt, d):
+        img = C.kb(WALL(), C.clamp(tt / max(d, 0.1)), 0.07, 0.5, 0.5)
+        return lo(img, [k.dust_layer(t), n.slam("САМОЕ ВЕСЁЛОЕ", C.seg(tt, 0.0, 0.3), H * 0.5, 100, C.WHITE)])
+
+    def soglasovano(tt, d):
+        img = C.kb(WALL(), 0.4, 0.06, 0.5, 0.5)
+        lays = [k.dust_layer(t),
+                p.portret("tusk", C.seg(tt, 0.0, 0.3), t, cx=W * 0.3, cy=H * 0.5, h=440, ang=-2.0, rise=140),
+                p.portret("vdl", C.seg(tt, 0.15, 0.45), t, cx=W * 0.7, cy=H * 0.5, h=440, ang=2.0, rise=140),
+                word("ПОЗИЦИИ СОГЛАСОВАНЫ", C.seg(tt, 0.3, 0.6), H * 0.12, 54, "head", C.WHITE, 0.1, rise=20)]
+        return hits(lo(img, lays), tt, [(0.0, 0.3), (0.15, 0.3)])
+
+    def ne_podpisalsya(tt, d):
+        img = C.kb(WALL(), 0.5, 0.06, 0.5, 0.5)
+        lays = [k.dust_layer(t),
+                n.slam("США НЕ ПОДПИСАЛИСЬ", C.seg(tt, 0.0, 0.3), H * 0.5, 84, C.RED)]
+        return lo(img, lays)
+
+    def konstr_beat(tt, d):
+        img = C.kb(WALL(), 0.45, 0.06, 0.5, 0.5)
+        return lo(img, [k.dust_layer(t), word("ОЧЕНЬ УДОБНАЯ КОНСТРУКЦИЯ", C.seg(tt, 0.0, 0.3), H * 0.14, 50, "head", C.GREY_L, 0.1, rise=20)])
+
+    def resh_beat(tt, d):
+        img = C.kb(WALL(), 0.55, 0.06, 0.5, 0.5)
+        return lo(img, [k.dust_layer(t), n.slam("НЕ ПОДПИСЫВАЕТ", C.seg(tt, 0.0, 0.3), H * 0.5, 84, C.RED)])
+
+    def semya2(tt, d):
+        img = C.kb(WALL(), C.clamp(tt / max(d, 0.1)), 0.05, 0.5, 0.5)
+        lays = [k.dust_layer(t),
+                p.portret("makron", C.seg(tt, 0.0, 0.3), t, cx=W * 0.16, cy=H * 0.36, h=400, ang=-3.0, rise=120),
+                p.portret("merc", C.seg(tt, 0.1, 0.4), t, cx=W * 0.16, cy=H * 0.76, h=400, ang=2.0, rise=120),
+                p.portret("tusk", C.seg(tt, 0.2, 0.5), t, cx=W * 0.84, cy=H * 0.36, h=400, ang=2.5, rise=120),
+                p.portret("vdl", C.seg(tt, 0.3, 0.6), t, cx=W * 0.84, cy=H * 0.76, h=400, ang=-2.0, rise=120),
+                p.portret("rutte", C.seg(tt, 0.4, 0.7), t, cx=W * 0.5, cy=H * 0.80, h=380, ang=1.0, rise=120),
+                label("ПРОТОКОЛ НЕ ПОДПИСАЛ", C.seg(t, c_sovet - 0.1, c_sovet + 0.2), H * 0.14, 46, C.RED, track=0.4),
+                word("СЕМЕЙНЫЙ СОВЕТ", C.seg(t, c_sovet, c_sovet + 0.3), H * 0.60, 64, "head", C.WHITE, 0.1, rise=20)]
+        return hits(lo(img, lays), tt, [(0.0, 0.3), (0.1, 0.3), (0.2, 0.3), (0.3, 0.3), (0.4, 0.3)])
+
+    beats = [(0.0, intro), (c_zaya - 0.1, soglasovano), (c_vash - 0.1, ne_podpisalsya),
+              (c_konstr - 0.1, konstr_beat), (c_resh - 0.1, resh_beat), (c_sovet - 0.6, semya2)]
+    fn, tt, d = shots(t, beats, dur)
     img = fn(tt, d)
-    return fin(hits(img, t, [(0.0, 0.3), (c_sovet - 0.1, 0.55)]), t, dur)
+    return fin(hits(img, t, [(c, 0.4) for c, _ in beats]), t, dur)
 
 
-def _s16_semya(tt, d, t, c_sovet):
-    img = C.kb(WALL(), C.clamp(tt / max(d, 0.1)), 0.05, 0.5, 0.5)
-    lays = [p.portret("makron", C.seg(tt, 0.0, 0.3), t, cx=W * 0.16, cy=H * 0.36, h=400, ang=-3.0, rise=120),
-            p.portret("merc", C.seg(tt, 0.1, 0.4), t, cx=W * 0.16, cy=H * 0.76, h=400, ang=2.0, rise=120),
-            p.portret("tusk", C.seg(tt, 0.2, 0.5), t, cx=W * 0.84, cy=H * 0.36, h=400, ang=2.5, rise=120),
-            p.portret("vdl", C.seg(tt, 0.3, 0.6), t, cx=W * 0.84, cy=H * 0.76, h=400, ang=-2.0, rise=120),
-            p.portret("rutte", C.seg(tt, 0.4, 0.7), t, cx=W * 0.5, cy=H * 0.80, h=380, ang=1.0, rise=120),
-            label("НЕ ПОДПИСАЛСЯ", C.seg(t, c_sovet - 0.1, c_sovet + 0.2), H * 0.14, 50, C.RED, track=0.4),
-            word("СЕМЕЙНЫЙ СОВЕТ", C.seg(t, c_sovet, c_sovet + 0.3), H * 0.60, 64, "head", C.WHITE, 0.1, rise=20)]
-    img = lo(img, lays)
-    return hits(img, tt, [(0.0, 0.3), (0.1, 0.3), (0.2, 0.3), (0.3, 0.3), (0.4, 0.3)])
-
-
-# ═══════════ 17 · призыв в комментарии (минута 2, образец) ═══════════
+# ═══════════ 17 · призыв в комментарии — две короткие фразы с ударом (минута 2 v2) ═══════════
 @scene("17")
 def s17(t, dur):
-    c_nap = cue("17", "напишите")
+    c_chto = cue("17", "Что произошло такого")
 
-    def cta(tt, d):
-        img = C.kb(WALL(), C.clamp(tt / max(d, 0.1)), 0.05, 0.5, 0.5)
-        return lo(img, [label("НАПИШИТЕ В КОММЕНТАРИЯХ", C.seg(t, c_nap, c_nap + 0.3), H * 0.5, 56, C.WHITE, track=0.3),
-                        label("как вы это понимаете?", C.seg(t, c_nap + 0.3, c_nap + 0.6), H * 0.58, 40, C.GREY_L)])
+    def beat1(tt, d):
+        img = C.kb(WALL(), C.clamp(tt / max(d, 0.1)), 0.08, 0.5, 0.5)
+        return lo(img, [k.dust_layer(t),
+                        n.slam("НАПИШИТЕ В КОММЕНТАРИЯХ", C.seg(tt, 0.0, 0.3), H * 0.46, 64, C.WHITE)])
 
-    img = cta(t, dur)
-    return fin(hits(img, t, [(c_nap, 0.4)]), t, dur)
+    def beat2(tt, d):
+        img = C.kb(WALL(), 0.5, 0.06, 0.5, 0.5)
+        return lo(img, [k.dust_layer(t),
+                        word("ЧТО ПРОИЗОШЛО ТАКОГО?", C.seg(tt, 0.0, 0.3), H * 0.5, 58, "head", C.GREY_L, 0.1, rise=20)])
+
+    beats = [(0.0, beat1), (c_chto - 0.1, beat2)]
+    fn, tt, d = shots(t, beats, dur)
+    img = fn(tt, d)
+    return fin(hits(img, t, [(c, 0.4) for c, _ in beats]), t, dur)
 
 
-# ═══════════ 18 · арифметика Сикорского, подробно (минута 2, образец) ═══════════
+# ═══════════ 18 · арифметика Сикорского, подробно — цифры выходят по одной каждые ~4 сек (минута 2 v2) ═══════════
 @scene("18")
 def s18(t, dur):
     c_trln = cue("18", "двадцать три триллиона")
@@ -538,18 +596,33 @@ def s18(t, dur):
     c_proc = cue("18", "одного процента")
     c_log = cue("18", "Логика ясная")
 
-    def sik3(tt, d):
-        img = sik(tt, src=4.0, cap=False)
-        lays = [n.plate("23 ТРЛН $", C.seg(t, c_trln, c_trln + 0.3), W * 0.22, H * 0.30, px=96, sub="экономика Запада"),
-                n.plate("200 МЛРД $", C.seg(t, c_mlrd, c_mlrd + 0.3), W * 0.22, H * 0.50, px=96, sub="помощь Украине"),
-                n.plate("1 %", C.seg(t, c_proc, c_proc + 0.3), W * 0.22, H * 0.70, px=96, sub="годового ВВП"),
-                C.caption(*SIK[1], k=1.0)]
-        return hits(lo(img, lays), tt, [(c_trln - t, 0.25), (c_mlrd - t, 0.25), (c_proc - t, 0.25)])
+    def sik_beat(plate_text, sub, cue_t):
+        def _f(tt, d):
+            img = sik(tt, src=4.0 + (cue_t - (c_trln - 0.3)) * 0.3, cap=False)
+            lays = [n.plate(plate_text, C.seg(t, cue_t, cue_t + 0.3), W * 0.22, H * 0.46, px=110, sub=sub),
+                    C.caption(*SIK[1], k=1.0)]
+            return hits(lo(img, lays), tt, [(cue_t - (cue_t), 0.3)])
+        return _f
+
+    c_desh = cue("18", "обходится дешевле")
 
     def logika(tt, d):
-        img = C.kb(WALL(), C.clamp(tt / max(d, 0.1)), 0.05, 0.5, 0.5)
-        return lo(img, [n.slam("ЛОГИКА ЯСНАЯ", C.seg(t, c_log, c_log + 0.3), H * 0.86, 90, C.WHITE)])
+        img = C.kb(WALL(), C.clamp(tt / max(d, 0.1)), 0.06, 0.5, 0.5)
+        return lo(img, [k.dust_layer(t), n.slam("ЛОГИКА ЯСНАЯ", C.seg(t, c_log, c_log + 0.3), H * 0.5, 96, C.WHITE)])
 
-    fn, tt, d = shots(t, [(0.0, sik3), (c_log - 0.1, logika)], dur)
+    def desh_beat(tt, d):
+        img = sik(tt, src=6.5, cap=False)
+        lays = [word("ДЕШЕВЛЕ, ЧЕМ СДЕРЖИВАТЬ ДЕСЯТИЛЕТИЯМИ", C.seg(t, c_desh, c_desh + 0.3), H * 0.14, 48, "head", C.WHITE, 0.1, rise=20),
+                C.caption(*SIK[1], k=1.0)]
+        return lo(img, lays)
+
+    beats = [
+        (0.0, sik_beat("23 ТРЛН $", "экономика Запада", c_trln)),
+        (c_mlrd - 0.3, sik_beat("200 МЛРД $", "помощь Украине", c_mlrd)),
+        (c_proc - 0.3, sik_beat("1 %", "годового ВВП", c_proc)),
+        (c_desh - 0.1, desh_beat),
+        (c_log - 0.1, logika),
+    ]
+    fn, tt, d = shots(t, beats, dur)
     img = fn(tt, d)
-    return fin(hits(img, t, [(0.0, 0.3), (c_log - 0.1, 0.5)]), t, dur)
+    return fin(hits(img, t, [(c, 0.4) for c, _ in beats]), t, dur)
