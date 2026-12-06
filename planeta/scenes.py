@@ -467,3 +467,89 @@ def s14(t, dur):
     fn, tt, d = shots(t, [(0.0, shk), (c_nach - 0.05, finale)], dur)
     img = fn(tt, d)
     return fin(hits(img, t, [(0.0, 0.45), (c_nach - 0.05, 0.55), (c_gr - 0.1, 0.4)]), t, dur, fo=0.4)
+
+
+# ═══════════ 15 · «что за спешка?» — вопрос, условия вычёркиваются, «а теперь что?» (минута 2, образец) ═══════════
+@scene("15")
+def s15(t, dur):
+    c_mosk = cue("15", "Москва сначала")
+    c_teper = cue("15", "А теперь что")
+
+    def vopros(tt, d):
+        img = C.kb(WALL(), C.clamp(tt / max(d, 0.1)), 0.06, 0.5, 0.5)
+        return lo(img, [n.slam("ЧТО ЗА СПЕШКА?", C.seg(tt, 0.1, 0.4), H * 0.14, 110, C.WHITE)])
+
+    def usloviya2(tt, d):
+        img = p.foto("foto/baza/МОСКОВСКИЙ-КРЕМЛЬ-СО/01_2000x1325.jpg", tt, d,
+                     cap=("Москва", "сначала перемирие, потом разговор", None), zoom=0.14, cy=0.42, dark=0.55)
+        return img
+
+    def teper(tt, d):
+        img = C.kb(WALL(), 0.5, 0.05, 0.5, 0.5)
+        return lo(img, [n.slam("А ТЕПЕРЬ ЧТО?", C.seg(t, c_teper, c_teper + 0.3), H * 0.86, 100, C.RED)])
+
+    fn, tt, d = shots(t, [(0.0, vopros), (c_mosk - 0.3, usloviya2), (c_teper - 0.05, teper)], dur)
+    img = fn(tt, d)
+    return fin(hits(img, t, [(0.0, 0.4), (c_mosk - 0.3, 0.45), (c_teper - 0.05, 0.55)]), t, dur)
+
+
+# ═══════════ 16 · «семейный совет» — те же пять лиц, Вашингтон не подписался (минута 2, образец) ═══════════
+@scene("16")
+def s16(t, dur):
+    c_sovet = cue("16", "Семейный совет")
+
+    fn, tt, d = shots(t, [(0.0, lambda tt, d: _s16_semya(tt, d, t, c_sovet))], dur)
+    img = fn(tt, d)
+    return fin(hits(img, t, [(0.0, 0.3), (c_sovet - 0.1, 0.55)]), t, dur)
+
+
+def _s16_semya(tt, d, t, c_sovet):
+    img = C.kb(WALL(), C.clamp(tt / max(d, 0.1)), 0.05, 0.5, 0.5)
+    lays = [p.portret("makron", C.seg(tt, 0.0, 0.3), t, cx=W * 0.16, cy=H * 0.36, h=400, ang=-3.0, rise=120),
+            p.portret("merc", C.seg(tt, 0.1, 0.4), t, cx=W * 0.16, cy=H * 0.76, h=400, ang=2.0, rise=120),
+            p.portret("tusk", C.seg(tt, 0.2, 0.5), t, cx=W * 0.84, cy=H * 0.36, h=400, ang=2.5, rise=120),
+            p.portret("vdl", C.seg(tt, 0.3, 0.6), t, cx=W * 0.84, cy=H * 0.76, h=400, ang=-2.0, rise=120),
+            p.portret("rutte", C.seg(tt, 0.4, 0.7), t, cx=W * 0.5, cy=H * 0.80, h=380, ang=1.0, rise=120),
+            label("НЕ ПОДПИСАЛСЯ", C.seg(t, c_sovet - 0.1, c_sovet + 0.2), H * 0.14, 50, C.RED, track=0.4),
+            word("СЕМЕЙНЫЙ СОВЕТ", C.seg(t, c_sovet, c_sovet + 0.3), H * 0.60, 64, "head", C.WHITE, 0.1, rise=20)]
+    img = lo(img, lays)
+    return hits(img, tt, [(0.0, 0.3), (0.1, 0.3), (0.2, 0.3), (0.3, 0.3), (0.4, 0.3)])
+
+
+# ═══════════ 17 · призыв в комментарии (минута 2, образец) ═══════════
+@scene("17")
+def s17(t, dur):
+    c_nap = cue("17", "напишите")
+
+    def cta(tt, d):
+        img = C.kb(WALL(), C.clamp(tt / max(d, 0.1)), 0.05, 0.5, 0.5)
+        return lo(img, [label("НАПИШИТЕ В КОММЕНТАРИЯХ", C.seg(t, c_nap, c_nap + 0.3), H * 0.5, 56, C.WHITE, track=0.3),
+                        label("как вы это понимаете?", C.seg(t, c_nap + 0.3, c_nap + 0.6), H * 0.58, 40, C.GREY_L)])
+
+    img = cta(t, dur)
+    return fin(hits(img, t, [(c_nap, 0.4)]), t, dur)
+
+
+# ═══════════ 18 · арифметика Сикорского, подробно (минута 2, образец) ═══════════
+@scene("18")
+def s18(t, dur):
+    c_trln = cue("18", "двадцать три триллиона")
+    c_mlrd = cue("18", "Двести миллиардов")
+    c_proc = cue("18", "одного процента")
+    c_log = cue("18", "Логика ясная")
+
+    def sik3(tt, d):
+        img = sik(tt, src=4.0, cap=False)
+        lays = [n.plate("23 ТРЛН $", C.seg(t, c_trln, c_trln + 0.3), W * 0.22, H * 0.30, px=96, sub="экономика Запада"),
+                n.plate("200 МЛРД $", C.seg(t, c_mlrd, c_mlrd + 0.3), W * 0.22, H * 0.50, px=96, sub="помощь Украине"),
+                n.plate("1 %", C.seg(t, c_proc, c_proc + 0.3), W * 0.22, H * 0.70, px=96, sub="годового ВВП"),
+                C.caption(*SIK[1], k=1.0)]
+        return hits(lo(img, lays), tt, [(c_trln - t, 0.25), (c_mlrd - t, 0.25), (c_proc - t, 0.25)])
+
+    def logika(tt, d):
+        img = C.kb(WALL(), C.clamp(tt / max(d, 0.1)), 0.05, 0.5, 0.5)
+        return lo(img, [n.slam("ЛОГИКА ЯСНАЯ", C.seg(t, c_log, c_log + 0.3), H * 0.86, 90, C.WHITE)])
+
+    fn, tt, d = shots(t, [(0.0, sik3), (c_log - 0.1, logika)], dur)
+    img = fn(tt, d)
+    return fin(hits(img, t, [(0.0, 0.3), (c_log - 0.1, 0.5)]), t, dur)

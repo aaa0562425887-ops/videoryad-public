@@ -167,6 +167,54 @@
    "film_end": 62.14,
    "dur": 5.06,
    "first": "станет понятно к концу"
+  },
+  {
+   "id": "15",
+   "part": "02",
+   "para": 0,
+   "insert": 0,
+   "voice_start": 62.26,
+   "voice_end": 84.796,
+   "film_start": 62.26,
+   "film_end": 84.796,
+   "dur": 22.536,
+   "first": "Вот тут и хочется спросить по"
+  },
+  {
+   "id": "16",
+   "part": "02",
+   "para": 1,
+   "insert": 0,
+   "voice_start": 84.796,
+   "voice_end": 108.886,
+   "film_start": 84.796,
+   "film_end": 108.886,
+   "dur": 24.09,
+   "first": "Самое весёлое началось почти с"
+  },
+  {
+   "id": "17",
+   "part": "02",
+   "para": 2,
+   "insert": 0,
+   "voice_start": 108.886,
+   "voice_end": 119.179,
+   "film_start": 108.886,
+   "film_end": 119.179,
+   "dur": 10.293,
+   "first": "Кстати, напишите в комментария"
+  },
+  {
+   "id": "18",
+   "part": "02",
+   "para": 3,
+   "insert": 0,
+   "voice_start": 119.179,
+   "voice_end": 144.087,
+   "film_start": 119.179,
+   "film_end": 144.087,
+   "dur": 24.908,
+   "first": "И на этом фоне Радослав Сикорс"
   }
  ]
 }
