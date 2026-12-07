@@ -2561,3 +2561,534 @@ def s42(t, dur):
             n.metka("толкование", "2027 — из толкований", kt), C.caption(*CAP71, k=1.0)]
     img = lays_over(img, lays)
     return fin(hits(img, t, [(c_itog, 0.5), (c_1727, 0.4), (c_99, 0.4), (c_27, 0.5), (c_tolk, 0.5)]), t, dur, fo=0.4)
+
+
+# ═══════════════════════════════════════════ ОТРЕЗОК 6 · сцены 43–52 · эпизоды 6 «Роза» и 7 «Деньги» (07.12) ═══════════════════════════════════════════
+CAP96 = ("Les Prophéties · Утрехт, 1557", "Центурия V · стр. 96", "скан издания")
+T96, S96 = "Издание 1557 · Утрехт", "Центурия V · катрен XCVI"
+CAP30 = ("Les Prophéties · Лион, 1568", "Центурия VIII · стр. 30", "скан издания")
+T30, S30 = "Издание 1568 · Лион", "Центурия VIII · катрен XXVIII"
+CAP_MAIL = ("Mail.ru", "6 августа 2026", "снимок страницы")
+CAP_ABN = ("АБН24 · abnews.ru", "24 октября 2026", "снимок страницы")
+CAP_READ = ("Марио Ридинг, «Nostradamus: The Complete Prophecies for the Future»", "2009 · обложка", "OpenLibrary")
+CAP_BUD = ("Минфин России · «Бюджет для граждан 2027–2029»", "2026", "официальный документ")
+CAP_CBR = ("Банк России · Основные направления ДКП на 2027 год", "2026", "официальный документ")
+PEREVOD96 = ["«Посреди большого мира роза.", "Ради новых дел прольётся кровь народа.", "Правду сказать, рты будут закрыты.", "И тогда, в час нужды, с опозданием придёт тот, кого ждали»."]
+PEREVOD28 = ["«Раздутые изваяния из золота и серебра", "после похищения брошены в озеро»."]
+WORLD = K.Okno(lon=(-130.0, 70.0), lat=(0.0, 72.0))
+K.CITIES.update({"Вашингтон": (-77.04, 38.90), "Брюссель": (4.35, 50.85), "Тегеран": (51.39, 35.69)})
+
+
+def roza_layer(k, t, cx=W * 0.5, cy=H * 0.5, r=260, color=(204, 34, 30), a=1.0):
+    """роза: раскрывается слоями лепестков (явная графика, лепестки — эллипсы по кругу)"""
+    if k <= 0 or a <= 0:
+        return None
+    kk = C.out_cubic(C.clamp(k))
+    lay = C.layer()
+    d = ImageDraw.Draw(lay)
+    s = SS
+    for ring in range(4, 0, -1):
+        rr = r * (0.3 + 0.18 * ring) * kk
+        n_p = 5 + ring * 2
+        col = tuple(int(c * (0.55 + 0.11 * ring)) for c in color)
+        for i in range(n_p):
+            ang = math.radians(i * 360 / n_p + ring * 17 + t * 6)
+            px_, py_ = cx + rr * 0.55 * math.cos(ang), cy + rr * 0.55 * math.sin(ang)
+            d.ellipse([(px_ - rr * 0.42) * s, (py_ - rr * 0.42) * s, (px_ + rr * 0.42) * s, (py_ + rr * 0.42) * s], fill=col + (int(235 * a),), outline=(30, 10, 10, int(200 * a)), width=2 * s)
+    d.ellipse([(cx - r * 0.12 * kk) * s, (cy - r * 0.12 * kk) * s, (cx + r * 0.12 * kk) * s, (cy + r * 0.12 * kk) * s], fill=(90, 14, 12, int(255 * a)))
+    return C.done(lay)
+
+
+# ═════════════════════════ 43 · ТЕПЕРЬ РОЗА · V.96 в 3D (1557, стр. 96) · роза раскрывается · перевод ═════════════════════════
+@scene("43")
+def s43(t, dur):
+    c_roz = cue("43", "Теперь роза")
+    c_v = cue("43", "Пятая центурия")
+    c_kat = cue("43", "катрен девяносто шесть")
+    c_l1 = cue("43", "Посреди большого мира")
+    c_l2 = cue("43", "Ради новых дел")
+    c_l3 = cue("43", "Правду сказать")
+    c_l4 = cue("43", "И тогда")
+    t_pg = c_v - 0.1
+
+    def roza(tt, d):
+        bg = wall_bg(tt, d)
+        kr = C.seg(tt, 0.0, 1.0)
+        lays = [roza_layer(kr, t, cx=W * 0.5, cy=H * 0.5, r=300),
+                n.slam("ТЕПЕРЬ РОЗА", C.seg(t, c_roz, c_roz + 0.3), H * 0.88, 110),
+                n.metka("текст", "V.96 · «la rose»", C.seg(tt, 0.2, 0.6))]
+        return lays_over(bg, lays)
+
+    def page(tt, d):
+        vw = n.view_at(tt, [(0, "v96"), (c_l1 - 0.3, "v96t")])
+        marks = [("v96_head", C.seg(t, c_kat, c_kat + 0.4)), ("v96_1", C.seg(t, c_l1, c_l1 + 0.5)), ("v96_rose", C.seg(t, c_l1 + 0.6, c_l1 + 1.0)),
+                 ("v96_2", C.seg(t, c_l2, c_l2 + 0.5)), ("v96_3", C.seg(t, c_l3, c_l3 + 0.5)), ("v96_4", C.seg(t, c_l4, c_l4 + 0.5))]
+        img = n.scan_panel(n.P96, vw, tt, d, marks, title=T96, sub=S96, fly=(26.0, 3.7, 9.0, 2.62), k_in=C.seg(tt, 0.0, 0.45))
+        lays = [n.plate("V", C.seg(t, c_v, c_v + 0.4), W * 0.11, H * 0.30, px=110, sub="центурия"),
+                n.plate("96", C.seg(t, c_kat, c_kat + 0.4), W * 0.11, H * 0.52, px=110, sub="катрен"),
+                roza_layer(C.seg(t, c_l1 + 0.5, c_l1 + 1.2), t, cx=W * 0.86, cy=H * 0.40, r=130),
+                n.metka("текст", "издание 1557 · стр. 96", C.seg(tt, 0.3, 0.8)), C.caption(*CAP96, k=C.seg(tt, 0.3, 0.8))]
+        img = lays_over(img, lays)
+        return perevod_lines(img, t, PEREVOD96, [c_l1, c_l2, c_l3, c_l4], dur)
+
+    fn, tt, d = shots(t, [(0.0, roza), (t_pg, page)], dur)
+    img = fn(tt, d)
+    return fin(hits(img, t, [(c_roz, 0.5), (t_pg, 0.5), (c_kat, 0.3), (c_l1, 0.4), (c_l2, 0.3), (c_l3, 0.3), (c_l4, 0.4)]), t, dur)
+
+
+# ═════════════════════════ 44 · 1981 · Миттеран · роза — эмблема партии · Фонбрюн: роза найдена · «Спектейтор» ═════════════════════════
+@scene("44")
+def s44(t, dur):
+    c_god = cue("44", "Тысяча девятьсот восемьдесят первый")
+    c_mit = cue("44", "социалист Миттеран")
+    c_emb = cue("44", "Эмблема его партии")
+    c_fon = cue("44", "Жан-Шарль де Фонбрюн")
+    c_naid = cue("44", "роза Нострадамуса найдена")
+    c_sen = cue("44", "В сентябре")
+    c_spec = cue("44", "Спектейтор")
+    t_fon = c_fon - 0.3
+    t_spec = c_sen - 0.1
+
+    def fr(tt, d):
+        base = n.map_base(n.FRA, "France", "fra")
+        mp = C.kb(base, C.clamp(tt / max(d, 0.1)), 0.10, 0.42, 0.5)
+        mp = k.light_sweep(mp, tt, W * 0.2, W * 0.5, C.clamp(tt / 1.2), dark=0.45)
+        kg = C.seg(t, c_god, c_god + 0.5)
+        km = C.seg(t, c_mit, c_mit + 0.5)
+        ke = C.seg(t, c_emb, c_emb + 0.6)
+        lays = [k.country_layer(n.FRA, ["France"], C.seg(tt, 0.0, 0.5), color=C.RED, fill_a=60, key="fra"),
+                k.pulse(n.FRA, "Париж", t, km), K.city_layer(["Париж"], km, okno=n.FRA, px=30, side={"Париж": "r"}, color=C.WHITE),
+                n.plate("1981", kg * (1 - km), W * 0.5, H * 0.5, px=220, sub="Франция", rise=0),
+                n.plate("1981", km, W * 0.11, H * 0.30, px=110, sub="выборы"),
+                n.portret("mitterrand", km, t, cx=W * 0.80, cy=H * 0.50, h=500, ang=1.5, rise=120),
+                label("ПРЕЗИДЕНТ ФРАНЦИИ · СОЦИАЛИСТ", km, H * 0.88, 34, C.WHITE, x=W * 0.80, track=0.5),
+                roza_layer(ke, t, cx=W * 0.40, cy=H * 0.50, r=170),
+                label("ЭМБЛЕМА ПАРТИИ", ke, H * 0.74, 36, C.WHITE, x=W * 0.40, track=0.6),
+                n.metka("контекст", "Франция · 1981", C.seg(tt, 0.2, 0.6)), n.karta_uslovna(1.0)]
+        return lays_over(mp, lays)
+
+    def fonbrun(tt, d):
+        bg = wall_bg(tt, d)
+        kf = C.seg(tt, 0.0, 0.5)
+        kn = C.seg(t, c_naid, c_naid + 0.4)
+        lays = [n.siluet_q(kf, W * 0.28, H * 0.48, h=440, name="Ж.-Ш. де Фонбрюн", name_k=C.clamp(kf * 1.5 - 0.3)),
+                label("ТОЛКОВАТЕЛЬ", kf, H * 0.86, 36, C.WHITE, x=W * 0.28, track=0.6),
+                roza_layer(kn, t, cx=W * 0.68, cy=H * 0.46, r=200),
+                n.plate("РОЗА НАЙДЕНА", kn, W * 0.68, H * 0.80, px=84, sub="объявляет Фонбрюн · 1981", color=ORANGE),
+                n.metka("толкование", "Ж.-Ш. де Фонбрюн · 1981", C.seg(tt, 0.2, 0.6))]
+        return lays_over(bg, lays)
+
+    def spect(tt, d):
+        bg = wall_bg(tt, d)
+        ks = C.seg(t, c_spec, c_spec + 0.5)
+        lays = [n.plate("СЕНТЯБРЬ 1981", C.seg(tt, 0.0, 0.4), W * 0.5, H * 0.26, px=84, sub="того же года"),
+                text_card(["THE SPECTATOR", "британский журнал · сентябрь 1981 · страница не найдена — карточкой"], ks, W * 0.5, H * 0.56, w=940, rot=-1.5),
+                n.metka("толкование", "The Spectator · 1981", C.seg(tt, 0.1, 0.5))]
+        return lays_over(bg, lays)
+
+    fn, tt, d = shots(t, [(0.0, fr), (t_fon, fonbrun), (t_spec, spect)], dur)
+    img = fn(tt, d)
+    return fin(hits(img, t, [(c_god, 0.5), (c_mit, 0.5), (c_emb, 0.4), (t_fon, 0.5), (c_naid, 0.5), (t_spec, 0.5), (c_spec, 0.3)]), t, dur)
+
+
+# ═════════════════════════ 45 · сорок пять лет · 6.08.2026 · Mail.ru · роза = Россия · архитектор миропорядка · золотой век · Путина нет ═════════════════════════
+@scene("45")
+def s45(t, dur):
+    c_45 = cue("45", "Проходит сорок пять лет")
+    c_date = cue("45", "Шестое августа")
+    c_mail = cue("45", "портал Мейл ру")
+    c_ros = cue("45", "Роза теперь Россия")
+    c_arh = cue("45", "Архитектор нового миропорядка")
+    c_zol = cue("45", "золотой век")
+    c_im = cue("45", "Имени Путина в статье нет")
+    t_mail = c_mail - 0.1
+    t_map = c_ros - 0.1
+
+    def let(tt, d):
+        bg = wall_bg(tt, d)
+        kk = C.seg(tt, 0.0, 0.8)
+        kd = C.seg(t, c_date, c_date + 0.4)
+        lays = [k.shkala(kk, [(0.0, "1981"), (1.0, "2026")], y=H * 0.5),
+                n.plate("45 ЛЕТ", C.clamp(kk * 1.4 - 0.4) * (1 - kd), W * 0.5, H * 0.72, px=96, sub="проходит"),
+                n.plate("6.08.2026", kd, W * 0.5, H * 0.72, px=96, sub="Mail.ru"),
+                n.metka("толкование", "Mail.ru · 6.08.2026", C.seg(t, c_date, c_date + 0.5))]
+        return lays_over(bg, lays)
+
+    def mail(tt, d):
+        fc = k.shot_img("shot_mailru-06-08-2026.jpg", top=0)
+        img = k.panel_scene(fc, tt, d, "mail.ru", "6 августа 2026", fly=(-24.0, 3.3, -9.0, 2.7), k_in=C.seg(tt, 0.0, 0.4))
+        lays = [n.plate("MAIL.RU", C.seg(tt, 0.2, 0.6), W * 0.11, H * 0.30, px=84, sub="портал"),
+                n.metka("толкование", "Mail.ru · 6.08.2026", C.seg(tt, 0.2, 0.6)), C.caption(*CAP_MAIL, k=C.seg(tt, 0.3, 0.8))]
+        return lays_over(img, lays)
+
+    def karta(tt, d):
+        mp = eur_map(n.EURA, "Russia", "eura", tt, d, zoom=0.09, cx=0.6, cy=0.4, sweep=(0.3, 0.65))
+        kr = C.seg(tt, 0.0, 0.5)
+        ka = C.seg(t, c_arh, c_arh + 0.8)
+        kz = C.seg(t, c_zol, c_zol + 0.4)
+        ki = C.seg(t, c_im, c_im + 0.4)
+        cx, cy = n.EURA.xy(45.0, 60.0)
+        lay = C.layer()
+        dd = ImageDraw.Draw(lay)
+        if ka > 0:
+            for i in range(16):
+                ang = math.radians(i * 22.5)
+                L = 900 * C.out_cubic(ka)
+                dd.line([(cx * SS, cy * SS), ((cx + L * math.cos(ang)) * SS, (cy + L * math.sin(ang)) * SS)], fill=ORANGE + (int(120 * ka),), width=3 * SS)
+        lays = [C.done(lay), k.country_layer(n.EURA, ["Russia"], kr, color=C.RED, fill_a=70, key="rus"),
+                roza_layer(kr, t, cx=cx, cy=cy, r=120),
+                n.plate("РОЗА = РОССИЯ", kr, W * 0.5, H * 0.14, px=72, sub="по Mail.ru · 2026"),
+                n.plate("АРХИТЕКТОР НОВОГО МИРОПОРЯДКА", ka * (1 - kz), W * 0.5, H * 0.86, px=56, sub="слова статьи"),
+                n.slam("ЗОЛОТОЙ ВЕК", kz * (1 - ki), H * 0.86, 110, color=ORANGE),
+                n.plate("ИМЕНИ ПУТИНА НЕТ", ki, W * 0.5, H * 0.86, px=72, sub="в статье"),
+                n.metka("толкование", "Mail.ru · 6.08.2026", C.seg(tt, 0.1, 0.5)), n.karta_uslovna(1.0)]
+        return lays_over(mp, lays)
+
+    fn, tt, d = shots(t, [(0.0, let), (t_mail, mail), (t_map, karta)], dur)
+    img = fn(tt, d)
+    return fin(hits(img, t, [(c_45, 0.4), (c_date, 0.4), (t_mail, 0.5), (t_map, 0.5), (c_arh, 0.3), (c_zol, 0.5), (c_im, 0.4)]), t, dur)
+
+
+# ═════════════════════════ 46 · один цветок · французский президент → целая страна · строка не изменилась · тот, кого ждали, не назван ═════════════════════════
+@scene("46")
+def s46(t, dur):
+    c_odin = cue("46", "Один цветок")
+    c_fr = cue("46", "Сначала французский президент")
+    c_str = cue("46", "Потом целая страна")
+    c_ne = cue("46", "Строка за это время не изменилась")
+    c_naz = cue("46", "так и не назван")
+    mp = eur_map(k.EUR, "France", "eur", t, dur, zoom=0.08, cx=0.5, cy=0.45, sweep=(0.3, 0.7), dark=0.5)
+    ko = C.seg(t, c_odin, c_odin + 0.5)
+    kf = C.seg(t, c_fr, c_fr + 0.5)
+    ks = C.seg(t, c_str, c_str + 0.6)
+    kn = C.seg(t, c_ne, c_ne + 0.4)
+    knz = C.seg(t, c_naz, c_naz + 0.4)
+    fx_, fy_ = k.EUR.xy(2.3, 47.0)
+    rx_, ry_ = k.EUR.xy(45.0, 58.0)
+    u = C.out_cubic(ks)
+    cx = C.lerp(W * 0.5 if kf <= 0 else fx_, rx_, u)
+    cy = C.lerp(H * 0.5 if kf <= 0 else fy_, ry_, u)
+    lays = [k.country_layer(k.EUR, ["France"], kf * (1 - u), color=C.RED, fill_a=60, key="fra_e"),
+            k.country_layer(k.EUR, ["Russia"], ks, color=C.RED, fill_a=60, key="rus_e"),
+            roza_layer(ko, t, cx=cx, cy=cy, r=150 + 60 * u),
+            n.plate("ОДИН ЦВЕТОК", ko * (1 - kf), W * 0.5, H * 0.86, px=84, sub="одна строка"),
+            n.plate("ФРАНЦУЗСКИЙ ПРЕЗИДЕНТ", kf * (1 - ks), W * 0.5, H * 0.86, px=64, sub="1981"),
+            n.plate("ЦЕЛАЯ СТРАНА", ks * (1 - kn), W * 0.5, H * 0.86, px=72, sub="2026"),
+            n.slam("СТРОКА НЕ ИЗМЕНИЛАСЬ", kn * (1 - knz), H * 0.86, 84),
+            n.siluet_q(knz, W * 0.5, H * 0.46, h=420, name="тот, кого ждали", name_k=C.clamp(knz * 1.5 - 0.3)),
+            n.slam("НЕ НАЗВАН", knz, H * 0.86, 120, color=C.RED),
+            n.metka("текст", "V.96 · 1557", C.seg(t, c_ne, c_ne + 0.5)), n.karta_uslovna(1.0)]
+    img = lays_over(n.shade(mp, 0.3 * knz), lays)
+    return fin(hits(img, t, [(c_odin, 0.5), (c_fr, 0.4), (c_str, 0.5), (c_ne, 0.4), (c_naz, 0.5)]), t, dur)
+
+
+# ═════════════════════════ 47 · третье будущее: деньги · VIII.28 в 3D (1568, стр. 30) · перевод · изваяния, идолы · раздутое золото · четыре слова — три прогноза ═════════════════════════
+@scene("47")
+def s47(t, dur):
+    c_tr = cue("47", "Третье будущее")
+    c_den = cue("47", "деньги")
+    c_v = cue("47", "Восьмая центурия")
+    c_kat = cue("47", "катрен двадцать восемь")
+    c_l1 = cue("47", "Раздутые изваяния")
+    c_l2 = cue("47", "после похищения")
+    c_sl = cue("47", "Слово в оригинале")
+    c_idol = cue("47", "изваяния, идолы")
+    c_razd = cue("47", "Раздутое золото")
+    c_chet = cue("47", "Четыре слова")
+    c_tri = cue("47", "три прогноза")
+    t_pg = c_v - 0.1
+
+    def dengi(tt, d):
+        bg = wall_bg(tt, d)
+        kd = C.seg(t, c_den, c_den + 0.4)
+        lays = [n.plate("ТРЕТЬЕ БУДУЩЕЕ", C.seg(tt, 0.0, 0.4) * (1 - kd), W * 0.5, H * 0.5, px=96, sub="после власти и войны", rise=0),
+                n.slam("ДЕНЬГИ", kd, H * 0.5, 220, color=ORANGE),
+                n.metka("текст", "VIII.28 · 1568", C.seg(tt, 0.2, 0.6))]
+        return lays_over(n.shade(bg, 0.3 * kd), lays)
+
+    def page(tt, d):
+        vw = n.view_at(tt, [(0, "viii28"), (c_l1 - 0.3, "viii28t")])
+        marks = [("viii28_head", C.seg(t, c_kat, c_kat + 0.4)), ("viii28_1", C.seg(t, c_l1, c_l1 + 0.5)), ("viii28_2", C.seg(t, c_l2, c_l2 + 0.5)),
+                 ("viii28_lac", C.seg(t, c_l2 + 0.6, c_l2 + 1.0)), ("viii28_or", C.seg(t, c_razd, c_razd + 0.4)), ("viii28_enfl", C.seg(t, c_razd + 0.3, c_razd + 0.7))]
+        img = n.scan_panel(n.P13, vw, tt, d, marks, title=T30, sub=S30, fly=(-26.0, 3.7, -9.0, 2.62), k_in=C.seg(tt, 0.0, 0.45))
+        ki = C.seg(t, c_idol, c_idol + 0.4)
+        kc = C.seg(t, c_chet, c_chet + 0.4)
+        kt = C.seg(t, c_tri, c_tri + 0.4)
+        img = n.shade(img, max(0.5 * ki, 0.55 * kc))
+        lays = [n.plate("VIII", C.seg(t, c_v, c_v + 0.4), W * 0.11, H * 0.30, px=110, sub="центурия"),
+                n.plate("28", C.seg(t, c_kat, c_kat + 0.4), W * 0.11, H * 0.52, px=110, sub="катрен"),
+                n.plate("SIMULACHRES", C.seg(t, c_sl, c_sl + 0.4), W * 0.5, H * 0.14, px=72, sub="слово в оригинале"),
+                n.slam("ИЗВАЯНИЯ · ИДОЛЫ", ki * (1 - C.seg(t, c_razd - 0.1, c_razd + 0.2)), H * 0.5, 110),
+                n.plate("РАЗДУТОЕ ЗОЛОТО", C.seg(t, c_razd, c_razd + 0.4) * (1 - kc), W * 0.86, H * 0.40, px=56, sub="«d'or … enflés»", color=ORANGE),
+                n.slam("ЧЕТЫРЕ СЛОВА", kc * (1 - kt), H * 0.46, 130),
+                n.slam("ТРИ ПРОГНОЗА", kt, H * 0.62, 130, color=ORANGE),
+                n.metka("текст", "издание 1568 · стр. 30", C.seg(tt, 0.3, 0.8)), C.caption(*CAP30, k=C.seg(tt, 0.3, 0.8))]
+        img = lays_over(img, lays)
+        return perevod_lines(img, t, PEREVOD28, [c_l1, c_l2], dur)
+
+    fn, tt, d = shots(t, [(0.0, dengi), (t_pg, page)], dur)
+    img = fn(tt, d)
+    return fin(hits(img, t, [(c_tr, 0.4), (c_den, 0.5), (t_pg, 0.5), (c_kat, 0.3), (c_l1, 0.4), (c_l2, 0.3), (c_sl, 0.3), (c_idol, 0.4), (c_razd, 0.4), (c_chet, 0.4), (c_tri, 0.5)]), t, dur)
+
+
+# ═════════════════════════ 48 · Sky HISTORY: долговой кризис 2027 · раздутые деньги · по его же ключу катрен не подходит: 28 ≠ 27 · та же статья ═════════════════════════
+@scene("48")
+def s48(t, dur):
+    c_sky = cue("48", "Скай Хистори связывает")
+    c_dolg = cue("48", "с долговым кризисом")
+    c_razd = cue("48", "Раздутые деньги")
+    c_obes = cue("48", "которые обесценятся")
+    c_sam = cue("48", "И сам замечает")
+    c_ne = cue("48", "катрен не подходит")
+    c_28 = cue("48", "Он двадцать восьмой")
+    c_ta = cue("48", "Это та же статья")
+    t_graf = c_razd - 0.1
+    t_sam = c_sam - 0.1
+    t_ta = c_ta - 0.1
+
+    def sky(tt, d):
+        fc = k.shot_img("shot_sky-history-2027.jpg", top=0)
+        img = k.panel_scene(fc, tt, d, "history.co.uk", "11 октября 2026", fly=(-22.0, 3.2, -9.0, 2.7), k_in=C.seg(tt, 0.0, 0.4))
+        kd = C.seg(t, c_dolg, c_dolg + 0.4)
+        img = n.shade(img, 0.5 * kd)
+        lays = [n.plate("SKY HISTORY", C.seg(tt, 0.1, 0.5), W * 0.11, H * 0.30, px=72, sub="11.10.2026"),
+                n.slam("ДОЛГОВОЙ КРИЗИС 2027", kd, H * 0.5, 100, color=C.RED),
+                n.metka("толкование", "Sky HISTORY · 11.10.2026", C.seg(tt, 0.2, 0.6)), C.caption(*CAP_SKY, k=C.seg(tt, 0.3, 0.8))]
+        return lays_over(img, lays)
+
+    def graf(tt, d):
+        bg = wall_bg(tt, d)
+        kg = C.seg(tt, 0.0, 1.2)
+        ko = C.seg(t, c_obes, c_obes + 0.5)
+        lay = C.layer()
+        dd = ImageDraw.Draw(lay)
+        x0, x1, y0 = SAFE_X + 80, W - SAFE_X - 80, H * 0.72
+        pts = []
+        N = 40
+        for i in range(N + 1):
+            u = i / N
+            if u > C.out_cubic(kg):
+                break
+            yv = y0 - (H * 0.36) * (u ** 1.6) * (1 - 0.95 * C.out_cubic(ko) * max(0.0, (u - 0.7) / 0.3)) if u > 0.7 and ko > 0 else y0 - (H * 0.36) * (u ** 1.6)
+            pts.append(((x0 + (x1 - x0) * u) * SS, yv * SS))
+        if len(pts) > 1:
+            dd.line(pts, fill=(ORANGE if ko <= 0 else C.RED) + (255,), width=8 * SS)
+        dd.line([(x0 * SS, y0 * SS), (x1 * SS, y0 * SS)], fill=C.GREY + (200,), width=3 * SS)
+        lays = [C.done(lay),
+                n.plate("РАЗДУТЫЕ ДЕНЬГИ", C.seg(tt, 0.2, 0.6) * (1 - ko), W * 0.5, H * 0.16, px=84, sub="по Sky HISTORY", color=ORANGE),
+                n.slam("ОБЕСЦЕНЯТСЯ", ko, H * 0.16, 110, color=C.RED),
+                label("ГРАФИК УСЛОВЕН", 1.0, H - 44, 20, C.GREY, x=W - SAFE_X, anchor="rs", track=0.4),
+                n.metka("толкование", "Sky HISTORY · 11.10.2026", C.seg(tt, 0.1, 0.5))]
+        return lays_over(bg, lays)
+
+    def sam(tt, d):
+        bg = wall_bg(tt, d)
+        kn = C.seg(t, c_ne, c_ne + 0.4)
+        k28 = C.seg(t, c_28, c_28 + 0.5)
+        lays = [n.plate("САМ ЗАМЕЧАЕТ", C.seg(tt, 0.0, 0.4) * (1 - kn), W * 0.5, H * 0.5, px=96, sub="по своему же ключу", rise=0),
+                n.slam("КАТРЕН НЕ ПОДХОДИТ", kn * (1 - k28), H * 0.5, 100),
+                n.plate("28", k28, W * 0.36, H * 0.46, px=200, sub="этот катрен"),
+                label("≠", k28, H * 0.46 + 60, 150, C.RED, x=W * 0.5, track=0.0),
+                n.plate("27", k28, W * 0.64, H * 0.46, px=200, sub="ключ к году", color=GREY_M),
+                n.metka("толкование", "Sky HISTORY · 11.10.2026", C.seg(tt, 0.1, 0.5))]
+        return lays_over(n.shade(bg, 0.3 * kn), lays)
+
+    def ta(tt, d):
+        fc = k.shot_img("shot_sky-history-2027.jpg", top=0)
+        img = k.panel_scene(fc, tt, d, "history.co.uk", "11 октября 2026", fly=(8.0, 2.8, -6.0, 2.6), k_in=C.seg(tt, 0.0, 0.35))
+        lays = [n.plate("ТА ЖЕ СТАТЬЯ", C.seg(tt, 0.1, 0.5), W * 0.5, H * 0.14, px=72, sub="где 27-й катрен объявлен ключом"),
+                n.metka("толкование", "Sky HISTORY · 11.10.2026", 1.0), C.caption(*CAP_SKY, k=1.0)]
+        return lays_over(img, lays)
+
+    fn, tt, d = shots(t, [(0.0, sky), (t_graf, graf), (t_sam, sam), (t_ta, ta)], dur)
+    img = fn(tt, d)
+    return fin(hits(img, t, [(c_sky, 0.4), (c_dolg, 0.5), (t_graf, 0.5), (c_obes, 0.5), (t_sam, 0.5), (c_ne, 0.4), (c_28, 0.5), (t_ta, 0.5)]), t, dur)
+
+
+# ═════════════════════════ 49 · Марио Ридинг, 2009 · каждому году своя глава · «Шесть удачливых игроков» · крах в 2028 ═════════════════════════
+@scene("49")
+def s49(t, dur):
+    c_rid = cue("49", "Марио Ридинг")
+    c_kn = cue("49", "в книге две тысячи девятого")
+    c_gl = cue("49", "каждому году свою главу")
+    c_27 = cue("49", "Глава о двадцать седьмом")
+    c_sh = cue("49", "Шесть удачливых игроков")
+    c_krah = cue("49", "Крах у него годом позже")
+    c_28 = cue("49", "В двадцать восьмом")
+    bg = wall_bg(t, dur, sway=200)
+    kr = C.seg(t, c_rid, c_rid + 0.5)
+    kk = C.seg(t, c_kn, c_kn + 0.5)
+    kg = C.seg(t, c_gl, c_gl + 1.0)
+    k27 = C.seg(t, c_27, c_27 + 0.4)
+    ks = C.seg(t, c_sh, c_sh + 0.5)
+    kkr = C.seg(t, c_krah, c_krah + 0.4)
+    k28 = C.seg(t, c_28, c_28 + 0.5)
+    lays = [n.siluet_q(kr, W * 0.18, H * 0.48, h=400, name="Марио Ридинг", name_k=C.clamp(kr * 1.5 - 0.3)),
+            k.foto_card("ctx_reading-book-cover.jpg", kk, t, cx=W * 0.42, cy=H * 0.48, w=300, cap="книга 2009 года", bw=False, rot=-3.0, rise=90)]
+    for i, yr in enumerate(["2025", "2026", "2027", "2028", "2029"]):
+        kc = C.clamp(kg * 5 - i)
+        col = ORANGE if (yr == "2027" and k27 > 0) else (C.RED if (yr == "2028" and k28 > 0) else C.WHITE)
+        lays.append(n.plate(yr, kc, W * 0.62 + (i - 2) * 150, H * 0.30, px=44, sub="глава", color=col))
+    lays += [n.plate("«ШЕСТЬ УДАЧЛИВЫХ ИГРОКОВ»", ks, W * 0.68, H * 0.56, px=56, sub="глава о 2027 годе", color=ORANGE),
+             n.slam("КРАХ", kkr * (1 - k28), H * 0.80, 150, color=C.RED, x=W * 0.68),
+             n.plate("КРАХ — 2028", k28, W * 0.68, H * 0.80, px=84, sub="годом позже", color=C.RED),
+             n.metka("толкование", "М. Ридинг · книга 2009", C.seg(t, c_rid, c_rid + 0.5))]
+    img = lays_over(bg, lays)
+    return fin(hits(img, t, [(c_rid, 0.5), (c_kn, 0.4), (c_gl, 0.3), (c_27, 0.3), (c_sh, 0.4), (c_krah, 0.5), (c_28, 0.4)]), t, dur)
+
+
+# ═════════════════════════ 50 · Джон Хог · «Сан» → АБН24 · 2027 тяжёлый: США обвал · НАТО—Россия · Иран ядерный риск · не Нострадамус ═════════════════════════
+@scene("50")
+def s50(t, dur):
+    c_gol = cue("50", "И голос из Америки")
+    c_hog = cue("50", "Джон Хог")
+    c_okt = cue("50", "В октябре двадцать шестого")
+    c_san = cue("50", "британская газета")
+    c_ros = cue("50", "российское агентство")
+    c_tyaz = cue("50", "у него тяжёлый")
+    c_usa = cue("50", "Для Соединённых Штатов")
+    c_sverh = cue("50", "конец роли сверхдержавы")
+    c_nato = cue("50", "Между НАТО и Россией")
+    c_zav = cue("50", "по оружейным заводам")
+    c_iran = cue("50", "Вокруг Ирана")
+    c_katr = cue("50", "Катренов в пересказе нет")
+    c_im = cue("50", "Имени Путина тоже")
+    c_slova = cue("50", "Это слова Хога")
+    t_abn = c_okt - 0.1
+    t_map = c_tyaz - 0.1
+    t_fin = c_katr - 0.1
+
+    def golos(tt, d):
+        mp = eur_map(WORLD, "United States of America", "world", tt, d, zoom=0.08, cx=0.25, cy=0.4, sweep=(0.2, 0.3), dark=0.5)
+        kh = C.seg(t, c_hog, c_hog + 0.5)
+        lays = [k.country_layer(WORLD, ["United States of America"], C.seg(tt, 0.0, 0.5), color=C.RED, fill_a=60, key="usa"),
+                n.plate("ГОЛОС ИЗ АМЕРИКИ", C.seg(tt, 0.0, 0.4) * (1 - kh), W * 0.5, H * 0.14, px=72, sub="толкователь"),
+                n.siluet_q(kh, W * 0.72, H * 0.48, h=420, name="Джон Хог", name_k=C.clamp(kh * 1.5 - 0.3)),
+                label("ТОЛКОВАТЕЛЬ НОСТРАДАМУСА · США", kh, H * 0.86, 34, C.WHITE, x=W * 0.72, track=0.5),
+                n.metka("толкование", "Дж. Хог · октябрь 2026", C.seg(tt, 0.2, 0.6)), n.karta_uslovna(1.0)]
+        return lays_over(mp, lays)
+
+    def abn(tt, d):
+        fc = k.shot_img("shot_abnews-24-10-2026.jpg", top=0)
+        img = k.panel_scene(fc, tt, d, "АБН24 · abnews.ru", "24 октября 2026", fly=(-24.0, 3.3, -9.0, 2.7), k_in=C.seg(tt, 0.0, 0.4))
+        ks = C.seg(t, c_san, c_san + 0.4)
+        kr = C.seg(t, c_ros, c_ros + 0.4)
+        lays = [n.plate("ОКТЯБРЬ 2026", C.seg(tt, 0.1, 0.5), W * 0.11, H * 0.30, px=72, sub="прогноз"),
+                n.plate("THE SUN", ks, W * 0.11, H * 0.52, px=72, sub="британская газета"),
+                n.plate("АБН24", kr, W * 0.11, H * 0.74, px=72, sub="российское агентство"),
+                n.metka("толкование", "Дж. Хог · The Sun → АБН24 · 24.10.2026", C.seg(tt, 0.2, 0.6)), C.caption(*CAP_ABN, k=C.seg(tt, 0.3, 0.8))]
+        return lays_over(img, lays)
+
+    def karta(tt, d):
+        mp = eur_map(WORLD, "Russia", "world_r", tt, d, zoom=0.07, cx=0.5, cy=0.4, sweep=(0.2, 0.7), dark=0.45)
+        kt = C.seg(t, c_tyaz, c_tyaz + 0.4)
+        ku = C.seg(t, c_usa, c_usa + 0.5)
+        ksv = C.seg(t, c_sverh, c_sverh + 0.4)
+        kn = C.seg(t, c_nato, c_nato + 0.6)
+        kz = C.seg(t, c_zav, c_zav + 0.4)
+        ki = C.seg(t, c_iran, c_iran + 0.5)
+        lays = [n.slam("2027 — ТЯЖЁЛЫЙ", kt * (1 - ku), H * 0.5, 120, color=C.RED),
+                k.country_layer(WORLD, ["United States of America"], ku, color=C.RED, fill_a=70, key="usa2"),
+                n.plate("США: ФИНАНСОВЫЙ ОБВАЛ", ku * (1 - kn), *WORLD.xy(-98.0, 27.0), px=48, sub="конец роли сверхдержавы" if ksv > 0 else "по Хогу", color=C.RED),
+                k.country_layer(WORLD, ["Russia"], kn, color=C.RED, fill_a=60, key="rus_w"),
+                K.line_layer([(4.35, 50.85), (20.0, 53.0), (37.6, 55.75)], kn, okno=WORLD, color=C.RED, width=6, dash=(24, 14)),
+                n.plate("НАТО — РОССИЯ: ЭСКАЛАЦИЯ", kn * (1 - ki), *WORLD.xy(10.0, 62.0), px=48, sub="удары по оружейным заводам Европы" if kz > 0 else "по Хогу", color=C.RED),
+                k.country_layer(WORLD, ["Iran"], ki, color=ORANGE, fill_a=90, key="iran_w"),
+                k.pulse(WORLD, "Тегеран", t, ki),
+                n.plate("ИРАН: ЯДЕРНЫЙ РИСК", ki, *WORLD.xy(52.0, 24.0), px=48, sub="по Хогу", color=ORANGE),
+                n.metka("толкование", "Дж. Хог · 2026", C.seg(tt, 0.1, 0.5)), n.karta_uslovna(1.0)]
+        return lays_over(mp, lays)
+
+    def fin_(tt, d):
+        bg = wall_bg(tt, d)
+        kk = C.seg(tt, 0.0, 0.4)
+        ki = C.seg(t, c_im, c_im + 0.4)
+        ks = C.seg(t, c_slova, c_slova + 0.4)
+        lays = [n.plate("КАТРЕНОВ НЕТ", kk, W * 0.30, H * 0.40, px=72, sub="в пересказе"),
+                n.plate("ИМЕНИ ПУТИНА НЕТ", ki, W * 0.70, H * 0.40, px=72, sub="тоже"),
+                n.slam("СЛОВА ХОГА, НЕ НОСТРАДАМУСА", ks, H * 0.70, 84, color=ORANGE),
+                n.metka("толкование", "Дж. Хог · 2026", C.seg(tt, 0.1, 0.5))]
+        return lays_over(n.shade(bg, 0.3 * ks), lays)
+
+    fn, tt, d = shots(t, [(0.0, golos), (t_abn, abn), (t_map, karta), (t_fin, fin_)], dur)
+    img = fn(tt, d)
+    return fin(hits(img, t, [(c_gol, 0.4), (c_hog, 0.5), (t_abn, 0.5), (c_san, 0.3), (c_ros, 0.3), (t_map, 0.5), (c_usa, 0.5), (c_nato, 0.5), (c_iran, 0.5), (t_fin, 0.5), (c_im, 0.3), (c_slova, 0.5)]), t, dur)
+
+
+# ═════════════════════════ 51 · контекст · бюджет и прогноз ЦБ в 3D · цифры, а не образы · планы, не итог ═════════════════════════
+@scene("51")
+def s51(t, dur):
+    c_kon = cue("51", "Контекст")
+    c_bum = cue("51", "есть свои бумаги")
+    c_bud = cue("51", "закон о бюджете")
+    c_cb = cue("51", "прогноз Центрального банка")
+    c_cif = cue("51", "В них цифры")
+    c_plan = cue("51", "Но и это планы")
+    c_itog = cue("51", "Не итог")
+    t_bud = c_bud - 0.1
+    t_cb = c_cb - 0.1
+
+    def kon(tt, d):
+        mp = eur_map(MSK, "Russia", "msk", tt, d, zoom=0.10, cx=0.45, cy=0.5, sweep=(0.3, 0.5))
+        kb = C.seg(t, c_bum, c_bum + 0.4)
+        lays = [k.country_layer(MSK, ["Russia"], C.seg(tt, 0.0, 0.5), color=C.RED, fill_a=55, key="rus_m"),
+                k.pulse(MSK, "Москва", t, C.seg(tt, 0.3, 0.8)), K.city_layer(["Москва"], C.seg(tt, 0.3, 0.8), okno=MSK, px=34, side={"Москва": "l"}, color=C.WHITE),
+                n.slam("КОНТЕКСТ", C.seg(t, c_kon, c_kon + 0.3) * (1 - kb), H * 0.5, 160, color=GREY_M),
+                n.plate("СВОИ БУМАГИ НА 2027", kb, W * 0.5, H * 0.5, px=72, sub="у России", rise=0),
+                n.metka("контекст", "официальные документы · 2026", C.seg(tt, 0.2, 0.6)), n.karta_uslovna(1.0)]
+        return lays_over(n.shade(mp, 0.35), lays)
+
+    def bud(tt, d):
+        fc = k.shot_img("ctx_budget-2027-page2-infografika.jpg", top=0)
+        img = k.panel_scene(fc, tt, d, "Минфин России", "Бюджет для граждан 2027–2029", fly=(-22.0, 3.2, -9.0, 2.7), k_in=C.seg(tt, 0.0, 0.4))
+        lays = [n.plate("ЗАКОН О БЮДЖЕТЕ", C.seg(tt, 0.1, 0.5), W * 0.5, H * 0.14, px=64, sub="2027–2029"),
+                n.metka("контекст", "Минфин России · 2026", C.seg(tt, 0.2, 0.6)), C.caption(*CAP_BUD, k=C.seg(tt, 0.3, 0.8))]
+        return lays_over(img, lays)
+
+    def cb(tt, d):
+        fc = k.shot_img("ctx_cbr-ondkp-page226-tablica.jpg", top=0)
+        img = k.panel_scene(fc, tt, d, "Банк России", "Основные направления ДКП · 2027", fly=(22.0, 3.2, 9.0, 2.7), k_in=C.seg(tt, 0.0, 0.4))
+        kc = C.seg(t, c_cif, c_cif + 0.4)
+        kp = C.seg(t, c_plan, c_plan + 0.4)
+        ki = C.seg(t, c_itog, c_itog + 0.3)
+        img = n.shade(img, max(0.4 * kc, 0.55 * kp))
+        lays = [n.plate("ПРОГНОЗ ЦБ", C.seg(tt, 0.1, 0.5) * (1 - kc), W * 0.5, H * 0.14, px=64, sub="на 2027 год"),
+                n.slam("ЦИФРЫ, А НЕ ОБРАЗЫ", kc * (1 - kp), H * 0.5, 100),
+                n.slam("НО И ЭТО ПЛАНЫ", kp * (1 - ki), H * 0.5, 110, color=GREY_M),
+                n.slam("НЕ ИТОГ", ki, H * 0.5, 150, color=C.RED),
+                n.metka("контекст", "Банк России · 2026", C.seg(tt, 0.2, 0.6)), C.caption(*CAP_CBR, k=C.seg(tt, 0.3, 0.8))]
+        return lays_over(img, lays)
+
+    fn, tt, d = shots(t, [(0.0, kon), (t_bud, bud), (t_cb, cb)], dur)
+    img = fn(tt, d)
+    return fin(hits(img, t, [(c_kon, 0.5), (c_bum, 0.3), (t_bud, 0.5), (t_cb, 0.5), (c_cif, 0.4), (c_plan, 0.4), (c_itog, 0.5)]), t, dur)
+
+
+# ═════════════════════════ 52 · три версии о деньгах · долговой кризис · шесть игроков · обвал доллара · в строке: золото, серебро, озеро ═════════════════════════
+@scene("52")
+def s52(t, dur):
+    c_tri = cue("52", "Три версии о деньгах")
+    c_dolg = cue("52", "Долговой кризис")
+    c_sh = cue("52", "Шесть удачливых игроков")
+    c_ob = cue("52", "Обвал доллара")
+    c_str = cue("52", "А в строке")
+    c_zol = cue("52", "только золото")
+    vw = n.view_at(t, [(0, "viii28t")])
+    img = n.scan_panel(n.P13, vw, t, dur, [("viii28_or", C.seg(t, c_zol, c_zol + 0.5)), ("viii28_lac", C.seg(t, c_zol + 0.5, c_zol + 0.9))], title=T30, sub=S30 + " · итог", fly=(16.0, 3.0, 4.0, 2.56), k_in=C.seg(t, 0.0, 0.4))
+    kt = C.seg(t, c_tri, c_tri + 0.3) * (1 - C.seg(t, c_dolg - 0.1, c_dolg + 0.2))
+    k1 = C.seg(t, c_dolg, c_dolg + 0.4)
+    k2 = C.seg(t, c_sh, c_sh + 0.4)
+    k3 = C.seg(t, c_ob, c_ob + 0.4)
+    ks = C.seg(t, c_str, c_str + 0.4)
+    gone = 1 - C.seg(t, c_str - 0.2, c_str + 0.1)
+    img = n.shade(img, max(0.6 * kt, 0.6 * k1 * gone))
+    lays = [n.slam("ТРИ ВЕРСИИ О ДЕНЬГАХ", kt, H * 0.5, 100),
+            n.plate("ДОЛГОВОЙ КРИЗИС", k1 * gone, W * 0.18, H * 0.40, px=44, sub="Sky HISTORY"),
+            n.plate("ШЕСТЬ ИГРОКОВ", k2 * gone, W * 0.5, H * 0.52, px=44, sub="М. Ридинг"),
+            n.plate("ОБВАЛ ДОЛЛАРА", k3 * gone, W * 0.82, H * 0.40, px=44, sub="Дж. Хог"),
+            n.plate("В СТРОКЕ", ks, W * 0.5, H * 0.14, px=72, sub="только"),
+            n.plate("ЗОЛОТО · СЕРЕБРО · ОЗЕРО", C.seg(t, c_zol, c_zol + 0.5), W * 0.5, H * 0.86, px=64, sub="и ничего больше", color=ORANGE),
+            n.metka("толкование", "три версии · 2009–2026", C.seg(t, c_dolg, c_dolg + 0.5) * gone),
+            n.metka("текст", "издание 1568 · стр. 30", ks), C.caption(*CAP30, k=1.0)]
+    img = lays_over(img, lays)
+    return fin(hits(img, t, [(c_tri, 0.5), (c_dolg, 0.4), (c_sh, 0.4), (c_ob, 0.4), (c_str, 0.5), (c_zol, 0.5)]), t, dur, fo=0.4)
