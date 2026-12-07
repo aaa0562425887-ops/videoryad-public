@@ -1235,21 +1235,22 @@ def s18(t, dur):
     kt = C.seg(t, c_tak, c_tak + 0.4)
     ks = C.seg(t, c_sm, c_sm + 0.4)
     bg = n.shade(bg, max(0.5 * kz, 0.45 * kt, 0.5 * ks))
+    gone = 1 - C.seg(t, c_tak - 0.3, c_tak)
     lays = [n.slam("ЗАПОМНИТЕ РАЗНИЦУ", kz, H * 0.5, 120),
-            n.plate("XVI ВЕК", kk, W * 0.27, H * 0.26, px=84, sub="книга · 1555"),
-            word("ГОСПОДИН", C.clamp(kg * 1.5), H * 0.50, 90, "head", C.WHITE, 0.08, x=W * 0.27, rise=20),
-            word("КОРОЛЬ", C.clamp(kg * 1.5 - 0.5), H * 0.64, 90, "head", C.WHITE, 0.08, x=W * 0.27, rise=20),
-            n.plate("XXI ВЕК", kp, W * 0.73, H * 0.26, px=84, sub="перевод · 2024"),
-            word("ПУТИН", kf, H * 0.57, 110, "head", C.RED, 0.08, x=W * 0.73, rise=20),
-            label("469 ЛЕТ", C.clamp(kp * 1.4 - 0.4), H * 0.86, 44, C.GREY_L, track=0.6),
+            n.plate("XVI ВЕК", kk * gone, W * 0.27, H * 0.26, px=84, sub="книга · 1555"),
+            word("ГОСПОДИН", C.clamp(kg * 1.5) * gone, H * 0.50, 90, "head", C.WHITE, 0.08, x=W * 0.27, rise=20),
+            word("КОРОЛЬ", C.clamp(kg * 1.5 - 0.5) * gone, H * 0.64, 90, "head", C.WHITE, 0.08, x=W * 0.27, rise=20),
+            n.plate("XXI ВЕК", kp * gone, W * 0.73, H * 0.26, px=84, sub="перевод · 2024"),
+            word("ПУТИН", kf * gone, H * 0.57, 110, "head", C.RED, 0.08, x=W * 0.73, rise=20),
+            label("469 ЛЕТ", C.clamp(kp * 1.4 - 0.4) * gone, H * 0.86, 44, C.GREY_L, track=0.6),
             n.slam("ТАК РАБОТАЕТ ТОЛКОВАНИЕ", kt * (1 - C.seg(t, c_sm - 0.2, c_sm)), H * 0.5, 96, color=ORANGE),
             n.slam("ДАЛЬШЕ — СМЕЛЕЕ", ks, H * 0.5, 130, color=C.RED),
             n.metka("толкование", "книга и перевод", C.seg(t, c_kn, c_kn + 0.5))]
     lay = C.layer()
     dd = ImageDraw.Draw(lay)
-    kv = C.clamp(kp * 1.3 - 0.3)
+    kv = C.clamp(kp * 1.3 - 0.3) * gone
     if kv > 0:
-        dd.line([(W / 2 * SS, H * 0.2 * SS), (W / 2 * SS, (H * 0.2 + H * 0.55 * kv) * SS)], fill=C.GREY + (200,), width=3 * SS)
+        dd.line([(W / 2 * SS, H * 0.2 * SS), (W / 2 * SS, (H * 0.2 + H * 0.55 * kv) * SS)], fill=C.GREY + (int(200 * gone),), width=3 * SS)
     lays.append(C.done(lay))
     img = lays_over(bg, lays)
     return fin(hits(img, t, [(c_zap, 0.5), (c_kn, 0.4), (c_gk, 0.3), (c_per, 0.4), (c_fam, 0.5), (c_tak, 0.4), (c_sm, 0.5)]), t, dur, fo=0.4)
