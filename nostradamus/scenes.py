@@ -894,6 +894,7 @@ CAP_MH2 = ("Michel-Henri · блог", "20 июня 2022", "снимок стр�
 CAP_POL = ("Politonline.ru", "22 декабря 2016", "снимок страницы")
 ORANGE = (232, 170, 70)
 GREY_M = (150, 150, 154)
+PEREVOD_Y = H - 230          # его слово 07.12: строка перевода выше подписи источника, ближе к центру
 PEREVOD52 = ["«Двое злых сойдутся в Скорпионе.", "Великий господин убит в своём зале.", "Чума на церковь от нового короля.", "Европа нижняя и северная»."]
 PEREVOD68 = ["«Велики будут усилия Аквилона.", "На океане откроются ворота.", "Власть на острове восстановится.", "Лондон задрожит, увидев паруса»."]
 USSR = ["Russia", "Ukraine", "Belarus", "Moldova", "Georgia", "Armenia", "Azerbaijan", "Kazakhstan", "Uzbekistan", "Turkmenistan", "Kyrgyzstan", "Tajikistan", "Estonia", "Latvia", "Lithuania"]
@@ -909,14 +910,14 @@ def eur_map(okno, hot, key, tt, d, zoom=0.08, cx=0.5, cy=0.45, sweep=(0.3, 0.6),
 def perevod_lines(img, t, lines, cues, dur, head="ПЕРЕВОД НАШ, ДОСЛОВНЫЙ"):
     """строки перевода внизу: каждая печатается по своей реплике, предыдущая уходит"""
     import m as _m
-    img = _m.bottom_shade(img, 260, 0.55)
+    img = _m.bottom_shade(img, 420, 0.5)
     lays = []
     for i, line in enumerate(lines):
         c0 = cues[i]
         c1 = cues[i + 1] if i + 1 < len(cues) else dur + 1
         kk = C.seg(t, c0, c0 + 1.3) * (1 - C.seg(t, c1 - 0.25, c1))
         if kk > 0:
-            lays += n.perevod(line, kk, t, y=H - 96, px=46, head=head if i == 0 else "")
+            lays += n.perevod(line, kk, t, y=PEREVOD_Y, px=46, head=head if i == 0 else "")
     return lays_over(img, lays)
 
 
@@ -1170,8 +1171,8 @@ def s17(t, dur):
         img = lays_over(img, lays)
         if kq > 0:
             import m as _m
-            img = _m.bottom_shade(img, 240, 0.5)
-            img = lays_over(img, n.perevod("«При одном повсюду провозгласят мир».", kq, t, y=H - 96, px=48, head="СТРОКА В ЕГО ПЕРЕВОДЕ"))
+            img = _m.bottom_shade(img, 420, 0.5)
+            img = lays_over(img, n.perevod("«При одном повсюду провозгласят мир».", kq, t, y=PEREVOD_Y, px=48, head="СТРОКА В ЕГО ПЕРЕВОДЕ"))
         return img
 
     def odin(tt, d):
@@ -1886,8 +1887,8 @@ def s28(t, dur):
         lays += _m.big_date("«ПАРАЛЛЕЛЬ»", C.seg(t, c_sl, c_sl + 0.4), strike=C.seg(t, c_net, c_net + 0.4), sub="этого слова в фразе нет", y=H * 0.5, px=150)
         img = lays_over(img, lays)
         if kq > 0 and kd <= 0:
-            img = _m.bottom_shade(img, 240, 0.5)
-            img = lays_over(img, n.perevod("«…оставляя пятидесятый и пятьдесят второй градус высоты».", kq, t, y=H - 96, px=44, head="ПИСЬМО ГЕНРИХУ II · ПЕРЕВОД НАШ"))
+            img = _m.bottom_shade(img, 420, 0.5)
+            img = lays_over(img, n.perevod("«…оставляя пятидесятый и пятьдесят второй градус высоты».", kq, t, y=PEREVOD_Y, px=44, head="ПИСЬМО ГЕНРИХУ II · ПЕРЕВОД НАШ"))
         return img
 
     fn, tt, d = shots(t, [(0.0, p1568), (t_per, p1867), (t_fr, fraza)], dur)
