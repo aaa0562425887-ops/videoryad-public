@@ -1099,7 +1099,7 @@ def s16(t, dur):
                 n.country_label("Франция", kf, *n.FRA.xy(2.2, 47.0), px=40),
                 n.siluet_q(C.seg(t, c_mh - 0.1, c_mh + 0.4), W * 0.80, H * 0.48, h=420, name="Мишель-Анри", name_k=C.seg(t, c_mh + 0.2, c_mh + 0.7)),
                 label("ФРАНЦУЗСКИЙ АВТОР · ПСЕВДОНИМ", C.seg(tt, 0.3, 0.8), H * 0.86, 36, C.WHITE, track=0.5),
-                n.plate("ПЕРЕВЁЛ ЗАНОВО", kp, W * 0.5, H * 0.80, px=84, sub="катрены · XXI век", rise=0),
+                n.plate("ПЕРЕВЁЛ ЗАНОВО", kp, W * 0.5, H * 0.26, px=84, sub="катрены · XXI век", rise=0),
                 n.metka("толкование", "Michel-Henri · 2024", C.seg(tt, 0.2, 0.7)), n.karta_uslovna(1.0)]
         return lays_over(n.shade(mp, 0.35 * kp), lays)
 
@@ -1288,7 +1288,7 @@ def s19(t, dur):
         kg = C.seg(t, c_gen, c_gen + 0.5)
         kpr = C.seg(t, c_pro, c_pro + 0.3)
         bg = n.shade(bg, 0.4 * kpr)
-        lays = [n.slam("ПИСЬМО", kp * (1 - kg), H * 0.5, 190),
+        lays = [n.slam("ПИСЬМО", kp * (1 - C.seg(t, c_gen - 0.3, c_gen)), H * 0.5, 190),
                 n.portret("henri2", kg, t, cx=W * 0.24, cy=H * 0.50, h=520, ang=-1.5, rise=120),
                 n.epoha_card("turnir_1559.jpg", C.clamp(kg * 1.3 - 0.3) * (1 - kpr), t, cx=W * 0.66, cy=H * 0.48, w=440, rot=2.0, rise=90),
                 label("ГЕНРИХ II · КОРОЛЬ ФРАНЦИИ", kg, H * 0.92, 36, C.WHITE, x=W * 0.24, track=0.5),
@@ -1462,9 +1462,9 @@ def s22(t, dur):
             n.siluet_q(ki, W * 0.80, H * 0.50, h=420, name="А. Пензенский", name_k=C.clamp(ki * 1.5 - 0.3)),
             label("ИСТОРИК", ki, H * 0.86, 40, C.WHITE, x=W * 0.80, track=0.6),
             n.plate("2018", kg, W * 0.11, H * 0.30, px=110, sub="ответ"),
-            n.slam("ИНАЧЕ", kn, H * 0.5, 170, x=W * 0.42),
-            n.slam("ПРОСТО СЕВЕР", ks * (1 - kl), H * 0.5, 130, x=W * 0.42),
-            n.slam("ЛЮБОЙ", kl * (1 - kp), H * 0.5, 190, x=W * 0.42, color=C.RED),
+            n.slam("ИНАЧЕ", kn, H * 0.5, 170, x=W * 0.52),
+            n.slam("ПРОСТО СЕВЕР", ks * (1 - C.seg(t, c_lub - 0.3, c_lub)), H * 0.5, 130, x=W * 0.52),
+            n.slam("ЛЮБОЙ", kl * (1 - C.seg(t, c_put - 0.3, c_put)), H * 0.5, 190, x=W * 0.52, color=C.RED),
             n.portret("putin", kp, t, cx=W * 0.42, cy=H * 0.5, h=440, ang=-1.5, rise=120, a=1 - knet * 0.7),
             n.slam("ПУТИНА НЕТ", knet, H * 0.88, 110, x=W * 0.42),
             n.metka("толкование", "А. Пензенский · историк · 2018", C.seg(t, c_ist, c_ist + 0.5)), n.karta_uslovna(1.0)]
@@ -1631,7 +1631,7 @@ def s25(t, dur):
         kz = C.seg(t, c_kazh, c_kazh + 0.9)
         kp = C.seg(t, c_pod, c_pod + 0.4)
         cards = [("1557_p85.jpg", (40, 780, 1000, 1360), -3.0, W * 0.25), ("1568_pis1.jpg", (430, 1300, 2000, 2300), 2.0, W * 0.5), ("1557_p41.jpg", (40, 370, 1020, 950), -1.5, W * 0.75)]
-        lays = [n.slam("ОДНА КНИГА", kk * (1 - ks), H * 0.5, 150), n.slam("ОДНО СЛОВО", ks * (1 - C.seg(t, c_kazh - 0.4, c_kazh - 0.05)), H * 0.5, 150, color=C.RED)]
+        lays = [n.slam("ОДНА КНИГА", kk * (1 - C.seg(t, c_sl - 0.3, c_sl)), H * 0.5, 150), n.slam("ОДНО СЛОВО", ks * (1 - C.seg(t, c_kazh - 0.4, c_kazh - 0.05)), H * 0.5, 150, color=C.RED)]
         for i, (nm, box, rot, cx) in enumerate(cards):
             kc = C.clamp(kz * 3 - i)
             if kc > 0:
@@ -1731,7 +1731,7 @@ def s26(t, dur):
         mp = n.shade(mp, max(0.3 * km, 0.4 * kg))
         lays = [k.country_layer(n.EURA, ["Russia"], kr, color=C.RED, fill_a=60, key="rus"),
                 n.plate("ТРИ КОДОВЫХ ИМЕНИ", kr * (1 - ka), W * 0.5, H * 0.14, px=72, sub="по версии машины"),
-                n.epoha_card("karta_1569.jpg", km * (1 - C.seg(t, c_vper, c_vper + 0.3)), t, cx=W * 0.18, cy=H * 0.62, w=380, rot=-3.0, rise=90),
+                n.epoha_card("karta_1569.jpg", km * (1 - C.seg(t, c_vper, c_vper + 0.3)), t, cx=W * 0.16, cy=H * 0.76, w=300, rot=-3.0, rise=90),
                 n.portret("nostr1666", kr * (1 - ka), t, cx=W * 0.84, cy=H * 0.56, h=400, ang=2.0, rise=100),
                 n.plate("АКВИЛОН", ka, W * 0.22, H * 0.32, px=84, sub="имя 1"),
                 n.plate("СЛАВОНИЯ", ks, W * 0.46, H * 0.32, px=84, sub="имя 2"),
@@ -1863,7 +1863,7 @@ def s28(t, dur):
         img = n.shade(img, 0.5 * ko)
         lays = [n.slam("ОТКРЫЛИ ПИСЬМО", ko, H * 0.5, 120),
                 n.portret("henri2", C.seg(t, c_izd, c_izd + 0.5), t, cx=W * 0.86, cy=H * 0.54, h=420, ang=2.0, rise=100),
-                n.epoha_card("salon_dom.jpg", C.seg(t, c_izd + 0.3, c_izd + 0.8), t, cx=W * 0.14, cy=H * 0.70, w=300, rot=-3.0, rise=80),
+                n.epoha_card("salon_dom.jpg", C.seg(t, c_izd + 0.3, c_izd + 0.8), t, cx=W * 0.14, cy=H * 0.56, w=260, rot=-3.0, rise=80),
                 n.plate("1568", C.seg(t, c_izd, c_izd + 0.4), W * 0.11, H * 0.30, px=110, sub="издание · Лион"),
                 n.metka("текст", "письмо Генриху II · 1568", C.seg(tt, 0.2, 0.6)), C.caption(*CAP68, k=1.0)]
         return lays_over(img, lays)
@@ -1975,8 +1975,8 @@ def s30(t, dur):
         import m as _m
         lays = [n.plate("МАШИНА", C.seg(tt, 0.0, 0.4) * (1 - kk), W * 0.5, H * 0.5, px=130, sub="по его словам", rise=0),
                 n.epoha_card("pechat_stradanus.jpg", kk * (1 - kg), t, cx=W * 0.16, cy=H * 0.52, w=360, rot=-3.0, rise=90),
-                n.slam("КОМПИЛИРУЕТ", kk * (1 - kg), H * 0.40, 130)]
-        lays += _m.big_date("АНАЛИЗИРУЕТ", kn * (1 - kg), strike=C.clamp(kn * 1.5 - 0.3), sub="— нет", y=H * 0.66, px=130)
+                n.slam("КОМПИЛИРУЕТ", kk * (1 - C.seg(t, c_god - 0.3, c_god)), H * 0.40, 130)]
+        lays += _m.big_date("АНАЛИЗИРУЕТ", kn * (1 - C.seg(t, c_god - 0.3, c_god)), strike=C.clamp(kn * 1.5 - 0.3), sub="— нет", y=H * 0.66, px=130)
         lays += [n.plate("2027", kg, W * 0.5, H * 0.42, px=150, sub="год в прогнозе машины", color=GREY_M),
                  n.slam("ВЗЯТ ПРОИЗВОЛЬНО", kp, H * 0.70, 110, color=C.RED),
                  n.metka("толкование", "А. Пензенский · АиФ · 19.02.2026", C.seg(tt, 0.1, 0.5))]
@@ -2027,10 +2027,10 @@ def s31(t, dur):
             n.plate("МОДА НА ЗАГОЛОВКИ", km * (1 - C.seg(t, c_zag - 0.3, c_zag)), W * 0.5, H * 0.62, px=72, sub="разбор канала")]
     for i in range(3):
         kk = C.clamp(kg * 3 - i) * (1 - kv)
-        lays.append(n.plate("«ИИ РАСШИФРОВАЛ ПРОРОКА»", kk, W * 0.5 + (i - 1) * 40, H * 0.46 + i * 118, px=48, sub="заголовок"))
+        lays.append(n.plate("«ИИ РАСШИФРОВАЛ ПРОРОКА»", kk, W * 0.64 + (i - 1) * 40, H * 0.46 + i * 118, px=48, sub="заголовок"))
     lays += [n.portret("nostr1666", kg * (1 - kv), t, cx=W * 0.14, cy=H * 0.56, h=380, ang=-2.0, rise=100),
              n.slam("СКЕПТИЧЕСКИ", ks, H * 0.84, 130, color=ORANGE, x=W * 0.60),
-             label("ВЫВОД КАНАЛА", kv, H * 0.82, 36, C.GREY_L, track=0.6),
+             label("ВЫВОД КАНАЛА", kv, H * 0.94, 32, C.GREY_L, x=W * 0.60, track=0.6),
              n.metka("толкование", "Manuscrits Interdits · скептики", C.seg(t, c_zap, c_zap + 0.5)), n.karta_uslovna(1.0)]
     img = lays_over(mp, lays)
     return fin(hits(img, t, [(c_fr, 0.4), (c_zap, 0.5), (c_moda, 0.3), (c_zag, 0.4), (c_zag + 0.33, 0.3), (c_zag + 0.66, 0.3), (c_vyv, 0.3), (c_sk, 0.5)]), t, dur)
@@ -2136,8 +2136,8 @@ def s33(t, dur):
                 n.plate("77", C.seg(t, c_kat, c_kat + 0.4), W * 0.11, H * 0.52, px=110, sub="катрен"),
                 n.plate("1568", C.seg(t, c_izd, c_izd + 0.4), W * 0.11, H * 0.74, px=84, sub="издание"),
                 n.plate("СТР. 38", C.seg(t, c_str, c_str + 0.4), W * 0.5, H * 0.14, px=64, sub="Лион · 1568"),
-                n.epoha_card("lepanto_1571.jpg", C.seg(t, c_l1 + 0.3, c_l1 + 0.8) * (1 - C.seg(t, c_l2 - 0.2, c_l2 + 0.1)), t, cx=W * 0.84, cy=H * 0.40, w=380, rot=3.0, rise=90),
-                n.epoha_card("landsknecht.jpg", C.seg(t, c_l2 + 0.3, c_l2 + 0.8) * (1 - C.seg(t, c_ant - 0.2, c_ant + 0.1)), t, cx=W * 0.84, cy=H * 0.40, w=380, rot=-3.0, rise=90),
+                n.epoha_card("lepanto_1571.jpg", C.seg(t, c_l1 + 0.3, c_l1 + 0.8) * (1 - C.seg(t, c_l2 - 0.2, c_l2 + 0.1)), t, cx=W * 0.85, cy=H * 0.58, w=340, rot=3.0, rise=90),
+                n.epoha_card("landsknecht.jpg", C.seg(t, c_l2 + 0.3, c_l2 + 0.8) * (1 - C.seg(t, c_ant - 0.2, c_ant + 0.1)), t, cx=W * 0.85, cy=H * 0.58, w=340, rot=-3.0, rise=90),
                 n.slam("«АНТИХРИСТ»", ka, H * 0.5, 130, color=C.RED),
                 n.metka("текст", "издание 1568 · стр. 38", C.seg(tt, 0.3, 0.8)), C.caption(*CAP38, k=C.seg(tt, 0.3, 0.8))]
         img = lays_over(img, lays)
@@ -2166,7 +2166,7 @@ def s34(t, dur):
             n.plate("27 ЛЕТ", kl, W * 0.30 if kn > 0 else W * 0.5, H * 0.46, px=160, sub="в тексте · 1568", rise=0),
             label("≠", kn, H * 0.46 + 50, 150, C.RED, x=W * 0.5, track=0.0),
             n.plate("2027", kn, W * 0.70, H * 0.46, px=160, sub="год · в толкованиях", color=GREY_M, rise=0),
-            n.slam("СЛИШКОМ ПОХОЖЕ", kp * (1 - kz), H * 0.84, 110, color=ORANGE),
+            n.slam("СЛИШКОМ ПОХОЖЕ", kp * (1 - C.seg(t, c_zam - 0.3, c_zam)), H * 0.84, 110, color=ORANGE),
             label("ЧТОБЫ НЕ ЗАМЕТИТЬ", kz, H * 0.84, 60, C.WHITE, track=0.5),
             n.metka("толкование", "число 27", C.seg(t, c_no, c_no + 0.5))]
     img = lays_over(n.shade(bg, 0.3 * kp), lays)
@@ -2775,8 +2775,8 @@ def s45(t, dur):
         lays = [C.done(lay), k.country_layer(n.EURA, ["Russia"], kr, color=C.RED, fill_a=70, key="rus"),
                 roza_layer(kr, t, cx=cx, cy=cy, r=120),
                 n.plate("РОЗА = РОССИЯ", kr, W * 0.5, H * 0.14, px=72, sub="по Mail.ru · 2026"),
-                n.plate("АРХИТЕКТОР НОВОГО МИРОПОРЯДКА", ka * (1 - kz), W * 0.5, H * 0.86, px=56, sub="слова статьи"),
-                n.slam("ЗОЛОТОЙ ВЕК", kz * (1 - ki), H * 0.86, 110, color=ORANGE),
+                n.plate("АРХИТЕКТОР НОВОГО МИРОПОРЯДКА", ka * (1 - C.seg(t, c_zol - 0.3, c_zol)), W * 0.5, H * 0.86, px=56, sub="слова статьи"),
+                n.slam("ЗОЛОТОЙ ВЕК", kz * (1 - C.seg(t, c_im - 0.3, c_im)), H * 0.86, 110, color=ORANGE),
                 n.plate("ИМЕНИ ПУТИНА НЕТ", ki, W * 0.5, H * 0.86, px=72, sub="в статье"),
                 n.metka("толкование", "Mail.ru · 6.08.2026", C.seg(tt, 0.1, 0.5)), n.karta_uslovna(1.0)]
         return lays_over(mp, lays)
@@ -2811,7 +2811,7 @@ def s46(t, dur):
             n.plate("ОДИН ЦВЕТОК", ko * (1 - kf), W * 0.5, H * 0.86, px=84, sub="одна строка"),
             n.plate("ФРАНЦУЗСКИЙ ПРЕЗИДЕНТ", kf * (1 - ks), W * 0.5, H * 0.86, px=64, sub="1981"),
             n.plate("ЦЕЛАЯ СТРАНА", ks * (1 - kn), W * 0.5, H * 0.86, px=72, sub="2026"),
-            n.slam("СТРОКА НЕ ИЗМЕНИЛАСЬ", kn * (1 - knz), H * 0.86, 84),
+            n.slam("СТРОКА НЕ ИЗМЕНИЛАСЬ", kn * (1 - C.seg(t, c_naz - 0.3, c_naz)), H * 0.86, 84),
             n.siluet_q(knz, W * 0.5, H * 0.46, h=420, name="тот, кого ждали", name_k=C.clamp(knz * 1.5 - 0.3)),
             n.slam("НЕ НАЗВАН", knz, H * 0.86, 120, color=C.RED),
             n.metka("текст", "V.96 · 1557", C.seg(t, c_ne, c_ne + 0.5)), n.karta_uslovna(1.0)]
@@ -2912,7 +2912,7 @@ def s48(t, dur):
             dd.line(pts, fill=(ORANGE if ko <= 0 else C.RED) + (255,), width=8 * SS)
         dd.line([(x0 * SS, y0 * SS), (x1 * SS, y0 * SS)], fill=C.GREY + (200,), width=3 * SS)
         lays = [C.done(lay),
-                n.plate("РАЗДУТЫЕ ДЕНЬГИ", C.seg(tt, 0.2, 0.6) * (1 - ko), W * 0.5, H * 0.16, px=84, sub="по Sky HISTORY", color=ORANGE),
+                n.plate("РАЗДУТЫЕ ДЕНЬГИ", C.seg(tt, 0.2, 0.6) * (1 - C.seg(t, c_obes - 0.3, c_obes)), W * 0.5, H * 0.16, px=84, sub="по Sky HISTORY", color=ORANGE),
                 n.slam("ОБЕСЦЕНЯТСЯ", ko, H * 0.16, 110, color=C.RED),
                 label("ГРАФИК УСЛОВЕН", 1.0, H - 44, 20, C.GREY, x=W - SAFE_X, anchor="rs", track=0.4),
                 n.metka("толкование", "Sky HISTORY · 11.10.2026", C.seg(tt, 0.1, 0.5))]
@@ -2965,7 +2965,7 @@ def s49(t, dur):
     for i, yr in enumerate(["2025", "2026", "2027", "2028", "2029"]):
         kc = C.clamp(kg * 5 - i)
         col = ORANGE if (yr == "2027" and k27 > 0) else (C.RED if (yr == "2028" and k28 > 0) else C.WHITE)
-        lays.append(n.plate(yr, kc, W * 0.70 + (i - 2) * 140, H * 0.26, px=40, sub="глава", color=col))
+        lays.append(n.plate(yr, kc, W * 0.70 + (i - 2) * 185, H * 0.26, px=36, sub="глава", color=col))
     lays += [n.plate("«ШЕСТЬ УДАЧЛИВЫХ ИГРОКОВ»", ks, W * 0.70, H * 0.52, px=52, sub="глава о 2027 годе", color=ORANGE),
              n.slam("КРАХ", kkr * (1 - C.seg(t, c_28 - 0.3, c_28)), H * 0.80, 150, color=C.RED, x=W * 0.70),
              n.plate("КРАХ — 2028", k28, W * 0.70, H * 0.80, px=84, sub="годом позже", color=C.RED),
@@ -3090,8 +3090,8 @@ def s51(t, dur):
         ki = C.seg(t, c_itog, c_itog + 0.3)
         img = n.shade(img, max(0.4 * kc, 0.55 * kp))
         lays = [n.plate("ПРОГНОЗ ЦБ", C.seg(tt, 0.1, 0.5) * (1 - kc), W * 0.5, H * 0.14, px=64, sub="на 2027 год"),
-                n.slam("ЦИФРЫ, А НЕ ОБРАЗЫ", kc * (1 - kp), H * 0.5, 100),
-                n.slam("НО И ЭТО ПЛАНЫ", kp * (1 - ki), H * 0.5, 110, color=GREY_M),
+                n.slam("ЦИФРЫ, А НЕ ОБРАЗЫ", kc * (1 - C.seg(t, c_plan - 0.3, c_plan)), H * 0.5, 100),
+                n.slam("НО И ЭТО ПЛАНЫ", kp * (1 - C.seg(t, c_itog - 0.3, c_itog)), H * 0.5, 110, color=GREY_M),
                 n.slam("НЕ ИТОГ", ki, H * 0.5, 150, color=C.RED),
                 n.metka("контекст", "Банк России · 2026", C.seg(tt, 0.2, 0.6)), C.caption(*CAP_CBR, k=C.seg(tt, 0.3, 0.8))]
         return lays_over(img, lays)
@@ -3329,7 +3329,7 @@ def s55(t, dur):
                 C.done(lay), n.siluet_q(km, W * 0.5, H * 0.66, h=360, name="великий муж", name_k=C.clamp(km * 1.5 - 0.3)),
                 k.foto_card("1668_p41_i26.jpg", C.seg(t, c_mol + 0.3, c_mol + 0.8), t, cx=W * 0.84, cy=H * 0.50, w=300, cap="I.26 · Амстердам, 1668", bw=False, rot=3.0, rise=90),
                 n.plate("«ПОРАЖЁН МОЛНИЕЙ СРЕДИ ДНЯ»", km, W * 0.5, H * 0.14, px=52, sub="катрен I.26 · сверено по скану 1668"),
-                n.slam("КТО ОН?", kk, H * 0.88, 110, color=C.RED),
+                n.slam("КТО ОН?", kk, H * 0.5, 110, color=C.RED, x=W * 0.22),
                 n.metka("текст", "I.26 · издание 1668 · стр. 41", C.seg(t, c_mol, c_mol + 0.5))]
         out = lays_over(bg, lays)
         return Image.blend(out, Image.new("RGB", out.size, C.WHITE), 0.7 * fl) if fl > 0 else out
@@ -3420,7 +3420,7 @@ def s56(t, dur):
         import m as _m
         lays = [n.plate("ОГОВАРИВАЕТСЯ", C.seg(tt, 0.0, 0.4) * (1 - kn), W * 0.5, H * 0.5, px=96, sub="то же издание", rise=0)]
         lays += _m.big_date("ГОД", kn * (1 - k26), strike=C.clamp(kn * 1.5 - 0.3), sub="в строке нет", y=H * 0.5, px=180)
-        lays += [n.plate("2026", k26 * (1 - kp), W * 0.5, H * 0.5, px=180, sub="к нему относят прогноз", rise=0),
+        lays += [n.plate("2026", k26 * (1 - C.seg(t, c_priv - 0.3, c_priv)), W * 0.5, H * 0.5, px=180, sub="к нему относят прогноз", rise=0),
                  n.slam("У ВОЙНЫ НЕТ КАЛЕНДАРЯ", kp, H * 0.5, 100, color=ORANGE),
                  n.metka("толкование", "Sky HISTORY · 2026", C.seg(tt, 0.1, 0.5))]
         return lays_over(n.shade(bg, 0.3 * kp), lays)
@@ -3763,7 +3763,7 @@ def s64(t, dur):
         kz = C.seg(tt, 0.0, 0.5)
         k14 = C.seg(t, c_14, c_14 + 0.5)
         lays = [k.country_layer(n.EURA, ["Russia"], kz, color=ORANGE, fill_a=70, key="rus_o"),
-                n.slam("ЗОЛОТОЙ ВЕК РОССИИ", kz * (1 - k14), H * 0.5, 110, color=ORANGE),
+                n.slam("ЗОЛОТОЙ ВЕК РОССИИ", kz * (1 - C.seg(t, c_14 - 0.3, c_14)), H * 0.5, 110, color=ORANGE),
                 n.plate("С 2014 ГОДА", k14, W * 0.5, H * 0.5, px=110, sub="по их счёту", color=ORANGE, rise=0),
                 n.metka("толкование", "Рамблер · 2021", C.seg(tt, 0.1, 0.5)), n.karta_uslovna(1.0)]
         return lays_over(n.shade(mp, 0.3), lays)
@@ -4012,7 +4012,7 @@ def s71(t, dur):
     ki = C.seg(t, c_im, c_im + 0.5)
     img = n.shade(img, max(0.45 * kn, 0.5 * ki))
     lays = [n.plate("СТР. 85", C.seg(t, c_pod, c_pod + 0.4), W * 0.11, H * 0.30, px=84, sub="под кляксой"),
-            n.slam("БУКВЫ, КОТОРЫХ НИКТО НЕ ВИДЕЛ", kn * (1 - km), H * 0.86, 72),
+            n.slam("БУКВЫ, КОТОРЫХ НИКТО НЕ ВИДЕЛ", kn * (1 - C.seg(t, c_mb - 0.3, c_mb)), H * 0.86, 72),
             n.portret("nostr1666", km, t, cx=W * 0.86, cy=H * 0.52, h=460, ang=2.0, rise=120),
             label("ЧИТАЮТ ДО СИХ ПОР", km, H * 0.86, 40, C.WHITE, x=W * 0.86, track=0.5),
             n.plate("МЕСТО ДЛЯ ЕЩЁ ОДНОГО ИМЕНИ", kmes, W * 0.5, H * 0.14, px=56, sub="в ней всегда найдётся"),
