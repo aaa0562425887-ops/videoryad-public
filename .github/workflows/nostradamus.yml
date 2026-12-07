@@ -402,6 +402,11 @@ jobs:
           $FF -nostdin -i "$f" -vf blackdetect=d=0.3:pix_th=0.08 -an -f null - 2>&1 | grep black_start | sed 's/.*black_start/black_start/' > check/black.txt || true
           $FF -nostdin -v error -y -i "$f" -vf "fps=0.5,scale=384:-1,tile=10x12" check/list_%02d.jpg || true
           cat check/probe.txt; wc -l check/black.txt; ls check
+      - name: Фильм и проверки — в релиз (скачивание релизов не считается в лимит артефактов)
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          tag="nostradamus-film-${{ github.run_id }}"
+          for i in 1 2 3; do gh release create "$tag" film.mp4 check/* -R "${{ github.repository }}" -t "$tag" -n "Собранный отрезок (${{ github.event.inputs.otrezok }}) и проверки." && break; sleep 20; done || true
       - uses: actions/upload-artifact@v4
         with:
           name: nostradamus-film
