@@ -205,6 +205,10 @@ def plate(text, k, cx, cy, px=96, color=C.WHITE, sub=None, rise=30):
     f = C.font("head", px * s)
     tw = C.text_w(d, text, f, 0.04) / s
     bw, bh = tw + 70, px * 1.45 + (34 if sub else 0)
+    if sub:
+        bw = max(bw, C.text_w(d, sub.upper(), C.font("head_l", 22 * s), 0.3) / s + 50)
+    # плашка держится внутри кадра (его слово 07.12: «вылазят за кадр»)
+    cx = min(max(cx, SAFE_X + bw / 2), W - SAFE_X - bw / 2)
     y = cy + rise * (1 - kk)
     d.rounded_rectangle([(cx - bw / 2) * s, (y - bh / 2) * s, (cx + bw / 2) * s, (y + bh / 2) * s], radius=10 * s, fill=(10, 10, 13, int(225 * C.clamp(k * 2))))
     d.rectangle([(cx - bw / 2) * s, (y + bh / 2 - 5) * s, (cx + bw / 2) * s, (y + bh / 2) * s], fill=C.RED + (a,))
