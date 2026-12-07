@@ -27,6 +27,10 @@ _c = {}
 # ─────────────────────────── сканы: файл, рамки строк в пикселях скана ───────────────────────────
 # 1557_p85.jpg — Утрехт 1557, Центурия V, печатная стр. 85 (1276×1984). Рамки сняты по сетке 05.12.2026.
 P85 = "1557_p85.jpg"
+P29 = "1555_p29_i52.jpg"
+PIS1 = "1568_pis1.jpg"
+PIS2 = "1568_pis2.jpg"
+P41 = "1557_p41.jpg"
 BOX = {
     "v26_head": (420, 805, 600, 848),
     "v26_1": (98, 862, 842, 908),      # La gent esclaue par vn heur martial,
@@ -45,6 +49,33 @@ BOX = {
     "trebisonde": (606, 1187, 848, 1234),
     "v27_3": (95, 1242, 902, 1290),
     "v27_4": (95, 1297, 850, 1345),
+    # 1555_p29_i52.jpg — Альби 1555 (первое издание), Центурия I, катрен LII (2480×3509), рамки по сетке 07.12
+    "i52_1": (640, 2663, 1900, 2735),     # Les deux malins de Scorpion conioints,
+    "i52_scorp": (1146, 2663, 1456, 2735),
+    "i52_2": (640, 2745, 1950, 2824),     # Le grand seigneur meurtri dedans sa salle:
+    "i52_seign": (702, 2745, 1073, 2824),
+    "i52_3": (640, 2838, 1890, 2914),     # Peste à l'eglise par le nouueau roy ioint,
+    "i52_roy": (1280, 2838, 1610, 2914),
+    "i52_4": (640, 2927, 1670, 3003),     # L'Europe basse & Septentrionale
+    # 1568_pis1.jpg — Лион 1568, письмо Генриху II, стр. с «Roys d'Aquilon» (2475×3500)
+    "pis1_orient": (463, 963, 1997, 1030),   # …qui seront maritimes & orientaux
+    "pis1_forces": (463, 1406, 1997, 1474),  # par moyen des forces des Roys d'Aquilon, &
+    "pis1_aquilon": (1565, 1406, 1935, 1474),
+    "pis1_seign": (463, 2079, 1997, 2147),   # Seigneurs deux en nombre, d'Aquilon victorieux,
+    "pis1_sur": (463, 2162, 1997, 2230),     # sur les orientaux …
+    # 1568_pis2.jpg — следующая страница письма: «tiers Roy Aquilonaire»
+    "pis2_1": (412, 968, 1977, 1040),     # …lors le tiers Roy Aquilonaire entendant la plain-
+    "pis2_tiers": (640, 968, 1300, 1040),
+    "pis2_2": (412, 1050, 1977, 1122),    # te du peuple de son principal tiltre dressera si
+    "pis2_3": (412, 1139, 1977, 1211),    # grande armee & passera par les destroitz …
+    # 1557_p41.jpg — Утрехт 1557, Центурия II, стр. 41, катрен LXVIII (1214×1979)
+    "ii68_head": (409, 396, 620, 433),
+    "ii68_1": (72, 442, 818, 491),        # De l'aquilon les effors seront grands,
+    "ii68_aq": (72, 442, 330, 491),
+    "ii68_2": (72, 499, 739, 547),        # Sus l'Ocean sera la porte ouuerte:
+    "ii68_3": (72, 554, 739, 603),        # Le regne en lisle sera reintegrand,
+    "ii68_4": (72, 609, 910, 660),        # Tremblera Londres par voile descouuerte.
+    "ii68_londres": (230, 609, 470, 660),
 }
 # виды (окна скана) для лица контейнера 16:9: (x0, y0, ширина) — высота = ширина·9/16
 VIEW = {
@@ -55,6 +86,13 @@ VIEW = {
     "v26_3": (60, 900, 900),    # третья строка V.26 ближе
     "v26_1x": (60, 830, 900),   # первая строка V.26 ближе
     "v27_2x": (60, 1150, 900),  # вторая строка V.27 ближе (Perse · Trebisonde)
+    "i52": (560, 2560, 1520),   # 1555: катрен LII целиком
+    "i52t": (600, 2640, 1400),  # 1555: LII ближе
+    "pis1": (430, 1350, 1620),  # письмо, стр. 1: forces des Roys d'Aquilon … orientaux
+    "pis1b": (430, 900, 1620),  # письмо, стр. 1: maritimes & orientaux выше
+    "pis2": (380, 850, 1620),   # письмо, стр. 2: tiers Roy Aquilonaire
+    "ii68": (40, 370, 980),     # 1557 стр. 41: LXVIII целиком
+    "ii68t": (40, 400, 900),    # LXVIII ближе
 }
 FACE = (1600, 900)
 
@@ -349,6 +387,8 @@ EPOHA_CARD = {
     "persia_gayumars.jpg": "Персия, ок. 1525",
     "karta_1570.jpg": "Ортелий, 1570",
     "turnir_1559.jpg": "Париж, 1559",
+    "karta_1569.jpg": "Меркатор, 1569",
+    "salon_dom.jpg": "Салон-де-Прованс",
     "chaldiran_1525.jpg": "миниатюра, 1525",
     "landsknecht.jpg": "Бургкмайр, ок. 1516",
 }
@@ -409,4 +449,4 @@ def slam(text, k, y, px=120, color=C.WHITE, x=W / 2, track=0.08):
 
 
 FRA = K.Okno(lon=(-14.0, 34.0), lat=(34.0, 60.0))          # Франция в Европе — «французский толкователь»
-K.CITIES.update({"Париж": (2.35, 48.86), "Салон-де-Прованс": (5.10, 43.64)})
+K.CITIES.update({"Париж": (2.35, 48.86), "Салон-де-Прованс": (5.10, 43.64), "Дамаск": (36.29, 33.51), "Хельсинки": (24.94, 60.17), "Альби": (2.15, 43.93), "Лион": (4.83, 45.76)})
