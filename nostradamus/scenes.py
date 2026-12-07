@@ -669,9 +669,9 @@ def s11(t, dur):
         k2 = C.seg(t, c_osn + 0.3, c_osn + 0.7)
         k3 = C.seg(t, c_sch, c_sch + 0.4)
         kg = C.seg(t, c_gosp, c_gosp + 0.4)
-        lays = [n.plate("NAISTRE", k1, W * 0.22, H * 0.36, px=84, sub="сноска Ле Пеллетье · «родится»"),
-                n.plate("· · ·", k2, W * 0.5, H * 0.36, px=84, sub="основной текст Ле Пеллетье · другое написание"),
-                n.plate("MAISTRE", k3, W * 0.78, H * 0.36, px=84, sub="Шольверон · 2026"),
+        lays = [n.plate("NAISTRE", k1, W * 0.20, H * 0.30, px=72, sub="Ле Пеллетье · сноска"),
+                n.plate("· · ·", k2, W * 0.5, H * 0.30, px=72, sub="Ле Пеллетье · текст"),
+                n.plate("MAISTRE", k3, W * 0.80, H * 0.30, px=72, sub="Шольверон · 2026"),
                 n.slam("«ГОСПОДИН»", kg, H * 0.64, 110, color=(232, 170, 70)),
                 n.metka("толкование", "три чтения одного слова", C.seg(tt, 0.1, 0.5)), C.caption(*CAP85, k=1.0)]
         return lays_over(img, lays)
@@ -741,7 +741,7 @@ def s12(t, dur):
                 K.line_layer([(32.9, 39.9), (28.0, 41.5), (23.5, 42.5)], C.clamp(kl * 1.5 - 0.5), okno=n.BSEA, color=(232, 170, 70), width=6, dash=(24, 14)),
                 n.country_label("Иран", kt, *n.BSEA.xy(50.5, 34.6), px=34),
                 n.country_label("Турция", kt, *n.BSEA.xy(35.0, 38.6), px=40),
-                label("← США", C.clamp(kl * 1.5 - 0.5), *[n.BSEA.xy(24.5, 42.9)[1]], 44, C.WHITE, x=n.BSEA.xy(25.2, 42.9)[0] + 90, track=0.4),
+                label("США", C.clamp(kl * 1.5 - 0.5), n.BSEA.xy(24.5, 42.9)[1] - 30, 44, C.WHITE, x=n.BSEA.xy(25.2, 42.9)[0] + 60, track=0.5),
                 n.slam("НЕ ВОЙНА", knv, H * 0.5, 150),
                 n.slam("ПОСРЕДНИК", kt, H * 0.5, 120, color=(232, 170, 70)),
                 n.metka("толкование", "Sky HISTORY · 11.10.2026", C.seg(tt, 0.1, 0.5)), n.karta_uslovna(1.0)]
