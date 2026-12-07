@@ -406,6 +406,7 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           tag="nostradamus-film-${{ github.run_id }}"
+          [ -s check/black.txt ] || echo "чёрных мест нет" > check/black.txt   # пустой файл ломает загрузку (Bad Content-Length)
           for i in 1 2 3; do gh release create "$tag" film.mp4 check/* -R "${{ github.repository }}" -t "$tag" -n "Собранный отрезок (${{ github.event.inputs.otrezok }}) и проверки." && break; sleep 20; done || true
       - uses: actions/upload-artifact@v4
         with:
