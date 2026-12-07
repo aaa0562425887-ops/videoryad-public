@@ -447,11 +447,11 @@ def s08(t, dur):
                 n.slam("ЧЁРНОЕ МОРЕ НАЗВАНО ПРЯМО", knaz, H * 0.5, 96),
                 k.pulse(n.BSEA, "Трабзон", t, max(ktr, ktu)),
                 K.city_layer(["Трабзон"], ktr, okno=n.BSEA, px=36, side={"Трабзон": "r"}, color=C.WHITE),
-                word("ТРАПЕЗУНД → ТРАБЗОН", ktr * (1 - C.seg(t, c_tur + 0.6, c_tur + 0.9)), H * 0.86, 60, "head", C.WHITE, 0.1, rise=16),
+                word("ТРАПЕЗУНД = ТРАБЗОН", ktr * (1 - C.seg(t, c_tur + 0.6, c_tur + 0.9)), H * 0.86, 60, "head", C.WHITE, 0.1, rise=16),
                 n.country_label("Турция", ktu, *n.BSEA.xy(35.0, 38.6), px=36),
                 label("ТУРЕЦКИЙ ПОРТ", ktu * (1 - C.seg(t, c_iran, c_iran + 0.3)), H * 0.86, 44, C.WHITE, track=0.5),
                 n.country_label("Иран", kirn, *n.BSEA.xy(50.5, 34.6), px=36),
-                n.plate("ПЕРСИЯ → ИРАН", kirn, W * 0.5, H * 0.86, px=64, sub="сегодня"),
+                n.plate("ПЕРСИЯ = ИРАН", kirn, W * 0.5, H * 0.86, px=64, sub="сегодня"),
                 n.metka("текст", "издание 1557 · стр. 85", C.seg(tt, 0.3, 0.8)), n.karta_uslovna(1.0)]
         return lays_over(mp, lays)
 
@@ -767,7 +767,7 @@ def s12(t, dur):
         lays = [k.country_layer(BALK, ["Iran"], kf, color=C.RED, fill_a=70, key="iran_b"),
                 k.country_layer(BALK, ["North Macedonia", "Macedonia"], km, color=C.RED, fill_a=90, key="mak"),
                 K.line_layer([(51.4, 35.7), (44.0, 38.5), (35.0, 39.5), (27.0, 40.8), (21.7, 41.6)], km, okno=BALK, color=C.RED, width=6, dash=(24, 14)),
-                n.country_label("Персия → Иран", kf, *BALK.xy(54.0, 33.0), px=34),
+                n.country_label("Персия = Иран", kf, *BALK.xy(54.0, 33.0), px=34),
                 k.pulse(BALK, "Скопье", t, km), K.city_layer(["Скопье"], km, okno=BALK, px=30, side={"Скопье": "l"}, color=C.WHITE),
                 n.plate("МАКЕДОНИЯ", C.seg(tt, 0.5, 0.9), W * 0.5, H * 0.86, px=84, sub="по таблоидам", color=C.RED),
                 n.metka("слух", "таблоиды · 2026", C.seg(tt, 0.1, 0.5)), n.karta_uslovna(1.0)]
