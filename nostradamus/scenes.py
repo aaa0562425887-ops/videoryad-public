@@ -3762,3 +3762,250 @@ def s65(t, dur):
     lays += [n.metka("текст", "издание 1557 · стр. 85", C.seg(t, c_str, c_str + 0.5)), C.caption(*CAP85, k=1.0)]
     img = lays_over(img, lays)
     return fin(hits(img, t, [(c_sh, 0.5), (c_str, 0.5), (c_im, 0.5)]), t, dur, fo=0.4)
+
+
+# ═══════════════════════════════════════════ ОТРЕЗОК 8 · сцены 66–72 · эпизод 10 «Три карты» · финал (07.12) ═══════════════════════════════════════════
+TITRY_N = [
+    "ИСТОЧНИКИ",
+    "",
+    "Сканы изданий «Les Prophéties»: Альби 1555 · Утрехт 1557 · Лион (Rigaud) 1568 · Амстердам 1668",
+    "— общественное достояние",
+    "А. Ле Пеллетье, «Les Oracles de Michel de Nostredame», Париж, 1867 — fr.wikisource.org",
+    "Перевод катренов и письма Генриху II — наш, дословный; база катренов — для IV.100",
+    "Толкования и публикации: astrologie-mondiale.com (Л. Шольверон, 4.08.2026) · Sky HISTORY / history.co.uk (11.10.2026)",
+    "блог Michel-Henri (20.06.2022, 14.07.2022) · Politonline.ru (22.12.2016) · news.ru (12.02.2026) · aif.ru (19.02.2026)",
+    "Mail.ru (6.08.2026) · АБН24 (24.10.2026) · The Irish Times (5.01.2026) · IBTimes (2026) · bloknot.ru (9.12.2025)",
+    "Tiempo de San Juan (28.02.2022) · gazeta.ua (22.03.2022) · Daily Galaxy (12.2024) · weekend.rambler.ru (18.07.2021)",
+    "«Эра России» № 63 (2001) · Suomi24 (1.03.2014) · fakty.com.ua (24.02.2017) · The Moscow Times (1999)",
+    "Manuscrits Interdits · Nostradamus TV · The Spectator (1981)",
+    "М. Ридинг, «Nostradamus: The Complete Prophecies for the Future» (2009) — обложка, OpenLibrary",
+    "Минфин России, «Бюджет для граждан 2027–2029» · Банк России, Основные направления ДКП на 2027 год",
+    "Портреты: Нострадамус (гравюра 1666; портрет работы Сезара де Нотрдам) · Генрих II (мастерская Клуэ) — общественное достояние",
+    "В. Путин — kremlin.ru, CC BY 4.0 · Д. Трамп — Белый дом · Б. Ельцин — Викисклад",
+    "Э. Макрон — Rémi Jouan, CC BY 4.0 · Ф. Миттеран — Comet Photo AG, CC BY-SA 4.0",
+    "Иван Грозный — В. Васнецов, 1897, репродукция Gzen92, CC BY-SA 4.0 · Борис Годунов — Викисклад, CC BY-SA 4.0",
+    "Пётр I — Рейксмузеум · И. Сталин — общественное достояние",
+    "Картины и гравюры XVI века: Тициан · Бургкмайр · Вазари · Страданус · Тортoрель и Перрисен · Ортелий · Меркатор · Ян Петерс",
+    "— общественное достояние, Викисклад",
+    "Хроника: присяга 7 мая 2000 — kremlin.ru, CC BY 4.0",
+    "Карты: Natural Earth · карты условны",
+    "",
+    "Все снимки страниц — для цитирования источника.",
+    "Метки В ТЕКСТЕ · ТОЛКОВАНИЕ · СЛУХ · КОНТЕКСТ — наши.",
+]
+
+
+def doska(tt, t, title, rows, cards, k_title, sil=None):
+    """карта-доска: стена, слева две карточки-крупы сканов, справа строки ТЕКСТ / ТОЛКОВАНИЯ / СЛУХ / НАБЛЮДАТЬ по репликам"""
+    bg = wall_bg(tt, 20.0, sway=150)
+    ypx = 110 if len(title) <= 8 else 60
+    yl = n.yarlyk(title, k_title, W * 0.24, H * 0.16, px=ypx) if k_title > 0 else []
+    lays = list(yl)
+    for i, (name, box, rot) in enumerate(cards):
+        kc = C.clamp(k_title * 2 - i * 0.5)
+        if kc > 0:
+            card = n._fit(n._scan(name).crop(box), (300, 380))
+            lays.append(V.card_layer(card, W * (0.14 + 0.18 * i), H * 0.52 + (1 - C.out_cubic(kc)) * 60, scale=0.9, rot=rot, a=C.clamp(kc * 2), shadow=True))
+    y = H * 0.26
+    for kind, text, kk in rows:
+        if kk <= 0:
+            y += 108
+            continue
+        nm, col = n.METKA[kind] if kind in n.METKA else (kind, C.WHITE)
+        lays += [label(nm, kk, y, 26, col, x=W * 0.47, anchor="ls", track=0.4),
+                 label(text, kk, y + 50, 40, C.WHITE, x=W * 0.47, anchor="ls", track=0.1),
+                 red_line(C.clamp(kk * 1.5 - 0.5), W * 0.47, W * 0.47 + 160, y + 66, 2, a=140)]
+        y += 108
+    if sil:
+        lays.append(sil)
+    return lays_over(bg, lays)
+
+
+# ═════════════════════════ 66 · соберём три карты · стена карточек из начала · ярлыки выезжают ═════════════════════════
+@scene("66")
+def s66(t, dur):
+    c_sob = cue("66", "Соберём три карты")
+    wall = C.kb(k.wall(5), t / max(dur, 0.1), 0.06, 0.5, 0.45)
+    wall = fx.lampa(wall, W * 0.5, -200, r=1500, dark=0.35, cone=0.7)
+    ks = {i: 1.0 for i in range(1, 8)}
+    img = C.over(wall, n.wall_layer(ks, t)).convert("RGB")
+    kk = C.seg(t, 0.1, 0.8)
+    img = n.shade(img, 0.4 * kk)
+    lays = n.yarlyk("ВЛАСТЬ", C.clamp(kk * 3), W * 0.22, H * 0.56) + n.yarlyk("ВОЙНА", C.clamp(kk * 3 - 1), W * 0.50, H * 0.56) + n.yarlyk("ДЕНЬГИ", C.clamp(kk * 3 - 2), W * 0.78, H * 0.56)
+    lays.append(n.plate("ТРИ КАРТЫ", C.seg(t, c_sob, c_sob + 0.4), W * 0.5, H * 0.14, px=84, sub="соберём"))
+    return fin(hits(lays_over(img, lays), t, [(0.0, 0.4), (0.27, 0.3), (0.53, 0.3)]), t, dur, fo=0.3)
+
+
+# ═════════════════════════ 67 · карта первая: ВЛАСТЬ · текст · толкования · слух · наблюдать: календарь ═════════════════════════
+@scene("67")
+def s67(t, dur):
+    c_k = cue("67", "Карта первая")
+    c_vl = cue("67", "Власть")
+    c_tx = cue("67", "В тексте")
+    c_bez = cue("67", "Без страны и без года")
+    c_tolk = cue("67", "Толкования")
+    c_sh = cue("67", "Шольверон допускает")
+    c_mh = cue("67", "Мишель-Анри вписывает")
+    c_pop = cue("67", "Попов и Росс")
+    c_sl = cue("67", "Слух")
+    c_nab = cue("67", "Что можно наблюдать")
+    c_kal = cue("67", "Календарь")
+    c_nev = cue("67", "не выборный")
+    rows = [("текст", "«сменят правителя» · без страны и без года" if C.seg(t, c_bez, c_bez + 0.3) > 0 else "«сменят правителя»", C.seg(t, c_tx, c_tx + 0.4)),
+            ("толкование", "Шольверон: победа России Путина", C.seg(t, c_sh, c_sh + 0.4)),
+            ("толкование", "Мишель-Анри: Путин и преемник", C.seg(t, c_mh, c_mh + 0.4)),
+            ("толкование", "Попов, Росс: Путин — «король ужаса»", C.seg(t, c_pop, c_pop + 0.4)),
+            ("слух", "смена власти до начала 2027", C.seg(t, c_sl, c_sl + 0.4)),
+            ("контекст", "НАБЛЮДАТЬ: календарь — 2027 не выборный" if C.seg(t, c_nev, c_nev + 0.3) > 0 else "НАБЛЮДАТЬ: календарь", C.seg(t, c_kal, c_kal + 0.4))]
+    sil = n.portret("putin", C.seg(t, c_sh, c_sh + 0.5), t, cx=W * 0.90, cy=H * 0.80, h=260, ang=2.0, rise=60)
+    img = doska(t, t, "ВЛАСТЬ", rows, [(n.P85, (40, 780, 1000, 1360), -3.0), (n.P29, (560, 2560, 2080, 3300), 2.0)], C.seg(t, c_vl, c_vl + 0.5), sil=sil)
+    kn = C.seg(t, c_nab, c_nab + 0.3) * (1 - C.seg(t, c_kal - 0.1, c_kal + 0.2))
+    img = lays_over(n.shade(img, 0.3 * kn), [n.slam("ЧТО НАБЛЮДАТЬ?", kn, H * 0.5, 110, color=GREY_M),
+                                              n.plate("КАРТА ПЕРВАЯ", C.seg(t, c_k, c_k + 0.3) * (1 - C.seg(t, c_vl, c_vl + 0.3)), W * 0.5, H * 0.5, px=96, sub="из трёх", rise=0)])
+    return fin(hits(img, t, [(c_k, 0.4), (c_vl, 0.5), (c_tx, 0.3), (c_tolk, 0.3), (c_sh, 0.3), (c_mh, 0.3), (c_pop, 0.3), (c_sl, 0.4), (c_nab, 0.4), (c_kal, 0.3), (c_nev, 0.4)]), t, dur)
+
+
+# ═════════════════════════ 68 · карта вторая: ВОЙНА И ЧЁРНОЕ МОРЕ · текст · толкования · наблюдать: Иран, Трабзон, переговоры ═════════════════════════
+@scene("68")
+def s68(t, dur):
+    c_k = cue("68", "Карта вторая")
+    c_v = cue("68", "Война и Чёрное море")
+    c_tx = cue("68", "В тексте")
+    c_27 = cue("68", "двадцать семь лет войны")
+    c_tolk = cue("68", "Толкования")
+    c_front = cue("68", "новый фронт")
+    c_kon = cue("68", "Конец большой войны")
+    c_hog = cue("68", "Эскалация с НАТО")
+    c_nab = cue("68", "Что наблюдать")
+    c_iran = cue("68", "Иран")
+    c_trab = cue("68", "Трабзон")
+    c_per = cue("68", "И чем закончатся переговоры")
+    c_roy = cue("68", "роем пчёл")
+    rows = [("текст", "Персия · Трапезунд · огонь и оружие" + (" · 27 лет войны" if C.seg(t, c_27, c_27 + 0.3) > 0 else ""), C.seg(t, c_tx, c_tx + 0.4)),
+            ("толкование", "новый фронт у турецкого берега", C.seg(t, c_front, c_front + 0.4)),
+            ("толкование", "конец большой войны в 2027", C.seg(t, c_kon, c_kon + 0.4)),
+            ("толкование", "Хог: эскалация с НАТО", C.seg(t, c_hog, c_hog + 0.4)),
+            ("контекст", "НАБЛЮДАТЬ: Иран" + (" · Трабзон" if C.seg(t, c_trab, c_trab + 0.2) > 0 else ""), C.seg(t, c_iran, c_iran + 0.4)),
+            ("слух", "переговоры — «рой пчёл» в газетах", C.seg(t, c_per, c_per + 0.4))]
+    mpk = C.seg(t, c_v, c_v + 0.6)
+    sil = None
+    if mpk > 0:
+        base = n.map_base(n.BSEA, "Turkey", "bsea_card", light=2.3)
+        mp = C.over(base, k.pulse(n.BSEA, "Трабзон", t, 1.0), K.city_layer(["Трабзон"], 1.0, okno=n.BSEA, px=30, color=C.RED)).convert("RGB")
+        x, y = n.BSEA.xy(*K.CITIES["Трабзон"])
+        card = n._fit(mp.crop((int(x - 420), int(y - 300), int(x + 420), int(y + 500))), (300, 380))
+        sil = V.card_layer(card, W * 0.90, H * 0.80 + (1 - C.out_cubic(mpk)) * 60, scale=0.8, rot=2.0, a=C.clamp(mpk * 2), shadow=True)
+    img = doska(t, t, "ВОЙНА И ЧЁРНОЕ МОРЕ", rows, [(n.P85, (40, 1060, 1000, 1360), -3.0), (n.P15, (470, 950, 1970, 1800), 2.0)], C.seg(t, c_v, c_v + 0.5), sil=sil)
+    kn = C.seg(t, c_nab, c_nab + 0.3) * (1 - C.seg(t, c_iran - 0.1, c_iran + 0.2))
+    img = lays_over(n.shade(img, 0.3 * kn), [n.slam("ЧТО НАБЛЮДАТЬ?", kn, H * 0.5, 110, color=GREY_M),
+                                              n.plate("КАРТА ВТОРАЯ", C.seg(t, c_k, c_k + 0.3) * (1 - C.seg(t, c_v, c_v + 0.3)), W * 0.5, H * 0.5, px=96, sub="из трёх", rise=0)])
+    return fin(hits(img, t, [(c_k, 0.4), (c_v, 0.5), (c_tx, 0.3), (c_27, 0.3), (c_front, 0.3), (c_kon, 0.3), (c_hog, 0.3), (c_nab, 0.4), (c_iran, 0.3), (c_trab, 0.3), (c_per, 0.3), (c_roy, 0.4)]), t, dur)
+
+
+# ═════════════════════════ 69 · карта третья: ДЕНЬГИ И РОЛЬ РОССИИ · текст · толкования · слух · наблюдать: золото, долги, стол ═════════════════════════
+@scene("69")
+def s69(t, dur):
+    c_k = cue("69", "Карта третья")
+    c_d = cue("69", "Деньги и роль России")
+    c_tx = cue("69", "В тексте")
+    c_tolk = cue("69", "Толкования")
+    c_dolg = cue("69", "долговой кризис")
+    c_ob = cue("69", "Обвал доллара")
+    c_arh = cue("69", "Россия как архитектор")
+    c_sl = cue("69", "Слух")
+    c_nab = cue("69", "Что наблюдать")
+    c_zol = cue("69", "Цену золота")
+    c_dl = cue("69", "Долги")
+    c_stol = cue("69", "И кто сядет за стол")
+    rows = [("текст", "раздутое золото · роза посреди мира", C.seg(t, c_tx, c_tx + 0.4)),
+            ("толкование", "долговой кризис", C.seg(t, c_dolg, c_dolg + 0.4)),
+            ("толкование", "обвал доллара", C.seg(t, c_ob, c_ob + 0.4)),
+            ("толкование", "Россия — архитектор нового порядка", C.seg(t, c_arh, c_arh + 0.4)),
+            ("слух", "золотой век по расчёту нейросети", C.seg(t, c_sl, c_sl + 0.4)),
+            ("контекст", "НАБЛЮДАТЬ: цену золота" + (" · долги" if C.seg(t, c_dl, c_dl + 0.2) > 0 else "") + (" · кто сядет за стол" if C.seg(t, c_stol, c_stol + 0.2) > 0 else ""), C.seg(t, c_zol, c_zol + 0.4))]
+    sil = roza_layer(C.seg(t, c_d, c_d + 0.6), t, cx=W * 0.90, cy=H * 0.80, r=110)
+    img = doska(t, t, "ДЕНЬГИ И РОЛЬ РОССИИ", rows, [(n.P13, (480, 500, 1980, 1350), -3.0), (n.P96, (90, 1300, 1090, 1860), 2.0)], C.seg(t, c_d, c_d + 0.5), sil=sil)
+    kn = C.seg(t, c_nab, c_nab + 0.3) * (1 - C.seg(t, c_zol - 0.1, c_zol + 0.2))
+    img = lays_over(n.shade(img, 0.3 * kn), [n.slam("ЧТО НАБЛЮДАТЬ?", kn, H * 0.5, 110, color=GREY_M),
+                                              n.plate("КАРТА ТРЕТЬЯ", C.seg(t, c_k, c_k + 0.3) * (1 - C.seg(t, c_d, c_d + 0.3)), W * 0.5, H * 0.5, px=96, sub="из трёх", rise=0)])
+    return fin(hits(img, t, [(c_k, 0.4), (c_d, 0.5), (c_tx, 0.3), (c_dolg, 0.3), (c_ob, 0.3), (c_arh, 0.3), (c_sl, 0.4), (c_nab, 0.4), (c_zol, 0.3), (c_dl, 0.3), (c_stol, 0.4)]), t, dur)
+
+
+# ═════════════════════════ 70 · ни одна не доказана · три карты рядом · проверит только сам 2027 ═════════════════════════
+@scene("70")
+def s70(t, dur):
+    c_ni = cue("70", "Ни одна из этих версий")
+    c_pr = cue("70", "Проверить их может")
+    c_27 = cue("70", "сам двадцать седьмой год")
+    bg = wall_bg(t, dur, sway=300)
+    kk = C.seg(t, 0.0, 0.6)
+    kn = C.seg(t, c_ni + 0.3, c_ni + 0.7)
+    k27 = C.seg(t, c_27, c_27 + 0.6)
+    lays = []
+    for i, (title, nm, box) in enumerate([("ВЛАСТЬ", n.P85, (40, 780, 1000, 1360)), ("ВОЙНА", n.P15, (470, 950, 1970, 1800)), ("ДЕНЬГИ", n.P13, (480, 500, 1980, 1350))]):
+        kc = C.clamp(kk * 3 - i)
+        if kc > 0:
+            card = n._fit(n._scan(nm).crop(box), (300, 380))
+            ang = t * 0.5 + i * 2.094
+            lays.append(V.card_layer(card, W * (0.25 + 0.25 * i), H * 0.46 + 12 * math.sin(ang), scale=0.9 - 0.3 * k27, rot=(-3 + 3 * i) + 2 * math.sin(t + i), a=C.clamp(kc * 2) * (1 - 0.5 * k27), shadow=True))
+            lays += n.yarlyk(title, kc * (1 - k27), W * (0.25 + 0.25 * i), H * 0.80, px=56)
+    lays += [n.plate("НЕ ДОКАЗАНА", kn * (1 - k27), W * 0.5, H * 0.14, px=84, sub="ни одна из версий", color=C.RED),
+             n.metka("толкование", "три карты · три метки", C.seg(t, 0.2, 0.6) * (1 - k27))]
+    img = lays_over(n.shade(bg, 0.4 * k27), lays)
+    if k27 > 0:
+        img = lays_over(img, [V.cifry(k27, t, px=380, text="2027"), label("ПРОВЕРИТ ТОЛЬКО ОН САМ", C.clamp(k27 * 1.5 - 0.5), H * 0.80, 40, C.GREY_L, track=0.6)])
+    return fin(hits(img, t, [(0.0, 0.4), (0.2, 0.3), (0.4, 0.3), (c_ni + 0.3, 0.4), (c_27, 0.6)]), t, dur)
+
+
+# ═════════════════════════ 71 · под кляксой на стр. 85 · буквы, которых никто не видел · реприза начала · место для ещё одного имени ═════════════════════════
+@scene("71")
+def s71(t, dur):
+    c_pod = cue("71", "А под кляксой")
+    c_buk = cue("71", "так и остались буквы")
+    c_nik = cue("71", "которых никто не видел")
+    c_mb = cue("71", "Может быть, поэтому")
+    c_mes = cue("71", "В ней всегда найдётся место")
+    c_im = cue("71", "для ещё одного имени")
+    vw = n.view_at(t, [(0, "both"), (c_pod, "v26_3"), (c_buk - 0.2, "blot")])
+    img = n.scan_panel(n.P85, vw, t, dur, [("v26_3a", C.seg(t, c_pod, c_pod + 0.4) * (1 - C.seg(t, c_buk, c_buk + 0.3)))], pulse=("blot", C.seg(t, c_buk, c_buk + 0.5)),
+                       title=T85, sub=S85 + " · реприза", fly=(26.0, 3.6, 2.0, 2.56), k_in=C.seg(t, 0.0, 0.45))
+    kn = C.seg(t, c_nik, c_nik + 0.4)
+    km = C.seg(t, c_mb, c_mb + 0.5)
+    kmes = C.seg(t, c_mes, c_mes + 0.4)
+    ki = C.seg(t, c_im, c_im + 0.5)
+    img = n.shade(img, max(0.45 * kn, 0.5 * ki))
+    lays = [n.plate("СТР. 85", C.seg(t, c_pod, c_pod + 0.4), W * 0.11, H * 0.30, px=84, sub="под кляксой"),
+            n.slam("БУКВЫ, КОТОРЫХ НИКТО НЕ ВИДЕЛ", kn * (1 - km), H * 0.86, 72),
+            n.portret("nostr1666", km, t, cx=W * 0.86, cy=H * 0.52, h=460, ang=2.0, rise=120),
+            label("ЧИТАЮТ ДО СИХ ПОР", km, H * 0.86, 40, C.WHITE, x=W * 0.86, track=0.5),
+            n.plate("МЕСТО ДЛЯ ЕЩЁ ОДНОГО ИМЕНИ", kmes, W * 0.5, H * 0.14, px=56, sub="в ней всегда найдётся"),
+            n.siluet_q(ki, W * 0.5, H * 0.52, h=380, name="…", name_k=ki),
+            n.metka("текст", "издание 1557 · стр. 85", C.seg(t, c_pod, c_pod + 0.5)), C.caption(*CAP85, k=C.seg(t, 0.3, 0.8))]
+    img = lays_over(img, lays)
+    return fin(hits(img, t, [(c_pod, 0.4), (c_buk, 0.5), (c_nik, 0.3), (c_mb, 0.4), (c_mes, 0.3), (c_im, 0.5)]), t, dur)
+
+
+# ═════════════════════════ 72 · напишите слово: власть · война · деньги · я посчитаю · титры источников ═════════════════════════
+@scene("72")
+def s72(t, dur):
+    c_nap = cue("72", "Напишите в комментариях")
+    c_vl = cue("72", "власть")
+    c_vo = cue("72", "война")
+    c_de = cue("72", "или деньги")
+    c_kak = cue("72", "Какая карта")
+    c_pos = cue("72", "Я посчитаю")
+    wall = C.kb(k.wall(5), t / max(dur, 0.1), 0.05, 0.5, 0.45)
+    wall = fx.lampa(wall, W * 0.5 + 300 * math.sin(t * 0.7), -200, r=1500, dark=0.35, cone=0.7)
+    img = C.over(wall, n.wall_layer({i: 1.0 for i in range(1, 8)}, t, a=0.6)).convert("RGB")
+    kt = C.seg(t, c_pos + 0.8, c_pos + 1.3)
+    img = n.shade(img, max(0.45, 0.8 * kt))
+    lays = [n.plate("НАПИШИТЕ ОДНО СЛОВО", C.seg(t, c_nap, c_nap + 0.4) * (1 - kt), W * 0.5, H * 0.14, px=64, sub="в комментариях")]
+    lays += n.yarlyk("ВЛАСТЬ", C.seg(t, c_vl, c_vl + 0.35) * (1 - kt), W * 0.22, H * 0.52)
+    lays += n.yarlyk("ВОЙНА", C.seg(t, c_vo, c_vo + 0.35) * (1 - kt), W * 0.50, H * 0.52)
+    lays += n.yarlyk("ДЕНЬГИ", C.seg(t, c_de, c_de + 0.35) * (1 - kt), W * 0.78, H * 0.52)
+    lays += [label("КАКАЯ КАРТА СЫГРАЕТ?", C.seg(t, c_kak, c_kak + 0.4) * (1 - kt), H * 0.76, 44, C.GREY_L, track=0.6),
+             n.plate("Я ПОСЧИТАЮ", C.seg(t, c_pos, c_pos + 0.4) * (1 - kt), W * 0.5, H * 0.88, px=64, sub="итоги — в следующем выпуске")]
+    img = lays_over(img, lays)
+    if kt > 0:
+        img = C.over(img, C.alpha(k.titry_layer(t - (c_pos + 0.8), dur - (c_pos + 0.8), lines=TITRY_N, px=24), kt)).convert("RGB")
+    return fin(hits(img, t, [(c_nap, 0.4), (c_vl, 0.4), (c_vo, 0.4), (c_de, 0.4), (c_pos, 0.4)]), t, dur, fo=0.8)
