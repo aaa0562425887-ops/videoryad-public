@@ -1,0 +1,823 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "text": "",
+   "start_sec": 0.0,
+   "duration_sec": 6.28,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "То есть денег, по Сикорскому,"
+  },
+  {
+   "id": 2,
+   "text": "",
+   "start_sec": 6.28,
+   "duration_sec": 6.16,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "Десятилетиями холодной войны о"
+  },
+  {
+   "id": 3,
+   "text": "",
+   "start_sec": 12.44,
+   "duration_sec": 6.47,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "Если всё так удобно, недорого"
+  },
+  {
+   "id": 4,
+   "text": "",
+   "start_sec": 18.91,
+   "duration_sec": 7.33,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "Почему разговор с Москвой из к"
+  },
+  {
+   "id": 5,
+   "text": "",
+   "start_sec": 26.23,
+   "duration_sec": 12.45,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "А дальше ещё веселее. Пока пол"
+  },
+  {
+   "id": 6,
+   "text": "",
+   "start_sec": 38.68,
+   "duration_sec": 14.64,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "институту стратегических иссле"
+  },
+  {
+   "id": 7,
+   "text": "",
+   "start_sec": 53.32,
+   "duration_sec": 12.88,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "занимают примерно сто тридцать"
+  },
+  {
+   "id": 8,
+   "text": "",
+   "start_sec": 66.2,
+   "duration_sec": 9.46,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "несёт тяжёлые потери. Трое сут"
+  },
+  {
+   "id": 9,
+   "text": "",
+   "start_sec": 75.66,
+   "duration_sec": 14.62,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "Пятьсот британских военнослужа"
+  },
+  {
+   "id": 10,
+   "text": "",
+   "start_sec": 90.29,
+   "duration_sec": 12.82,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "конечно, были готовы. До Эстон"
+  },
+  {
+   "id": 11,
+   "text": "",
+   "start_sec": 103.11,
+   "duration_sec": 13.05,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "главное правильно расставить п"
+  },
+  {
+   "id": 12,
+   "text": "",
+   "start_sec": 116.15,
+   "duration_sec": 11.83,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "конечно, всё стерпит. Вот она"
+  },
+  {
+   "id": 13,
+   "text": "",
+   "start_sec": 127.98,
+   "duration_sec": 10.02,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "Лондон считает, что Европе нуж"
+  },
+  {
+   "id": 14,
+   "text": "",
+   "start_sec": 138.0,
+   "duration_sec": 6.49,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "Сами то стрелять не умеют, так"
+  },
+  {
+   "id": 15,
+   "text": "",
+   "start_sec": 144.48,
+   "duration_sec": 13.3,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "Потому что одно дело передават"
+  },
+  {
+   "id": 16,
+   "text": "",
+   "start_sec": 157.78,
+   "duration_sec": 12.48,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "ракеты над территорией Украины"
+  },
+  {
+   "id": 17,
+   "text": "",
+   "start_sec": 170.26,
+   "duration_sec": 7.97,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "заявлениями и реальными возмож"
+  },
+  {
+   "id": 18,
+   "text": "",
+   "start_sec": 178.23,
+   "duration_sec": 13.23,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "Тем временем поляки начали гот"
+  },
+  {
+   "id": 19,
+   "text": "",
+   "start_sec": 191.46,
+   "duration_sec": 5.6,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "ракетами или чего то ещё серьё"
+  },
+  {
+   "id": 20,
+   "text": "",
+   "start_sec": 197.06,
+   "duration_sec": 13.04,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "Туск тоже заговорил о ядерных"
+  },
+  {
+   "id": 21,
+   "text": "",
+   "start_sec": 210.1,
+   "duration_sec": 11.49,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "Сикорский уже говорит, что с П"
+  },
+  {
+   "id": 22,
+   "text": "",
+   "start_sec": 221.59,
+   "duration_sec": 12.48,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "Очень быстро европейская полит"
+  },
+  {
+   "id": 23,
+   "text": "",
+   "start_sec": 234.07,
+   "duration_sec": 14.08,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "перепутать совещания. Россия и"
+  },
+  {
+   "id": 24,
+   "text": "",
+   "start_sec": 248.15,
+   "duration_sec": 13.55,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "и Минск отдельно указывают на"
+  },
+  {
+   "id": 25,
+   "text": "",
+   "start_sec": 261.69,
+   "duration_sec": 13.01,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "называет российские разговоры"
+  },
+  {
+   "id": 26,
+   "text": "",
+   "start_sec": 274.71,
+   "duration_sec": 12.88,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "него замечательные. Девяносто"
+  },
+  {
+   "id": 27,
+   "text": "",
+   "start_sec": 287.59,
+   "duration_sec": 9.08,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "ста военнослужащих помогать по"
+  },
+  {
+   "id": 28,
+   "text": "",
+   "start_sec": 296.66,
+   "duration_sec": 12.8,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "Затем появляются новые сообщен"
+  },
+  {
+   "id": 29,
+   "text": "",
+   "start_sec": 309.46,
+   "duration_sec": 12.73,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "в одном из сообщений утверждал"
+  },
+  {
+   "id": 30,
+   "text": "",
+   "start_sec": 322.19,
+   "duration_sec": 14.71,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "из за которой вся эта история"
+  },
+  {
+   "id": 31,
+   "text": "",
+   "start_sec": 336.9,
+   "duration_sec": 12.24,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "деталь. Глава её МИД Маргус Ца"
+  },
+  {
+   "id": 32,
+   "text": "",
+   "start_sec": 349.14,
+   "duration_sec": 12.32,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "могут затронуть и Балтийское м"
+  },
+  {
+   "id": 33,
+   "text": "",
+   "start_sec": 361.46,
+   "duration_sec": 7.42,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "войну в Балтике, закрытие Финс"
+  },
+  {
+   "id": 34,
+   "text": "",
+   "start_sec": 368.89,
+   "duration_sec": 12.04,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "Совершенно разные темы. Просто"
+  },
+  {
+   "id": 35,
+   "text": "",
+   "start_sec": 380.93,
+   "duration_sec": 12.32,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "выяснить, чего они в конце кон"
+  },
+  {
+   "id": 36,
+   "text": "",
+   "start_sec": 393.25,
+   "duration_sec": 13.82,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "Европа сейчас скорее мешает до"
+  },
+  {
+   "id": 37,
+   "text": "",
+   "start_sec": 407.06,
+   "duration_sec": 14.42,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "И это не философский спор. Пот"
+  },
+  {
+   "id": 38,
+   "text": "",
+   "start_sec": 421.49,
+   "duration_sec": 13.98,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "а наоборот везут в Россию бенз"
+  },
+  {
+   "id": 39,
+   "text": "",
+   "start_sec": 435.47,
+   "duration_sec": 12.93,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "Расчёт простой если в России у"
+  },
+  {
+   "id": 40,
+   "text": "",
+   "start_sec": 448.4,
+   "duration_sec": 9.6,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "обсуждения борьбы с российским"
+  },
+  {
+   "id": 41,
+   "text": "",
+   "start_sec": 458.0,
+   "duration_sec": 13.76,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "Москва отвечает уже не диплома"
+  },
+  {
+   "id": 42,
+   "text": "",
+   "start_sec": 471.76,
+   "duration_sec": 12.48,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "в любой точке Мирового океана."
+  },
+  {
+   "id": 43,
+   "text": "",
+   "start_sec": 484.24,
+   "duration_sec": 6.06,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "будет, если один военный кораб"
+  },
+  {
+   "id": 44,
+   "text": "",
+   "start_sec": 490.3,
+   "duration_sec": 8.34,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "А мы ещё даже не добрались до"
+  },
+  {
+   "id": 45,
+   "text": "",
+   "start_sec": 498.64,
+   "duration_sec": 13.64,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "В одном из сообщений предполаг"
+  },
+  {
+   "id": 46,
+   "text": "",
+   "start_sec": 512.27,
+   "duration_sec": 13.2,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "Перед запуском появилось ещё о"
+  },
+  {
+   "id": 47,
+   "text": "",
+   "start_sec": 525.48,
+   "duration_sec": 9.68,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "говорила о планах бороться с р"
+  },
+  {
+   "id": 48,
+   "text": "",
+   "start_sec": 535.16,
+   "duration_sec": 13.21,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "А тут выясняется можно, оказыв"
+  },
+  {
+   "id": 49,
+   "text": "",
+   "start_sec": 548.37,
+   "duration_sec": 14.07,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "потому что он туда просто не п"
+  },
+  {
+   "id": 50,
+   "text": "",
+   "start_sec": 562.44,
+   "duration_sec": 13.2,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "миллиарда евро на наступательн"
+  },
+  {
+   "id": 51,
+   "text": "",
+   "start_sec": 575.64,
+   "duration_sec": 9.89,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "рассматривают даже роботизиров"
+  },
+  {
+   "id": 52,
+   "text": "",
+   "start_sec": 585.52,
+   "duration_sec": 13.44,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "Есть и проект Ilum, наземный л"
+  },
+  {
+   "id": 53,
+   "text": "",
+   "start_sec": 598.97,
+   "duration_sec": 11.99,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "собственную спутниковую развед"
+  },
+  {
+   "id": 54,
+   "text": "",
+   "start_sec": 610.96,
+   "duration_sec": 13.92,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "К две тысячи тридцатому немцы"
+  },
+  {
+   "id": 55,
+   "text": "",
+   "start_sec": 624.88,
+   "duration_sec": 12.32,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "историю о российском \"Спутнике"
+  },
+  {
+   "id": 56,
+   "text": "",
+   "start_sec": 637.2,
+   "duration_sec": 13.68,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "декабре, цель якобы не Земля,"
+  },
+  {
+   "id": 57,
+   "text": "",
+   "start_sec": 650.88,
+   "duration_sec": 8.75,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "обычный спутник, который можно"
+  },
+  {
+   "id": 58,
+   "text": "",
+   "start_sec": 659.63,
+   "duration_sec": 13.12,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "В СССР и США подобные идеи изу"
+  },
+  {
+   "id": 59,
+   "text": "",
+   "start_sec": 672.75,
+   "duration_sec": 12.4,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "Реактор можно оставить на орби"
+  },
+  {
+   "id": 60,
+   "text": "",
+   "start_sec": 685.15,
+   "duration_sec": 14.56,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "российском ядерном спутнике, р"
+  },
+  {
+   "id": 61,
+   "text": "",
+   "start_sec": 699.71,
+   "duration_sec": 14.4,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "примерно то же самое происходи"
+  },
+  {
+   "id": 62,
+   "text": "",
+   "start_sec": 714.11,
+   "duration_sec": 11.84,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "стратегическом партнёрстве США"
+  },
+  {
+   "id": 63,
+   "text": "",
+   "start_sec": 725.96,
+   "duration_sec": 9.87,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "Трамп снял ограничения на воен"
+  },
+  {
+   "id": 64,
+   "text": "",
+   "start_sec": 735.83,
+   "duration_sec": 13.44,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "Алиев в ответ подарил Трампу к"
+  },
+  {
+   "id": 65,
+   "text": "",
+   "start_sec": 749.27,
+   "duration_sec": 14.56,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "рядом Армения постепенно перес"
+  },
+  {
+   "id": 66,
+   "text": "",
+   "start_sec": 763.83,
+   "duration_sec": 7.94,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "пограничники должны уйти. По е"
+  },
+  {
+   "id": 67,
+   "text": "",
+   "start_sec": 771.77,
+   "duration_sec": 12.06,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "Причём речь пока не означает а"
+  },
+  {
+   "id": 68,
+   "text": "",
+   "start_sec": 783.83,
+   "duration_sec": 12.24,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "продлили до две тысячи сорок ч"
+  },
+  {
+   "id": 69,
+   "text": "",
+   "start_sec": 796.07,
+   "duration_sec": 12.48,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "Одновременно Армения пытается"
+  },
+  {
+   "id": 70,
+   "text": "",
+   "start_sec": 808.55,
+   "duration_sec": 12.1,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "вопросом. При этом сам Пашинян"
+  },
+  {
+   "id": 71,
+   "text": "",
+   "start_sec": 820.66,
+   "duration_sec": 12.56,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "США расширяют партнёрство с Аз"
+  },
+  {
+   "id": 72,
+   "text": "",
+   "start_sec": 833.22,
+   "duration_sec": 7.12,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "стороны. Это не один тайный пл"
+  },
+  {
+   "id": 73,
+   "text": "",
+   "start_sec": 840.34,
+   "duration_sec": 9.04,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "Каждый действует в собственных"
+  },
+  {
+   "id": 74,
+   "text": "",
+   "start_sec": 849.38,
+   "duration_sec": 14.48,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "При этом внутри самой Европы е"
+  },
+  {
+   "id": 75,
+   "text": "",
+   "start_sec": 863.86,
+   "duration_sec": 14.64,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "ограничений. Фицо задаёт прост"
+  },
+  {
+   "id": 76,
+   "text": "",
+   "start_sec": 878.5,
+   "duration_sec": 9.31,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "отказался поддерживать очередн"
+  },
+  {
+   "id": 77,
+   "text": "",
+   "start_sec": 887.81,
+   "duration_sec": 12.16,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "И призвал европейских политико"
+  },
+  {
+   "id": 78,
+   "text": "",
+   "start_sec": 899.97,
+   "duration_sec": 9.48,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "собирается в две тысячи двадца"
+  },
+  {
+   "id": 79,
+   "text": "",
+   "start_sec": 909.46,
+   "duration_sec": 7.94,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "А ведь на Францию, Испанию и И"
+  },
+  {
+   "id": 80,
+   "text": "",
+   "start_sec": 917.4,
+   "duration_sec": 13.92,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "Ирландия предложила ещё восемь"
+  },
+  {
+   "id": 81,
+   "text": "",
+   "start_sec": 931.32,
+   "duration_sec": 12.38,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "Италия при этом выступает прот"
+  },
+  {
+   "id": 82,
+   "text": "",
+   "start_sec": 943.7,
+   "duration_sec": 12.75,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "третий объясняет, что вообще т"
+  },
+  {
+   "id": 83,
+   "text": "",
+   "start_sec": 956.45,
+   "duration_sec": 7.79,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "уступках Москве и конфликте ин"
+  },
+  {
+   "id": 84,
+   "text": "",
+   "start_sec": 964.25,
+   "duration_sec": 14.0,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "То есть Европа требует от Моск"
+  },
+  {
+   "id": 85,
+   "text": "",
+   "start_sec": 978.25,
+   "duration_sec": 11.2,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "людей, который непосредственно"
+  },
+  {
+   "id": 86,
+   "text": "",
+   "start_sec": 989.45,
+   "duration_sec": 13.83,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "Что случилось то? Потому что н"
+  },
+  {
+   "id": 87,
+   "text": "",
+   "start_sec": 1003.28,
+   "duration_sec": 12.09,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "четвёртые собираются перехваты"
+  },
+  {
+   "id": 88,
+   "text": "",
+   "start_sec": 1015.37,
+   "duration_sec": 12.64,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "сил. И самое интересное даже н"
+  },
+  {
+   "id": 89,
+   "text": "",
+   "start_sec": 1028.01,
+   "duration_sec": 9.96,
+   "visual_prompt": "",
+   "source": "web_search",
+   "source_query": "собственную позицию до того мо"
+  },
+  {
+   "id": 90,
+   "text": "",
+   "start_sec": 1037.96,
+   "duration_sec": 9.9,
+   "visual_prompt": "",
+   "source": "press_photo",
+   "source_query": "Кто то хочет принести туда бол"
+  },
+  {
+   "id": 91,
+   "text": "",
+   "start_sec": 1047.86,
+   "duration_sec": 12.58,
+   "visual_prompt": "",
+   "source": "local_library",
+   "source_query": "Если ещё недавно без предварит"
+  }
+ ]
+}
