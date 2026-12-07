@@ -815,16 +815,23 @@ def s13(t, dur):
     have_hron = os.path.exists(C.apath("video/" + HRON_INAUG)) if hasattr(C, "apath") else False
 
     def kontekst(tt, d):
+        # карта Москвы — место; хроника 2000 года мелкая (352×288) — идёт карточкой-окном поверх карты, не на весь кадр
+        base = n.map_base(MSK, "Russia", "msk")
+        img = C.kb(base, C.clamp(tt / max(d, 0.1)), 0.10, 0.45, 0.5)
+        img = k.light_sweep(img, tt, W * 0.3, W * 0.5, C.clamp(tt / 1.5), dark=0.45)
+        lays = [k.country_layer(MSK, ["Russia"], C.seg(tt, 0.0, 0.5), color=C.RED, fill_a=55, key="rus_m"),
+                k.pulse(MSK, "Москва", t, C.seg(tt, 0.3, 0.8)),
+                K.city_layer(["Москва"], C.seg(tt, 0.3, 0.8), okno=MSK, px=34, side={"Москва": "l"}, color=C.WHITE), n.karta_uslovna(1.0)]
         if have_hron:
-            import m as _m
-            img = _m.hron("inaug", "video/" + HRON_INAUG, tt, src=0.0, cap=CAP_INAUG, push=0.04, hand=1.5, k_grade=0.7, cap_k=C.seg(tt, 0.4, 0.9))
-        else:
-            base = n.map_base(MSK, "Russia", "msk")
-            img = C.kb(base, C.clamp(tt / max(d, 0.1)), 0.10, 0.45, 0.5)
-            img = k.light_sweep(img, tt, W * 0.3, W * 0.5, C.clamp(tt / 1.5), dark=0.45)
-            img = lays_over(img, [k.country_layer(MSK, ["Russia"], C.seg(tt, 0.0, 0.5), color=C.RED, fill_a=55, key="rus_m"),
-                                  k.pulse(MSK, "Москва", t, C.seg(tt, 0.3, 0.8)),
-                                  K.city_layer(["Москва"], C.seg(tt, 0.3, 0.8), okno=MSK, px=34, side={"Москва": "r"}, color=C.WHITE), n.karta_uslovna(1.0)])
+            fr = V.vid("inaug", "video/" + HRON_INAUG, 0.0, size=(960, 720)).at(tt)
+            fr = V.grade(fr, 0.6)
+            card = Image.new("RGB", (1000, 760 + 52), (232, 226, 212))
+            card.paste(fr, (20, 20))
+            ImageDraw.Draw(card).text((500, 760 + 26), "Кремль · 7 мая 2000 · присяга", font=C.font("serif_i", 26), fill=(60, 56, 52), anchor="mm")
+            kc = C.seg(tt, 0.15, 0.7)
+            lays.append(V.card_layer(card, W * 0.68, H * 0.50 + (1 - C.out_cubic(kc)) * 60, scale=0.98 + 0.02 * kc, rot=-1.5, a=C.clamp(kc * 2), shadow=True))
+            lays.append(C.caption(*CAP_INAUG, k=C.seg(tt, 0.5, 1.0)))
+        img = lays_over(img, lays)
         ks = C.seg(t, c_kon, c_kon + 0.3) * (1 - C.seg(t, c_ne - 0.1, c_ne + 0.2))
         kn = C.seg(t, c_ne, c_ne + 0.3) * (1 - C.seg(t, c_kal - 0.1, c_kal + 0.2))
         kk = C.seg(t, c_kal, c_kal + 0.3)
