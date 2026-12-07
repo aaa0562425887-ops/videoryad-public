@@ -1645,3 +1645,422 @@ def s25(t, dur):
     fn, tt, d = shots(t, [(0.0, page), (t_map, london), (t_fin, kniga)], dur)
     img = fn(tt, d)
     return fin(hits(img, t, [(c_str, 0.4), (c_vt, 0.3), (c_kat, 0.3), (c_l1, 0.4), (c_l2, 0.3), (c_l3, 0.3), (c_l4, 0.4), (t_map, 0.5), (c_lon, 0.4), (c_mos, 0.5), (t_fin, 0.5), (c_sl, 0.4), (c_kazh, 0.4)]), t, dur, fo=0.4)
+
+
+# ═══════════════════════════════════════════ ОТРЕЗОК 4 · сцены 26–32 · эпизод 4 «Чего нет в письме» (07.12) ═══════════════════════════════════════════
+K.CITIES.update({"Харьков": (36.23, 49.99), "Белгород": (36.59, 50.60), "Воронеж": (39.20, 51.67)})
+CAP_NEWS = ("news.ru", "12 февраля 2026", "снимок страницы")
+CAP_AIF = ("Аргументы и факты · aif.ru", "19 февраля 2026", "снимок страницы")
+CAP_LEPL = ("Ле Пеллетье, «Les Oracles de Michel de Nostredame» · письмо Генриху II", "Париж, 1867 · fr.wikisource", "снимок страницы")
+PAR = K.Okno(lon=(18.0, 62.0), lat=(42.0, 62.0))       # 50-я параллель: Киев · Харьков · Белгород · Воронеж · Москва на 55-й
+
+
+def parallel_layer(okno, lat, k, color=C.RED, width=6, dash=(26, 16)):
+    pts = [(okno.lon[0] + i * (okno.lon[1] - okno.lon[0]) / 24.0, lat) for i in range(25)]
+    return K.line_layer(pts, k, okno=okno, color=color, width=width, dash=dash)
+
+
+def text_card(lines, k, cx, cy, w=760, px=(56, 30), rot=0.0, rise=60.0):
+    """карточка-заголовок ролика/канала: тёмная плашка с названием и подписью (видео и звука чужого нет — только название)"""
+    if k <= 0:
+        return None
+    kk = C.out_cubic(C.clamp(k))
+    h = px[0] * 1.6 + px[1] * 1.4 * (len(lines) - 1) + 60
+    card = Image.new("RGB", (w, int(h)), (18, 18, 22))
+    d = ImageDraw.Draw(card)
+    d.rectangle([0, 0, 10, h], fill=C.RED)
+    y = 24
+    for i, ln in enumerate(lines):
+        f = C.font("head" if i == 0 else "head_l", px[0] if i == 0 else px[1])
+        d.text((36, y), ln, font=f, fill=(240, 238, 234) if i == 0 else (160, 160, 166))
+        y += (px[0] * 1.4 if i == 0 else px[1] * 1.4)
+    return V.card_layer(card, cx, cy + (1 - kk) * rise, scale=0.96 + 0.04 * kk, rot=rot, a=C.clamp(k * 2), shadow=True)
+
+
+# ═════════════════════════ 26 · 12.02.2026 · нейросеть расшифровала · три кодовых имени · 50-я параллель · золотой век ═════════════════════════
+@scene("26")
+def s26(t, dur):
+    c_date = cue("26", "Двенадцатого февраля")
+    c_izd = cue("26", "российские издания")
+    c_ney = cue("26", "нейросеть расшифровала")
+    c_prog = cue("26", "Программа с его именем")
+    c_tri = cue("26", "три кодовых имени")
+    c_akv = cue("26", "Аквилон")
+    c_sla = cue("26", "Славония")
+    c_roz = cue("26", "Роза")
+    c_mesto = cue("26", "особое место на карте")
+    c_par = cue("26", "пятидесятую параллель")
+    c_vper = cue("26", "Впереди")
+    c_zol = cue("26", "золотой век")
+    t_shot = c_izd - 0.1
+    t_map = c_tri - 0.1
+
+    def date(tt, d):
+        bg = C.kb(k.wall(5), tt / max(d, 0.1), 0.05, 0.5, 0.45)
+        bg = fx.lampa(bg, W * 0.5, -200, r=1500, dark=0.35, cone=0.7)
+        lays = [n.plate("12.02.2026", C.seg(tt, 0.0, 0.4), W * 0.5, H * 0.5, px=130, sub="российские издания", rise=0),
+                n.metka("слух", "нейросеть · news.ru · 12.02.2026", C.seg(tt, 0.2, 0.6))]
+        return lays_over(bg, lays)
+
+    def shot(tt, d):
+        fc = k.shot_img("shot_newsru-12-02-2026.jpg", top=0)
+        img = k.panel_scene(fc, tt, d, "news.ru", "12 февраля 2026", fly=(-24.0, 3.3, -9.0, 2.7), k_in=C.seg(tt, 0.0, 0.4))
+        kn = C.seg(t, c_ney, c_ney + 0.3)
+        kp = C.seg(t, c_prog, c_prog + 0.4)
+        img = n.shade(img, 0.55 * kn)
+        g = C.seg(t, c_ney, c_ney + 0.12) * (1 - C.seg(t, c_ney + 0.12, c_ney + 0.35))
+        if g > 0:
+            img = fx.glitch(img, 0.8 * g, seed=int(t * 7) % 9 + 1)
+        lays = [n.slam("НЕЙРОСЕТЬ РАСШИФРОВАЛА", kn * (1 - kp), H * 0.5, 100, color=C.RED),
+                n.plate("NOSTRADAMUS", kp, W * 0.5, H * 0.14, px=72, sub="программа с его именем"),
+                n.metka("слух", "нейросеть · news.ru · 12.02.2026", C.seg(tt, 0.2, 0.6)), C.caption(*CAP_NEWS, k=C.seg(tt, 0.3, 0.8))]
+        return lays_over(img, lays)
+
+    def karta(tt, d):
+        mp = eur_map(n.EURA, "Russia", "eura", tt, d, zoom=0.09, cx=0.6, cy=0.42, sweep=(0.3, 0.65))
+        kr = C.seg(tt, 0.0, 0.5)
+        ka = C.seg(t, c_akv, c_akv + 0.4)
+        ks = C.seg(t, c_sla, c_sla + 0.4)
+        kz = C.seg(t, c_roz, c_roz + 0.4)
+        km = C.seg(t, c_mesto, c_mesto + 0.3)
+        kp = C.seg(t, c_par, c_par + 0.6)
+        kv = C.seg(t, c_vper, c_vper + 0.3)
+        kg = C.seg(t, c_zol, c_zol + 0.4)
+        mp = n.shade(mp, max(0.3 * km, 0.4 * kg))
+        lays = [k.country_layer(n.EURA, ["Russia"], kr, color=C.RED, fill_a=60, key="rus"),
+                n.plate("ТРИ КОДОВЫХ ИМЕНИ", kr * (1 - ka), W * 0.5, H * 0.14, px=72, sub="по версии машины"),
+                n.plate("АКВИЛОН", ka, W * 0.22, H * 0.32, px=84, sub="имя 1"),
+                n.plate("СЛАВОНИЯ", ks, W * 0.46, H * 0.32, px=84, sub="имя 2"),
+                n.plate("РОЗА", kz, W * 0.70, H * 0.32, px=84, sub="имя 3"),
+                parallel_layer(n.EURA, 50.0, kp),
+                label("50-Я ПАРАЛЛЕЛЬ", kp, n.EURA.xy(60.0, 50.0)[1] - 24, 40, C.WHITE, x=n.EURA.xy(56.0, 50.0)[0], track=0.5),
+                n.slam("ОСОБОЕ МЕСТО", km * (1 - kp), H * 0.56, 110),
+                n.slam("ЗОЛОТОЙ ВЕК", kg, H * 0.62, 150, color=ORANGE),
+                label("ПО ВЕРСИИ МАШИНЫ", kv, H * 0.80, 36, C.GREY_L, track=0.6),
+                n.metka("слух", "нейросеть NOSTRADAMUS · 2026", C.seg(tt, 0.1, 0.5)), n.karta_uslovna(1.0)]
+        return lays_over(mp, lays)
+
+    fn, tt, d = shots(t, [(0.0, date), (t_shot, shot), (t_map, karta)], dur)
+    img = fn(tt, d)
+    return fin(hits(img, t, [(c_date, 0.5), (t_shot, 0.5), (c_ney, 0.6), (c_prog, 0.3), (t_map, 0.5), (c_akv, 0.4), (c_sla, 0.4), (c_roz, 0.4), (c_mesto, 0.3), (c_par, 0.5), (c_zol, 0.5)]), t, dur)
+
+
+# ═════════════════════════ 27 · за недели · параллель по карте: Киев · Харьков · Белгород · Воронеж · ролик: не жертва, а спаситель · письмо · Путина нет ни разу ═════════════════════════
+@scene("27")
+def s27(t, dur):
+    c_raz = cue("27", "Версия разошлась")
+    c_zhur = cue("27", "Журналисты проложили")
+    c_kiev = cue("27", "Киев")
+    c_har = cue("27", "Харьков")
+    c_bel = cue("27", "Белгород")
+    c_vor = cue("27", "Воронеж")
+    c_sen = cue("27", "В сентябре")
+    c_rol = cue("27", "вышел ролик")
+    c_nezh = cue("27", "не жертва")
+    c_spas = cue("27", "а спаситель")
+    c_ut = cue("27", "И уточнение")
+    c_pis = cue("27", "говорится в письме")
+    c_im = cue("27", "Имени Путина")
+    c_net = cue("27", "в ролике нет")
+    c_niraz = cue("27", "Ни разу")
+    t_map = c_zhur - 0.1
+    t_rol = c_sen - 0.1
+    t_pis = c_ut - 0.1
+    t_im = c_im - 0.1
+
+    def nedeli(tt, d):
+        bg = C.kb(k.wall(5), tt / max(d, 0.1), 0.05, 0.5, 0.45)
+        bg = fx.lampa(bg, W * 0.5, -200, r=1500, dark=0.35, cone=0.7)
+        kk = C.seg(tt, 0.0, 0.9)
+        lays = []
+        for i, (nm, rot, cx, cy) in enumerate([("shot_newsru-12-02-2026.jpg", -3.0, W * 0.34, H * 0.44), ("shot_aif-19-02-2026.jpg", 2.0, W * 0.66, H * 0.44)]):
+            kc = C.clamp(kk * 3 - i)
+            if kc > 0:
+                card = n._shot(nm, 0.0)
+                lays.append(V.card_layer(card, cx, cy + (1 - C.out_cubic(kc)) * 90, scale=0.96 + 0.04 * kc, rot=rot, a=C.clamp(kc * 2), shadow=True))
+        lays += [n.slam("ЗА НЕДЕЛИ", C.seg(t, c_raz + 0.3, c_raz + 0.6), H * 0.86, 110, color=C.RED),
+                 n.metka("слух", "пересказы прессы · февраль 2026", C.seg(tt, 0.2, 0.6))]
+        return lays_over(bg, lays)
+
+    def karta(tt, d):
+        mp = eur_map(PAR, "Ukraine", "par", tt, d, zoom=0.10, cx=0.45, cy=0.5, sweep=(0.3, 0.6))
+        kl = C.seg(tt, 0.0, 0.8)
+        lays = [parallel_layer(PAR, 50.0, kl), label("50°", kl, PAR.xy(60.0, 50.0)[1] - 20, 40, C.WHITE, x=PAR.xy(59.0, 50.0)[0], track=0.3)]
+        for nm, c, side in (("Киев", c_kiev, "l"), ("Харьков", c_har, "r"), ("Белгород", c_bel, "r"), ("Воронеж", c_vor, "r")):
+            kc = C.seg(t, c, c + 0.4)
+            lays += [k.pulse(PAR, nm, t, kc), K.city_layer([nm], kc, okno=PAR, px=36, side={nm: side}, color=C.WHITE)]
+        lays += [n.plate("ПАРАЛЛЕЛЬ ПО КАРТЕ", kl, W * 0.5, H * 0.14, px=64, sub="как проложили журналисты"),
+                 n.metka("толкование", "пресса · февраль 2026", C.seg(tt, 0.1, 0.5)), n.karta_uslovna(1.0)]
+        return lays_over(mp, lays)
+
+    def rolik(tt, d):
+        bg = C.kb(k.wall(5), tt / max(d, 0.1), 0.05, 0.5, 0.45)
+        bg = fx.lampa(bg, W * 0.5, -200, r=1500, dark=0.35, cone=0.7)
+        kr = C.seg(t, c_rol, c_rol + 0.5)
+        kn = C.seg(t, c_nezh, c_nezh + 0.4)
+        ks = C.seg(t, c_spas, c_spas + 0.4)
+        bg = n.shade(bg, 0.35 * max(kn, ks))
+        import m as _m
+        lays = [n.plate("СЕНТЯБРЬ 2026", C.seg(tt, 0.0, 0.4) * (1 - kr), W * 0.5, H * 0.5, px=110, sub="вышел ролик", rise=0),
+                text_card(["NOSTRADAMUS TV", "ролик · сентябрь 2026 · видео и звук чужие — не показываем"], kr, W * 0.5, H * 0.36, w=900, rot=-1.5)]
+        lays += _m.big_date("ЖЕРТВА", kn * (1 - ks), strike=C.seg(t, c_nezh + 0.15, c_nezh + 0.5), sub="Россия в этой расшифровке", y=H * 0.68, px=130)
+        lays += [n.slam("СПАСИТЕЛЬ", ks, H * 0.72, 150, color=ORANGE),
+                 n.metka("слух", "NOSTRADAMUS TV · сентябрь 2026", C.seg(tt, 0.1, 0.5))]
+        return lays_over(bg, lays)
+
+    def pismo(tt, d):
+        vw = n.view_at(tt, [(0, "pis1b")])
+        img = n.scan_panel(n.PIS1, vw, tt, d, [], title=T68, sub=S68a + " · уточнение", fly=(18.0, 3.1, 8.0, 2.6), k_in=C.seg(tt, 0.0, 0.4))
+        lays = [n.plate("УТОЧНЕНИЕ", C.seg(tt, 0.1, 0.5), W * 0.5, H * 0.14, px=72, sub="о 50-й параллели — в письме Генриху II"),
+                n.metka("слух", "по словам ролика", C.seg(tt, 0.2, 0.6)), C.caption(*CAP68, k=1.0)]
+        return lays_over(img, lays)
+
+    def imeni(tt, d):
+        bg = C.kb(k.wall(5), tt / max(d, 0.1), 0.05, 0.5, 0.45)
+        bg = fx.lampa(bg, W * 0.5, -200, r=1500, dark=0.35, cone=0.7)
+        kp = C.seg(tt, 0.0, 0.5)
+        kn = C.seg(t, c_net, c_net + 0.4)
+        kr = C.seg(t, c_niraz, c_niraz + 0.3)
+        bg = n.shade(bg, 0.45 * kr)
+        lays = [n.portret("putin", kp, t, cx=W * 0.5, cy=H * 0.46, h=520, ang=0.0, rise=120, a=1 - 0.6 * kn),
+                n.plate("ИМЕНИ НЕТ", kn * (1 - kr), W * 0.5, H * 0.86, px=96, sub="в ролике"),
+                n.slam("НИ РАЗУ", kr, H * 0.5, 190, color=C.RED),
+                n.plate("0", kr, W * 0.5, H * 0.84, px=110, sub="упоминаний"),
+                n.metka("слух", "NOSTRADAMUS TV · сентябрь 2026", C.seg(tt, 0.1, 0.5))]
+        return lays_over(bg, lays)
+
+    fn, tt, d = shots(t, [(0.0, nedeli), (t_map, karta), (t_rol, rolik), (t_pis, pismo), (t_im, imeni)], dur)
+    img = fn(tt, d)
+    return fin(hits(img, t, [(c_raz, 0.4), (t_map, 0.5), (c_kiev, 0.3), (c_har, 0.3), (c_bel, 0.3), (c_vor, 0.3), (t_rol, 0.5), (c_rol, 0.3), (c_nezh, 0.4), (c_spas, 0.5), (t_pis, 0.5), (t_im, 0.5), (c_net, 0.4), (c_niraz, 0.6)]), t, dur)
+
+
+# ═════════════════════════ 28 · мы открыли письмо · 1568 и перепечатка XIX века · «50-й и 52-й градус высоты» · градусов два · «параллели» нет ═════════════════════════
+@scene("28")
+def s28(t, dur):
+    c_otk = cue("28", "Мы открыли письмо")
+    c_izd = cue("28", "Издание тысяча")
+    c_per = cue("28", "и перепечатку")
+    c_chis = cue("28", "Число пятьдесят там есть")
+    c_fr = cue("28", "Фраза такая")
+    c_ost = cue("28", "оставляя")
+    c_52 = cue("28", "и пятьдесят второй")
+    c_dva = cue("28", "Градусов два")
+    c_sl = cue("28", "И слова")
+    c_net = cue("28", "нет")
+    t_per = c_per - 0.1
+    t_fr = c_fr - 0.1
+
+    def p1568(tt, d):
+        vw = n.view_at(tt, [(0, "pis1b")])
+        img = n.scan_panel(n.PIS1, vw, tt, d, [], title=T68, sub="Письмо Генриху II · 1568", fly=(-24.0, 3.5, -9.0, 2.7), k_in=C.seg(tt, 0.0, 0.4))
+        ko = C.seg(t, c_otk, c_otk + 0.3) * (1 - C.seg(t, c_izd - 0.1, c_izd + 0.2))
+        img = n.shade(img, 0.5 * ko)
+        lays = [n.slam("ОТКРЫЛИ ПИСЬМО", ko, H * 0.5, 120),
+                n.plate("1568", C.seg(t, c_izd, c_izd + 0.4), W * 0.11, H * 0.30, px=110, sub="издание · Лион"),
+                n.metka("текст", "письмо Генриху II · 1568", C.seg(tt, 0.2, 0.6)), C.caption(*CAP68, k=1.0)]
+        return lays_over(img, lays)
+
+    def p1867(tt, d):
+        fc = k.shot_img("shot_wikisource-lepelletier-lettre-henri2.jpg", top=0)
+        img = k.panel_scene(fc, tt, d, "Ле Пеллетье · 1867", "письмо Генриху II · перепечатка", fly=(22.0, 3.2, 9.0, 2.7), k_in=C.seg(tt, 0.0, 0.4))
+        kc = C.seg(t, c_chis, c_chis + 0.5)
+        lays = [n.plate("XIX ВЕК", C.seg(tt, 0.1, 0.5), W * 0.11, H * 0.30, px=84, sub="перепечатка · 1867"),
+                n.plate("50", kc, W * 0.5, H * 0.5, px=220, sub="число в письме есть", rise=0),
+                n.metka("текст", "Ле Пеллетье · 1867", C.seg(tt, 0.2, 0.6)), C.caption(*CAP_LEPL, k=C.seg(tt, 0.3, 0.8))]
+        return lays_over(n.shade(img, 0.4 * kc), lays)
+
+    def fraza(tt, d):
+        vw = n.view_at(tt, [(0, "pis1")])
+        img = n.scan_panel(n.PIS1, vw, tt, d, [], title=T68, sub="Письмо Генриху II · градусы", fly=(-8.0, 2.7, 6.0, 2.6), k_in=C.seg(tt, 0.0, 0.35))
+        kq = C.seg(t, c_ost, c_ost + 1.6)
+        k50 = C.seg(t, c_ost + 0.3, c_ost + 0.7)
+        k52 = C.seg(t, c_52, c_52 + 0.4)
+        kd = C.seg(t, c_dva, c_dva + 0.3)
+        kn = C.seg(t, c_net, c_net + 0.3)
+        img = n.shade(img, max(0.45, 0.6 * kd, 0.6 * kn))
+        import m as _m
+        lays = [n.plate("50°", k50 * (1 - kd), W * 0.36, H * 0.30, px=130, sub="пятидесятый градус высоты"),
+                n.plate("52°", k52 * (1 - kd), W * 0.64, H * 0.30, px=130, sub="пятьдесят второй"),
+                n.slam("ГРАДУСОВ ДВА", kd * (1 - C.seg(t, c_sl - 0.1, c_sl + 0.2)), H * 0.5, 150),
+                n.metka("текст", "письмо Генриху II · по переводу", C.seg(tt, 0.1, 0.5)), C.caption(*CAP68, k=1.0)]
+        lays += _m.big_date("«ПАРАЛЛЕЛЬ»", C.seg(t, c_sl, c_sl + 0.4), strike=C.seg(t, c_net, c_net + 0.4), sub="этого слова в фразе нет", y=H * 0.5, px=150)
+        img = lays_over(img, lays)
+        if kq > 0 and kd <= 0:
+            img = _m.bottom_shade(img, 240, 0.5)
+            img = lays_over(img, n.perevod("«…оставляя пятидесятый и пятьдесят второй градус высоты».", kq, t, y=H - 96, px=44, head="ПИСЬМО ГЕНРИХУ II · ПЕРЕВОД НАШ"))
+        return img
+
+    fn, tt, d = shots(t, [(0.0, p1568), (t_per, p1867), (t_fr, fraza)], dur)
+    img = fn(tt, d)
+    return fin(hits(img, t, [(c_otk, 0.5), (c_izd, 0.3), (t_per, 0.5), (c_chis, 0.4), (t_fr, 0.5), (c_52, 0.3), (c_dva, 0.5), (c_sl, 0.3), (c_net, 0.5)]), t, dur)
+
+
+# ═════════════════════════ 29 · Славонию искали отдельно · поиск по письму · НАЙДЕНО: 0 · ни в старом, ни в перепечатке ═════════════════════════
+@scene("29")
+def s29(t, dur):
+    c_sla = cue("29", "Славонию мы искали")
+    c_ne = cue("29", "не нашли")
+    c_st = cue("29", "Ни в старом")
+    c_per = cue("29", "ни в перепечатке")
+    vw = n.view_at(t, [(0, "pis2"), (c_st, "pis1")])
+    img = n.scan_panel(n.PIS1 if t >= c_st + 0.45 else n.PIS2, vw, t, dur, [], title=T68, sub="Письмо Генриху II · поиск", fly=(14.0, 2.9, 6.0, 2.6), k_in=C.seg(t, 0.0, 0.4))
+    img = n.shade(img, 0.55)
+    kt = C.seg(t, c_sla + 0.2, c_sla + 1.4)
+    kf = C.seg(t, c_ne, c_ne + 0.4)
+    ks = C.seg(t, c_st, c_st + 0.4)
+    kp = C.seg(t, c_per, c_per + 0.4)
+    lays = [k.search_field("ESCLAVONIE", kt, t, y=H * 0.36, w=1200, px=64),
+            k.found(0, kf, y=H * 0.56, color=C.RED, px=200),
+            n.plate("1568 · НЕТ", ks, W * 0.32, H * 0.88, px=64, sub="старое издание", color=C.RED),
+            n.plate("1867 · НЕТ", kp, W * 0.68, H * 0.88, px=64, sub="перепечатка", color=C.RED),
+            n.metka("текст", "письмо Генриху II · 1568 и 1867", C.seg(t, 0.2, 0.6)), C.caption(*CAP68, k=1.0)]
+    img = lays_over(img, lays)
+    return fin(hits(img, t, [(c_sla, 0.4), (c_ne, 0.5), (c_st, 0.3), (c_per, 0.3)]), t, dur)
+
+
+# ═════════════════════════ 30 · 19.02.2026 · Пензенский в АиФ · компилирует, а не анализирует · год произвольно · Москва на 55-й, не на 50-й ═════════════════════════
+@scene("30")
+def s30(t, dur):
+    c_date = cue("30", "Девятнадцатого февраля")
+    c_ist = cue("30", "историк Пензенский")
+    c_aif = cue("30", "в газете")
+    c_mash = cue("30", "Машина")
+    c_komp = cue("30", "компилирует")
+    c_nean = cue("30", "а не анализирует")
+    c_god = cue("30", "Год в её прогнозе")
+    c_proiz = cue("30", "произвольно")
+    c_geo = cue("30", "И география не сходится")
+    c_msk = cue("30", "Москва лежит")
+    c_55 = cue("30", "пятьдесят пятой")
+    c_ne50 = cue("30", "Не на пятидесятой")
+    t_aif = c_aif - 0.1
+    t_mash = c_mash - 0.1
+    t_map = c_geo - 0.1
+
+    def intro(tt, d):
+        bg = C.kb(k.wall(5), tt / max(d, 0.1), 0.05, 0.5, 0.45)
+        bg = fx.lampa(bg, W * 0.5, -200, r=1500, dark=0.35, cone=0.7)
+        ki = C.seg(t, c_ist, c_ist + 0.5)
+        lays = [n.plate("19.02.2026", C.seg(tt, 0.0, 0.4), W * 0.5 if ki <= 0 else W * 0.25, H * 0.5, px=110, sub="ответ нейросети", rise=0),
+                n.siluet_q(ki, W * 0.68, H * 0.48, h=440, name="А. Пензенский", name_k=C.clamp(ki * 1.5 - 0.3)),
+                label("ИСТОРИК", ki, H * 0.86, 40, C.WHITE, x=W * 0.68, track=0.6),
+                n.metka("толкование", "А. Пензенский · АиФ · 19.02.2026", C.seg(tt, 0.2, 0.6))]
+        return lays_over(bg, lays)
+
+    def aif(tt, d):
+        fc = k.shot_img("shot_aif-19-02-2026.jpg", top=0)
+        img = k.panel_scene(fc, tt, d, "aif.ru", "19 февраля 2026", fly=(-22.0, 3.2, -9.0, 2.7), k_in=C.seg(tt, 0.0, 0.4))
+        lays = [n.plate("АРГУМЕНТЫ И ФАКТЫ", C.seg(tt, 0.2, 0.6), W * 0.5, H * 0.14, px=64, sub="газета · 19.02.2026"),
+                n.metka("толкование", "А. Пензенский · АиФ · 19.02.2026", C.seg(tt, 0.2, 0.6)), C.caption(*CAP_AIF, k=C.seg(tt, 0.3, 0.8))]
+        return lays_over(img, lays)
+
+    def mashina(tt, d):
+        bg = C.kb(k.wall(5), tt / max(d, 0.1), 0.05, 0.5, 0.45)
+        bg = fx.lampa(bg, W * 0.5, -200, r=1500, dark=0.35, cone=0.7)
+        kk = C.seg(t, c_komp, c_komp + 0.4)
+        kn = C.seg(t, c_nean, c_nean + 0.4)
+        kg = C.seg(t, c_god, c_god + 0.4)
+        kp = C.seg(t, c_proiz, c_proiz + 0.4)
+        import m as _m
+        lays = [n.plate("МАШИНА", C.seg(tt, 0.0, 0.4) * (1 - kk), W * 0.5, H * 0.5, px=130, sub="по его словам", rise=0),
+                n.slam("КОМПИЛИРУЕТ", kk * (1 - kg), H * 0.40, 130)]
+        lays += _m.big_date("АНАЛИЗИРУЕТ", kn * (1 - kg), strike=C.clamp(kn * 1.5 - 0.3), sub="— нет", y=H * 0.66, px=130)
+        lays += [n.plate("2027", kg, W * 0.5, H * 0.42, px=150, sub="год в прогнозе машины", color=GREY_M),
+                 n.slam("ВЗЯТ ПРОИЗВОЛЬНО", kp, H * 0.70, 110, color=C.RED),
+                 n.metka("толкование", "А. Пензенский · АиФ · 19.02.2026", C.seg(tt, 0.1, 0.5))]
+        return lays_over(n.shade(bg, 0.3 * kp), lays)
+
+    def karta(tt, d):
+        mp = eur_map(PAR, "Russia", "par_m", tt, d, zoom=0.10, cx=0.5, cy=0.3, sweep=(0.4, 0.6))
+        kg = C.seg(tt, 0.0, 0.3)
+        km = C.seg(t, c_msk, c_msk + 0.5)
+        k55 = C.seg(t, c_55, c_55 + 0.6)
+        k50 = C.seg(t, c_ne50, c_ne50 + 0.6)
+        lays = [n.slam("НЕ СХОДИТСЯ", kg * (1 - km), H * 0.5, 130, color=C.RED),
+                k.pulse(PAR, "Москва", t, km), K.city_layer(["Москва"], km, okno=PAR, px=44, side={"Москва": "r"}, color=C.WHITE),
+                parallel_layer(PAR, 55.75, k55, color=C.WHITE, width=5, dash=(20, 12)),
+                label("55°", k55, PAR.xy(60.0, 55.75)[1] - 20, 44, C.WHITE, x=PAR.xy(59.0, 55.75)[0], track=0.3),
+                parallel_layer(PAR, 50.0, k50, color=C.RED),
+                label("50°", k50, PAR.xy(60.0, 50.0)[1] - 20, 44, C.RED, x=PAR.xy(59.0, 50.0)[0], track=0.3),
+                n.plate("МОСКВА — 55-Я ПАРАЛЛЕЛЬ", k55, W * 0.40, H * 0.14, px=60, sub="не пятидесятая"),
+                n.slam("НЕ НА 50-Й", k50, H * 0.86, 110, color=C.RED),
+                n.metka("толкование", "А. Пензенский · АиФ · 19.02.2026", C.seg(tt, 0.1, 0.5)), n.karta_uslovna(1.0)]
+        return lays_over(n.shade(mp, 0.35 * kg * (1 - km)), lays)
+
+    fn, tt, d = shots(t, [(0.0, intro), (t_aif, aif), (t_mash, mashina), (t_map, karta)], dur)
+    img = fn(tt, d)
+    return fin(hits(img, t, [(c_date, 0.5), (c_ist, 0.4), (t_aif, 0.5), (t_mash, 0.5), (c_komp, 0.4), (c_nean, 0.4), (c_god, 0.3), (c_proiz, 0.5), (t_map, 0.5), (c_msk, 0.3), (c_55, 0.4), (c_ne50, 0.5)]), t, dur)
+
+
+# ═════════════════════════ 31 · «Запретные рукописи» · мода на заголовки «ИИ расшифровал пророка» · вывод скептический ═════════════════════════
+@scene("31")
+def s31(t, dur):
+    c_fr = cue("31", "Французский канал")
+    c_zap = cue("31", "Запретные рукописи")
+    c_moda = cue("31", "разобрал саму")
+    c_zag = cue("31", "искусственный интеллект")
+    c_vyv = cue("31", "Вывод у него")
+    c_sk = cue("31", "скептический")
+    mp = eur_map(n.FRA, "France", "fra", t, dur, zoom=0.10, cx=0.4, cy=0.55, sweep=(0.2, 0.5))
+    kf = C.seg(t, c_fr, c_fr + 0.5)
+    kz = C.seg(t, c_zap, c_zap + 0.5)
+    km = C.seg(t, c_moda, c_moda + 0.4)
+    kg = C.seg(t, c_zag, c_zag + 1.0)
+    kv = C.seg(t, c_vyv, c_vyv + 0.3)
+    ks = C.seg(t, c_sk, c_sk + 0.4)
+    mp = n.shade(mp, max(0.3 * km, 0.5 * ks))
+    lays = [k.country_layer(n.FRA, ["France"], kf, color=C.RED, fill_a=60, key="fra"),
+            n.country_label("Франция", kf, *n.FRA.xy(2.2, 47.0), px=36),
+            text_card(["MANUSCRITS INTERDITS", "«Запретные рукописи» · канал · видео и звук чужие — не показываем"], kz, W * 0.68, H * 0.30, w=900, rot=1.5),
+            n.plate("МОДА НА ЗАГОЛОВКИ", km * (1 - kg), W * 0.5, H * 0.62, px=72, sub="разбор канала")]
+    for i in range(3):
+        kk = C.clamp(kg * 3 - i) * (1 - kv)
+        lays.append(n.plate("«ИИ РАСШИФРОВАЛ ПРОРОКА»", kk, W * 0.5 + (i - 1) * 40, H * 0.56 + i * 70, px=56, sub="заголовок · заголовок · заголовок"))
+    lays += [n.slam("СКЕПТИЧЕСКИ", ks, H * 0.62, 150, color=ORANGE),
+             label("ВЫВОД КАНАЛА", kv, H * 0.82, 36, C.GREY_L, track=0.6),
+             n.metka("толкование", "Manuscrits Interdits · скептики", C.seg(t, c_zap, c_zap + 0.5)), n.karta_uslovna(1.0)]
+    img = lays_over(mp, lays)
+    return fin(hits(img, t, [(c_fr, 0.4), (c_zap, 0.5), (c_moda, 0.3), (c_zag, 0.4), (c_zag + 0.33, 0.3), (c_zag + 0.66, 0.3), (c_vyv, 0.3), (c_sk, 0.5)]), t, dur)
+
+
+# ═════════════════════════ 32 · ИТАК · чек-лист: Аквилон есть · третий король есть · 50-й градус есть, но другая фраза · Славония нет · параллель нет · метки ═════════════════════════
+@scene("32")
+def s32(t, dur):
+    c_itak = cue("32", "Итак")
+    c_akv = cue("32", "Аквилон в тексте есть")
+    c_tr = cue("32", "Третий северный король есть")
+    c_50 = cue("32", "Пятидесятый градус есть")
+    c_no = cue("32", "но в другой фразе")
+    c_sla = cue("32", "Славонии и параллели")
+    c_ne = cue("32", "не нашли")
+    c_met = cue("32", "Метка у версии нейросети")
+    c_sluh = cue("32", "слух")
+    c_ist = cue("32", "У ответа историка")
+    c_tolk = cue("32", "толкование")
+    c_obe = cue("32", "Вы видели обе")
+    vw = n.view_at(t, [(0, "pis1")])
+    img = n.scan_panel(n.PIS1, vw, t, dur, [("pis1_aquilon", C.seg(t, c_akv, c_akv + 0.5))], title=T68, sub="Письмо Генриху II · итог", fly=(16.0, 3.0, 4.0, 2.56), k_in=C.seg(t, 0.0, 0.4))
+    ki = C.seg(t, c_itak, c_itak + 0.3) * (1 - C.seg(t, c_akv - 0.1, c_akv + 0.2))
+    img = n.shade(img, max(0.6 * ki, 0.74 * C.seg(t, c_akv, c_akv + 0.5)))
+    rows = [("АКВИЛОН", "ЕСТЬ", C.WHITE, c_akv), ("ТРЕТИЙ СЕВЕРНЫЙ КОРОЛЬ", "ЕСТЬ", C.WHITE, c_tr),
+            ("50-Й ГРАДУС", "ЕСТЬ · ДРУГАЯ ФРАЗА", ORANGE, c_50), ("СЛАВОНИЯ", "НЕТ", C.RED, c_sla), ("ПАРАЛЛЕЛЬ", "НЕТ", C.RED, c_sla + 0.35)]
+    lays = [n.slam("ИТАК", ki, H * 0.5, 190)]
+    for i, (name, res, col, c) in enumerate(rows):
+        kk = C.seg(t, c, c + 0.4)
+        if kk <= 0:
+            continue
+        y = H * 0.20 + i * 120
+        kr = C.seg(t, c + 0.25, c + 0.6) if i < 2 else (C.seg(t, c_no, c_no + 0.4) if i == 2 else C.seg(t, c_ne, c_ne + 0.4))
+        lays += [label(name, kk, y, 44, C.WHITE, x=SAFE_X + 40, anchor="ls", track=0.4),
+                 label(res, kr, y, 44, col, x=W - SAFE_X - 40, anchor="rs", track=0.4),
+                 red_line(C.clamp(kk * 1.5 - 0.5), SAFE_X + 40, W - SAFE_X - 40, y + 18, 2, a=90)]
+    km = C.seg(t, c_met, c_met + 0.4)
+    ks = C.seg(t, c_sluh, c_sluh + 0.4)
+    kt = C.seg(t, c_tolk, c_tolk + 0.4)
+    ko = C.seg(t, c_obe, c_obe + 0.4)
+    lays += [n.metka("слух", "нейросеть NOSTRADAMUS · 2026", ks, x=W * 0.46, y=H * 0.80),
+             n.metka("толкование", "А. Пензенский · историк · 2026", kt, x=W * 0.92, y=H * 0.80),
+             label("МЕТКИ ВЕРСИЙ", km, H * 0.76, 32, C.GREY_L, track=0.6),
+             n.slam("ВЫ ВИДЕЛИ ОБЕ", ko, H * 0.5, 120)]
+    img = lays_over(n.shade(img, 0.4 * ko), lays)
+    return fin(hits(img, t, [(c_itak, 0.5), (c_akv, 0.4), (c_tr, 0.3), (c_50, 0.3), (c_no, 0.3), (c_sla, 0.3), (c_ne, 0.5), (c_met, 0.3), (c_sluh, 0.4), (c_tolk, 0.4), (c_obe, 0.5)]), t, dur, fo=0.4)
