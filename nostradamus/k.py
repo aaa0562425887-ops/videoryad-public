@@ -1043,7 +1043,7 @@ def schet_list(n_shown, k_last, x=SAFE_X + 40, y=200, px=46):
     return C.done(lay)
 
 
-def kalendar(k, k_circle, year="2026", month="МАРТ", day=20, cx=W / 2, cy=H * 0.52):
+def kalendar(k, k_circle, year="2026", month="МАРТ", day=20, cx=W / 2, cy=H * 0.52, start=6, ndays=31):
     """лист календаря: месяц, сетка дней, нужный день обведён красным (растёт по k_circle)"""
     if k <= 0:
         return None
@@ -1057,12 +1057,11 @@ def kalendar(k, k_circle, year="2026", month="МАРТ", day=20, cx=W / 2, cy=H 
         days = ["ПН", "ВТ", "СР", "ЧТ", "ПТ", "СБ", "ВС"]
         for i, nm in enumerate(days):
             d.text((70 + i * 110 + 55, 160), nm, font=C.font("head_l", 26), fill=(120, 120, 126), anchor="mm")
-        # март 2026 начинается с воскресенья
-        start = 6
+        # start — день недели 1-го числа (0 = понедельник)
         n = 1
         for r in range(6):
             for c in range(7):
-                if (r == 0 and c < start) or n > 31:
+                if (r == 0 and c < start) or n > ndays:
                     continue
                 d.text((70 + c * 110 + 55, 230 + r * 90), str(n), font=C.font("head_r", 40), fill=(40, 40, 44), anchor="mm")
                 if n == day:

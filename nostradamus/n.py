@@ -35,6 +35,7 @@ BOX = {
     "v26_3": (95, 968, 905, 1014),     # Changeront prince, nai▪re vn prouincial,
     "v26_3a": (95, 968, 440, 1014),    # Changeront prince
     "blot": (443, 966, 588, 1016),     # nai▪re (клякса)
+    "prouincial": (596, 968, 905, 1014),  # vn prouincial
     "v26_4": (95, 1020, 832, 1070),    # Passer la mer copie aux monts leuee.
     "v27_head": (420, 1088, 630, 1128),
     "v27_1": (95, 1132, 978, 1180),    # Par feu & armes non loing de la marnegro,
@@ -52,6 +53,8 @@ VIEW = {
     "v27": (50, 1040, 950),     # V.27 целиком
     "blot": (330, 858, 500),    # клякса крупно
     "v26_3": (60, 900, 900),    # третья строка V.26 ближе
+    "v26_1x": (60, 830, 900),   # первая строка V.26 ближе
+    "v27_2x": (60, 1150, 900),  # вторая строка V.27 ближе (Perse · Trebisonde)
 }
 FACE = (1600, 900)
 
@@ -344,6 +347,8 @@ EPOHA_CARD = {
     "marciano_vasari.jpg": "Вазари, фреска 1570",
     "lepanto_1571.jpg": "Лепанто, 1571 · Ян Петерс",
     "persia_gayumars.jpg": "Персия, ок. 1525",
+    "karta_1570.jpg": "Ортелий, 1570",
+    "turnir_1559.jpg": "Париж, 1559",
     "chaldiran_1525.jpg": "миниатюра, 1525",
     "landsknecht.jpg": "Бургкмайр, ок. 1516",
 }
