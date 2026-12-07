@@ -2136,8 +2136,8 @@ def s33(t, dur):
                 n.plate("77", C.seg(t, c_kat, c_kat + 0.4), W * 0.11, H * 0.52, px=110, sub="катрен"),
                 n.plate("1568", C.seg(t, c_izd, c_izd + 0.4), W * 0.11, H * 0.74, px=84, sub="издание"),
                 n.plate("СТР. 38", C.seg(t, c_str, c_str + 0.4), W * 0.5, H * 0.14, px=64, sub="Лион · 1568"),
-                n.epoha_card("lepanto_1571.jpg", C.seg(t, c_l1 + 0.3, c_l1 + 0.8) * (1 - C.seg(t, c_l2 - 0.2, c_l2 + 0.1)), t, cx=W * 0.85, cy=H * 0.58, w=340, rot=3.0, rise=90),
-                n.epoha_card("landsknecht.jpg", C.seg(t, c_l2 + 0.3, c_l2 + 0.8) * (1 - C.seg(t, c_ant - 0.2, c_ant + 0.1)), t, cx=W * 0.85, cy=H * 0.58, w=340, rot=-3.0, rise=90),
+                n.epoha_card("lepanto_1571.jpg", C.seg(t, c_l1 + 0.3, c_l1 + 0.8) * (1 - C.seg(t, c_l2 - 0.2, c_l2 + 0.1)), t, cx=W * 0.85, cy=H * 0.36, w=320, rot=3.0, rise=90),
+                n.epoha_card("landsknecht.jpg", C.seg(t, c_l2 + 0.3, c_l2 + 0.8) * (1 - C.seg(t, c_ant - 0.2, c_ant + 0.1)), t, cx=W * 0.85, cy=H * 0.36, w=320, rot=-3.0, rise=90),
                 n.slam("«АНТИХРИСТ»", ka, H * 0.5, 130, color=C.RED),
                 n.metka("текст", "издание 1568 · стр. 38", C.seg(tt, 0.3, 0.8)), C.caption(*CAP38, k=C.seg(tt, 0.3, 0.8))]
         img = lays_over(img, lays)
