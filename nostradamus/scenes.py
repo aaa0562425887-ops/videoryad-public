@@ -1105,7 +1105,7 @@ def s16(t, dur):
     def imena(tt, d):
         vw = n.view_at(tt, [(0, "i52t")])
         img = n.scan_panel(n.P29, vw, tt, d, [("i52_seign", C.seg(t, c_naz, c_naz + 0.5)), ("i52_roy", C.seg(t, c_pre, c_pre + 0.5))],
-                           title=T29, sub=S29 + " · в переводе 2024", fly=(-16.0, 3.0, -6.0, 2.6), k_in=C.seg(tt, 0.0, 0.35))
+                           title=T29, sub=S29 + " · в переводе 2024", fly=(-16.0, 3.0, -6.0, 2.6), k_in=C.seg(tt, -0.25, 0.3))
         kp = C.seg(t, c_naz, c_naz + 0.5)
         kpr = C.seg(t, c_pre, c_pre + 0.5)
         lays = [n.portret("putin", kp, t, cx=W * 0.22, cy=H * 0.52, h=470, ang=-1.5, rise=120),
