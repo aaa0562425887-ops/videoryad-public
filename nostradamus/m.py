@@ -381,7 +381,7 @@ def big_date(text, k, strike=0.0, sub=None, y=H * 0.5, px=170, sub_k=None):
     """дата крупно по центру; strike — красная черта поверх (часть вторая)"""
     lays = [word(text, k, y + px * 0.36, px, "head", C.WHITE, 0.08, rise=26)]
     if sub:
-        lays.append(label(sub, C.seg(k, 0.5, 1.0) if sub_k is None else sub_k, y + px * 0.36 + 70, 30))
+        lays.append(label(sub, C.seg(k, 0.5, 1.0) if sub_k is None else sub_k, y + px * 0.36 + 60 + px * 0.2, 30))
     if strike > 0:
         d = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
         tw = C.text_w(d, text, C.font("head", px * SS), 0.08) / SS

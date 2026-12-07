@@ -31,11 +31,21 @@ def fit_px(text, kind, px, maxw, track=0.0):
     return px
 
 
+def _reg_text(kind, text, fkind, px, x, y, anchor, track, k):
+    if C.REG is None:
+        return
+    d = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    w = C.text_w(d, text, C.font(fkind, px * SS), track) / SS
+    x0 = x - w / 2 if anchor.startswith("m") else (x - w if anchor.startswith("r") else x)
+    C.reg(kind, text, x0, y - px * 0.95, x0 + w, y + px * 0.25, k)
+
+
 def word(text, k, y, px=160, kind="head", color=C.WHITE, track=0.06, x=W / 2, anchor="ms", rise=40, maxw=W - 2 * SAFE_X):
     if k <= 0:
         return None
     px = fit_px(text, kind, px, maxw, track)
     kk = C.out_cubic(k)
+    _reg_text("word", text, kind, px, x, y + (1 - kk) * rise, anchor, track, k)
     return C.text_layer([text], kind, px, color, x, y + (1 - kk) * rise, anchor, track, a=C.clamp(k * 2), halo=0.7)
 
 
@@ -46,6 +56,7 @@ def label(text, k, y, px=34, color=C.GREY, x=W / 2, anchor="ms", track=0.36, hal
         return None
     if tuple(color) == tuple(C.GREY):
         color = C.GREY_L
+    _reg_text("label", text, "head_l", px, x, y, anchor, track, k)
     return C.text_layer([text], "head_l", px, color, x, y, anchor, track, a=k, halo=halo)
 
 
@@ -295,6 +306,7 @@ def card_layer(card, cx, cy, scale=1.0, tilt=0.0, rot=0.0, a=1.0, shadow=True):
     """карточка на кадре: масштаб, лёгкая перспектива (tilt — доля), поворот, тень"""
     cw, ch = card.size
     w, h = int(cw * scale), int(ch * scale)
+    C.reg("card", "карточка", cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2, a)
     im = card.resize((w, h), Image.LANCZOS).convert("RGBA")
     if abs(tilt) > 1e-3:
         # перспектива: одна сторона ниже другой
@@ -523,8 +535,12 @@ def portret(name, w, h, lines, bw=False, cy_crop=0.22):
     im.paste(ph, (box[0], box[1]))
     d.rectangle(box, outline=(120, 110, 95, 255), width=2)
     y = H2 - m - cap_h + int(px * 1.15) * s
+    maxw = W2 - 2 * m - 8 * s
     for ln in lines:
-        d.text((m + 4 * s, y), ln, font=C.font("serif_i", px * s), fill=(74, 66, 58, 255), anchor="ls")
+        pxl = px
+        while pxl > 9 and d.textlength(ln, font=C.font("serif_i", pxl * s)) > maxw:
+            pxl -= 1
+        d.text((m + 4 * s, y), ln, font=C.font("serif_i", pxl * s), fill=(74, 66, 58, 255), anchor="ls")
         y += int(px * 1.25) * s
     out = im.resize((w, h), Image.LANCZOS)
     _pt[key] = out
@@ -545,4 +561,5 @@ def portret_layer(tex, cx, cy, k, ang=0.0, rise=50.0, a=1.0):
     sh, sx, sy = fx.shadow_of(t2.size, W / 2, -300.0, cx, yy, blur=18 + int(24 * (1 - kk)), a=int(180 * kk))
     lay.alpha_composite(sh, (sx, sy))
     lay.alpha_composite(t2, (int(cx - t2.size[0] / 2), int(yy - t2.size[1] / 2)))
+    C.reg("portret", "портрет", cx - t2.size[0] / 2, yy - t2.size[1] / 2, cx + t2.size[0] / 2, yy + t2.size[1] / 2, k * a)
     return C.alpha(lay, C.clamp(k * 2) * C.clamp(a))

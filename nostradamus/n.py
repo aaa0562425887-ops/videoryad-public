@@ -236,6 +236,7 @@ def metka(kind, sub, k, x=W - SAFE_X, y=SAFE_Y + 40, px=34):
     bh = px * 1.3 + (px * 0.95 if sub else 0) + 28
     x1 = x + (1 - kk) * 60
     x0 = x1 - bw
+    C.reg("metka", name, x0, y, x1, y + bh, k)
     d.rounded_rectangle([x0 * s, y * s, x1 * s, (y + bh) * s], radius=8 * s, fill=(12, 12, 15, int(215 * C.clamp(k * 2))))
     d.rectangle([x0 * s, y * s, (x0 + 7) * s, (y + bh) * s], fill=col + (a,))
     C.tracked(d, (x0 + 26) * s, (y + px * 1.15) * s, name, f1, col + (a,), 0.12)
@@ -261,6 +262,7 @@ def plate(text, k, cx, cy, px=96, color=C.WHITE, sub=None, rise=30):
     # плашка держится внутри кадра (его слово 07.12: «вылазят за кадр»)
     cx = min(max(cx, SAFE_X + bw / 2), W - SAFE_X - bw / 2)
     y = cy + rise * (1 - kk)
+    C.reg("plate", text, cx - bw / 2, y - bh / 2, cx + bw / 2, y + bh / 2, k)
     d.rounded_rectangle([(cx - bw / 2) * s, (y - bh / 2) * s, (cx + bw / 2) * s, (y + bh / 2) * s], radius=10 * s, fill=(10, 10, 13, int(225 * C.clamp(k * 2))))
     d.rectangle([(cx - bw / 2) * s, (y + bh / 2 - 5) * s, (cx + bw / 2) * s, (y + bh / 2) * s], fill=C.RED + (a,))
     C.tracked(d, cx * s, (y - bh / 2 + px * 1.12) * s, text, f, color + (a,), 0.04, "ms")
@@ -279,7 +281,7 @@ PORTRETY = {
     "macron": ("macron.jpg", ["Эмманюэль Макрон", "Rémi Jouan · CC BY 4.0"], False, 0.10),
     "yeltsin": ("yeltsin.jpg", ["Борис Ельцин", "Викисклад"], False, 0.10),
     "mitterrand": ("mitterrand.jpg", ["Франсуа Миттеран, 1983", "Comet Photo AG · CC BY-SA 4.0"], False, 0.10),
-    "grozny": ("grozny.jpg", ["Иван Грозный", "В. Васнецов, 1897 · Третьяковская галерея"], False, 0.25),
+    "grozny": ("grozny.jpg", ["Иван Грозный", "В. Васнецов, 1897 · Третьяковка"], False, 0.25),
     "godunov": ("godunov.jpg", ["Борис Годунов", "портрет · Викисклад"], False, 0.12),
     "petr1": ("petr1.jpg", ["Пётр I", "Рейксмузеум · общественное достояние"], False, 0.12),
     "stalin": ("stalin.jpg", ["Иосиф Сталин", "официальный портрет · общественное достояние"], False, 0.10),
@@ -418,12 +420,17 @@ def shade(img, k=0.55):
 
 
 # ─────────────────────────── перевод строки: печатается по букве внизу кадра ───────────────────────────
-def perevod(text, k, t, y=H - 150, px=44, head="ПЕРЕВОД НАШ, ДОСЛОВНЫЙ"):
+PEREVOD_X = int(W * 0.40)      # его слово 07.12 (отрезок 5): перевод — в правой половине, не на столбике плашек слева
+
+
+def perevod(text, k, t, y=H - 150, px=44, head="ПЕРЕВОД НАШ, ДОСЛОВНЫЙ", x=None):
     if k <= 0:
         return []
-    px = fit_px(text, "head_r", px, W - 2 * SAFE_X, 0.02)
-    return [C.text_layer([head], "head_l", 22, C.GREY_L, SAFE_X, y - 52, "ls", 0.3, a=C.clamp(k * 3), halo=0.8),
-            fx.typed(text, k, "head_r", px, C.WHITE, SAFE_X, y, 0.02, True, t)]
+    x = PEREVOD_X if x is None else x
+    px = fit_px(text, "head_r", px, W - x - SAFE_X, 0.02)
+    C.reg("perevod", text, x, y - 70, W - SAFE_X, y + px * 0.3, k)
+    return [C.text_layer([head], "head_l", 22, C.GREY_L, x, y - 52, "ls", 0.3, a=C.clamp(k * 3), halo=0.8),
+            fx.typed(text, k, "head_r", px, C.WHITE, x, y, 0.02, True, t)]
 
 
 # ─────────────────────────── ВРЕЗКИ ЭПОХИ (его слово 05.12: «иллюстрации этого года, рыцари, завоеватели») ───────────────────────────

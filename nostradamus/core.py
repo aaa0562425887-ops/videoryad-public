@@ -63,6 +63,14 @@ def font(kind, size):
 
 
 # ── ход движения
+REG = None   # список рамок надписей текущего кадра: (вид, текст, x0, y0, x1, y1, k) — включает проверка наложений
+
+
+def reg(kind, text, x0, y0, x1, y1, k=1.0):
+    if REG is not None and k >= 0.5:
+        REG.append((kind, str(text)[:40], float(x0), float(y0), float(x1), float(y1), float(k)))
+
+
 def clamp(x, a=0.0, b=1.0):
     return a if x < a else (b if x > b else x)
 
@@ -344,6 +352,7 @@ def caption(place, date=None, source=None, k=1.0, y=H - 92, x=96):
     d.rectangle([x * SS, (y - 36) * SS, (x + 3) * SS, (y - 36) * SS + hh],
                 fill=RED + (a,))
     sub = " · ".join(v for v in (date, source) if v)
+    reg("caption", place, x, y - 36, x + 22 + max(text_w(d, place.upper(), f1, 0.12), text_w(d, sub.upper(), f2, 0.14) if sub else 0) / SS, y + 40, k)
     # тень под подписью — поверх светлого или чёрно-белого кадра без неё не читалось (его замечание 30.11)
     sh = layer()
     ds = ImageDraw.Draw(sh)
