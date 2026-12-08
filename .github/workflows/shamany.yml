@@ -20,6 +20,9 @@ on:
       fetch_transcribe:
         description: 'скачать (yt-dlp, любая площадка) и расшифровать large-v3: "url|lang|имя[|HH:MM:SS-HH:MM:SS]" через запятую'
         default: ""
+      build_sheet:
+        description: 'собрать .xlsx из shamany/<json>: имя json-файла'
+        default: ""
 concurrency:
   group: shamany-${{ github.run_id }}
   cancel-in-progress: false
@@ -160,3 +163,19 @@ jobs:
           ls -la "$GITHUB_WORKSPACE/out" || true
       - uses: actions/upload-artifact@v4
         with: {name: shamany-fetch-transcribe, path: out/*.json, retention-days: 7}
+
+  build_sheet:
+    if: github.event.inputs.build_sheet != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: shamany}
+      - run: pip install --quiet openpyxl
+      - name: Сборка .xlsx
+        run: |
+          cd shamany
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          python3 build_sheet2.py "${{ github.event.inputs.build_sheet }}" "$GITHUB_WORKSPACE/out/sheet.xlsx"
+      - uses: actions/upload-artifact@v4
+        with: {name: shamany-sheet, path: out/sheet.xlsx, retention-days: 7}
