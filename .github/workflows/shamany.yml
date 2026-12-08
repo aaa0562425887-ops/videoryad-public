@@ -1,0 +1,126 @@
+name: shamany
+# ШАМАНЫ_РОССИЯ_2027 — дословные расшифровки (Whisper со словными таймкодами),
+# OCR вшитых титров, выгрузка субтитров/аудио с YouTube. Только здесь, не на
+# машине пользователя.
+on:
+  workflow_dispatch:
+    inputs:
+      transcribe:
+        description: 'расшифровать (archiv): "файл:язык:модель" через запятую'
+        default: ""
+      ocr:
+        description: 'OCR титров (archiv): "файл:fps" через запятую'
+        default: ""
+      yt_subs:
+        description: 'автосубтитры YouTube: "url|имя" через запятую'
+        default: ""
+      yt_audio:
+        description: 'аудио-отрезок YouTube: "url|имя|HH:MM:SS-HH:MM:SS[;HH:MM:SS-HH:MM:SS]" через запятую'
+        default: ""
+concurrency:
+  group: shamany-${{ github.run_id }}
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  transcribe:
+    if: github.event.inputs.transcribe != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: shamany}
+      - run: pip install --quiet faster-whisper imageio-ffmpeg numpy
+      - name: Расшифровка
+        run: |
+          cd shamany
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          IFS=',' read -ra ITEMS <<< "${{ github.event.inputs.transcribe }}"
+          for it in "${ITEMS[@]}"; do
+            f="${it%%:*}"; rest="${it#*:}"; lang="${rest%%:*}"; model="${rest#*:}"
+            echo "=== $f ($lang, $model) ==="
+            python3 transcribe_words.py "archiv/$f" "$lang" "$model" "$GITHUB_WORKSPACE/out/${f%.*}.${model}.json" || echo "::warning::не расшифровалось: $f"
+          done
+      - uses: actions/upload-artifact@v4
+        with: {name: shamany-transcribe, path: out/*.json, retention-days: 7}
+
+  ocr:
+    if: github.event.inputs.ocr != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: shamany}
+      - name: tesseract
+        run: |
+          sudo rm -f /etc/apt/sources.list.d/*google* /etc/apt/sources.list.d/*chrome* /etc/apt/sources.list.d/*microsoft* 2>/dev/null || true
+          timeout 120 sudo apt-get update -qq || true
+          timeout 180 sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-rus || true
+          tesseract --version >/dev/null 2>&1 || { echo "::error::tesseract не запускается"; exit 1; }
+      - run: pip install --quiet pytesseract pillow imageio-ffmpeg
+      - name: OCR титров
+        run: |
+          cd shamany
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          IFS=',' read -ra ITEMS <<< "${{ github.event.inputs.ocr }}"
+          for it in "${ITEMS[@]}"; do
+            f="${it%%:*}"; fps="${it#*:}"
+            echo "=== $f (fps=$fps) ==="
+            python3 ocr_titles.py "archiv/$f" "$fps" "$GITHUB_WORKSPACE/out/${f%.*}.ocr.json" || echo "::warning::OCR не вышел: $f"
+          done
+      - uses: actions/upload-artifact@v4
+        with: {name: shamany-ocr, path: out/*.ocr.json, retention-days: 7}
+
+  yt_subs:
+    if: github.event.inputs.yt_subs != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: shamany}
+      - run: pip install --quiet -U yt-dlp
+      - name: Субтитры
+        run: |
+          cd shamany
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          IFS=',' read -ra ITEMS <<< "${{ github.event.inputs.yt_subs }}"
+          for it in "${ITEMS[@]}"; do
+            url="${it%%|*}"; name="${it##*|}"
+            echo "=== $name ($url) ==="
+            python3 fetch_yt.py subs "$url" "$GITHUB_WORKSPACE/out/$name" || echo "::warning::субтитры не вышли: $url"
+          done
+          ls -la "$GITHUB_WORKSPACE/out" || true
+      - uses: actions/upload-artifact@v4
+        with: {name: shamany-yt-subs, path: out/*, retention-days: 7}
+
+  yt_audio:
+    if: github.event.inputs.yt_audio != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: shamany}
+      - run: pip install --quiet -U yt-dlp imageio-ffmpeg
+      - name: ffmpeg
+        run: |
+          python3 - <<'EOF'
+          import imageio_ffmpeg, os
+          p = imageio_ffmpeg.get_ffmpeg_exe()
+          os.makedirs(os.path.expanduser("~/.local/bin"), exist_ok=True)
+          os.symlink(p, os.path.expanduser("~/.local/bin/ffmpeg"))
+          EOF
+      - name: Аудио-отрезки
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          cd shamany
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          IFS=',' read -ra ITEMS <<< "${{ github.event.inputs.yt_audio }}"
+          for it in "${ITEMS[@]}"; do
+            url="${it%%|*}"; rest="${it#*|}"; name="${rest%%|*}"; secs="${rest#*|}"
+            IFS=';' read -ra RANGES <<< "$secs"
+            echo "=== $name ($url) ранги: ${RANGES[*]} ==="
+            python3 fetch_yt.py audio "$url" "$GITHUB_WORKSPACE/out/$name" "${RANGES[@]}" || echo "::warning::аудио не вышло: $url"
+          done
+          ls -la "$GITHUB_WORKSPACE/out" || true
+      - uses: actions/upload-artifact@v4
+        with: {name: shamany-yt-audio, path: out/*, retention-days: 7}
