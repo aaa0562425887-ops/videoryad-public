@@ -17,6 +17,9 @@ on:
       yt_audio:
         description: 'аудио-отрезок YouTube: "url|имя|HH:MM:SS-HH:MM:SS[;HH:MM:SS-HH:MM:SS]" через запятую'
         default: ""
+      fetch_transcribe:
+        description: 'скачать (yt-dlp, любая площадка) и расшифровать large-v3: "url|lang|имя[|HH:MM:SS-HH:MM:SS]" через запятую'
+        default: ""
 concurrency:
   group: shamany-${{ github.run_id }}
   cancel-in-progress: false
@@ -124,3 +127,36 @@ jobs:
           ls -la "$GITHUB_WORKSPACE/out" || true
       - uses: actions/upload-artifact@v4
         with: {name: shamany-yt-audio, path: out/*, retention-days: 7}
+
+  fetch_transcribe:
+    if: github.event.inputs.fetch_transcribe != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: shamany}
+      - run: pip install --quiet -U yt-dlp faster-whisper imageio-ffmpeg numpy
+      - name: ffmpeg
+        run: |
+          python3 - <<'EOF'
+          import imageio_ffmpeg, os
+          p = imageio_ffmpeg.get_ffmpeg_exe()
+          os.makedirs(os.path.expanduser("~/.local/bin"), exist_ok=True)
+          os.symlink(p, os.path.expanduser("~/.local/bin/ffmpeg"))
+          EOF
+      - name: Скачать и расшифровать
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          cd shamany
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          IFS=',' read -ra ITEMS <<< "${{ github.event.inputs.fetch_transcribe }}"
+          for it in "${ITEMS[@]}"; do
+            url="${it%%|*}"; rest="${it#*|}"; lang="${rest%%|*}"; rest2="${rest#*|}"; name="${rest2%%|*}"; secs="${rest2#*|}"
+            if [ "$secs" = "$name" ]; then secs=""; fi
+            IFS=';' read -ra RANGES <<< "$secs"
+            echo "=== $name ($url, $lang) ранги: ${RANGES[*]} ==="
+            python3 fetch_transcribe.py "$url" "$lang" "$GITHUB_WORKSPACE/out/$name" "${RANGES[@]}" || echo "::warning::не вышло: $url"
+          done
+          ls -la "$GITHUB_WORKSPACE/out" || true
+      - uses: actions/upload-artifact@v4
+        with: {name: shamany-fetch-transcribe, path: out/*.json, retention-days: 7}
