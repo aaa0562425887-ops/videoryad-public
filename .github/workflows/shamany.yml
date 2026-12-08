@@ -179,7 +179,9 @@ jobs:
           python3 build_sheet2.py "${{ github.event.inputs.build_sheet }}" "$GITHUB_WORKSPACE/out/sheet.xlsx"
           base64 -w0 "$GITHUB_WORKSPACE/out/sheet.xlsx" > "$GITHUB_WORKSPACE/out/sheet.xlsx.b64"
       - uses: actions/upload-artifact@v4
-        with: {name: shamany-sheet, path: |
+        with:
+          name: shamany-sheet
+          path: |
             out/sheet.xlsx
             out/sheet.xlsx.b64
-          retention-days: 7}
+          retention-days: 7
