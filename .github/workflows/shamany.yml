@@ -172,10 +172,14 @@ jobs:
       - uses: actions/checkout@v4
         with: {sparse-checkout: shamany}
       - run: pip install --quiet openpyxl
-      - name: Сборка .xlsx
+      - name: Сборка .xlsx и кодирование base64 (здесь, не локально)
         run: |
           cd shamany
           mkdir -p "$GITHUB_WORKSPACE/out"
           python3 build_sheet2.py "${{ github.event.inputs.build_sheet }}" "$GITHUB_WORKSPACE/out/sheet.xlsx"
+          base64 -w0 "$GITHUB_WORKSPACE/out/sheet.xlsx" > "$GITHUB_WORKSPACE/out/sheet.xlsx.b64"
       - uses: actions/upload-artifact@v4
-        with: {name: shamany-sheet, path: out/sheet.xlsx, retention-days: 7}
+        with: {name: shamany-sheet, path: |
+            out/sheet.xlsx
+            out/sheet.xlsx.b64
+          retention-days: 7}
