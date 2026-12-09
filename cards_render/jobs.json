@@ -1,0 +1,86 @@
+[
+ {
+  "scene": 34,
+  "view": "charts.network",
+  "dur": 12.85,
+  "anim": 12.85,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "nodes": [
+    {
+     "id": "Зеленский",
+     "label": "Зеленский",
+     "weight": 1.0
+    },
+    {
+     "id": "Украина",
+     "label": "Украина",
+     "weight": 2.0
+    },
+    {
+     "id": "внешняя политика",
+     "label": "внешняя политика",
+     "weight": 1.0
+    }
+   ],
+   "links": [
+    {
+     "from": "Зеленский",
+     "to": "Украина",
+     "weight": 1.0
+    },
+    {
+     "from": "Украина",
+     "to": "внешняя политика",
+     "weight": 1.0
+    }
+   ],
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 56,
+  "view": "charts.cartogram",
+  "dur": 11.16,
+  "anim": 11.16,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "data": [
+    "Москва"
+   ],
+   "accent": [
+    "Москва"
+   ],
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 63,
+  "view": "charts.waterfall",
+  "dur": 10.76,
+  "anim": 10.76,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "start": {
+    "label": "Сейчас",
+    "value": 0.0
+   },
+   "steps": [
+    {
+     "label": "После войны",
+     "value": 1.0
+    }
+   ],
+   "end": {
+    "label": "ИТОГ"
+   },
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ }
+]
