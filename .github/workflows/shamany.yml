@@ -41,6 +41,9 @@ on:
       listy:
         description: "контактные листы 1 к/с из фильма прогона (run_id; self — из сборки этого прогона; пусто — нет)"
         default: ""
+      splice:
+        description: "вклейка фразы в голос: 'файл_в_golos.mp3|начало|конец' (слот в секундах golos.mp3; пусто — нет)"
+        default: ""
 concurrency:
   group: shamany-${{ github.run_id }}
   cancel-in-progress: false
@@ -339,6 +342,24 @@ jobs:
           name: shamany-film
           path: film.mp4
           retention-days: 3
+
+  splice:
+    if: github.event.inputs.splice != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: shamany}
+      - run: pip install --quiet imageio-ffmpeg numpy pillow
+      - name: Вклейка фразы
+        run: |
+          cd shamany
+          IFS='|' read -r f a b <<< "${{ github.event.inputs.splice }}"
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          python3 splice.py golos/golos.mp3 "golos/$f" "$a" "$b" "$GITHUB_WORKSPACE/out/golos.mp3"
+          ls -la "$GITHUB_WORKSPACE/out"
+      - uses: actions/upload-artifact@v4
+        with: {name: shamany-golos, path: out/golos.mp3, retention-days: 3}
 
   listy:
     needs: [sborka]

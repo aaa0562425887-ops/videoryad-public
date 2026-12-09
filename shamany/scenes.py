@@ -710,24 +710,35 @@ def s09(t, dur):
     return C.finish(out, t, dur, fi=0.0, fo=0.0, grain_k=0.03, vig=0.3)
 
 
-# ═════════════════════════ 10 · что стало с Габышевым — в финале ═════════════════════════
+# ═════════════════════════ 10 · в финале — дата, которую не назвал ни один шаман ═════════════════════════
+# фраза переозвучена 09.12 (его выбор, вариант 2) и вклеена в слот 66,03–72,45 (splice.py); реплики — по vstavka10.srt
 @scene("10")
 def s10(t, dur):
-    c_chto = rel("10", 66.16)
-    c_gab = rel("10", 67.2)
-    c_pohod = rel("10", 68.0)
-    c_final = rel("10", 68.85)
-    c_pause = rel("10", 70.3)
-    img = foto_bg("taiga_b", t, dur, dark=0.42, zoom=0.14, cx=0.5, cy=0.55, bw=0.3)
-    kd = C.seg(t, c_pause, c_pause + 1.5)
-    img = C.fade(img, 1 - 0.45 * kd)
-    lays = [red_line(C.seg(t, c_gab, c_final + 1.5), SAFE_X, W - SAFE_X, H - 150, 4, 160),
-            C.caption("Якутия · трасса «Колыма»", None, None, k=C.seg(t, 0.3, 0.8)),
-            label("А ЧТО СТАЛО С САМИМ ГАБЫШЕВЫМ", C.seg(t, 0.05, 0.45), H * 0.40, 36, C.GREY, x=SAFE_X, anchor="ls", track=0.3),
-            word("ПОСЛЕ ПОХОДА", C.seg(t, c_pohod, c_pohod + 0.4), H * 0.54, 110, "head", C.WHITE, 0.08, x=SAFE_X, anchor="ls", rise=28, maxw=W * 0.52),
-            word("В ФИНАЛЕ", C.seg(t, c_final, c_final + 0.4), H * 0.54 + 120, 86, "head", C.WHITE, 0.1, x=SAFE_X, anchor="ls", rise=24, maxw=W * 0.52),
-            red_line(C.seg(t, c_final + 0.3, c_final + 0.8), SAFE_X, SAFE_X + 420, H * 0.54 + 150, 5)]
-    return C.finish(C.over(img, *lays).convert("RGB"), t, dur, fi=0.0, fo=0.0, grain_k=0.03, vig=0.3)
+    c_final = rel("10", 66.03 + 0.12)
+    c_data = rel("10", 66.03 + 1.12)
+    c_kot = rel("10", 66.03 + 1.81)
+    c_kal = rel("10", 66.03 + 4.60)
+    c_end = rel("10", 66.03 + 5.60)
+    img = foto_bg("moscow_a", t, dur, dark=0.55, zoom=0.12, cx=0.5, cy=0.5, bw=0.5)
+    kd = C.seg(t, c_end + 0.2, dur)
+    img = C.fade(img, 1 - 0.4 * kd)
+    lays = [label("А В ФИНАЛЕ", C.seg(t, c_final, c_final + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
+            red_line(C.seg(t, c_final, c_final + 0.4), SAFE_X, SAFE_X + 90, 168, 3),
+            word("ДАТА", C.seg(t, c_data, c_data + 0.4), H * 0.46, 170, "head", C.WHITE, 0.1, x=SAFE_X, anchor="ls", rise=34)]
+    kc = C.seg(t, c_data + 0.1, c_data + 0.6)
+    if kc > 0:
+        card = paper_card("kal", 440, 520, ["КАЛЕНДАРЬ"], big="??", seed=6)
+        kk = C.out_cubic(kc)
+        lays.append(V.card_layer(card, W * 0.74, H * 0.50 + 60 * (1 - kk), scale=0.85 + 0.15 * kk, tilt=0.4, rot=-3.0, a=min(1.0, kc * 2)))
+    lays.append(label("КОТОРУЮ НЕ НАЗВАЛ НИ ОДИН ШАМАН", C.seg(t, c_kot, c_kot + 0.5), H * 0.46 + 70, 36, C.WHITE, x=SAFE_X, anchor="ls", track=0.3))
+    kk2 = C.seg(t, c_kal, c_kal + 0.45)
+    lays.append(word("КАЛЕНДАРЬ КРЕМЛЯ", kk2, H * 0.46 + 190, 96, "head", C.WHITE, 0.08, x=SAFE_X, anchor="ls", rise=26, maxw=W * 0.55))
+    lays.append(red_line(C.seg(t, c_kal + 0.3, c_kal + 0.9), SAFE_X, SAFE_X + 520, H * 0.46 + 220, 5))
+    out = C.over(img, *lays).convert("RGB")
+    for c in (c_data, c_kal):
+        if c <= t < c + 0.08:
+            out = flash(out, t - c, 0.08, 0.35)
+    return C.finish(out, t, dur, fi=0.0, fo=0.0, grain_k=0.03, vig=0.3)
 
 
 # ═════════════════════════ 11 · правило одно: СКАЗАЛ САМ · ТИТРЫ · ПЕРЕСКАЗ ═════════════════════════
