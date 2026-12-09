@@ -152,8 +152,8 @@ def timer_layer(tt, total, k, x=SAFE_X, y=H - 110):
 # ─────────────────────────── плашка меток: СКАЗАЛ САМ · ТИТРЫ · ПЕРЕСКАЗ ───────────────────────────
 MARKS = {
     "sam": ("СКАЗАЛ САМ", "mic"),
-    "titry": ("ТИТРЫ", "bars"),
-    "pereskaz": ("ПЕРЕСКАЗ", "bubble"),
+    "titry": ("НАПИСАНО В ТИТРАХ", "bars"),
+    "pereskaz": ("ПЕРЕСКАЗАЛ ДРУГОЙ", "bubble"),
 }
 
 
@@ -339,7 +339,7 @@ def s01(t, dur):
         if k_line > 0:
             lays.append(K.line_layer(ROUTE, k_line, okno=RUS, width=4, dash=(16, 12), glow=True, head=True))
         lays.append(K.city_layer(["Москва"], C.seg(tt, c_mos - c_yak + 0.1, c_mos - c_yak + 0.5), okno=RUS, px=34, side={"Москва": "l"}))
-        lays.append(K.date_tag("МАРТ 2019", C.seg(tt, 0.0, 0.4), sub="карта условная · маршрут приблизительный"))
+        lays.append(K.date_tag("МАРТ 2019", C.seg(tt, 0.0, 0.4)))
         kp = C.seg(tt, c_pesh - c_yak, c_pesh - c_yak + 0.4)
         lays.append(word("ПЕШКОМ", kp, H * 0.84, 150, "head", C.WHITE, 0.12, rise=36))
         kn = C.seg(tt, c_vper - c_yak + 0.1, c_km - c_yak + 0.3)
@@ -435,7 +435,7 @@ def s03(t, dur):
             if kf >= 1:
                 lays.append(C.text_layer(["АВГУСТ 2021"], "head", 190, C.RED, W / 2, H * 0.52 + 190 * 0.36, "ms", 0.02,
                                          a=C.seg(tt, c_21 - c_kreml + 0.3, c_21 - c_kreml + 0.6)))
-                lays.append(label("ПУТИНА НЕ БУДЕТ В КРЕМЛЕ · ПО ЕГО СЛОВАМ, 2019", C.seg(tt, c_21 - c_kreml + 0.5, c_21 - c_kreml + 0.9), H * 0.52 + 130, 28))
+                lays.append(label("ПО ЕГО СЛОВАМ · 2019", C.seg(tt, c_21 - c_kreml + 0.5, c_21 - c_kreml + 0.9), H * 0.52 + 130, 28))
         return flash(C.over(img, *lays).convert("RGB"), tt, 0.1, 0.5)
 
     fn, tt, d = shots(t, [(0.0, a_cel), (c_putin, b_putin), (c_kreml, c_kremlin)], dur)
@@ -471,13 +471,13 @@ def s04(t, dur):
     def c_sud_(tt, d):
         img = map_bg(tt, d, "Якутск", dark=0.28, zoom=0.12, route=False)
         lays = [K.city_layer(["Якутск"], C.seg(tt, 0.1, 0.5), okno=RUS, px=34, side={"Якутск": "r"}),
-                K.date_tag("ЯКУТСК", C.seg(tt, 0.1, 0.5), sub="карта условная")]
+                K.date_tag("ЯКУТСК", C.seg(tt, 0.1, 0.5))]
         rows = [("С ИЮЛЯ 2021", c_iyul), ("ПО РЕШЕНИЮ СУДА", c_sud), ("ПРИНУДИТЕЛЬНОЕ ЛЕЧЕНИЕ", c_lech)]
         for i, (txt, c) in enumerate(rows):
             k = C.seg(tt, c - c_gab, c - c_gab + 0.4)
             if k > 0:
                 lays.append(word(txt, k, H * 0.36 + i * 130, 84 if i < 2 else 72, "head", C.WHITE, 0.08, x=SAFE_X, anchor="ls", rise=26, maxw=W * 0.6))
-        lays.append(label("ЯКУТСКИЙ ГОРОДСКОЙ СУД · 26 ИЮЛЯ 2021 · ПО ОТКРЫТЫМ СООБЩЕНИЯМ", C.seg(tt, c_lech - c_gab + 0.6, c_lech - c_gab + 1.0), H * 0.36 + 3 * 130 - 40, 26, C.GREY, x=SAFE_X, anchor="ls", track=0.3))
+        lays.append(label("ЯКУТСКИЙ ГОРОДСКОЙ СУД · 26 ИЮЛЯ 2021", C.seg(tt, c_lech - c_gab + 0.6, c_lech - c_gab + 1.0), H * 0.36 + 3 * 130 - 40, 26, C.GREY, x=SAFE_X, anchor="ls", track=0.3))
         out = C.over(img, *lays).convert("RGB")
         return flash(out, tt, 0.08, 0.35)
 
@@ -536,10 +536,8 @@ def s06(t, dur):
     fr = fyf_frame(tv)
     img = fyf_bg(tv, 0.40)
     lays = [phone_layer(fr, W * 0.5, H * 0.52, 1.0, 1.0),
-            badge("titry", C.seg(t, 0.3, 0.8), W * 0.80, 150, px=44),
-            label("ТИТРЫ НАЛОЖИЛ ПУБЛИКАТОР · ЧЕЙ ГОЛОС — НЕ УСТАНОВЛЕНО", C.seg(t, 1.0, 1.5), 215, 24, C.GREY, x=W * 0.80, anchor="ms", track=0.3),
             timer_layer(t, T, C.seg(t, 0.2, 0.6)),
-            C.caption("Ролик · телеграм-канал", "26 октября 2026", "кто снимал, где и когда — не установлено", k=C.seg(t, 0.4, 0.9), y=H - 40)]
+            C.caption("Ролик · телеграм-канал", "26 октября 2026", None, k=C.seg(t, 0.4, 0.9), y=H - 40)]
     out = C.over(img, *lays).convert("RGB")
     if t < 0.15:
         out = fx.glitch(out, 0.7 * (1 - t / 0.15), seed=int(t * 30), slices=12, shift=100, rgb=14)
@@ -569,7 +567,7 @@ def s07(t, dur):
         k28 = C.seg(tt, c_28 - c_vrol, c_28 - c_vrol + 0.8)
         if k28 > 0:
             lays.append(V.cifry(k28, t, px=400, text="2028", glow=1.0 if k28 >= 1 else 0.5 * k28))
-            lays.append(badge("titry", C.seg(tt, c_28 - c_vrol + 0.5, c_28 - c_vrol + 0.9), W * 0.62, H * 0.5 + 290, px=36))
+            lays.append(label("ТАК НАПИСАНО В ТИТРАХ РОЛИКА", C.seg(tt, c_28 - c_vrol + 0.5, c_28 - c_vrol + 0.9), H * 0.5 + 290, 30, C.WHITE, x=W * 0.62, anchor="ms", track=0.35))
         out = C.over(img, *lays).convert("RGB")
         return flash(out, tt - (c_28 - c_vrol), 0.08, 0.4) if tt >= c_28 - c_vrol else out
 
@@ -577,7 +575,7 @@ def s07(t, dur):
         img = map_bg(tt, d, "Москва", dark=0.4, zoom=0.04)
         # 2028 из ролика — уходит в угол
         kz = C.seg(tt, 0.0, 0.6)
-        lays = [K.date_tag("2028", 1.0, sub="в ролике · титры")]
+        lays = [K.date_tag("2028", 1.0, sub="в ролике")]
         # строка поиска
         lay = C.layer()
         dd = ImageDraw.Draw(lay)
@@ -604,7 +602,7 @@ def s07(t, dur):
 
     def c_shamans(tt, d):
         img = foto_bg("iengra_a", tt, d, dark=0.66, zoom=0.08, cx=0.5, cy=0.45, bw=0.9)
-        lays = [K.date_tag("2028", 1.0, sub="в ролике · титры"),
+        lays = [K.date_tag("2028", 1.0, sub="в ролике"),
                 C.caption("Эвенки · Якутия", "1907", None, k=C.seg(tt, 0.4, 0.9)),
                 C.text_layer(["2027"], "head", 150, C.WHITE, SAFE_X, 150 + 150 * 0.36, "ls", 0.04, a=1.0, halo=0.6),
                 label("В ПОИСКЕ", 1.0, 215, 26, C.GREY, x=SAFE_X, anchor="ls", track=0.3)]
@@ -746,10 +744,10 @@ def s11(t, dur):
             red_line(C.seg(t, 0.05, 0.45), SAFE_X, SAFE_X + 90, 168, 3),
             word("ПРАВИЛО ОДНО", C.seg(t, 0.1, 0.5), H * 0.32, 110, "head", C.WHITE, 0.08, x=SAFE_X, anchor="ls", rise=28),
             label("И ОНО БУДЕТ НА ЭКРАНЕ", C.seg(t, c_ekran, c_ekran + 0.4), H * 0.32 + 52, 32, C.WHITE, x=SAFE_X, anchor="ls", track=0.35)]
-    cols = [W * 0.22, W * 0.5, W * 0.78]
+    cols = [W * 0.19, W * 0.5, W * 0.81]
     for i, (kind, c) in enumerate((("sam", c_sam), ("titry", c_titry), ("pereskaz", c_per))):
         k = C.seg(t, c, c + 0.5)
-        lays.append(badge(kind, k, cols[i], H * 0.58, px=52))
+        lays.append(badge(kind, k, cols[i], H * 0.58, px=40))
     subs = ["его собственный голос или текст", "наложил тот, кто монтировал", "передал кто-то другой"]
     for i, (c, s) in enumerate(zip((c_sam, c_titry, c_per), subs)):
         lays.append(label(s.upper(), C.seg(t, c + 0.4, c + 0.8), H * 0.58 + 90, 22, C.GREY, x=cols[i], anchor="ms", track=0.3))
