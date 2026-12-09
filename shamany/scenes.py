@@ -61,11 +61,11 @@ def gab(i):
     return GAB[i] if i < len(GAB) else GAB[-1]
 
 
-CAP_GAB = ["Александр Габышев", "Викисклад · лицензия в реестре"]
-CAP_GAB_2019 = ["Александр Габышев · поход, 2019", "Викисклад · лицензия в реестре"]
-CAP_PUTIN = ["Владимир Путин", "kremlin.ru · CC BY 4.0"]
-CAP_KAZH = ["Кажетта Ахметжанова · Казахстан", "«Тотальный дзен» · 2023"]
-CAP_SAVEY = ["Савей (Семён Васильев) · Иенгра", "ТВ-3 «Ойуны южной Сибири»"]
+CAP_GAB = ["Александр Габышев", "Якутия"]
+CAP_GAB_2019 = ["Александр Габышев", "поход, 2019"]
+CAP_PUTIN = ["Владимир Путин"]
+CAP_KAZH = ["Кажетта Ахметжанова", "шаманка, Казахстан"]
+CAP_SAVEY = ["Савей (Семён Васильев)", "эвенкийский шаман"]
 
 
 # ─────────────────────────── карта России: Якутск → Москва ───────────────────────────
@@ -261,6 +261,9 @@ def video_card(frame, w, h, lines, k_grade=0.6):
     s = 2
     m = 12 * s
     px = max(13, int(w / 14))
+    _d = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    while px > 13 and max(_d.textlength(ln, font=C.font("serif_i", px * s)) for ln in lines) > (w - 2 * 12 - 12) * s:
+        px -= 1
     cap_h = (int(px * 1.25) * len(lines) + 10) * s
     im = C.paper(w * s, h * s, seed=5 + len(lines), tone=(236, 232, 222), dark=0.0).convert("RGBA")
     d = ImageDraw.Draw(im)
@@ -293,7 +296,7 @@ def map_bg(tt, d, city="Якутск", dark=0.22, zoom=0.08, route=True):
     return C.fade(img, 1 - dark)
 
 
-CAP_FYF = ["Александр Габышев · кадр ролика", "телеграм · 26 октября 2026 · титры публикатора"]
+CAP_FYF = ["Александр Габышев", "кадр ролика, 2026"]
 
 
 def foto_bg(stem, tt, d, dark=0.55, zoom=0.08, cx=0.5, cy=0.5, bw=0.0):
@@ -424,7 +427,7 @@ def s03(t, dur):
         kd = C.seg(tt, c_srok - c_kreml, c_srok - c_kreml + 0.4)
         img = C.fade(img, 1 - 0.55 * kd)
         lays = [word("ИЗ КРЕМЛЯ", C.seg(tt, 0.0, 0.4), H * 0.80, 150, "head", C.WHITE, 0.1, rise=36),
-                C.caption("Москва · Кремль", None, "Викисклад", k=C.seg(tt, 0.3, 0.8))]
+                C.caption("Москва · Кремль", None, None, k=C.seg(tt, 0.3, 0.8))]
         if kd > 0:
             lays.append(label("ОН НАЗВАЛ И СРОК", kd, H * 0.30, 40, C.WHITE, track=0.35))
             kf = C.seg(tt, c_avg - c_kreml, c_21 - c_kreml + 0.3)
@@ -462,7 +465,7 @@ def s04(t, dur):
         img = C.kb(C.foto(_foto("putin_b")), tt / max(0.5, d), 0.12, 0.5, 0.35)
         img = V.grade(img, 0.45)
         lays = [word("ПУТИН ОСТАЛСЯ", C.seg(tt, 0.05, 0.45), H * 0.82, 120, "head", C.WHITE, 0.1, rise=30),
-                C.caption("Москва · инаугурация", "7 мая 2024", "kremlin.ru", k=C.seg(tt, 0.3, 0.8))]
+                C.caption("Москва · инаугурация", "7 мая 2024", None, k=C.seg(tt, 0.3, 0.8))]
         return flash(C.over(img, *lays).convert("RGB"), tt, 0.1, 0.5)
 
     def c_sud_(tt, d):
@@ -602,7 +605,7 @@ def s07(t, dur):
     def c_shamans(tt, d):
         img = foto_bg("iengra_a", tt, d, dark=0.66, zoom=0.08, cx=0.5, cy=0.45, bw=0.9)
         lays = [K.date_tag("2028", 1.0, sub="в ролике · титры"),
-                C.caption("Эвенки · Якутия", "1907", "Викисклад · общественное достояние", k=C.seg(tt, 0.4, 0.9)),
+                C.caption("Эвенки · Якутия", "1907", None, k=C.seg(tt, 0.4, 0.9)),
                 C.text_layer(["2027"], "head", 150, C.WHITE, SAFE_X, 150 + 150 * 0.36, "ls", 0.04, a=1.0, halo=0.6),
                 label("В ПОИСКЕ", 1.0, 215, 26, C.GREY, x=SAFE_X, anchor="ls", track=0.3)]
         for i in range(3):
@@ -721,7 +724,7 @@ def s10(t, dur):
     kd = C.seg(t, c_pause, c_pause + 1.5)
     img = C.fade(img, 1 - 0.45 * kd)
     lays = [red_line(C.seg(t, c_gab, c_final + 1.5), SAFE_X, W - SAFE_X, H - 150, 4, 160),
-            C.caption("Якутия · трасса «Колыма»", None, "Викисклад", k=C.seg(t, 0.3, 0.8)),
+            C.caption("Якутия · трасса «Колыма»", None, None, k=C.seg(t, 0.3, 0.8)),
             label("А ЧТО СТАЛО С САМИМ ГАБЫШЕВЫМ", C.seg(t, 0.05, 0.45), H * 0.40, 36, C.GREY, x=SAFE_X, anchor="ls", track=0.3),
             word("ПОСЛЕ ПОХОДА", C.seg(t, c_pohod, c_pohod + 0.4), H * 0.54, 110, "head", C.WHITE, 0.08, x=SAFE_X, anchor="ls", rise=28, maxw=W * 0.52),
             word("В ФИНАЛЕ", C.seg(t, c_final, c_final + 0.4), H * 0.54 + 120, 86, "head", C.WHITE, 0.1, x=SAFE_X, anchor="ls", rise=24, maxw=W * 0.52),

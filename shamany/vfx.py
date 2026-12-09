@@ -505,6 +505,10 @@ def portret(name, w, h, lines, bw=False, cy_crop=0.22):
     s = 2
     m = 12 * s
     px = max(13, int(w / 13))
+    # подпись не режется краем отпечатка: кегль ужимается под самую длинную строку (его слово 09.12.2026)
+    _d = ImageDraw.Draw(Image.new("RGBA", (4, 4)))
+    while px > 13 and max(_d.textlength(ln, font=C.font("serif_i", px * s)) for ln in lines) > (w - 2 * 12 - 12) * s:
+        px -= 1
     cap_h = (int(px * 1.25) * len(lines) + 10) * s
     W2, H2 = w * s, h * s
     im = C.paper(W2, H2, seed=7 + len(name) + len(lines), tone=(236, 232, 222), dark=0.0).convert("RGBA")
