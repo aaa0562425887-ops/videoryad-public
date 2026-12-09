@@ -376,7 +376,7 @@ jobs:
 
   pack:
     needs: [clip, sborka]
-    if: always()
+    if: ${{ always() && needs.clip.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
