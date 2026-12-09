@@ -770,3 +770,8 @@ def s11(t, dur):
         if c <= t < c + 0.08:
             out = flash(out, t - c, 0.08, 0.3)
     return C.finish(out, t, dur, fi=0.0, fo=1.0, grain_k=0.03, vig=0.3)
+
+
+# второй кусок (блоки 1–2) — сцены 12–39
+import scenes2 as _s2  # noqa: E402
+SCENES.update(_s2.SCENES)

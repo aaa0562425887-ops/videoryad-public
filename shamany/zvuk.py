@@ -24,7 +24,7 @@ MUS = os.path.join(HERE, "zvuk", "music")
 SFX = os.path.join(HERE, "zvuk", "sfx")
 
 # «Верица»: один трек на хук — «Missing Persons» (Jeremy Blake, его медиатека), тихо
-AKTY = [("01", "incoming"), ("06", "tishina"), ("07", "incoming")]   # хук — тихая тема; на ролике Габышева музыка уходит
+AKTY = [("01", "incoming"), ("06", "tishina"), ("07", "incoming"), ("12", "missing"), ("24", "incoming"), ("30", "missing"), ("39", "incoming")]   # хук — тихая тема; на ролике музыка уходит; блок 1 — «missing», задержание и таблица — смена
 MUSIC_DB = -22.0   # как у Киссинджера после п.62 («музыка еле слышно»)
 MEAN = {"missing": -12.4, "final": -12.9, "topass": -13.9, "incoming": -17.2}
 SFX_DB = -20.0
@@ -43,6 +43,43 @@ EVENTS = {
     "09": [(0.1, "whoosh"), (2.1, "swoosh"), (2.2, "pop"), (5.7, "swoosh"), (5.8, "scribble"), (9.3, "swoosh"), (9.6, "tick"), (9.9, "tick"), (10.2, "tick"), (10.5, "impact")],
     "10": [(0.1, "shutter"), (0.2, "thud"), (2.8, "whoosh"), (4.3, "click")],
     "11": [(0.1, "click"), (1.3, "pop"), (3.5, "pop"), (4.8, "pop"), (6.2, "impact"), (6.3, "swoosh")],
+    # ── второй кусок (сцены 12–39), секунды сцены
+    "12": [(0.1, "click"), (0.9, "thud"), (2.3, "thud")],
+    "13": [(0.1, "click"), (1.4, "tick"), (1.7, "tick"), (2.0, "impact"), (2.2, "swoosh"), (4.5, "thud"), (8.8, "scribble"), (9.6, "scribble")],
+    "14": [(0.1, "click"), (1.9, "thud"), (3.5, "glitch2"), (3.6, "impact")],
+    "15": [(0.1, "click"), (1.4, "tick"), (1.9, "tick"), (2.4, "tick"), (5.3, "impact"), (6.5, "whoosh")],
+    "16": [(0.2, "swoosh"), (2.6, "thud"), (4.4, "click"), (4.5, "pop"), (7.0, "thud"), (8.9, "impact")],
+    "17": [(0.1, "click"), (0.4, "pop"), (1.6, "thud"), (2.3, "impact"), (5.4, "scribble"), (6.8, "scribble"), (8.1, "thud")],
+    "17b": [(0.1, "click"), (2.2, "thud"), (3.1, "impact")],
+    "18": [(0.1, "click"), (0.4, "thud"), (1.0, "swoosh"), (1.4, "whoosh"), (3.0, "pop"), (5.1, "click")],
+    "19": [(0.1, "click"), (2.4, "swoosh"), (3.4, "thud"), (4.3, "whoosh")],
+    "20": [(0.1, "click"), (2.5, "pop"), (3.7, "pop"), (4.5, "pop"), (5.4, "pop"), (6.5, "thud")],
+    "21": [(0.1, "click"), (1.0, "thud"), (3.65, "pop"), (3.7, "typewriter"), (5.1, "typewriter"), (6.2, "click")],
+    "22": [(0.1, "click"), (2.6, "swoosh"), (4.3, "thud"), (5.8, "pop"), (7.6, "whoosh"), (8.8, "tick"), (9.1, "tick"), (9.4, "tick"), (9.7, "impact")],
+    "23": [(0.1, "click"), (2.1, "swoosh"), (4.7, "pop"), (5.1, "thud")],
+    "24": [(0.1, "click"), (2.7, "thud"), (4.5, "rise"), (6.5, "heartbeat"), (9.3, "impact"), (9.4, "glitch"), (11.8, "pop"), (13.2, "thud")],
+    "24b": [(0.1, "whoosh"), (1.7, "thud"), (2.6, "swoosh"), (5.6, "impact")],
+    "25": [(0.1, "click"), (1.3, "tick"), (1.7, "tick"), (2.1, "tick"), (2.5, "impact"), (3.1, "thud"), (6.4, "click")],
+    "26": [(0.1, "click"), (1.5, "click"), (2.4, "swoosh"), (5.9, "tick"), (6.3, "tick"), (6.7, "tick"), (9.0, "impact"), (9.1, "pop")],
+    "27": [(0.1, "click"), (2.7, "rise"), (2.8, "thud"), (4.65, "impact"), (7.1, "thud")],
+    "27b": [(0.1, "click"), (2.1, "thud"), (3.1, "thud"), (3.4, "scribble")],
+    "28": [(0.1, "rise"), (0.9, "sparkle"), (2.8, "click")],
+    "29": [(0.1, "click"), (2.6, "thud"), (5.1, "impact")],
+    "30": [(0.1, "tick"), (0.4, "tick"), (0.7, "tick"), (1.0, "impact"), (2.8, "swoosh"), (3.4, "typewriter")],
+    "30b": [(0.1, "click"), (1.1, "typewriter"), (3.0, "pop"), (5.2, "shutter"), (5.3, "thud"), (6.4, "thud"), (8.6, "click"), (11.7, "impact")],
+    "31": [(0.1, "click"), (1.3, "typewriter"), (3.0, "swoosh"), (4.6, "pop"), (6.1, "thud")],
+    "31b": [(0.1, "glitch"), (0.4, "rise"), (1.5, "buzz"), (3.8, "click"), (4.0, "swoosh"), (6.6, "thud"), (8.7, "thud")],
+    "32": [(0.1, "click"), (1.9, "tick"), (4.5, "swoosh"), (5.9, "typewriter"), (6.3, "pop"), (7.4, "thud"), (9.8, "click")],
+    "32b": [(0.1, "click"), (1.5, "click"), (4.2, "tick"), (5.05, "impact")],
+    "33": [(0.1, "click"), (2.1, "swoosh"), (5.0, "rise"), (5.4, "pop"), (7.3, "thud"), (8.0, "click")],
+    "34": [(0.1, "click"), (1.7, "typewriter"), (2.1, "swoosh"), (5.3, "pop"), (7.4, "shutter"), (7.5, "thud"), (8.6, "click"), (10.9, "scribble"), (13.35, "impact")],
+    "34b": [(0.1, "click"), (1.5, "pop"), (2.5, "scribble"), (3.5, "pop")],
+    "35": [(0.1, "click"), (2.0, "pop"), (3.0, "swoosh"), (5.3, "thud"), (6.8, "thud"), (8.0, "click")],
+    "36": [(0.1, "click"), (3.3, "thud"), (3.5, "swoosh"), (4.5, "pop"), (6.1, "typewriter"), (7.1, "typewriter"), (8.5, "typewriter"), (10.9, "thud"), (11.95, "pop"), (12.15, "pop")],
+    "37": [(0.1, "click"), (1.2, "pop"), (1.5, "swoosh"), (2.8, "thud"), (3.0, "thud"), (5.1, "click")],
+    "38": [(0.1, "click"), (2.3, "click"), (6.3, "swoosh"), (6.4, "thud"), (9.4, "click"), (11.55, "thud")],
+    "38b": [(0.1, "click"), (2.05, "impact"), (2.3, "impact"), (2.55, "impact"), (3.6, "thud"), (4.85, "scribble")],
+    "39": [(0.1, "click"), (1.6, "rise"), (1.7, "glitch"), (2.5, "pop"), (3.0, "click")],
 }
 
 
