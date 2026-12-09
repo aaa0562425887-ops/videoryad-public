@@ -1,0 +1,2 @@
+Движок ШАМАНЫ скопирован из kino-vanga (core/fx/karta/razbivka/sborka/shard/timing/vfx/zvuk.py + fonts + geo + zvuk/sfx).
+Музыкальные треки (zvuk/music) НЕ скопированы — для этого фильма музыка не выбрана, нужно слово Андрея или подбор по effects-library.

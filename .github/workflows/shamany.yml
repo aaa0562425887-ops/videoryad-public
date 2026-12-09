@@ -23,11 +23,26 @@ on:
       build_sheet:
         description: 'собрать .xlsx из shamany/<json>: имя json-файла'
         default: ""
+      scenes:
+        description: "сборка: какие сцены считать, списком JSON (пусто — не считать)"
+        default: ""
+      workers:
+        description: "сборка: процессов на сцену"
+        default: "4"
+      sborka:
+        description: "сборка: собрать фильм из клипов этих прогонов (run_id через запятую; self — клипы этого же прогона; пусто — нет)"
+        default: ""
+      otrezok:
+        description: "сборка: собрать только эти сцены подряд (первая минута и т.п.); пусто — весь фильм"
+        default: ""
+      shots:
+        description: "сборка: снимки страниц изданий: имя=URL через пробел (пусто — нет)"
+        default: ""
 concurrency:
   group: shamany-${{ github.run_id }}
   cancel-in-progress: false
 permissions:
-  contents: read
+  contents: write
 jobs:
   transcribe:
     if: github.event.inputs.transcribe != ''
@@ -185,3 +200,152 @@ jobs:
             out/sheet.xlsx
             out/sheet.xlsx.b64
           retention-days: 7
+
+  clip:
+    if: github.event.inputs.scenes != '' && github.event.inputs.scenes != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        scene: ${{ fromJSON(github.event.inputs.scenes) }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: shamany}
+      - run: pip install --quiet --upgrade numpy pillow imageio-ffmpeg
+      - name: ffmpeg
+        run: |
+          python3 - <<'EOF'
+          import imageio_ffmpeg, os
+          p = imageio_ffmpeg.get_ffmpeg_exe()
+          os.makedirs(os.path.expanduser("~/.local/bin"), exist_ok=True)
+          os.symlink(p, os.path.expanduser("~/.local/bin/ffmpeg"))
+          print(p)
+          EOF
+      - name: Клип сцены
+        env:
+          KINO_ARCHIV: ${{ github.workspace }}/shamany/archiv
+        run: |
+          cd shamany
+          time python3 shard.py "${{ matrix.scene }}" "$GITHUB_WORKSPACE/shamany_${{ matrix.scene }}.mp4" --workers ${{ github.event.inputs.workers }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shamany-${{ matrix.scene }}
+          path: shamany_${{ matrix.scene }}.mp4
+          retention-days: 2
+
+  build_shots:
+    if: github.event.inputs.shots != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - run: pip install --quiet playwright && python3 -m playwright install --with-deps chromium >/dev/null 2>&1
+      - name: Снимки страниц
+        run: |
+          mkdir -p shots
+          python3 - <<'PY'
+          import os, asyncio
+          from playwright.async_api import async_playwright
+          items = [x.split("=", 1) for x in os.environ["SHOTS"].split() if "=" in x]
+          async def main():
+              async with async_playwright() as p:
+                  b = await p.chromium.launch()
+                  ctx = await b.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1.5,
+                                            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36")
+                  for name, url in items:
+                      pg = await ctx.new_page()
+                      try:
+                          await pg.goto(url, wait_until="domcontentloaded", timeout=60000)
+                          await pg.wait_for_timeout(4000)
+                          for sel in ["button:has-text('Accept')", "button:has-text('Agree')", "button:has-text('I Accept')", "button:has-text('Got it')", "#onetrust-accept-btn-handler", "button[title='Accept']", "button:has-text('Accept all')", "button:has-text('AGREE')"]:
+                              try:
+                                  await pg.locator(sel).first.click(timeout=1500)
+                                  await pg.wait_for_timeout(800)
+                              except Exception:
+                                  pass
+                          await pg.screenshot(path=f"shots/{name}.png", full_page=True, clip={"x": 0, "y": 0, "width": 1440, "height": 5000})
+                          print("ok", name)
+                      except Exception as e:
+                          print("fail", name, e)
+                          try:
+                              await pg.screenshot(path=f"shots/{name}_partial.png")
+                          except Exception:
+                              pass
+                      await pg.close()
+                  await b.close()
+          asyncio.run(main())
+          PY
+        env:
+          SHOTS: ${{ github.event.inputs.shots }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shamany-shots
+          path: shots/*.png
+          retention-days: 3
+
+  sborka:
+    needs: [clip]
+    if: ${{ always() && github.event.inputs.sborka != '' && needs.clip.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: shamany}
+      - run: pip install --quiet numpy pillow imageio-ffmpeg
+      - name: ffmpeg
+        run: |
+          python3 - <<'EOF'
+          import imageio_ffmpeg, os
+          p = imageio_ffmpeg.get_ffmpeg_exe()
+          os.makedirs(os.path.expanduser("~/.local/bin"), exist_ok=True)
+          os.symlink(p, os.path.expanduser("~/.local/bin/ffmpeg"))
+          EOF
+          sudo apt-get install -y -qq fonts-liberation >/dev/null 2>&1 || true
+      - name: Клипы этого же прогона
+        if: contains(github.event.inputs.sborka, 'self')
+        uses: actions/download-artifact@v4
+        with: {path: clips_self, pattern: "shamany-*", merge-multiple: true}
+      - name: Клипы из прогонов
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p clips
+          IFS=',' read -ra RUNS <<< "${{ github.event.inputs.sborka }}"
+          for r in "${RUNS[@]}"; do
+            [ "$r" = "self" ] && continue
+            rm -rf tmpdl; mkdir tmpdl
+            gh run download "$r" -R "${{ github.repository }}" -D tmpdl || true
+            if [ -z "$(find tmpdl -name 'shamany_*.mp4' | head -1)" ]; then
+              echo "артефакт $r пуст — беру релиз shamany-$r"
+              gh release download "shamany-$r" -R "${{ github.repository }}" -p 'shamany_*.mp4' -D tmpdl || true
+            fi
+            find tmpdl -name 'shamany_*.mp4' -exec cp -f {} clips/ \;
+          done
+          find clips_self -name 'shamany_*.mp4' -exec cp -f {} clips/ \; 2>/dev/null || true
+          ls clips
+      - name: Сборка и звук
+        env:
+          KINO_ARCHIV: ${{ github.workspace }}/shamany/archiv
+          KINO_SCENES: ${{ github.event.inputs.otrezok }}
+        run: |
+          cd shamany
+          python3 sborka.py "$GITHUB_WORKSPACE/clips" golos/golos.mp3 golos/golos.srt "$GITHUB_WORKSPACE/film_golos.mp4"
+          python3 zvuk.py "$GITHUB_WORKSPACE/film_golos.mp4" "$GITHUB_WORKSPACE/film.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shamany-film
+          path: film.mp4
+          retention-days: 3
+
+  pack:
+    needs: [clip, sborka]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: clips, merge-multiple: true}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          ls -la clips
+          tag="shamany-${{ github.run_id }}"
+          gh release create "$tag" clips/* -R "${{ github.repository }}" -t "$tag" -n "Клипы сцен фильма ШАМАНЫ."
