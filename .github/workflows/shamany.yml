@@ -38,6 +38,9 @@ on:
       shots:
         description: "сборка: снимки страниц изданий: имя=URL через пробел (пусто — нет)"
         default: ""
+      listy:
+        description: "контактные листы 1 к/с из фильма прогона (run_id; self — из сборки этого прогона; пусто — нет)"
+        default: ""
 concurrency:
   group: shamany-${{ github.run_id }}
   cancel-in-progress: false
@@ -336,6 +339,40 @@ jobs:
           name: shamany-film
           path: film.mp4
           retention-days: 3
+
+  listy:
+    needs: [sborka]
+    if: ${{ always() && github.event.inputs.listy != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - run: pip install --quiet imageio-ffmpeg
+      - name: ffmpeg
+        run: |
+          python3 - <<'EOF'
+          import imageio_ffmpeg, os
+          p = imageio_ffmpeg.get_ffmpeg_exe()
+          os.makedirs(os.path.expanduser("~/.local/bin"), exist_ok=True)
+          os.symlink(p, os.path.expanduser("~/.local/bin/ffmpeg"))
+          EOF
+      - name: Фильм этого прогона
+        if: contains(github.event.inputs.listy, 'self')
+        uses: actions/download-artifact@v4
+        with: {name: shamany-film, path: film}
+      - name: Фильм прежнего прогона
+        if: ${{ !contains(github.event.inputs.listy, 'self') }}
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p film
+          gh run download "${{ github.event.inputs.listy }}" -n shamany-film -R "${{ github.repository }}" -D film
+      - name: Листы 1 к/с, 6×5 кадров на лист
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          mkdir -p listy
+          ffmpeg -nostdin -hide_banner -loglevel error -i film/film.mp4 -vf "fps=1,scale=320:-1,drawtext=text='%{pts\:hms}':x=8:y=8:fontsize=22:fontcolor=white:box=1:boxcolor=black@0.6,tile=6x5" -q:v 4 listy/list_%02d.jpg
+          ls -la listy
+      - uses: actions/upload-artifact@v4
+        with: {name: shamany-listy, path: listy/*.jpg, retention-days: 3}
 
   pack:
     needs: [clip, sborka]
