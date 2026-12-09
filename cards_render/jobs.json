@@ -1,0 +1,16 @@
+[
+ {
+  "scene": 43,
+  "view": "vyrezka.gazeta",
+  "dur": 10.16,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "photo": "cards/photo/card_043.jpg",
+   "author": "Зеленский",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ }
+]
