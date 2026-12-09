@@ -332,15 +332,15 @@ def s16(t, dur):
         yx, yy = RUS.xy(*K.CITIES["Якутск"])
         nx, ny = RUS.xy(*K.CITIES["Нерюнгри"])
         k_line = C.seg(tt, 0.2, c_posle - c_och + 1.2)
-        lays = [K.line_layer(ROUTE[:3], k_line, okno=RUS, width=4, dash=(16, 12), glow=True, head=True),
-                rings_at(nx, ny, tt, C.seg(tt, c_posle - c_och, c_posle - c_och + 0.5), a0=170),
-                K.city_layer(["Якутск"], 1.0, okno=RUS, px=30),
-                badge("pereskaz", C.seg(tt, 0.1, 0.6), W * 0.78, 150, px=36),
+        img = C.over(img, K.line_layer(ROUTE[:3], k_line, okno=RUS, width=4, dash=(16, 12), glow=True, head=True),
+                     rings_at(nx, ny, tt, C.seg(tt, c_posle - c_och, c_posle - c_och + 0.5), a0=170),
+                     K.city_layer(["Якутск"], 1.0, okno=RUS, px=30)).convert("RGB")
+        img = V.zoom_at(img, 1.25 + 0.05 * tt / max(1, d), (yx + nx) / 2, (yy + ny) / 2 + 60)
+        lays = [badge("pereskaz", C.seg(tt, 0.1, 0.6), W * 0.78, 150, px=36),
                 label("ОДНА ИЗ ОЧЕВИДИЦ ВСПОМИНАЛА", C.seg(tt, 0.3, 0.7), 215, 26, C.GREY, x=W * 0.78, anchor="ms", track=0.3),
                 word("ПОЛИТИЧЕСКАЯ ЦЕЛЬ", C.seg(tt, c_cel - c_och, c_cel - c_och + 0.4), H * 0.74, 90, "head", C.WHITE, 0.08, x=SAFE_X, anchor="ls", rise=26),
                 label("ПРОЗВУЧАЛА УЖЕ ПОСЛЕ ЯКУТИИ", C.seg(tt, c_posle - c_och, c_posle - c_och + 0.4), H * 0.74 + 50, 34, C.WHITE, x=SAFE_X, anchor="ls", track=0.3)]
         img = C.over(img, *lays).convert("RGB")
-        img = V.zoom_at(img, 1.25 + 0.05 * tt / max(1, d), (yx + nx) / 2, (yy + ny) / 2 + 60)
         return flash(C.grain(img, t, 0.03), tt, 0.08, 0.3)
 
     fn, tt, d = shots(t, [(0.0, a_press), (c_och, b_border)], dur)
@@ -434,9 +434,9 @@ def s19(t, dur):
     c_int = rel("19", 143.4)
     c_chita = rel("19", 144.4)
     c_cep = rel("19", 145.28)
-    img = foto_bg(F19, t, dur, dark=0.5, zoom=0.12, cx=0.5, cy=0.45, bw=0.3)
+    img = map_bg(t, dur, "Чита", dark=0.3, zoom=0.12, route=False)
     lays = [K.date_tag("4 ИЮЛЯ 2019", C.seg(t, c_4, c_4 + 0.4)),
-            C.caption("Чита", None, None, k=C.seg(t, c_chita, c_chita + 0.5))]
+            K.city_layer(["Чита"], C.seg(t, c_chita, c_chita + 0.4), okno=RUS, px=32)]
     lays += card_in("svoboda_chita", t, c_int, W * 0.32, H * 0.52, scale=0.6, side=-1)
     lays.append(word("ЧИТА", C.seg(t, c_chita, c_chita + 0.35), H * 0.48, 150, "head", C.WHITE, 0.1, x=W * 0.62, anchor="ls", rise=30))
     lays.append(word("И РИСУЕТ ЦЕПОЧКУ", C.seg(t, c_cep, c_cep + 0.4), H * 0.48 + 110, 72, "head", C.WHITE, 0.1, x=W * 0.62, anchor="ls", rise=22, maxw=W * 0.36))
@@ -497,6 +497,7 @@ def s21(t, dur):
             badge("sam", C.seg(t, c_samo - 0.3, c_samo + 0.2), W * 0.80, 150, px=36),
             word("САМОУПРАВЛЕНИЕ", C.seg(t, c_samo, c_samo + 0.4), H * 0.46 + 110, 70, "head", C.WHITE, 0.08, x=SAFE_X, anchor="ls", rise=20),
             word("ДОБРОВОЛЬНОСТЬ", C.seg(t, c_dobr, c_dobr + 0.4), H * 0.46 + 190, 70, "head", C.WHITE, 0.08, x=SAFE_X, anchor="ls", rise=20)]
+    lays += card_in("svoboda_chita", t, c_esli + 0.3, W * 0.74, H * 0.50, scale=0.5, side=1)
     ki = C.seg(t, c_imena, c_imena + 0.4)
     if ki > 0:
         lays.append(word("ИМЕНА РУКОВОДИТЕЛЕЙ", ki, H * 0.84, 72, "head", C.GREY_L, 0.1, x=SAFE_X, anchor="ls", rise=22))
@@ -547,7 +548,7 @@ def s23(t, dur):
     c_zhen = rel("23", 181.6)
     c_kto = rel("23", 182.42)
     c_kazh = rel("23", 184.6)
-    img = C.kb(dark_bg(12, (20, 20, 24)), t / max(1, dur), 0.04, 0.5, 0.5)
+    img = map_bg(t, dur, "Якутск", dark=0.45, zoom=0.05, route=False)
     fr = V.vid("kazh23", S0.KAZH, 10.0, size=(640, 360)).at(t)
     kv = C.seg(t, c_drug, c_drug + 0.5)
     lays = [label("КСТАТИ, О РУКОВОДИТЕЛЯХ", C.seg(t, c_kst, c_kst + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
@@ -616,17 +617,17 @@ def s24b(t, dur):
     yx, yy = RUS.xy(*K.CITIES["Якутск"])
     back = [BORDER_BI, K.CITIES["Чита"], K.CITIES["Нерюнгри"], K.CITIES["Якутск"]]
     kl = C.seg(t, c_uvoz, c_yak + 0.6)
-    lays = [K.line_layer(ROUTE[:5], 1.0, okno=RUS, width=3, dash=(16, 12), glow=False, head=False, color=C.GREY2),
-            K.line_layer(back, kl, okno=RUS, width=5, glow=True, head=True),
-            rings_at(yx, yy, t, C.seg(t, c_yak, c_yak + 0.5), a0=200),
-            K.city_layer(["Якутск"], C.seg(t, c_yak, c_yak + 0.4), okno=RUS, px=32),
-            word("УВОЗЯТ", C.seg(t, c_uvoz, c_uvoz + 0.35), H * 0.80, 110, "head", C.WHITE, 0.1, x=SAFE_X, anchor="ls", rise=28),
+    img = C.over(img, K.line_layer(ROUTE[:5], 1.0, okno=RUS, width=3, dash=(16, 12), glow=False, head=False, color=C.GREY2),
+                 K.line_layer(back, kl, okno=RUS, width=5, glow=True, head=True),
+                 rings_at(yx, yy, t, C.seg(t, c_yak, c_yak + 0.5), a0=200),
+                 K.city_layer(["Якутск"], C.seg(t, c_yak, c_yak + 0.4), okno=RUS, px=32)).convert("RGB")
+    img = V.zoom_at(img, 1.12, (bx + yx) / 2, (by + yy) / 2)
+    lays = [word("УВОЗЯТ", C.seg(t, c_uvoz, c_uvoz + 0.35), H * 0.80, 110, "head", C.WHITE, 0.1, x=SAFE_X, anchor="ls", rise=28),
             word("И ВОЗВРАЩАЮТ В ЯКУТСК", C.seg(t, c_yak, c_yak + 0.4), H * 0.80 + 70, 60, "head", C.WHITE, 0.1, x=SAFE_X, anchor="ls", rise=20)]
     lays += card_in("snob_zaderzhan", t, c_polic, W * 0.70, H * 0.40, scale=0.55, side=1)
     kr = C.seg(t, c_rozysk, c_rozysk + 0.5)
     lays.append(shtamp("В РОЗЫСК", kr, W * 0.70, H * 0.62, angle=-10.0, px=90))
     img = C.over(img, *lays).convert("RGB")
-    img = V.zoom_at(img, 1.12, (bx + yx) / 2, (by + yy) / 2)
     return C.finish(flash(C.grain(img, t, 0.03), t - c_rozysk, 0.08, 0.35) if t >= c_rozysk else C.grain(img, t, 0.03), t, dur, fi=0.0, fo=0.0, grain_k=0.0, vig=0.25)
 
 
@@ -669,11 +670,11 @@ def s26(t, dur):
     c_bog = rel("26", 221.70)
     c_21 = rel("26", 222.9)
     c_sam = rel("26", 224.58)
-    img = C.kb(dark_bg(13, (18, 18, 22)), t / max(1, dur), 0.04, 0.5, 0.5)
+    img = map_bg(t, dur, "Якутск", dark=0.4, zoom=0.05, route=True)
     lays = [label("УЖЕ ПОСЛЕ ЗАДЕРЖАНИЯ", C.seg(t, c_posle, c_posle + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
             red_line(C.seg(t, c_posle, c_posle + 0.4), SAFE_X, SAFE_X + 90, 168, 3),
             K.date_tag("ОКТЯБРЬ 2019", C.seg(t, c_okt, c_okt + 0.4))]
-    lays += card_in("lesmedia_2019", t, c_int, W * 0.30, H * 0.52, scale=0.62, side=-1)
+    lays += card_in("lesmedia_2019", t, c_posle + 0.2, W * 0.30, H * 0.52, scale=0.62, side=-1)
     lays.append(word("В НЁМ ОН НАЗЫВАЕТ ГОД", C.seg(t, c_god, c_god + 0.4), H * 0.36, 60, "head", C.GREY_L, 0.1, x=W * 0.58, anchor="ls", rise=20, maxw=W * 0.4))
     kf = C.seg(t, c_izg, c_21 + 0.3)
     if kf > 0:
@@ -697,10 +698,8 @@ def s27(t, dur):
     c_ne = rel("27", 233.82)
     c_prot = rel("27", 235.3)
     c_vsyu = rel("27", 236.6)
-    img = C.kb(dark_bg(14, (16, 16, 20)), t / max(1, dur), 0.04, 0.5, 0.5)
+    img = map_bg(t, dur, "Москва", dark=0.45, zoom=0.04, route=True)
     # фоном — чуть видная карта, чтобы не «слова на чёрном»
-    mp = C.fade(map_base(RUS, 1.6), 0.35)
-    img = Image.blend(img, C.kb(mp, t / max(1, dur), 0.06, 0.5, 0.5), 0.6)
     lays = [label("В ТОМ ЖЕ РАЗГОВОРЕ", C.seg(t, c_otk, c_otk + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
             red_line(C.seg(t, c_otk, c_otk + 0.4), SAFE_X, SAFE_X + 90, 168, 3),
             label("ОТКАЗЫВАЕТСЯ ОТ РОЛИ ГАДАТЕЛЯ", C.seg(t, c_gad, c_gad + 0.4), 215, 30, C.GREY_L, x=SAFE_X, anchor="ls", track=0.3)]
@@ -724,9 +723,7 @@ def s27b(t, dur):
     c_zam = rel("27b", 238.5)
     c_21 = rel("27b", 240.6)
     c_ne27 = rel("27b", 241.6)
-    img = C.kb(dark_bg(14, (16, 16, 20)), t / max(1, dur), 0.04, 0.5, 0.5)
-    mp = C.fade(map_base(RUS, 1.6), 0.35)
-    img = Image.blend(img, C.kb(mp, t / max(1, dur), 0.06, 0.5, 0.5), 0.6)
+    img = map_bg(t, dur, "Москва", dark=0.45, zoom=0.04, route=True)
     lays = [label("ЗАМЕТЬТЕ · ГОД НАЗВАН", C.seg(t, c_zam, c_zam + 0.4), H * 0.30, 44, C.WHITE, track=0.4)]
     k21 = C.seg(t, c_21, c_21 + 0.4)
     if k21 > 0:
@@ -762,7 +759,7 @@ def s29(t, dur):
     c_vper = rel("29", 251.5)
     c_prov = rel("29", 252.2)
     c_tri = rel("29", 253.80)
-    img = foto_bg(F29, t, dur, dark=0.6, zoom=0.1, cx=0.5, cy=0.45, bw=0.7)
+    img = map_bg(t, dur, "Якутск", dark=0.4, zoom=0.08, route=False)
     lays = [label("ЧТО БЫЛО С ГАБЫШЕВЫМ ПОСЛЕ ЗАДЕРЖАНИЯ", C.seg(t, c_chto, c_chto + 0.4), 150, 34, C.GREY_L, x=SAFE_X, anchor="ls", track=0.3),
             red_line(C.seg(t, c_chto, c_chto + 0.4), SAFE_X, SAFE_X + 90, 168, 3),
             word("ОТДЕЛЬНАЯ ГЛАВА", C.seg(t, c_glava, c_glava + 0.4), H * 0.42, 90, "head", C.WHITE, 0.08, x=SAFE_X, anchor="ls", rise=24),
@@ -780,9 +777,7 @@ def s30(t, dur):
     c_por = rel("30", 255.3)
     c_chto = rel("30", 256.46)
     c_vysh = rel("30", 258.38)
-    img = C.kb(dark_bg(15, (16, 16, 20)), t / max(1, dur), 0.03, 0.5, 0.5)
-    mp = C.fade(map_base(RUS, 1.4), 0.3)
-    img = Image.blend(img, C.kb(mp, t / max(1, dur), 0.05, 0.5, 0.5), 0.5)
+    img = map_bg(t, dur, "Чита", dark=0.5, zoom=0.04, route=True)
     kt = C.seg(t, c_tri, c_tri + 0.8)
     lays = [C.big_number("3 СРОКА", "ИХ БЫЛО", None, kt, cx=W * 0.5, cy=H * 0.42, px=260, count_from=0) if kt > 0 and t < c_chto else None]
     kh = C.seg(t, c_chto, c_chto + 0.6)
@@ -804,9 +799,7 @@ def s30b(t, dur):
     c_srok = rel("30b", 270.9)
 
     def a_row(tt, d):
-        img = C.kb(dark_bg(15, (16, 16, 20)), tt / max(1, d), 0.03, 0.5, 0.5)
-        mp = C.fade(map_base(RUS, 1.4), 0.3)
-        img = Image.blend(img, C.kb(mp, tt / max(1, d), 0.05, 0.5, 0.5), 0.5)
+        img = map_bg(tt, d, "Чита", dark=0.5, zoom=0.04, route=True)
         lays = [tablica(1.0, [C.seg(tt, c_okt - c_ob1 - 0.3, c_okt - c_ob1 + 0.3), 0, 0], []),
                 label("ОБЕЩАНИЕ ПЕРВОЕ", C.seg(tt, 0.05, 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
                 badge("sam", C.seg(tt, c_izg - c_ob1, c_izg - c_ob1 + 0.5), W * 0.80, 150, px=36)]
@@ -834,12 +827,10 @@ def s31(t, dur):
     c_rolik = rel("31", 275.0)
     c_svob = rel("31", 276.6)
     c_2mes = rel("31", 278.13)
-    img = C.kb(dark_bg(15, (16, 16, 20)), t / max(1, dur), 0.03, 0.5, 0.5)
-    mp = C.fade(map_base(RUS, 1.4), 0.3)
-    img = Image.blend(img, C.kb(mp, t / max(1, dur), 0.05, 0.5, 0.5), 0.5)
+    img = map_bg(t, dur, "Чита", dark=0.5, zoom=0.04, route=True)
     lays = [tablica(1.0, [1.0, C.seg(t, c_may - 0.3, c_may + 0.3), 0], [("ПРОШЁЛ", 1.0)]),
             label("ОБЕЩАНИЕ ВТОРОЕ", C.seg(t, c_ob2, c_ob2 + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35)]
-    lays += card_in("svoboda_2mes", t, c_rolik, W * 0.74, H * 0.72, scale=0.5, side=1)
+    lays += card_in("svoboda_2mes", t, c_ob2 + 0.3, W * 0.74, H * 0.72, scale=0.5, side=1)
     lays.append(word("СВОБОДА ЧЕРЕЗ ДВА МЕСЯЦА", C.seg(t, c_2mes - 0.5, c_2mes), H * 0.90, 72, "head", C.WHITE, 0.08, x=SAFE_X, anchor="ls", rise=22, maxw=W * 0.55))
     lays.append(badge("sam", C.seg(t, c_svob, c_svob + 0.5), SAFE_X + 180, H * 0.90 - 110, px=34))
     return C.finish(C.over(img, *lays).convert("RGB"), t, dur, fi=0.0, fo=0.0, grain_k=0.035, vig=0.3)
@@ -866,7 +857,7 @@ def s31b(t, dur):
         return C.over(img, *lays).convert("RGB")
 
     def b_kalendar(tt, d):
-        img = C.kb(dark_bg(16, (16, 16, 20)), tt / max(1, d), 0.03, 0.5, 0.5)
+        img = map_bg(tt, d, "Якутск", dark=0.5, zoom=0.05, route=False)
         card = paper_card("iyul2020", 520, 600, ["две тысячи двадцатый"], big="ИЮЛЬ", seed=9, blur_lines=False)
         kk = C.out_cubic(C.seg(tt, 0.1, 0.6))
         lays = [label("ОТ КАКОГО ДНЯ СЧИТАТЬ ДВА МЕСЯЦА — НЕ УТОЧНИЛ", C.seg(tt, 0.05, 0.45), 150, 32, C.GREY_L, x=SAFE_X, anchor="ls", track=0.3),
@@ -889,11 +880,11 @@ def s32(t, dur):
     c_smir = rel("32", 295.0)
     c_otk = rel("32", 296.5)
     c_bud = rel("32", 298.94)
-    img = C.kb(dark_bg(17, (18, 18, 22)), t / max(1, dur), 0.04, 0.5, 0.5)
+    img = map_bg(t, dur, "Якутск", dark=0.5, zoom=0.05, route=False)
     lays = [label("ДАЛЬШЕ — ПОВОРОТ", C.seg(t, c_dal, c_dal + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
             red_line(C.seg(t, c_dal, c_dal + 0.4), SAFE_X, SAFE_X + 90, 168, 3),
             K.date_tag("31 ИЮЛЯ 2020", C.seg(t, c_31, c_31 + 0.4))]
-    lays += card_in("smirilsya", t, c_zag, W * 0.32, H * 0.54, scale=0.64, side=-1)
+    lays += card_in("smirilsya", t, c_dal + 0.2, W * 0.32, H * 0.54, scale=0.64, side=-1)
     ks = C.seg(t, c_smir, c_smir + 0.5)
     if ks > 0:
         lays.append(fx.typed("«Я смирился»", ks, "serif", 110, C.WHITE, W * 0.58, H * 0.46, 0.0, True, t))
@@ -912,7 +903,7 @@ def s32b(t, dur):
     c_gad = rel("32b", 305.6)
     c_fix = rel("32b", 307.14)
     c_poz = rel("32b", 308.0)
-    img = C.kb(dark_bg(17, (18, 18, 22)), t / max(1, dur), 0.04, 0.5, 0.5)
+    img = map_bg(t, dur, "Якутск", dark=0.5, zoom=0.05, route=False)
     card = V.page_card("smirilsya")
     lays = [V.card_layer(card, W * 0.32, H * 0.54, scale=0.64, tilt=-0.2, rot=2.0, a=0.6),
             word("ПОЧЕМУ ОН ТАК СКАЗАЛ?", C.seg(t, c_poch, c_poch + 0.4), H * 0.40, 72, "head", C.WHITE, 0.08, x=W * 0.58, anchor="ls", rise=22, maxw=W * 0.38),
@@ -933,7 +924,7 @@ def s33(t, dur):
     c_doyd = rel("33", 316.62)
     fr = fyf_frame(0.5)
     img = C.kb(fyf_bg(0.5, 0.35), t / max(1, dur), 0.05, 0.5, 0.5)
-    kph = C.seg(t, c_rolik, c_rolik + 0.6)
+    kph = C.seg(t, c_derzh + 0.2, c_derzh + 0.8)
     # наезд на шапку ролика «ПРЕДСКАЗАНИЕ ШАМАНА»
     kz = C.seg(t, c_nazvan, c_nazvan + 0.8)
     lays = [label("ДЕРЖИТЕ ЭТО ИНТЕРВЬЮ В ГОЛОВЕ", C.seg(t, c_derzh, c_derzh + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
@@ -961,13 +952,11 @@ def s34(t, dur):
     c_ne = rel("34", 331.30)
 
     def a_row(tt, d):
-        img = C.kb(dark_bg(15, (16, 16, 20)), tt / max(1, d), 0.03, 0.5, 0.5)
-        mp = C.fade(map_base(RUS, 1.4), 0.3)
-        img = Image.blend(img, C.kb(mp, tt / max(1, d), 0.05, 0.5, 0.5), 0.5)
+        img = map_bg(tt, d, "Чита", dark=0.5, zoom=0.04, route=True)
         lays = [tablica(1.0, [1.0, 1.0, C.seg(tt, c_yan - c_ob3 - 0.3, c_yan - c_ob3 + 0.3)], [("ПРОШЁЛ", 1.0), ("ПРОШЁЛ", 1.0)]),
                 label("ОБЕЩАНИЕ ТРЕТЬЕ", C.seg(tt, 0.05, 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
                 badge("sam", C.seg(tt, c_srok - c_ob3, c_srok - c_ob3 + 0.5), W * 0.80, 150, px=36)]
-        lays += card_in("svoboda_2021", tt, c_yan - c_ob3 + 0.4, W * 0.76, H * 0.76, scale=0.48, side=1)
+        lays += card_in("svoboda_2021", tt, 0.3, W * 0.76, H * 0.76, scale=0.48, side=1)
         return C.over(img, *lays).convert("RGB")
 
     def b_avg(tt, d):
@@ -992,9 +981,7 @@ def s34b(t, dur):
     c_golos = rel("34b", 333.6)
     c_pochti = rel("34b", 334.42)
     c_per = rel("34b", 335.6)
-    img = C.kb(dark_bg(18, (14, 14, 17)), t / max(1, dur), 0.04, 0.5, 0.5)
-    mp = C.fade(map_base(RUS, 1.4), 0.3)
-    img = Image.blend(img, C.kb(mp, t / max(1, dur), 0.05, 0.5, 0.5), 0.5)
+    img = map_bg(t, dur, "Иркутск", dark=0.45, zoom=0.05, route=True)
     kb_ = C.seg(t, c_golos, c_golos + 0.5)
     lays = [label("ПОСЛЕ ЭТОГО", C.seg(t, c_posle, c_posle + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
             red_line(C.seg(t, c_posle, c_posle + 0.4), SAFE_X, SAFE_X + 90, 168, 3),
@@ -1017,11 +1004,11 @@ def s35(t, dur):
     c_dolg = rel("35", 342.53)
     c_itog = rel("35", 344.06)
     c_bez = rel("35", 345.2)
-    img = C.kb(dark_bg(19, (18, 18, 22)), t / max(1, dur), 0.04, 0.5, 0.5)
+    img = map_bg(t, dur, "Улан-Удэ", dark=0.45, zoom=0.05, route=True)
     lays = [K.date_tag("ОСЕНЬ 2022", C.seg(t, c_osen, c_osen + 0.4)),
             badge("pereskaz", C.seg(t, c_zasch, c_zasch + 0.5), W * 0.80, 150, px=36),
             label("ПО СЛОВАМ ЗАЩИТНИКА", C.seg(t, c_zasch + 0.3, c_zasch + 0.7), 215, 26, C.GREY_L, x=W * 0.80, anchor="ms", track=0.3)]
-    lays += card_in("mk_ulan_2022", t, c_tel, W * 0.32, H * 0.54, scale=0.62, side=-1)
+    lays += card_in("mk_ulan_2022", t, c_osen + 0.2, W * 0.32, H * 0.54, scale=0.62, side=-1)
     lays.append(word("ВОЙНА БУДЕТ ДОЛГОЙ", C.seg(t, c_dolg, c_dolg + 0.4), H * 0.44, 72, "head", C.WHITE, 0.08, x=W * 0.58, anchor="ls", rise=22, maxw=W * 0.38))
     lays.append(word("А ИТОГ ХОРОШИМ", C.seg(t, c_itog, c_itog + 0.4), H * 0.44 + 90, 72, "head", C.WHITE, 0.08, x=W * 0.58, anchor="ls", rise=22, maxw=W * 0.38))
     lays.append(label("БЕЗ ПОБЕДИТЕЛЯ · БЕЗ СРОКА", C.seg(t, c_bez, c_bez + 0.4), H * 0.44 + 160, 32, C.GREY_L, x=W * 0.58, anchor="ls", track=0.3))
@@ -1039,13 +1026,13 @@ def s36(t, dur):
     c_nar = rel("36", 356.02)
     c_ni = rel("36", 358.4)
     c_ruk = rel("36", 359.45)
-    img = C.kb(dark_bg(20, (18, 18, 22)), t / max(1, dur), 0.04, 0.5, 0.5)
+    img = map_bg(t, dur, "Якутск", dark=0.45, zoom=0.06, route=True)
     lays = [K.date_tag("АВГУСТ 2024", C.seg(t, c_ne, c_ne + 0.4), sub="не раньше"),
             label("ВИКТОР ЕГОРОВ · СОРАТНИК", C.seg(t, c_eg, c_eg + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
             red_line(C.seg(t, c_eg, c_eg + 0.4), SAFE_X, SAFE_X + 90, 168, 3),
             badge("pereskaz", C.seg(t, c_otv, c_otv + 0.5), W * 0.80, 150, px=36),
             label("ОТВЕТЫ ОТ ИМЕНИ ГАБЫШЕВА", C.seg(t, c_otv + 0.3, c_otv + 0.7), 215, 26, C.GREY_L, x=W * 0.80, anchor="ms", track=0.3)]
-    lays += card_in("egorov_tg", t, c_eg + 0.2, W * 0.70, H * 0.58, scale=0.56, side=1)
+    lays += card_in("egorov_tg", t, c_ne + 0.2, W * 0.70, H * 0.58, scale=0.56, side=1)
     items = [("ДОЛГАЯ ВОЙНА", c_dolg), ("ВНУТРЕННИЙ КРИЗИС", c_kriz), ("НАРОДЫ ВЫСТУПЯТ ПРОТИВ ДЕМОНА", c_nar)]
     for i, (txt, c) in enumerate(items):
         k = C.seg(t, c, c + 0.4)
@@ -1068,7 +1055,7 @@ def s37(t, dur):
     c_per = rel("37", 363.0)
     c_pob = rel("37", 364.6)
     c_ni = rel("37", 366.90)
-    img = C.kb(dark_bg(21, (18, 18, 22)), t / max(1, dur), 0.04, 0.5, 0.5)
+    img = map_bg(t, dur, "Красноярск", dark=0.45, zoom=0.05, route=True)
     lays = [K.date_tag("АВГУСТ 2026", C.seg(t, c_avg, c_avg + 0.4)),
             badge("pereskaz", C.seg(t, c_per, c_per + 0.5), W * 0.80, 150, px=36)]
     lays += card_in("svoboda_rifmy", t, c_avg + 0.3, W * 0.32, H * 0.54, scale=0.62, side=-1)
@@ -1087,11 +1074,11 @@ def s38(t, dur):
     c_och = rel("38", 376.46)
     c_24 = rel("38", 377.89)
     c_ne = rel("38", 380.05)
-    img = C.kb(dark_bg(22, (18, 18, 22)), t / max(1, dur), 0.04, 0.5, 0.5)
+    img = map_bg(t, dur, "Новосибирск", dark=0.45, zoom=0.05, route=True)
     lays = [label("ОДНО СВИДЕТЕЛЬСТВО ПРОТИВ ЛЕГЕНДЫ", C.seg(t, c_odno, c_odno + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
             red_line(C.seg(t, c_odno, c_odno + 0.4), SAFE_X, SAFE_X + 90, 168, 3),
             label("БУДТО ОН ПРЕДСКАЗАЛ ВСЁ", C.seg(t, c_leg, c_leg + 0.4), 215, 30, C.GREY_L, x=SAFE_X, anchor="ls", track=0.3)]
-    lays += card_in("holod_bubenets", t, c_bub, W * 0.32, H * 0.56, scale=0.62, side=-1)
+    lays += card_in("holod_bubenets", t, c_odno + 0.3, W * 0.32, H * 0.56, scale=0.62, side=-1)
     lays.append(word("БЕАТА БУБЕНЕЦ", C.seg(t, c_bub, c_bub + 0.4), H * 0.44, 80, "head", C.WHITE, 0.08, x=W * 0.58, anchor="ls", rise=22, maxw=W * 0.38))
     lays.append(label("РЕЖИССЁР · ОЧЕВИДЕЦ ПОХОДА", C.seg(t, c_och, c_och + 0.4), H * 0.44 + 46, 28, C.GREY_L, x=W * 0.58, anchor="ls", track=0.3))
     lays.append(K.date_tag("2024", C.seg(t, c_24, c_24 + 0.4), sub="вспоминала"))
@@ -1108,9 +1095,7 @@ def s38b(t, dur):
     c_vse = rel("38b", 384.06)
     c_27 = rel("38b", 385.6)
     c_net = rel("38b", 386.85)
-    img = C.kb(dark_bg(15, (16, 16, 20)), t / max(1, dur), 0.03, 0.5, 0.5)
-    mp = C.fade(map_base(RUS, 1.4), 0.3)
-    img = Image.blend(img, C.kb(mp, t / max(1, dur), 0.05, 0.5, 0.5), 0.5)
+    img = map_bg(t, dur, "Чита", dark=0.5, zoom=0.04, route=True)
     ks = [C.seg(t, c_vse + i * 0.25, c_vse + i * 0.25 + 0.4) for i in range(3)]
     lays = [tablica(1.0, [1.0, 1.0, 1.0], [("ПРОШЁЛ", k) for k in ks]),
             label("ИТОГО", C.seg(t, c_itogo, c_itogo + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
