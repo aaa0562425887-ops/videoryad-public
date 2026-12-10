@@ -24,8 +24,15 @@ import karta as K
 import vfx as V
 from core import W, H, SS
 from vfx import SAFE_X, SAFE_Y, word, label, red_line, flash, shots, dark_bg, black, fit_px
-from scenes import rel, badge, map_bg, phone_layer, fyf_frame, fyf_bg, paper_card, silhouette, timer_layer, FYF, PH_W, PH_H
+from scenes import rel, badge, map_bg, phone_layer, fyf_frame, fyf_bg, paper_card, silhouette, timer_layer, FYF, PH_W, PH_H, foto_bg, _foto
 from scenes2 import card_in, shtamp, seam_split
+
+
+def yak_or_map(tt, d, dark=0.55, zoom=0.06, cx=0.5, cy=0.5):
+    """фон: фото Якутска, если скачано (его слово 10.12: больше картинок), иначе карта с кольцом"""
+    if os.path.exists(C.apath(_foto("yakutsk_c"))):
+        return foto_bg("yakutsk_c", tt, d, dark=dark, zoom=zoom, cx=cx, cy=cy)
+    return map_bg(tt, d, "Якутск", dark=0.5, zoom=0.05, route=False)
 
 
 def pcard(*a, **k):
@@ -544,7 +551,7 @@ def s46(t, dur):
     c_bol = rel("46", 437.0)
 
     def a_visit(tt, d):
-        img = map_bg(tt, d, "Якутск", dark=0.5, zoom=0.05, route=False)
+        img = yak_or_map(tt, d)
         lays = [K.date_tag("21 ОКТЯБРЯ 2026", C.seg(tt, 0.0, 0.4), sub="по его словам"),
                 label("ЕГОРОВ НАВЕЩАЕТ ГАБЫШЕВА", C.seg(tt, c_nav - c_21, c_nav - c_21 + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
                 red_line(C.seg(tt, c_nav - c_21, c_nav - c_21 + 0.4), SAFE_X, SAFE_X + 90, 168, 3),
@@ -1019,7 +1026,7 @@ def s61(t, dur):
     c_ne = rel("61", 567.0)
 
     def a_adv(tt, d):
-        img = map_bg(tt, d, "Якутск", dark=0.5, zoom=0.05, route=False)
+        img = yak_or_map(tt, d + 6, cx=0.5, cy=0.4)
         lays = [K.date_tag("ДЕКАБРЬ 2026", C.seg(tt, 0.0, 0.4)),
                 label("АЛЕКСЕЙ ПРЯНИШНИКОВ · АДВОКАТ", C.seg(tt, c_adv - c_dek, c_adv - c_dek + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
                 red_line(C.seg(tt, c_adv - c_dek, c_adv - c_dek + 0.4), SAFE_X, SAFE_X + 90, 168, 3),

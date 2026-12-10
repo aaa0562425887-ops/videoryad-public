@@ -338,7 +338,7 @@ def s01(t, dur):
                 K.city_layer(["Якутск"], C.seg(tt, 0.05, 0.4), okno=RUS, px=34, side={"Якутск": "r"})]
         if k_line > 0:
             lays.append(K.line_layer(ROUTE, k_line, okno=RUS, width=4, dash=(16, 12), glow=True, head=True))
-        lays.append(K.city_layer(["Москва"], C.seg(tt, c_mos - c_yak + 0.1, c_mos - c_yak + 0.5), okno=RUS, px=34, side={"Москва": "l"}))
+        lays.append(K.city_layer(["Москва"], C.seg(tt, c_mos - c_yak + 0.1, c_mos - c_yak + 0.5), okno=RUS, px=34, side={"Москва": "r"}))   # его замечание №6 09.12: подпись справа, не режется краем
         lays.append(K.date_tag("МАРТ 2019", C.seg(tt, 0.0, 0.4)))
         kp = C.seg(tt, c_pesh - c_yak, c_pesh - c_yak + 0.4)
         lays.append(word("ПЕШКОМ", kp, H * 0.84, 150, "head", C.WHITE, 0.12, rise=36))
