@@ -177,7 +177,7 @@ def s116(t, dur):
     c_etn = rel("116", 1117.90)
     lx, _ = fx.lampa_pos(t, W * 0.42, 160.0, 4.0)
     img = stol(t, dur, lx, dark=0.1, zoom=0.03)
-    kn = C.seg(t, c_ind - 0.4, c_ind + 0.3)
+    kn = C.seg(t, c_itak + 0.3, c_itak + 0.9)
     lays = [label("ИТАК, ГАЗЕТА", C.seg(t, c_itak, c_itak + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
             red_line(C.seg(t, c_itak, c_itak + 0.4), SAFE_X, SAFE_X + 90, 168, 3),
             K.date_tag("15 НОЯБРЯ 2013", C.seg(t, c_15, c_15 + 0.4)),
@@ -406,7 +406,7 @@ def s121(t, dur):
     img = C.kb(dark_bg(seed=105, tone=(24, 23, 26)), t / max(0.5, dur), 0.03, 0.5, 0.5)
     lays = [label("А ЧТО ГОВОРИЛ ОН САМ?", C.seg(t, c_sam, c_sam + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
             red_line(C.seg(t, c_sam, c_sam + 0.4), SAFE_X, SAFE_X + 90, 168, 3),
-            V.portret_layer(sv_card(t, 0.0 + t, 720, 540), W * 0.30, H * 0.46, C.seg(t, c_golos - 0.2, c_golos + 0.4), ang=1.5, rise=70),
+            V.portret_layer(sv_card(t, 0.0 + t, 720, 540), W * 0.30, H * 0.46, C.seg(t, 0.1, 0.7), ang=1.5, rise=70),
             badge("sam", C.seg(t, c_golos, c_golos + 0.5), W * 0.30, H * 0.46 + 320, px=34)]
     kt = C.seg(t, c_tv3, c_tv3 + 0.4)
     if kt > 0:
