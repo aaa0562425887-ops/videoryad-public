@@ -260,7 +260,7 @@ def main():
     # 4. склейка видео + звук
     run([FF, "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
          "-f", "concat", "-safe", "0", "-i", lst, "-i", audio] + vf + [
-         "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-maxrate", "12M", "-bufsize", "24M",
+         "-c:v", "libx264", "-preset", os.environ.get("KINO_PRESET", "faster" if not os.environ.get("KINO_SCENES") else "medium"), "-crf", "22", "-maxrate", "12M", "-bufsize", "24M",   # целый фильм — faster (в два раза быстрее medium), отрезки — medium
          "-pix_fmt", "yuv420p", "-af", "apad", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out])
     print("готово:", out, os.path.getsize(out) // (1024 * 1024), "МБ")
 
