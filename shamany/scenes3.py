@@ -27,6 +27,11 @@ from vfx import SAFE_X, SAFE_Y, word, label, red_line, flash, shots, dark_bg, bl
 from scenes import rel, badge, map_bg, phone_layer, fyf_frame, fyf_bg, paper_card, silhouette, timer_layer, FYF, PH_W, PH_H
 from scenes2 import card_in, shtamp, seam_split
 
+
+def pcard(*a, **k):
+    """бумажная карточка в RGBA — для portret_layer (paper_card отдаёт RGB)"""
+    return paper_card(*a, **k).convert("RGBA")
+
 SCENES = {}
 
 
@@ -740,8 +745,8 @@ def s52(t, dur):
     c_min = rel("52", 477.6)
     lx, _ = fx.lampa_pos(t, W * 0.5, 420.0, 3.2)
     img = stol(t, dur, lx, dark=0.08, zoom=0.04)
-    c36 = paper_card("z36", 520, 600, ["месяцев"], big="36", seed=12)
-    cgz = paper_card("z2013", 520, 600, ["газета"], big="2013", seed=14)
+    c36 = pcard("z36", 520, 600, ["месяцев"], big="36", seed=12)
+    cgz = pcard("z2013", 520, 600, ["газета"], big="2013", seed=14)
     lays = [label("ВПЕРЕДИ ЕЩЁ ДВЕ ЗАГАДКИ", C.seg(t, c_vper, c_vper + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
             red_line(C.seg(t, c_vper, c_vper + 0.4), SAFE_X, SAFE_X + 90, 168, 3),
             V.portret_layer(c36, W * 0.33, H * 0.58, C.seg(t, c_36, c_36 + 0.6), ang=-4.0, rise=80),
@@ -1075,12 +1080,12 @@ def s62(t, dur):
     lays.append(phone_layer(fyf_frame(10.0 + t * 0.3), W * 0.16, H * 0.60, 0.42, kph))
     kk = C.seg(t, c_kom, c_kom + 0.6)
     if kk > 0:
-        card = paper_card("komissia", 560, 380, ["ссылается на видео", "с предсказанием на 2028 год"], big=None, seed=21, blur_lines=False)
+        card = pcard("komissia", 560, 380, ["ссылается на видео", "с предсказанием на 2028 год"], big=None, seed=21, blur_lines=False)
         lays.append(V.portret_layer(card, W * 0.47, H * 0.60, kk, ang=-2.0, rise=60))
         lays.append(label("ВРАЧЕБНАЯ КОМИССИЯ", C.clamp(kk * 2), H * 0.60 - 230, 34, C.WHITE, x=W * 0.47, anchor="ms", track=0.35))
     ks = C.seg(t, c_sud, c_sud + 0.6)
     if ks > 0:
-        card2 = paper_card("sud", 560, 380, ["Якутский городской суд", "заседание о продлении лечения"], big=None, seed=22, blur_lines=False)
+        card2 = pcard("sud", 560, 380, ["Якутский городской суд", "заседание о продлении лечения"], big=None, seed=22, blur_lines=False)
         lays.append(V.portret_layer(card2, W * 0.80, H * 0.60, ks, ang=2.5, rise=60))
         lays.append(label("ЯКУТСКИЙ ГОРОДСКОЙ СУД", C.clamp(ks * 2), H * 0.60 - 230, 34, C.WHITE, x=W * 0.80, anchor="ms", track=0.35))
     lay = C.layer()
@@ -1118,7 +1123,7 @@ def s63(t, dur):
 
     def a_sud(tt, d):
         img = map_bg(tt, d, "Якутск", dark=0.55, zoom=0.05, route=False)
-        card2 = paper_card("sud", 560, 380, ["Якутский городской суд", "заседание о продлении лечения"], big=None, seed=22, blur_lines=False)
+        card2 = pcard("sud", 560, 380, ["Якутский городской суд", "заседание о продлении лечения"], big=None, seed=22, blur_lines=False)
         kk = C.out_cubic(C.seg(tt, 0.0, 0.5))
         lays = [V.portret_layer(card2, C.lerp(W * 0.80, W * 0.70, kk), H * 0.58, 1.0, ang=2.5, rise=0),
                 label("СУД", C.seg(tt, 0.0, 0.3), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
@@ -1135,7 +1140,7 @@ def s63(t, dur):
     def b_glava(tt, d):
         lx, _ = fx.lampa_pos(tt, W * 0.5, 300.0, 3.6)
         img = stol(tt, d, lx, dark=0.08, zoom=0.04)
-        card = paper_card("glava_gab", 620, 640, ["кто он и что с ним стало"], big="ГЛАВА", seed=31)
+        card = pcard("glava_gab", 620, 640, ["кто он и что с ним стало"], big="ГЛАВА", seed=31)
         k = C.seg(tt, 0.0, 0.6)
         lays = [V.portret_layer(card, W * 0.62, H * 0.58, k, ang=-3.0, rise=80),
                 silhouette(C.seg(tt, 0.2, 0.7), W * 0.26, H * 0.60, 460, q=False),
