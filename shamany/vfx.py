@@ -335,8 +335,9 @@ def _persp(pa, pb):
     return tuple(res)
 
 
-def outlet_tag(name, k, x=W - SAFE_X, y=140):
-    """плашка издания и даты — справа сверху, как date_tag карты"""
+def outlet_tag(name, k, x=W - SAFE_X, y=250):
+    """плашка издания и даты — справа, ПОД зоной даты карты (karta.date_tag живёт на y=120–175):
+    один угол — одна надпись (его замечание №9 10.12.2026: «YouTube · Виктор Егоров» сливалось с «13 октября 2026»)"""
     if k <= 0:
         return None
     _, outlet, date, _, _ = SHOTS[name]
