@@ -338,12 +338,13 @@ def lin_scene(sid, v_date, v_card, card, idx, items, v_end_extra=None, bg="kaz",
             cb = rel(sid, v_badge)
             lays.append(badge(badge_kind, C.seg(t, cb, cb + 0.5), SAFE_X + 150, 150, px=34))
         y = H * 0.30
-        for txt, v, px, col in items:
+        for n_, (txt, v, px, col) in enumerate(items):
+            if n_ > 0:
+                y += px * 1.3          # шаг — по кеглю ТЕКУЩЕЙ строки: крупное слово не лезет на мелкое над ним
             c = rel(sid, v)
             k = C.seg(t, c, c + 0.4)
             if k > 0:
                 lays.append(word(txt, k, y, px, "head", col, 0.08, x=SAFE_X, anchor="ls", rise=18, maxw=W * 0.44))
-            y += px * 1.25
         ks = [1.0] * idx + [C.seg(t, c_date + 0.2, c_date + 0.6)] + [0.0] * (6 - idx)
         lays.append(lineyka(ks, hl=[idx], dim=0.9))
         out = C.over(img, *lays).convert("RGB")
@@ -385,27 +386,27 @@ def s72(t, dur):
     c_vern = rel("72", 657.3)
     img = C.kb(dark_bg(seed=27, tone=(26, 24, 26)), t / max(0.5, dur), 0.03, 0.5, 0.5)
     k27 = C.seg(t, c_27, c_27 + 0.9)
+    kz = C.out_cubic(C.seg(t, c_zap, c_zap + 0.6))
     lays = []
     if k27 > 0:
-        lays.append(V.cifry(k27, t, px=int(C.lerp(460, 300, C.out_cubic(C.seg(t, c_zap, c_zap + 0.6)))), text="2027", glow=1.0 if k27 >= 1 else 0.5 * k27))
-    lays.append(label("ВПЕРВЫЕ", C.seg(t, c_vperv, c_vperv + 0.4), H * 0.5 + 280, 44, C.WHITE, track=0.5))
-    kz = C.seg(t, c_zap, c_zap + 0.4)
-    if kz > 0:
-        lays.append(label("ЗАПОМНИТЕ, В КАКОМ ВИДЕ ОН ПРОЗВУЧАЛ", kz, 150, 36, C.WHITE, x=SAFE_X, anchor="ls", track=0.35))
-        lays.append(red_line(kz, SAFE_X, SAFE_X + 90, 168, 3))
+        lays.append(V.cifry(k27, t, px=int(C.lerp(440, 300, kz)), text="2027", glow=1.0 if k27 >= 1 else 0.5 * k27))
+    lays.append(label("ВПЕРВЫЕ", C.seg(t, c_vperv, c_vperv + 0.4), H * 0.5 + 250 - 60 * kz, 44, C.WHITE, track=0.5))
+    kzl = C.seg(t, c_zap, c_zap + 0.4)
+    if kzl > 0:
+        lays.append(label("ЗАПОМНИТЕ, В КАКОМ ВИДЕ ОН ПРОЗВУЧАЛ", kzl, 150, 36, C.WHITE, x=SAFE_X, anchor="ls", track=0.35))
+        lays.append(red_line(kzl, SAFE_X, SAFE_X + 90, 168, 3))
     kp = C.seg(t, c_prov, c_prov + 0.45)
     if kp > 0:
-        lays.append(word("ПРОВОКАЦИИ", kp, H * 0.5 + 400, 140, "head", C.WHITE, 0.1, x=W * 0.5, anchor="ms", rise=30))
+        lays.append(word("ПРОВОКАЦИИ", kp, H * 0.84, 110, "head", C.WHITE, 0.1, x=W * 0.5, anchor="ms", rise=30))
     for j, (txt, c) in enumerate((("НЕ ВЛАСТЬ", c_ne), ("НЕ ПУТИН", c_putin))):
         k = C.seg(t, c, c + 0.4)
         if k > 0:
-            x = W * (0.25 if j == 0 else 0.75)
+            x = W * (0.22 if j == 0 else 0.78)
             lays.append(word(txt, k, H * 0.30, 64, "head", C.GREY_L, 0.08, x=x, anchor="ms", rise=18))
             lays.append(red_line(C.seg(t, c + 0.2, c + 0.5), x - 180, x + 180, H * 0.30 - 22, 6))
     kv = C.seg(t, c_vern, c_vern + 0.4)
     if kv > 0:
-        lays.append(label("К ЭТОМУ МЫ ВЕРНЁМСЯ", kv, H - 100, 30, C.GREY_L, track=0.35))
-    lays.append(lineyka([1.0] * 4 + [0.0] * 3, hl=[3], dim=0.5, y=H - 150 - 0))
+        lays.append(label("К ЭТОМУ МЫ ВЕРНЁМСЯ", kv, H - 70, 30, C.GREY_L, track=0.35))
     out = C.over(img, *lays).convert("RGB")
     return C.finish(flash(out, t - c_27, 0.08, 0.4) if t >= c_27 else out, t, dur, fi=0.0, fo=0.0, grain_k=0.03, vig=0.3)
 
@@ -421,12 +422,13 @@ def video_scene(sid, key, src, v_date, v_card, idx, items, v_badge, date_text):
             lays.append(V.portret_layer(kz_card(key, t, src + t, 720, 540), W * 0.68, H * 0.46, kc, ang=-1.5, rise=70))
         lays.append(badge("sam", C.seg(t, c_b, c_b + 0.5), SAFE_X + 150, 150, px=34))
         y = H * 0.30
-        for txt, v, px, col in items:
+        for n_, (txt, v, px, col) in enumerate(items):
+            if n_ > 0:
+                y += px * 1.3
             c = rel(sid, v)
             k = C.seg(t, c, c + 0.4)
             if k > 0:
                 lays.append(word(txt, k, y, px, "head", col, 0.08, x=SAFE_X, anchor="ls", rise=18, maxw=W * 0.40))
-            y += px * 1.25
         ks = [1.0] * idx + [C.seg(t, c_date + 0.2, c_date + 0.6)] + [0.0] * (6 - idx)
         lays.append(lineyka(ks, hl=[idx], dim=0.9))
         out = C.over(img, *lays).convert("RGB")
@@ -457,15 +459,16 @@ def s75(t, dur):
     img = C.kb(dark_bg(seed=41, tone=(14, 14, 20)), t / max(0.5, dur), 0.03, 0.5, 0.5)
     lays = [label("ОСНОВАНИЕ ОНА НАЗЫВАЕТ САМА", C.seg(t, c_osn, c_osn + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
             red_line(C.seg(t, c_osn, c_osn + 0.4), SAFE_X, SAFE_X + 90, 168, 3),
-            badge("sam", C.seg(t, c_osn + 0.5, c_osn + 1.0), SAFE_X + 150, 215, px=30)]
+            badge("sam", C.seg(t, c_osn + 0.5, c_osn + 1.0), SAFE_X + 150, 215, px=30),
+            V.portret_layer(kz_card("td_2510", t, 12.0 + t, 440, 400), W * 0.17, H * 0.60, C.seg(t, 0.0, 0.6), ang=-2.0, rise=60)]
     for i, (stem, name, c) in enumerate((("luna_a", "Луна", c_luna), ("mars_a", "Марс", c_mars), ("saturn_a", "Сатурн", c_sat))):
         k = C.seg(t, c, c + 0.6)
         if k > 0:
-            tex = V.portret(_foto(stem), 460, 460, [name, "снимок NASA"], bw=False, cy_crop=0.5)
-            lays.append(V.portret_layer(tex, W * (0.25 + 0.25 * i), H * 0.56, k, ang=(-3.0, 2.0, -2.0)[i], rise=80))
-    kp = C.seg(t, c_luna, c_luna + 0.4)
+            tex = V.portret(_foto(stem), 400, 400, [name, "снимок NASA"], bw=False, cy_crop=0.5)
+            lays.append(V.portret_layer(tex, W * (0.44 + 0.21 * i), H * 0.60, k, ang=(-3.0, 2.0, -2.0)[i], rise=80))
+    kp = C.seg(t, c_osn + 0.6, c_osn + 1.0)
     if kp > 0:
-        lays.append(word("ПОЛОЖЕНИЕ ПЛАНЕТ", kp, H * 0.30, 72, "head", C.WHITE, 0.08, x=W * 0.5, anchor="ms", rise=20))
+        lays.append(word("ПОЛОЖЕНИЕ ПЛАНЕТ", kp, H * 0.30, 72, "head", C.WHITE, 0.08, x=W * 0.62, anchor="ms", rise=20))
     out = C.over(img, *lays).convert("RGB")
     for c in (c_luna, c_mars, c_sat):
         if c <= t < c + 0.08:
@@ -523,10 +526,12 @@ def s76b(t, dur):
             badge("sam", 1.0, W * 0.72, 150, px=40, scale=1.1),
             K.date_tag("МАРТ 2026", 1.0, sub="11 марта", x=W - SAFE_X, y=H - 120)]
     # её слова — набираются по ходу звука (секунды вставки от начала клипа 8,2)
+    x0 = W * 0.60
     for i, (txt, c) in enumerate((("— 36 МЕСЯЦЕВ ЕЩЁ БУДУТ ИДТИ", 1.3), ("— С СЕГОДНЯШНЕГО ДНЯ?", 3.66), ("— ДА, С СЕГОДНЯШНЕГО ДНЯ", 4.5))):
         k = C.seg(t, c, c + 1.2)
         if k > 0:
-            lays.append(fx.typed(txt, k, "head", 52 if i != 1 else 44, C.WHITE if i != 1 else C.GREY_L, W * 0.60, H * 0.36 + i * 100, 0.04, k < 1, t))
+            px = fit_px(txt, "head", 48 if i != 1 else 40, W - SAFE_X - x0 - 20, 0.04)   # строка не уходит за правый край
+            lays.append(fx.typed(txt, k, "head", px, C.WHITE if i != 1 else C.GREY_L, x0, H * 0.36 + i * 100, 0.04, k < 1, t))
     lays.append(lineyka([1.0] * 7, hl=[6], dim=0.9))
     out = C.over(img, *lays).convert("RGB")
     return C.finish(out, t, dur, fi=0.0, fo=0.0, grain_k=0.035, vig=0.3)
@@ -614,7 +619,7 @@ def s78(t, dur):
         lays.append(C.done(lay))
     km = C.seg(t, c_narez, c_narez + 0.4)
     if km > 0:
-        lays.append(word("НАРЕЗКИ", km, H * 0.30, 96, "head", C.WHITE, 0.1, x=W * 0.5, anchor="ms", rise=24))
+        lays.append(word("НАРЕЗКИ", km, H * 0.24, 96, "head", C.WHITE, 0.1, x=W * 0.5, anchor="ms", rise=24))
     kv = C.seg(t, c_nov, c_nov + 0.4)
     if kv > 0:
         lays.append(word("НОВЫХ ПРОРОЧЕСТВ В НИХ НЕТ", kv, H - 110, 64, "head", C.WHITE, 0.08, x=W * 0.5, anchor="ms", rise=18, maxw=W * 0.84))
@@ -729,7 +734,8 @@ def s82(t, dur):
         lays = [label("ОДНА ФРАЗА ПРО РОССИЮ ИЗНУТРИ", C.seg(tt, c_odna, c_odna + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
                 red_line(C.seg(tt, c_odna, c_odna + 0.4), SAFE_X, SAFE_X + 90, 168, 3),
                 K.date_tag("АПРЕЛЬ 2025", C.seg(tt, c_apr, c_apr + 0.4)),
-                badge("pereskaz", C.seg(tt, c_per, c_per + 0.5), SAFE_X + 150, 215, px=30)]
+                badge("pereskaz", C.seg(tt, c_per, c_per + 0.5), SAFE_X + 150, 215, px=30),
+                word("РОССИЯ ИЗНУТРИ", C.seg(tt, c_odna + 0.4, c_odna + 0.8), H * 0.34, 84, "head", C.WHITE, 0.08, x=SAFE_X, anchor="ls", rise=22, maxw=W * 0.42)]
         lays += card_in("fedpress_2025_04", tt, c_fed, W * 0.68, H * 0.50, scale=0.52, side=1)
         kd = C.seg(tt, c_do28, c_do28 + 0.4)
         if kd > 0:
@@ -760,7 +766,9 @@ def s83(t, dur):
     c_dve = rel("83", 768.69)
     lx, _ = fx.lampa_pos(t, W * 0.5, 300.0, 3.6)
     img = stol(t, dur, lx, dark=0.1, zoom=0.04)
-    lays = [badge("pereskaz", C.seg(t, c_per, c_per + 0.5), W * 0.5, H * 0.20, px=44, scale=1.2),
+    kf = 1.0 - 0.6 * C.out_cubic(C.seg(t, c_odna - 0.3, c_odna + 0.3))
+    lays = [V.card_layer(V.page_card("fedpress_2025_04"), W * 0.5, H * 0.58, scale=0.5 * kf, tilt=0.0, rot=-2.0, a=0.6 * kf),
+            badge("pereskaz", C.seg(t, c_per, c_per + 0.5), W * 0.5, H * 0.20, px=44, scale=1.2),
             label("СВЕРИТЬ С ЗАПИСЬЮ НЕ УДАЛОСЬ", C.seg(t, c_sver, c_sver + 0.4), H * 0.20 + 70, 32, C.GREY_L, track=0.35)]
     for j in range(2):
         kq = C.seg(t, c_ne + j * 0.2, c_ne + 0.3 + j * 0.2)
