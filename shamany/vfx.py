@@ -213,6 +213,7 @@ SHOT_VIEW = {"vt": (3650, 1300), "unilad": (800, 1300), "newsner": (560, 1100), 
 # рамка строки про 2027 на снимке (x0, y0, x1, y1) в px снимка; None — типографская копия
 SHOT_LINE = {"vt": (480, 4075, 1660, 4160), "unilad": (20, 6385, 1515, 6465), "newsner": (105, 3590, 1110, 3665), "skyhistory": None}
 # рамка ПОСЛЕДНЕЙ строки фразы (там год) — под ней красная черта
+SHOT_X = {}   # x-центр окна снимка в px снимка (узкие виджеты Телеграма у левого края); нет — по центру
 SHOT_UNDER = {"vt": (480, 4120, 1180, 4160), "unilad": (20, 6428, 500, 6465), "newsner": (105, 3630, 640, 3665)}
 
 _sh = {}
@@ -260,7 +261,8 @@ def page_card(name, size=(1280, 760)):
             ww = hh * cw / ch
             if ww > iw:
                 ww, hh = iw, iw * ch / cw
-            x0 = max(0, (iw - ww) / 2)
+            xc = SHOT_X.get(name, iw / 2)
+            x0 = min(max(0, xc - ww / 2), max(0, iw - ww))
             crop = im.crop((int(x0), int(max(0, yc - hh / 2)), int(x0 + ww), int(max(0, yc - hh / 2) + hh)))
         else:
             hh = iw * ch / cw

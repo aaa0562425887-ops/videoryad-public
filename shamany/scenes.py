@@ -775,3 +775,6 @@ def s11(t, dur):
 # второй кусок (блоки 1–2) — сцены 12–39
 import scenes2 as _s2  # noqa: E402
 SCENES.update(_s2.SCENES)
+# третий кусок (блок 3) — сцены 40–64
+import scenes3 as _s3  # noqa: E402
+SCENES.update(_s3.SCENES)

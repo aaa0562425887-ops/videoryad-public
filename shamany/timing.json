@@ -1,5 +1,5 @@
 {
- "voice_end": 394.3,
+ "voice_end": 600.65,
  "scenes": [
   {
    "id": "01",
@@ -418,11 +418,236 @@
   {
    "id": "39",
    "voice_start": 387.7,
-   "voice_end": 394.3,
+   "voice_end": 394.35,
    "insert": 0.0,
-   "dur": 6.6,
+   "dur": 6.65,
    "film_start": 410.3,
-   "film_end": 416.9
+   "film_end": 416.95
+  },
+  {
+   "id": "40",
+   "voice_start": 394.35,
+   "voice_end": 398.35,
+   "insert": 0.0,
+   "dur": 4.0,
+   "film_start": 416.95,
+   "film_end": 420.95
+  },
+  {
+   "id": "41",
+   "voice_start": 398.35,
+   "voice_end": 400.8,
+   "insert": 0.0,
+   "dur": 2.45,
+   "film_start": 420.95,
+   "film_end": 423.4
+  },
+  {
+   "id": "42",
+   "voice_start": 400.8,
+   "voice_end": 404.35,
+   "insert": 0.0,
+   "dur": 3.55,
+   "film_start": 423.4,
+   "film_end": 426.95
+  },
+  {
+   "id": "43",
+   "voice_start": 404.35,
+   "voice_end": 417.05,
+   "insert": 0.0,
+   "dur": 12.7,
+   "film_start": 426.95,
+   "film_end": 439.65
+  },
+  {
+   "id": "44",
+   "voice_start": 417.05,
+   "voice_end": 425.75,
+   "insert": 0.0,
+   "dur": 8.7,
+   "film_start": 439.65,
+   "film_end": 448.35
+  },
+  {
+   "id": "45",
+   "voice_start": 425.75,
+   "voice_end": 427.3,
+   "insert": 0.0,
+   "dur": 1.55,
+   "film_start": 448.35,
+   "film_end": 449.9
+  },
+  {
+   "id": "46",
+   "voice_start": 427.3,
+   "voice_end": 438.55,
+   "insert": 0.0,
+   "dur": 11.25,
+   "film_start": 449.9,
+   "film_end": 461.15
+  },
+  {
+   "id": "47",
+   "voice_start": 438.55,
+   "voice_end": 446.45,
+   "insert": 0.0,
+   "dur": 7.9,
+   "film_start": 461.15,
+   "film_end": 469.05
+  },
+  {
+   "id": "48",
+   "voice_start": 446.45,
+   "voice_end": 453.7,
+   "insert": 0.0,
+   "dur": 7.25,
+   "film_start": 469.05,
+   "film_end": 476.3
+  },
+  {
+   "id": "49",
+   "voice_start": 453.7,
+   "voice_end": 457.55,
+   "insert": 0.0,
+   "dur": 3.85,
+   "film_start": 476.3,
+   "film_end": 480.15
+  },
+  {
+   "id": "50",
+   "voice_start": 457.55,
+   "voice_end": 467.6,
+   "insert": 0.0,
+   "dur": 10.05,
+   "film_start": 480.15,
+   "film_end": 490.2
+  },
+  {
+   "id": "51",
+   "voice_start": 467.6,
+   "voice_end": 473.25,
+   "insert": 0.0,
+   "dur": 5.65,
+   "film_start": 490.2,
+   "film_end": 495.85
+  },
+  {
+   "id": "52",
+   "voice_start": 473.25,
+   "voice_end": 478.7,
+   "insert": 0.0,
+   "dur": 5.45,
+   "film_start": 495.85,
+   "film_end": 501.3
+  },
+  {
+   "id": "53",
+   "voice_start": 478.7,
+   "voice_end": 484.7,
+   "insert": 0.0,
+   "dur": 6.0,
+   "film_start": 501.3,
+   "film_end": 507.3
+  },
+  {
+   "id": "54",
+   "voice_start": 484.7,
+   "voice_end": 493.45,
+   "insert": 0.0,
+   "dur": 8.75,
+   "film_start": 507.3,
+   "film_end": 516.05
+  },
+  {
+   "id": "55",
+   "voice_start": 493.45,
+   "voice_end": 507.5,
+   "insert": 0.0,
+   "dur": 14.05,
+   "film_start": 516.05,
+   "film_end": 530.1
+  },
+  {
+   "id": "56",
+   "voice_start": 507.5,
+   "voice_end": 515.95,
+   "insert": 0.0,
+   "dur": 8.45,
+   "film_start": 530.1,
+   "film_end": 538.55
+  },
+  {
+   "id": "57",
+   "voice_start": 515.95,
+   "voice_end": 530.5,
+   "insert": 0.0,
+   "dur": 14.55,
+   "film_start": 538.55,
+   "film_end": 553.1
+  },
+  {
+   "id": "58",
+   "voice_start": 530.5,
+   "voice_end": 535.45,
+   "insert": 0.0,
+   "dur": 4.95,
+   "film_start": 553.1,
+   "film_end": 558.05
+  },
+  {
+   "id": "59",
+   "voice_start": 535.45,
+   "voice_end": 544.65,
+   "insert": 0.0,
+   "dur": 9.2,
+   "film_start": 558.05,
+   "film_end": 567.25
+  },
+  {
+   "id": "60",
+   "voice_start": 544.65,
+   "voice_end": 559.2,
+   "insert": 0.0,
+   "dur": 14.55,
+   "film_start": 567.25,
+   "film_end": 581.8
+  },
+  {
+   "id": "61",
+   "voice_start": 559.2,
+   "voice_end": 568.2,
+   "insert": 0.0,
+   "dur": 9.0,
+   "film_start": 581.8,
+   "film_end": 590.8
+  },
+  {
+   "id": "62",
+   "voice_start": 568.2,
+   "voice_end": 582.2,
+   "insert": 0.0,
+   "dur": 14.0,
+   "film_start": 590.8,
+   "film_end": 604.8
+  },
+  {
+   "id": "63",
+   "voice_start": 582.2,
+   "voice_end": 589.55,
+   "insert": 0.0,
+   "dur": 7.35,
+   "film_start": 604.8,
+   "film_end": 612.15
+  },
+  {
+   "id": "64",
+   "voice_start": 589.55,
+   "voice_end": 600.65,
+   "insert": 0.0,
+   "dur": 11.1,
+   "film_start": 612.15,
+   "film_end": 623.25
   }
  ]
 }
