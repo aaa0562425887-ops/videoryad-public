@@ -433,7 +433,9 @@ def s160(t, dur):
     upto = 0 if t < c_may else (1 if t < c_12 else (2 if t < c_29 else 3))
     lays = [label("ЧТО БЫЛО ПОСЛЕ ПОХОДА", C.seg(t, c_teper, c_teper + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
             red_line(C.seg(t, c_teper, c_teper + 0.4), SAFE_X, SAFE_X + 90, 168, 3),
-            vehi_layer(vehi_ks("160", t, upto), hl=upto if t >= c_dek else None)]
+            vehi_layer(vehi_ks("160", t, upto), hl=upto if t >= c_dek else None),
+            word("ПОСЛЕ ПОХОДА", C.seg(t, c_teper + 0.5, c_teper + 1.0), H * 0.44, 130, "head", C.WHITE, 0.1, x=W * 0.5, anchor="ms", rise=30) if t < c_dve else None,
+            phone_layer(fyf_frame(12.0 + t * 0.4), W * 0.5, H * 0.64, 0.42, C.seg(t, c_teper + 0.2, c_teper + 0.7), a=0.8) if t < c_dve else None]
     kd = C.seg(t, c_dve, c_dve + 0.5)
     if kd > 0:
         lays.append(word("ДВЕ НОВЫЕ ПОПЫТКИ ВЫЙТИ В ПУТЬ", kd, H * 0.34, 56, "head", C.WHITE, 0.08, x=SAFE_X, anchor="ls", rise=16, maxw=W * 0.5))
@@ -462,7 +464,7 @@ def s161(t, dur):
     img = C.kb(dark_bg(seed=161, tone=(24, 23, 26)), (t + 17) / max(0.5, dur + 17), 0.03, 0.5, 0.5)
     upto = 4 if t < c_26 else (5 if t < c_sen else 6)
     lays = [vehi_layer(vehi_ks("161", t, upto), hl=upto),
-            K.date_tag("27 ЯНВАРЯ 2021", C.seg(t, c_27, c_27 + 0.4))]
+            K.date_tag("27 ЯНВАРЯ 2021", C.seg(t, c_27, c_27 + 0.4)) if t < c_26 else None]
     lays += card_in("svoboda_2021", t, c_27 + 0.2, W * 0.26, H * 0.46, scale=0.40, side=-1)
     kp = C.seg(t, c_pol, c_pol + 0.5)
     if kp > 0:
@@ -540,15 +542,16 @@ def s163(t, dur):
             red_line(C.seg(t, c_stex, c_stex + 0.4), SAFE_X, SAFE_X + 90, 168, 3)]
     k25 = C.seg(t, c_25, c_25 + 0.4)
     if k25 > 0:
-        lays.append(label("2025 · БОЛЕЕ ЛЁГКИЙ РЕЖИМ", k25, H * 0.32, 32, C.WHITE, x=SAFE_X, anchor="ls", track=0.35))
+        lays.append(word("2025 · БОЛЕЕ ЛЁГКИЙ РЕЖИМ", k25, H * 0.34, 48, "head", C.WHITE, 0.08, x=SAFE_X, anchor="ls", rise=14, maxw=W * 0.5))
     kd = C.seg(t, c_dek, c_dek + 0.4)
     if kd > 0:
-        lays.append(label("ДЕКАБРЬ 2025 · ПРОДЛИЛИ ЕЩЁ НА ПОЛГОДА", kd, H * 0.32 + 50, 32, C.WHITE, x=SAFE_X, anchor="ls", track=0.35))
+        lays.append(word("ДЕКАБРЬ 2025 · ЕЩЁ НА ПОЛГОДА", kd, H * 0.34 + 70, 48, "head", C.WHITE, 0.08, x=SAFE_X, anchor="ls", rise=14, maxw=W * 0.5))
     km = C.seg(t, c_mart, c_mart + 0.4)
     if km > 0:
-        lays.append(label("МАРТ 2026 · ВЕРХОВНЫЙ СУД ЯКУТИИ ОСТАВИЛ В СИЛЕ", km, H * 0.32 + 100, 32, C.WHITE, x=SAFE_X, anchor="ls", track=0.35))
-    lays += card_in("novaya_2026_03", t, c_vs, W * 0.74, H * 0.42, scale=0.40, side=1)
-    lays += card_in("baikal_journal_2026", t, c_vs + 0.5, W * 0.56, H * 0.56, scale=0.34, side=1)
+        lays.append(word("МАРТ 2026 · ВЕРХОВНЫЙ СУД ЯКУТИИ", km, H * 0.34 + 140, 48, "head", C.WHITE, 0.08, x=SAFE_X, anchor="ls", rise=14, maxw=W * 0.5))
+        lays.append(label("ОСТАВИЛ РЕШЕНИЕ В СИЛЕ", km, H * 0.34 + 185, 28, C.GREY_L, x=SAFE_X, anchor="ls", track=0.3))
+    lays += card_in("novaya_2026_03", t, c_dek, W * 0.76, H * 0.40, scale=0.40, side=1)
+    lays += card_in("baikal_journal_2026", t, c_mart, W * 0.62, H * 0.58, scale=0.34, side=1)
     kb_ = C.seg(t, c_bol, c_bol + 0.4)
     if kb_ > 0:
         lays.append(label("В БОЛЬНИЦАХ ОН К ТОМУ ВРЕМЕНИ ПРОВЁЛ", kb_, H * 0.60, 30, C.GREY_L, x=SAFE_X, anchor="ls", track=0.35))
@@ -575,7 +578,7 @@ def s164(t, dur):
     k14 = C.seg(t, c_14, c_14 + 0.5)
     if k14 > 0:
         lays.append(K.date_tag("14 ДЕКАБРЯ 2026", k14))
-    ks = C.seg(t, c_sud, c_sud + 0.6)
+    ks = C.seg(t, c_isud + 0.3, c_isud + 0.9)
     if ks > 0:
         card = pcard("sud", 560, 380, ["Якутский городской суд", "заседание о продлении лечения"], big=None, seed=22, blur_lines=False)
         lays.append(V.portret_layer(card, W * 0.30, H * 0.50, ks, ang=-2.0, rise=60))
