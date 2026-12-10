@@ -391,7 +391,7 @@ def s92(t, dur):
     cgz = pcard("z2013", 420, 480, ["газета"], big="2013", seed=14)
     lays = [label("ГОД РЕВОЛЮЦИИ В РОССИИ НАЗВАН В ДРУГОМ МЕСТЕ", C.seg(t, c_god, c_god + 0.4), 150, 36, C.WHITE, x=SAFE_X, anchor="ls", track=0.3),
             red_line(C.seg(t, c_god, c_god + 0.4), SAFE_X, SAFE_X + 90, 168, 3),
-            V.portret_layer(cgz, W * 0.72, H * 0.58, C.seg(t, c_gaz - 0.3, c_gaz + 0.3), ang=3.0, rise=70)]
+            V.portret_layer(cgz, W * 0.72, H * 0.58, C.seg(t, c_god + 0.3, c_god + 0.9), ang=3.0, rise=70)]
     kd = C.seg(t, c_dva, c_dva + 0.8)
     if kd > 0:
         for j in range(2):
@@ -420,6 +420,7 @@ def s93(t, dur):
     lays = [label("ТЕПЕРЬ — ЖЕНЩИНА", C.seg(t, c_zhen, c_zhen + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
             red_line(C.seg(t, c_zhen, c_zhen + 0.4), SAFE_X, SAFE_X + 90, 168, 3),
             K.date_tag("ИЮЛЬ 2023", C.seg(t, c_iyul, c_iyul + 0.4), sub="«Тотальный дзен»"),
+            silhouette(C.seg(t, 0.0, 0.5), W * 0.26, H * 0.56, 460, a=1 - C.out_cubic(C.seg(t, c_td - 0.3, c_td + 0.3))),
             V.portret_layer(kz_card("td_2307", t, 40.0 + t, 640, 480), W * 0.26, H * 0.52, C.seg(t, c_td - 0.3, c_td + 0.3), ang=1.5, rise=70),
             badge("sam", C.seg(t, c_govorit, c_govorit + 0.5), W * 0.26, H * 0.52 + 310, px=30)]
     kb_ = C.seg(t, c_budet, c_budet + 0.45)
@@ -468,10 +469,9 @@ def s94(t, dur):
     for i, (big, sub, c) in enumerate((("СТРАНА", "начнёт поднимать", c_strana), ("ШКОЛЫ", "другие", c_shkoly), ("МЕДИЦИНА", "другая", c_med))):
         k = C.seg(t, c, c + 0.6)
         if k > 0:
-            card = pcard("p94_%d" % i, 420, 420, [sub], big=big if len(big) < 8 else None, seed=70 + i, blur_lines=False)
+            card = pcard("p94_%d" % i, 420, 420, [sub], big=None, seed=70 + i, blur_lines=False)
             lays.append(V.portret_layer(card, W * (0.24 + 0.26 * i), H * 0.56, k, ang=(-3.0, 2.0, -2.0)[i], rise=80))
-            if len(big) >= 8:
-                lays.append(word(big, k, H * 0.56 - 40, 54, "head", (32, 30, 28), 0.06, x=W * (0.24 + 0.26 * i), anchor="ms", rise=0))
+            lays.append(word(big, k, H * 0.56 - 40, 64, "head", (32, 30, 28), 0.06, x=W * (0.24 + 0.26 * i), anchor="ms", rise=0, maxw=340))
     out = C.over(img, *lays).convert("RGB")
     for c in (c_strana, c_shkoly, c_med):
         if c <= t < c + 0.08:
@@ -617,7 +617,8 @@ def s97(t, dur):
         x_txt = cx + side * 520
         d.line([(x_end * SS, y * SS), ((x_txt - side * 20) * SS, y * SS)], fill=C.RED + (int(255 * kk),), width=3 * SS)
         d.ellipse([(x_end - 7) * SS, (y - 7) * SS, (x_end + 7) * SS, (y + 7) * SS], fill=C.RED + (int(255 * kk),))
-        lays.append(C.text_layer([txt], "head", 44, C.WHITE, x_txt, y + 14, "ls" if side > 0 else "rs", 0.08, a=kk, halo=0.6))
+        maxw = (W - SAFE_X - x_txt) if side > 0 else (x_txt - SAFE_X)
+        lays.append(C.text_layer([txt], "head", fit_px(txt, "head", 44, maxw, 0.08), C.WHITE, x_txt, y + 14, "ls" if side > 0 else "rs", 0.08, a=kk, halo=0.6))
     lays.append(C.done(lay))
     ke = C.seg(t, c_ekat, c_ekat + 0.6)
     if ke > 0:
