@@ -784,3 +784,9 @@ SCENES.update(_s4.SCENES)
 # пятый кусок (блок 5) — сцены 85–102
 import scenes5 as _s5  # noqa: E402
 SCENES.update(_s5.SCENES)
+# блок 6 — сцены 103–113
+import scenes6 as _s6  # noqa: E402
+SCENES.update(_s6.SCENES)
+# блок 7 — сцены 114–130
+import scenes7 as _s7  # noqa: E402
+SCENES.update(_s7.SCENES)

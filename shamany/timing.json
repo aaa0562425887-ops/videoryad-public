@@ -1,5 +1,5 @@
 {
- "voice_end": 977.0,
+ "voice_end": 1287.3,
  "scenes": [
   {
    "id": "01",
@@ -1017,6 +1017,267 @@
    "dur": 5.45,
    "film_start": 1017.95,
    "film_end": 1023.4
+  },
+  {
+   "id": "103",
+   "voice_start": 977.0,
+   "voice_end": 981.9,
+   "insert": 0.0,
+   "dur": 4.9,
+   "film_start": 1023.4,
+   "film_end": 1028.3
+  },
+  {
+   "id": "104",
+   "voice_start": 981.9,
+   "voice_end": 991.5,
+   "insert": 0.0,
+   "dur": 9.6,
+   "film_start": 1028.3,
+   "film_end": 1037.9
+  },
+  {
+   "id": "105",
+   "voice_start": 991.5,
+   "voice_end": 996.2,
+   "insert": 0.0,
+   "dur": 4.7,
+   "film_start": 1037.9,
+   "film_end": 1042.6
+  },
+  {
+   "id": "106",
+   "voice_start": 996.2,
+   "voice_end": 1013.1,
+   "insert": 0.0,
+   "dur": 16.9,
+   "film_start": 1042.6,
+   "film_end": 1059.5
+  },
+  {
+   "id": "107",
+   "voice_start": 1013.1,
+   "voice_end": 1022.9,
+   "insert": 0.0,
+   "dur": 9.8,
+   "film_start": 1059.5,
+   "film_end": 1069.3
+  },
+  {
+   "id": "108",
+   "voice_start": 1022.9,
+   "voice_end": 1034.9,
+   "insert": 0.0,
+   "dur": 12.0,
+   "film_start": 1069.3,
+   "film_end": 1081.3
+  },
+  {
+   "id": "109",
+   "voice_start": 1034.9,
+   "voice_end": 1048.6,
+   "insert": 0.0,
+   "dur": 13.7,
+   "film_start": 1081.3,
+   "film_end": 1095.0
+  },
+  {
+   "id": "110",
+   "voice_start": 1048.6,
+   "voice_end": 1060.3,
+   "insert": 0.0,
+   "dur": 11.7,
+   "film_start": 1095.0,
+   "film_end": 1106.7
+  },
+  {
+   "id": "111",
+   "voice_start": 1060.3,
+   "voice_end": 1065.7,
+   "insert": 0.0,
+   "dur": 5.4,
+   "film_start": 1106.7,
+   "film_end": 1112.1
+  },
+  {
+   "id": "112",
+   "voice_start": 1065.7,
+   "voice_end": 1078.1,
+   "insert": 0.0,
+   "dur": 12.4,
+   "film_start": 1112.1,
+   "film_end": 1124.5
+  },
+  {
+   "id": "113",
+   "voice_start": 1078.1,
+   "voice_end": 1085.2,
+   "insert": 0.0,
+   "dur": 7.1,
+   "film_start": 1124.5,
+   "film_end": 1131.6
+  },
+  {
+   "id": "114",
+   "voice_start": 1085.2,
+   "voice_end": 1095.2,
+   "insert": 0.0,
+   "dur": 10.0,
+   "film_start": 1131.6,
+   "film_end": 1141.6
+  },
+  {
+   "id": "115",
+   "voice_start": 1095.2,
+   "voice_end": 1108.4,
+   "insert": 0.0,
+   "dur": 13.2,
+   "film_start": 1141.6,
+   "film_end": 1154.8
+  },
+  {
+   "id": "116",
+   "voice_start": 1108.4,
+   "voice_end": 1121.0,
+   "insert": 0.0,
+   "dur": 12.6,
+   "film_start": 1154.8,
+   "film_end": 1167.4
+  },
+  {
+   "id": "117",
+   "voice_start": 1121.0,
+   "voice_end": 1132.2,
+   "insert": 0.0,
+   "dur": 11.2,
+   "film_start": 1167.4,
+   "film_end": 1178.6
+  },
+  {
+   "id": "118",
+   "voice_start": 1132.2,
+   "voice_end": 1145.3,
+   "insert": 0.0,
+   "dur": 13.1,
+   "film_start": 1178.6,
+   "film_end": 1191.7
+  },
+  {
+   "id": "119",
+   "voice_start": 1145.3,
+   "voice_end": 1160.0,
+   "insert": 0.0,
+   "dur": 14.7,
+   "film_start": 1191.7,
+   "film_end": 1206.4
+  },
+  {
+   "id": "120",
+   "voice_start": 1160.0,
+   "voice_end": 1178.3,
+   "insert": 0.0,
+   "dur": 18.3,
+   "film_start": 1206.4,
+   "film_end": 1224.7
+  },
+  {
+   "id": "121",
+   "voice_start": 1178.3,
+   "voice_end": 1192.2,
+   "insert": 0.0,
+   "dur": 13.9,
+   "film_start": 1224.7,
+   "film_end": 1238.6
+  },
+  {
+   "id": "122",
+   "voice_start": 1192.2,
+   "voice_end": 1199.5,
+   "insert": 0.0,
+   "dur": 7.3,
+   "film_start": 1238.6,
+   "film_end": 1245.9
+  },
+  {
+   "id": "123",
+   "voice_start": 1199.5,
+   "voice_end": 1211.81,
+   "insert": 0.0,
+   "dur": 12.31,
+   "film_start": 1245.9,
+   "film_end": 1258.21
+  },
+  {
+   "id": "123b",
+   "voice_start": 1211.81,
+   "voice_end": 1211.81,
+   "insert": 8.0,
+   "dur": 8.0,
+   "film_start": 1258.21,
+   "film_end": 1266.21
+  },
+  {
+   "id": "124",
+   "voice_start": 1211.81,
+   "voice_end": 1217.9,
+   "insert": 0.0,
+   "dur": 6.09,
+   "film_start": 1266.21,
+   "film_end": 1272.3
+  },
+  {
+   "id": "125",
+   "voice_start": 1217.9,
+   "voice_end": 1234.4,
+   "insert": 0.0,
+   "dur": 16.5,
+   "film_start": 1272.3,
+   "film_end": 1288.8
+  },
+  {
+   "id": "126",
+   "voice_start": 1234.4,
+   "voice_end": 1242.9,
+   "insert": 0.0,
+   "dur": 8.5,
+   "film_start": 1288.8,
+   "film_end": 1297.3
+  },
+  {
+   "id": "127",
+   "voice_start": 1242.9,
+   "voice_end": 1254.5,
+   "insert": 0.0,
+   "dur": 11.6,
+   "film_start": 1297.3,
+   "film_end": 1308.9
+  },
+  {
+   "id": "128",
+   "voice_start": 1254.5,
+   "voice_end": 1267.1,
+   "insert": 0.0,
+   "dur": 12.6,
+   "film_start": 1308.9,
+   "film_end": 1321.5
+  },
+  {
+   "id": "129",
+   "voice_start": 1267.1,
+   "voice_end": 1277.5,
+   "insert": 0.0,
+   "dur": 10.4,
+   "film_start": 1321.5,
+   "film_end": 1331.9
+  },
+  {
+   "id": "130",
+   "voice_start": 1277.5,
+   "voice_end": 1287.3,
+   "insert": 0.0,
+   "dur": 9.8,
+   "film_start": 1331.9,
+   "film_end": 1341.7
   }
  ]
 }
