@@ -24,7 +24,7 @@ MUS = os.path.join(HERE, "zvuk", "music")
 SFX = os.path.join(HERE, "zvuk", "sfx")
 
 # «Верица»: один трек на хук — «Missing Persons» (Jeremy Blake, его медиатека), тихо
-AKTY = [("01", "incoming"), ("06", "tishina"), ("07", "incoming"), ("12", "missing"), ("24", "incoming"), ("30", "missing"), ("39", "incoming"), ("40", "missing"), ("53", "incoming"), ("57", "missing"), ("60", "incoming"), ("65", "missing"), ("72", "incoming"), ("76", "missing"), ("76b", "tishina"), ("77", "missing"), ("79", "incoming"), ("85", "missing"), ("87b", "tishina"), ("88", "incoming"), ("93", "missing"), ("93b", "tishina"), ("94", "missing"), ("100", "incoming"), ("103", "missing"), ("108", "incoming"), ("111", "missing"), ("114", "incoming"), ("121", "missing"), ("123b", "tishina"), ("124", "missing"), ("127", "incoming"), ("131", "missing"), ("135", "incoming"), ("138", "missing"), ("144", "incoming"), ("148", "missing")]   # хук — тихая тема; на ролике музыка уходит; блок 1 — «missing», задержание и таблица — смена
+AKTY = [("01", "incoming"), ("06", "tishina"), ("07", "incoming"), ("12", "missing"), ("24", "incoming"), ("30", "missing"), ("39", "incoming"), ("40", "missing"), ("53", "incoming"), ("57", "missing"), ("60", "incoming"), ("65", "missing"), ("72", "incoming"), ("76", "missing"), ("76b", "tishina"), ("77", "missing"), ("79", "incoming"), ("85", "missing"), ("87b", "tishina"), ("88", "incoming"), ("93", "missing"), ("93b", "tishina"), ("94", "missing"), ("100", "incoming"), ("103", "missing"), ("108", "incoming"), ("111", "missing"), ("114", "incoming"), ("121", "missing"), ("123b", "tishina"), ("124", "missing"), ("127", "incoming"), ("131", "missing"), ("135", "incoming"), ("138", "missing"), ("144", "incoming"), ("148", "missing"), ("151", "incoming"), ("156", "missing"), ("160", "incoming"), ("165", "missing"), ("169", "incoming"), ("170", "final")]   # хук — тихая тема; на ролике музыка уходит; блок 1 — «missing», задержание и таблица — смена
 MUSIC_DB = -22.0   # как у Киссинджера после п.62 («музыка еле слышно»)
 MEAN = {"missing": -12.4, "final": -12.9, "topass": -13.9, "incoming": -17.2}
 SFX_DB = -20.0
@@ -202,6 +202,28 @@ EVENTS = {
     "148": [(0.1, "click"), (5.4, "tick"), (7.3, "swoosh"), (7.6, "thud"), (9.0, "pop"), (10.7, "impact"), (12.1, "click"), (13.6, "thud")],
     "149": [(0.1, "click"), (1.6, "pop"), (3.1, "pop"), (5.2, "rise"), (5.3, "impact"), (7.5, "whoosh"), (10.0, "click"), (15.5, "thud")],
     "150": [(0.1, "click"), (1.0, "thud"), (2.9, "impact"), (4.1, "impact"), (5.5, "thud"), (5.6, "sparkle"), (6.5, "click")],
+    # ── блок 10 (сцены 151–164)
+    "151": [(0.1, "click"), (0.5, "pop"), (1.9, "thud"), (2.3, "thud"), (3.4, "click")],
+    "152": [(0.1, "click"), (1.6, "impact"), (3.2, "click"), (4.8, "pop"), (5.5, "pop"), (6.3, "pop"), (7.8, "pop"), (9.3, "thud"), (10.8, "pop")],
+    "153": [(0.1, "pop"), (0.2, "thud"), (1.3, "pop"), (1.4, "thud"), (2.3, "pop"), (2.4, "thud"), (4.1, "pop"), (5.9, "click"), (6.8, "impact")],
+    "154": [(0.1, "click"), (0.9, "rise"), (1.0, "buzz"), (5.1, "whoosh"), (5.2, "thud"), (6.9, "click"), (8.5, "thud"), (10.2, "pop"), (11.3, "pop")],
+    "155": [(0.1, "click"), (1.2, "typewriter"), (3.1, "pop"), (4.8, "click"), (5.8, "impact"), (6.8, "pop")],
+    "156": [(0.1, "thud"), (1.3, "click"), (2.5, "swoosh"), (3.0, "typewriter"), (4.2, "pop"), (7.2, "thud"), (9.3, "swoosh"), (9.8, "typewriter"), (13.85, "impact"), (15.7, "thud")],
+    "157": [(0.1, "click"), (1.6, "pop"), (2.8, "pop"), (3.0, "pop"), (3.2, "pop"), (7.0, "click"), (8.6, "pop"), (11.2, "click")],
+    "158": [(0.1, "click"), (1.8, "swoosh"), (3.8, "impact"), (7.2, "swoosh"), (10.8, "impact"), (12.3, "click")],
+    "159": [(0.1, "click"), (0.5, "pop"), (1.1, "thud"), (1.4, "impact"), (3.3, "thud"), (3.6, "impact")],
+    "160": [(0.1, "click"), (2.9, "tick"), (4.3, "tick"), (5.9, "thud"), (7.4, "thud"), (10.3, "tick"), (10.4, "swoosh"), (11.7, "impact"), (13.6, "tick")],
+    "161": [(0.1, "tick"), (0.3, "swoosh"), (2.3, "thud"), (5.9, "tick"), (6.1, "whoosh"), (7.9, "thud"), (9.7, "typewriter"), (12.2, "impact"), (13.5, "tick")],
+    "162": [(0.1, "pop"), (0.9, "pop"), (1.7, "typewriter"), (3.9, "typewriter"), (5.7, "click"), (6.5, "thud"), (6.8, "pop")],
+    "163": [(0.1, "click"), (0.8, "tick"), (3.0, "tick"), (7.3, "tick"), (8.5, "swoosh"), (9.0, "swoosh"), (12.6, "click"), (14.3, "rise"), (14.9, "impact")],
+    "164": [(0.1, "click"), (3.5, "tick"), (3.6, "impact"), (6.3, "thud"), (6.6, "swoosh"), (9.3, "click"), (12.0, "thud"), (12.3, "pop")],
+    # ── блок 11 (сцены 165–170)
+    "165": [(0.1, "click"), (1.3, "swoosh"), (2.6, "typewriter"), (3.0, "pop"), (5.8, "click"), (8.8, "thud")],
+    "166": [(0.1, "typewriter"), (0.15, "pop"), (4.6, "thud"), (8.4, "typewriter"), (8.5, "pop")],
+    "167": [(0.15, "typewriter"), (3.0, "typewriter"), (5.35, "typewriter"), (8.3, "typewriter"), (10.1, "impact"), (10.2, "buzz")],
+    "168": [(0.1, "click"), (1.3, "pop"), (4.0, "swoosh"), (4.5, "typewriter"), (5.6, "typewriter"), (7.5, "typewriter"), (10.25, "impact"), (11.15, "impact")],
+    "169": [(0.1, "click"), (0.5, "rise"), (2.0, "tick"), (3.6, "click"), (4.8, "thud"), (5.8, "thud"), (7.0, "click"), (8.1, "rise"), (8.3, "impact"), (8.4, "glitch")],
+    "170": [(0.5, "reveal")],
 }
 
 

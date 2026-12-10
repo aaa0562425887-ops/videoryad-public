@@ -795,3 +795,8 @@ import scenes8 as _s8  # noqa: E402
 SCENES.update(_s8.SCENES)
 import scenes9 as _s9  # noqa: E402
 SCENES.update(_s9.SCENES)
+# блоки 10 и 11 — сцены 151–170
+import scenes10 as _s10  # noqa: E402
+SCENES.update(_s10.SCENES)
+import scenes11 as _s11  # noqa: E402
+SCENES.update(_s11.SCENES)
