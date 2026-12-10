@@ -778,3 +778,6 @@ SCENES.update(_s2.SCENES)
 # третий кусок (блок 3) — сцены 40–64
 import scenes3 as _s3  # noqa: E402
 SCENES.update(_s3.SCENES)
+# четвёртый кусок (блок 4) — сцены 65–84
+import scenes4 as _s4  # noqa: E402
+SCENES.update(_s4.SCENES)
