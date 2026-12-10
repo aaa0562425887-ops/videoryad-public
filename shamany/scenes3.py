@@ -71,8 +71,8 @@ _tex = {}
 
 
 def stol(tt, d, lx, dark=0.10, zoom=0.03):
-    img = C.kb(dark_bg(seed=11, tone=(34, 31, 29)), tt / max(0.5, d), zoom, 0.5, 0.55)
-    return fx.lampa(img, lx, -260.0, r=1100.0, dark=dark, cone=0.9)
+    img = C.kb(dark_bg(seed=11, tone=(44, 40, 37)), tt / max(0.5, d), zoom, 0.5, 0.55)
+    return fx.lampa(img, lx, -260.0, r=1200.0, dark=max(dark, 0.14), cone=0.8)
 
 
 def envelope_tex(w=420, h=280, title=None, seal=0.0):
@@ -87,8 +87,11 @@ def envelope_tex(w=420, h=280, title=None, seal=0.0):
     d.polygon([(0, 0), (w * s / 2, h * s * 0.56), (w * s, 0)], outline=(140, 128, 108, 255), fill=(216, 207, 188, 255))
     d.line([(0, 0), (w * s / 2, h * s * 0.56), (w * s, 0)], fill=(140, 128, 108, 255), width=2 * s)
     if title:
-        f = C.font("head", int(h * 0.13 * s))
-        C.tracked(d, w * s / 2, h * s * 0.80, title, f, (56, 50, 46, 255), 0.08, "ms")
+        # кегль подгоняется под ширину конверта — надпись не режется краями (его правило 09.12)
+        px = int(h * 0.13 * s)
+        while px > 10 * s and C.text_w(d, title, C.font("head", px), 0.08) > w * s * 0.86:
+            px -= s
+        C.tracked(d, w * s / 2, h * s * 0.80, title, C.font("head", px), (56, 50, 46, 255), 0.08, "ms")
     else:
         for i in range(2):
             d.line([(w * s * 0.25, h * s * (0.72 + i * 0.1)), (w * s * 0.75, h * s * (0.72 + i * 0.1))], fill=(170, 160, 142, 255), width=2 * s)
@@ -625,8 +628,9 @@ def s48(t, dur):
     lx, _ = fx.lampa_pos(t, W * 0.5, 100.0, 4.5, 2.0)
     img = stol(t, dur, lx, dark=0.08, zoom=0.03)
     kk = C.out_cubic(C.seg(t, 0.0, 0.6))
-    lays = [V.portret_layer(note_tex(NOTE_W, NOTE_H), C.lerp(NOTE_CX, W * 0.22, kk), NOTE_CY, 1.0, ang=2.0, rise=0, a=1 - 0.4 * kk)]
-    lays += note_typed(t, 1.0, 1.0, 1.0, cx=C.lerp(NOTE_CX, W * 0.22, kk)) if kk <= 0 else []
+    ncx = C.lerp(NOTE_CX, W * 0.22, kk)
+    lays = [V.portret_layer(note_tex(NOTE_W, NOTE_H), ncx, NOTE_CY, 1.0, ang=2.0, rise=0)]
+    lays += note_typed(t, 1.0, 1.0, 1.0, cx=ncx)
     lays.append(label("ТОЛЬКО ЕСЛИ ПРИБАВИТЬ ДВА К ДАТЕ ПУБЛИКАЦИИ", C.seg(t, c_tolko, c_tolko + 0.4), 150, 36, C.WHITE, x=SAFE_X, anchor="ls", track=0.3))
     lays.append(red_line(C.seg(t, c_tolko, c_tolko + 0.4), SAFE_X, SAFE_X + 90, 168, 3))
     xr = W * 0.66
