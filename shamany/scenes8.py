@@ -175,7 +175,8 @@ def s133(t, dur):
     c_posle = rel("133", 1318.0)
     c_slov = rel("133", 1319.55)
     img = C.kb(dark_bg(seed=121, tone=(24, 23, 26)), t / max(0.5, dur), 0.03, 0.5, 0.5)
-    lays = [word("ИМЕНИ В ТЕКСТЕ НЕТ", C.seg(t, c_imeni, c_imeni + 0.45), H * 0.26, 72, "head", C.WHITE, 0.08, x=W * 0.5, anchor="ms", rise=20)]
+    lays = [V.card_layer(V.page_card("burunen_1998"), W * 0.70, H * 0.60, scale=0.44, tilt=0.0, rot=2.0, a=0.55 * (1 - 0.6 * C.out_cubic(C.seg(t, c_no, c_no + 0.5)))),
+            word("ИМЕНИ В ТЕКСТЕ НЕТ", C.seg(t, c_imeni, c_imeni + 0.45), H * 0.26, 72, "head", C.WHITE, 0.08, x=W * 0.5, anchor="ms", rise=20)]
     kp = C.seg(t, c_proch, c_proch + 0.4)
     if kp > 0:
         lays.append(label("ВОЗМОЖНОЕ ПРОЧТЕНИЕ", kp, H * 0.56 - 300, 32, C.GREY_L, x=W * 0.30, anchor="ms", track=0.4))

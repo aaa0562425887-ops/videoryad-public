@@ -296,9 +296,9 @@ def s143(t, dur):
               (kz_card("td_2507", t, 20.0 + t, 340, 360, ["Кажетта Ахметжанова"]), "2028–2030", c_kazh, c_2830, W * 0.50),
               (sv_card(t, 40.0 + t, 340, 360), "2030", c_sav, c_30, W * 0.78)]
     for i, (card, date, c, cd, x) in enumerate(heroes):
-        k = C.seg(t, c, c + 0.5)
+        k = C.seg(t, 0.2 + i * 0.15, 0.7 + i * 0.15)          # все трое видны с первой секунды, свой загорается на своей реплике
         if k > 0:
-            lays.append(V.portret_layer(card, x, H * 0.62, k, ang=(-3.0, 0.0, 3.0)[i], rise=70))
+            lays.append(V.portret_layer(card, x, H * 0.62, k, ang=(-3.0, 0.0, 3.0)[i], rise=70, a=0.5 + 0.5 * C.seg(t, c, c + 0.4)))
         kdd = C.seg(t, cd, cd + 0.4)
         if kdd > 0:
             lays.append(word(date, kdd, H * 0.62 - 230, 64 if len(date) < 6 else 52, "head", C.WHITE, 0.06, x=x, anchor="ms", rise=16))
@@ -333,10 +333,12 @@ def s144(t, dur):
     if ko > 0:
         lays.append(label("НАШ ОТВЕТ", ko, 215, 30, C.GREY_L, x=SAFE_X, anchor="ls", track=0.35))
     kk = C.seg(t, c_kal, c_kal + 1.2)
+    card = pcard("kalendar", 520, 560, ["наступающий год"], big=None, seed=57, blur_lines=False)
+    lays.append(V.portret_layer(card, W * 0.30, H * 0.58, C.seg(t, 0.2, 0.8), ang=-2.0, rise=60))
+    if kk <= 0:
+        lays.append(fx.flip_number(["2025"], 0.0, W * 0.30, H * 0.52, px=170, color=(32, 30, 28)))
     if kk > 0:
         # перекидной календарь
-        card = pcard("kalendar", 520, 560, ["наступающий год"], big=None, seed=57, blur_lines=False)
-        lays.append(V.portret_layer(card, W * 0.30, H * 0.58, C.clamp(kk * 3), ang=-2.0, rise=60))
         lays.append(fx.flip_number(["2025", "2026", "2027"], kk, W * 0.30, H * 0.52, px=170, color=(32, 30, 28)))
         lays.append(word("КАЛЕНДАРЬ", C.clamp(kk * 2), H * 0.30, 80, "head", C.WHITE, 0.1, x=W * 0.68, anchor="ms", rise=22))
     kn = C.seg(t, c_ne, c_ne + 0.4)
@@ -363,8 +365,13 @@ def s145(t, dur):
     c_s = rel("145", 1436.6)
     c_po = rel("145", 1438.9)
     img = C.kb(dark_bg(seed=143, tone=(24, 23, 26)), t / max(0.5, dur), 0.03, 0.5, 0.5)
-    lays = [label("ЧТО ИЗВЕСТНО О 2027 БЕЗ ШАМАНОВ", C.seg(t, c_teper, c_teper + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
-            red_line(C.seg(t, c_teper, c_teper + 0.4), SAFE_X, SAFE_X + 90, 168, 3)]
+    lays = [label("ТЕПЕРЬ ТО, ЧТО ИЗВЕСТНО О 2027", C.seg(t, c_teper, c_teper + 0.4), 150, 40, C.WHITE, x=SAFE_X, anchor="ls", track=0.35),
+            red_line(C.seg(t, c_teper, c_teper + 0.4), SAFE_X, SAFE_X + 90, 168, 3),
+            word("БЕЗ ШАМАНОВ", C.seg(t, c_teper + 0.8, c_teper + 1.3), H * 0.30, 130, "head", C.WHITE, 0.1, x=W * 0.5, anchor="ms", rise=30)
+            if t < c_srok else None,
+            silhouette(C.seg(t, c_teper + 0.3, c_teper + 0.8), W * 0.30, H * 0.64, 320, a=1 - C.out_cubic(C.seg(t, c_srok - 0.4, c_srok)), q=True),
+            silhouette(C.seg(t, c_teper + 0.5, c_teper + 1.0), W * 0.50, H * 0.64, 320, a=1 - C.out_cubic(C.seg(t, c_srok - 0.4, c_srok)), q=True),
+            silhouette(C.seg(t, c_teper + 0.7, c_teper + 1.2), W * 0.70, H * 0.64, 320, a=1 - C.out_cubic(C.seg(t, c_srok - 0.4, c_srok)), q=True)]
     ks = C.seg(t, c_srok, c_srok + 0.5)
     if ks > 0:
         lays.append(word("СРОК ПОЛНОМОЧИЙ ПУТИНА", ks, H * 0.30, 72, "head", C.WHITE, 0.08, x=W * 0.5, anchor="ms", rise=20))
@@ -462,6 +469,8 @@ def s148(t, dur):
     img = C.kb(dark_bg(seed=147, tone=(24, 23, 26)), t / max(0.5, dur), 0.03, 0.5, 0.5)
     lays = [label("ЕСТЬ И ДОКУМЕНТ, ГДЕ 2027 СТОИТ В УСЛОВИИ ЗАДАЧИ", C.seg(t, c_dok, c_dok + 0.4), 150, 34, C.WHITE, x=SAFE_X, anchor="ls", track=0.3),
             red_line(C.seg(t, c_dok, c_dok + 0.4), SAFE_X, SAFE_X + 90, 168, 3)]
+    lays.append(word("ДОКУМЕНТ", C.seg(t, c_dok + 0.5, c_dok + 1.0), H * 0.34, 110, "head", C.WHITE, 0.1, x=SAFE_X, anchor="ls", rise=26) if t < c_ch else None)
+    lays.append(V.card_layer(V.page_card("chatham_2027"), W * 0.68, H * 0.50, scale=0.52, tilt=0.0, rot=2.0, a=0.5 * C.seg(t, c_dok + 0.3, c_dok + 0.9)) if t < c_ch - 0.3 else None)
     km = C.seg(t, c_may, c_may + 0.4)
     if km > 0:
         lays.append(K.date_tag("МАЙ 2023", km))
