@@ -1,0 +1,601 @@
+{
+ "scenes": [
+  {
+   "id": 1,
+   "start_sec": 0.0,
+   "duration_sec": 5.776,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_001.jpg"
+  },
+  {
+   "id": 2,
+   "start_sec": 5.776,
+   "duration_sec": 13.924,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_002.jpg",
+   "fx": "proyavka"
+  },
+  {
+   "id": 3,
+   "start_sec": 19.7,
+   "duration_sec": 8.664,
+   "text": "",
+   "source": "card:zal_schetchik",
+   "source_query": "карточка «zal_schetchik» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 4,
+   "start_sec": 28.364,
+   "duration_sec": 8.354,
+   "text": "",
+   "source": "card:tezisy_nomer",
+   "source_query": "карточка «tezisy_nomer» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 5,
+   "start_sec": 36.718,
+   "duration_sec": 12.686,
+   "text": "",
+   "source": "card:mehanizm",
+   "source_query": "карточка «mehanizm» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 6,
+   "start_sec": 49.405,
+   "duration_sec": 7.323,
+   "text": "",
+   "source": "card:slider",
+   "source_query": "карточка «slider» — кадр рисуется в облаке, фетч за сценой не идёт"
+  },
+  {
+   "id": 7,
+   "start_sec": 56.728,
+   "duration_sec": 18.153,
+   "text": "",
+   "source": "card:krupnoe_chislo",
+   "source_query": "карточка «krupnoe_chislo» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 8,
+   "start_sec": 74.881,
+   "duration_sec": 7.323,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_009.jpg"
+  },
+  {
+   "id": 9,
+   "start_sec": 82.204,
+   "duration_sec": 8.045,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_010.jpg",
+   "fx": "depth"
+  },
+  {
+   "id": 10,
+   "start_sec": 90.249,
+   "duration_sec": 11.242,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_013.jpg"
+  },
+  {
+   "id": 11,
+   "start_sec": 101.491,
+   "duration_sec": 8.973,
+   "text": "",
+   "source": "card:stroki_faktov",
+   "source_query": "карточка «stroki_faktov» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 12,
+   "start_sec": 110.464,
+   "duration_sec": 12.171,
+   "text": "",
+   "source": "card:zal_g01",
+   "source_query": "карточка «zal_g01» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 13,
+   "start_sec": 122.635,
+   "duration_sec": 14.955,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_014.jpg",
+   "fx": "subscribe2"
+  },
+  {
+   "id": 14,
+   "start_sec": 137.591,
+   "duration_sec": 5.57,
+   "text": "",
+   "source": "card:dof",
+   "source_query": "карточка «dof» — кадр рисуется в облаке, фетч за сценой не идёт",
+   "card": {
+    "kind": "dof",
+    "код": "A64",
+    "watermark": "5 МИНУТ",
+    "anim": 5.57
+   }
+  },
+  {
+   "id": 15,
+   "start_sec": 143.16,
+   "duration_sec": 8.664,
+   "text": "",
+   "source": "card:map",
+   "source_query": "карточка «map» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 16,
+   "start_sec": 151.824,
+   "duration_sec": 8.458,
+   "text": "",
+   "source": "card:chertezh",
+   "source_query": "карточка «chertezh» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 17,
+   "start_sec": 160.282,
+   "duration_sec": 8.354,
+   "text": "",
+   "source": "card:zal_makety",
+   "source_query": "карточка «zal_makety» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 18,
+   "start_sec": 168.636,
+   "duration_sec": 8.251,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_020.jpg"
+  },
+  {
+   "id": 19,
+   "start_sec": 176.887,
+   "duration_sec": 13.099,
+   "text": "",
+   "source": "card:zal_g48",
+   "source_query": "карточка «zal_g48» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 20,
+   "start_sec": 189.986,
+   "duration_sec": 5.982,
+   "text": "",
+   "source": "card:karta_koltso",
+   "source_query": "карточка «karta_koltso» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 21,
+   "start_sec": 195.969,
+   "duration_sec": 11.964,
+   "text": "",
+   "source": "card:split",
+   "source_query": "карточка «split» — кадр рисуется в облаке, фетч за сценой не идёт",
+   "card": {
+    "kind": "split",
+    "text": "нужно немножечко перестать воевать",
+    "accent": "перестать воевать",
+    "photo": "cards/photo/scene_021.jpg",
+    "watermark": "5 МИНУТ"
+   }
+  },
+  {
+   "id": 22,
+   "start_sec": 207.933,
+   "duration_sec": 17.225,
+   "text": "",
+   "source": "card:polosy",
+   "source_query": "карточка «polosy» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 23,
+   "start_sec": 225.158,
+   "duration_sec": 3.61,
+   "text": "",
+   "source": "card:zal_slova",
+   "source_query": "карточка «zal_slova» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 24,
+   "start_sec": 228.768,
+   "duration_sec": 10.727,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_026.jpg"
+  },
+  {
+   "id": 25,
+   "start_sec": 239.494,
+   "duration_sec": 15.677,
+   "text": "",
+   "source": "card:shtamp_kaskad",
+   "source_query": "карточка «shtamp_kaskad» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 26,
+   "start_sec": 255.172,
+   "duration_sec": 13.615,
+   "text": "",
+   "source": "card:photo",
+   "source_query": "карточка «photo» — кадр рисуется в облаке, фетч за сценой не идёт",
+   "card": {
+    "kind": "photo",
+    "kick": "Банковая",
+    "lines": [
+     "Отмена отсрочек для работников"
+    ],
+    "watermark": "5 МИНУТ",
+    "anim": 13.62,
+    "photo": "cards/photo/scene_026.jpg"
+   }
+  },
+  {
+   "id": 27,
+   "start_sec": 268.786,
+   "duration_sec": 16.503,
+   "text": "",
+   "source": "card:zal_g44",
+   "source_query": "карточка «zal_g44» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 28,
+   "start_sec": 285.289,
+   "duration_sec": 16.296,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "здание Службы безопасности Украины Киев",
+   "fx": "subscribe2"
+  },
+  {
+   "id": 29,
+   "start_sec": 301.585,
+   "duration_sec": 19.081,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_031.jpg"
+  },
+  {
+   "id": 30,
+   "start_sec": 320.666,
+   "duration_sec": 12.274,
+   "text": "",
+   "source": "card:forces",
+   "source_query": "карточка «forces» — кадр рисуется в облаке, фетч за сценой не идёт",
+   "card": {
+    "kind": "forces",
+    "kick": "РАССТАНОВКА СИЛ",
+    "lines": [
+     "хочет меньше платить",
+     "ищет дешёвую энергию",
+     "снова поставщик"
+    ],
+    "watermark": "5 МИНУТ",
+    "anim": 12.27
+   }
+  },
+  {
+   "id": 31,
+   "start_sec": 332.94,
+   "duration_sec": 10.417,
+   "text": "",
+   "source": "card:otbivka",
+   "source_query": "карточка «otbivka» — кадр рисуется в облаке, фетч не нужен",
+   "card": {
+    "kind": "split",
+    "kick": "Варшава",
+    "text": "Продолжать военную поддержку без ущерба бюджету и армии страна больше не может",
+    "accent": "Продолжать военную поддержку",
+    "author": "Кшиштоф Босак",
+    "role": "вице-спикер сейма Польши",
+    "photo": "cards/photo/scene_031.jpg",
+    "watermark": "5 МИНУТ"
+   }
+  },
+  {
+   "id": 32,
+   "start_sec": 343.358,
+   "duration_sec": 10.624,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_036.jpg"
+  },
+  {
+   "id": 33,
+   "start_sec": 353.981,
+   "duration_sec": 12.068,
+   "text": "",
+   "source": "card:zal_pol",
+   "source_query": "карточка «zal_pol» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 34,
+   "start_sec": 366.049,
+   "duration_sec": 16.812,
+   "text": "",
+   "source": "card:zal_efir",
+   "source_query": "карточка «zal_efir» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 35,
+   "start_sec": 382.861,
+   "duration_sec": 13.512,
+   "text": "",
+   "source": "card:bullets",
+   "source_query": "карточка «bullets» — кадр рисуется в облаке, фетч за сценой не идёт",
+   "card": {
+    "kind": "bullets",
+    "kick": "ПОЛЬША МЕНЯЕТ ТОН",
+    "lines": [
+     "Ещё вчера — табу",
+     "Сегодня — возможный возврат"
+    ],
+    "watermark": "5 МИНУТ",
+    "anim": 13.51
+   }
+  },
+  {
+   "id": 36,
+   "start_sec": 396.372,
+   "duration_sec": 22.588,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_037.jpg"
+  },
+  {
+   "id": 37,
+   "start_sec": 418.96,
+   "duration_sec": 8.87,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_038.jpg",
+   "fx": "raspad"
+  },
+  {
+   "id": 38,
+   "start_sec": 427.83,
+   "duration_sec": 11.036,
+   "text": "",
+   "source": "card:device",
+   "source_query": "карточка «device» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 39,
+   "start_sec": 438.866,
+   "duration_sec": 12.171,
+   "text": "",
+   "source": "card:timeline",
+   "source_query": "карточка «timeline» — кадр рисуется в облаке, фетч за сценой не идёт",
+   "card": {
+    "kind": "timeline",
+    "kick": "ЗАПАС ПРОЧНОСТИ",
+    "lines": [
+     "помощь ещё идёт",
+     "предел без денег",
+     "нужен новый пакет"
+    ],
+    "watermark": "5 МИНУТ",
+    "anim": 12.17
+   }
+  },
+  {
+   "id": 40,
+   "start_sec": 451.037,
+   "duration_sec": 10.52,
+   "text": "",
+   "source": "card:tribuna",
+   "source_query": "карточка «tribuna» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 41,
+   "start_sec": 461.558,
+   "duration_sec": 24.444,
+   "text": "",
+   "source": "card:zal",
+   "source_query": "карточка «zal» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 42,
+   "start_sec": 486.002,
+   "duration_sec": 16.606,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_043.jpg",
+   "fx": "subscribe2"
+  },
+  {
+   "id": 43,
+   "start_sec": 502.608,
+   "duration_sec": 5.466,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 44,
+   "start_sec": 508.074,
+   "duration_sec": 24.135,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_045.jpg"
+  },
+  {
+   "id": 45,
+   "start_sec": 532.209,
+   "duration_sec": 10.83,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 46,
+   "start_sec": 543.039,
+   "duration_sec": 8.87,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_051.jpg"
+  },
+  {
+   "id": 47,
+   "start_sec": 551.909,
+   "duration_sec": 9.386,
+   "text": "",
+   "source": "card:network",
+   "source_query": "карточка «network» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 48,
+   "start_sec": 561.295,
+   "duration_sec": 12.274,
+   "text": "",
+   "source": "card:zal_shkala",
+   "source_query": "карточка «zal_shkala» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 49,
+   "start_sec": 573.569,
+   "duration_sec": 6.085,
+   "text": "",
+   "source": "card:kompas",
+   "source_query": "карточка «kompas» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 50,
+   "start_sec": 579.654,
+   "duration_sec": 15.987,
+   "text": "",
+   "source": "card:zal_ekran",
+   "source_query": "карточка «zal_ekran» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 51,
+   "start_sec": 595.641,
+   "duration_sec": 8.354,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_052.jpg"
+  },
+  {
+   "id": 52,
+   "start_sec": 603.996,
+   "duration_sec": 16.09,
+   "text": "",
+   "source": "card:tv_v_komnate",
+   "source_query": "карточка «tv_v_komnate» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 53,
+   "start_sec": 620.086,
+   "duration_sec": 17.431,
+   "text": "",
+   "source": "card:zal_g18",
+   "source_query": "карточка «zal_g18» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 54,
+   "start_sec": 637.517,
+   "duration_sec": 9.18,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_055.jpg",
+   "fx": "subscribe2"
+  },
+  {
+   "id": 55,
+   "start_sec": 646.696,
+   "duration_sec": 9.386,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_056.jpg"
+  },
+  {
+   "id": 56,
+   "start_sec": 656.082,
+   "duration_sec": 17.431,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_057.jpg",
+   "fx": "slides"
+  },
+  {
+   "id": 57,
+   "start_sec": 673.513,
+   "duration_sec": 15.059,
+   "text": "",
+   "source": "card:film_frame",
+   "source_query": "карточка «film_frame» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 58,
+   "start_sec": 688.572,
+   "duration_sec": 12.583,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_059.jpg"
+  },
+  {
+   "id": 59,
+   "start_sec": 701.155,
+   "duration_sec": 8.973,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_060.jpg",
+   "fx": "vydelenie"
+  },
+  {
+   "id": 60,
+   "start_sec": 710.128,
+   "duration_sec": 8.87,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_061.jpg"
+  },
+  {
+   "id": 61,
+   "start_sec": 718.998,
+   "duration_sec": 11.861,
+   "text": "",
+   "source": "local_donor",
+   "source_query": "ds-1-chudovischnye-poteri-1112-cloud/scene_063.jpg",
+   "fx": "stamps"
+  },
+  {
+   "id": 62,
+   "start_sec": 730.86,
+   "duration_sec": 13.099,
+   "text": "",
+   "source": "card:cheklist",
+   "source_query": "карточка «cheklist» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 63,
+   "start_sec": 743.959,
+   "duration_sec": 8.664,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ЛОГИСТИКА-ЕВРОПА/УГОЛЬНАЯ-ЭЛЕКТРОСТАНЦИЯ-ГЕРМАНИИ"
+  },
+  {
+   "id": 64,
+   "start_sec": 752.622,
+   "duration_sec": 9.489,
+   "text": "",
+   "source": "card:repliki",
+   "source_query": "карточка «repliki» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 65,
+   "start_sec": 762.111,
+   "duration_sec": 8.293,
+   "text": "",
+   "source": "card:karta_region_krupno",
+   "source_query": "карточка «karta_region_krupno» — кадр рисуется в облаке, фетч не нужен"
+  }
+ ],
+ "channel": "5 МИНУТ",
+ "clone_wrapped": 9
+}
