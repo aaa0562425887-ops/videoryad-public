@@ -1,0 +1,944 @@
+[
+ {
+  "scene": 2,
+  "view": "zal_g48",
+  "card_view": "zal_g48",
+  "dur": 13.69,
+  "anim": 13.69,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 13.69,
+   "sheets": [],
+   "text": "Табличку готовили заранее",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 3,
+  "view": "doc",
+  "card_view": "doc",
+  "dur": 6.96,
+  "anim": 3.4,
+  "tail_zoom": 0.04,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Началась паника. Подразделения теряют контроль. Привычная система управления внезапно перестала быть привычной",
+   "kick": "С фронта",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 4,
+  "view": "sceny.tribuna",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.5,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "tribuna",
+   "seconds": 11.5,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Starlink можно заглушить прямо во время боя",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 11.5,
+    "role": "начальник службы БпЛА бригады Рубеж"
+   }
+  },
+  "kwargs": {
+   "text": "Starlink можно заглушить прямо во время боя",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 11.5,
+   "role": "начальник службы БпЛА бригады Рубеж"
+  }
+ },
+ {
+  "scene": 6,
+  "view": "pustaya_shkala",
+  "card_view": "pustaya_shkala",
+  "dur": 7.87,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 7.87,
+   "items": [
+    "Механизм подавления=неизвестен",
+    "Способ борьбы=не найден"
+   ],
+   "itog": "ответа пока нет",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 7,
+  "view": "tezisy_kartinka",
+  "card_view": "tezisy_kartinka",
+  "dur": 14.06,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "items": [
+    {
+     "text": "Проблема уже мешает управлению",
+     "photo": ""
+    },
+    {
+     "text": "Она повторяется снова",
+     "photo": ""
+    }
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 10,
+  "view": "pull",
+  "card_view": "pull",
+  "dur": 6.09,
+  "anim": 2.6,
+  "tail_zoom": 0.05,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Конструкция может подвести именно тогда, когда нужна больше всего",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 13,
+  "view": "shtamp_kaskad",
+  "card_view": "shtamp_kaskad",
+  "dur": 5.59,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 5.59,
+   "text": "ПОДВЕДЁТ",
+   "accent": "именно тогда, когда нужнее всего",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 14,
+  "view": "quote",
+  "card_view": "quote",
+  "dur": 4.88,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Суверенитет был чужой — вам достался только пароль",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 17,
+  "view": "sceny.prolog",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 7.74,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "prolog",
+   "seconds": 7.74,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Погиб подполковник Деревянко",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 7.74
+   }
+  },
+  "kwargs": {
+   "text": "Погиб подполковник Деревянко",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 7.74
+  }
+ },
+ {
+  "scene": 19,
+  "view": "poisk_naydeno",
+  "card_view": "poisk_naydeno",
+  "dur": 5.19,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 5.19,
+   "text": "Приказ дошёл до подразделения",
+   "accent": "связь работает, пока работает",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 23,
+  "view": "charts.pie",
+  "card_view": "pie",
+  "dur": 5.86,
+  "anim": 5.86,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "segments": [
+    {
+     "label": "Под контролем Киева",
+     "value": 15.0
+    },
+    {
+     "label": "Остальная территория",
+     "value": 85.0
+    }
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 25,
+  "view": "kompas",
+  "card_view": "kompas",
+  "dur": 12.19,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 12.19,
+   "accent": "Направление на Запорожье",
+   "value": "Ю",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 29,
+  "view": "bars",
+  "dur": 11.5,
+  "anim": 11.5,
+  "tail_zoom": 0.0,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {},
+  "mode": "cli",
+  "script": "build_chart_bars.py",
+  "cfg": {
+   "title": "ДНР: кто контролирует территорию",
+   "caption": "",
+   "seconds": 11.5,
+   "bars": [
+    {
+     "label": "ПОД КОНТРОЛЕМ РОССИИ",
+     "value": 0.92,
+     "color": "48BB78"
+    },
+    {
+     "label": "ОСТАЛОСЬ У ВСУ",
+     "value": 0.08,
+     "color": "EABD23"
+    }
+   ]
+  }
+ },
+ {
+  "scene": 30,
+  "view": "tezisy_nomer",
+  "card_view": "tezisy_nomer",
+  "dur": 5.7,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 5.7,
+   "items": [
+    "161 населённый пункт с 1 сентября",
+    "Свыше 3500 квадратных километров",
+    "Это не случайный рывок"
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 31,
+  "view": "zal_schetchik",
+  "card_view": "zal_schetchik",
+  "dur": 10.72,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 10.72,
+   "sheets": [],
+   "text": "Площадь продвижения",
+   "value": "3500 кв.км",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 32,
+  "view": "karta_koltso",
+  "card_view": "karta_koltso",
+  "dur": 4.96,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 4.96,
+   "lon_c": 35.14,
+   "lat_c": 47.84,
+   "span": 14.0,
+   "accent": "Запорожье",
+   "kick": "в центре спора",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 36,
+  "view": "timeline",
+  "dur": 9.79,
+  "anim": 9.79,
+  "tail_zoom": 0.06,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "watermark": "ПЛАНЕТА",
+   "title": "Купянск и Великий Бурлук",
+   "events": [
+    {
+     "date": "Сейчас",
+     "text": "накопление сил"
+    },
+    {
+     "date": "Сутки",
+     "text": "без боёв зафиксировано"
+    },
+    {
+     "date": "Юг",
+     "text": "атаки у Гоптовки"
+    }
+   ]
+  }
+ },
+ {
+  "scene": 37,
+  "view": "charts.cartogram",
+  "card_view": "map_regions",
+  "dur": 9.99,
+  "anim": 9.99,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "data": [
+    "Харьковская область"
+   ],
+   "kick": "Гоптовка, Старица, Терновая",
+   "level": "region",
+   "admin": "Украина",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 38,
+  "view": "sceny.kreslo",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 7.6,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "kreslo",
+   "seconds": 7.6,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Представитель ВСУ молчит",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 7.6,
+    "role": "пресс-служба Объединённых сил"
+   }
+  },
+  "kwargs": {
+   "text": "Представитель ВСУ молчит",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 7.6,
+   "role": "пресс-служба Объединённых сил"
+  }
+ },
+ {
+  "scene": 39,
+  "view": "zona_svechenie",
+  "card_view": "zona_svechenie",
+  "dur": 11.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "accent": "Запорожье",
+   "lon_c": 35.14,
+   "lat_c": 47.84,
+   "country": "",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 40,
+  "view": "sortirovka",
+  "card_view": "sortirovka",
+  "dur": 5.79,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 5.79,
+   "left": "Держать фронт",
+   "right": "Копить резерв",
+   "items": [
+    "Резерв короче, чем нужно",
+    "Снять нельзя — второе тоже оживёт"
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 41,
+  "view": "duel",
+  "card_view": "duel",
+  "dur": 14.7,
+  "anim": 3.2,
+  "tail_zoom": 0.035,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "top": {
+    "who": "",
+    "text": "Генштаб РФ: 2 км до Запорожья",
+    "accent": null,
+    "source": ""
+   },
+   "bottom": {
+    "who": "",
+    "text": "DeepState: 15 км от серой зоны",
+    "accent": null,
+    "source": ""
+   },
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 43,
+  "view": "paper_typed",
+  "card_view": "paper_typed",
+  "dur": 10.62,
+  "anim": 2.8,
+  "tail_zoom": 0.04,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Российская сторона заявила о переходе Блакитного и Одаровки под её контроль",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 44,
+  "view": "dok_word",
+  "card_view": "dok_word",
+  "dur": 6.17,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "НЕЗАВИСИМОГО ПОДТВЕРЖДЕНИЯ НЕТ",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 46,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 11.12,
+  "anim": 11.12,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "photo": "cards/photo/card_046.jpg",
+   "rows": [
+    "Кушугум=и так украинский",
+    "Балабино=и так украинское"
+   ],
+   "kick": "Спор о контроле",
+   "caption": "Кадр из публикации о Кушугуме и Балабине",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 11.12,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 48,
+  "view": "stroki_faktov",
+  "card_view": "stroki_faktov",
+  "dur": 11.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 11.5,
+   "items": [
+    "Статус=оба посёлка украинские",
+    "Вопрос=почему не дальше"
+   ],
+   "kick": "Опровержение",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 49,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 4.67,
+  "anim": 4.67,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "photo": "cards/photo/card_049.jpg",
+   "rows": [
+    "В нескольких км от места съёмки"
+   ],
+   "caption": "Кадры с места спора о контроле",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 4.67,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 51,
+  "view": "charts.network",
+  "card_view": "network",
+  "dur": 10.04,
+  "anim": 10.04,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "nodes": [
+    {
+     "id": "Генштаб РФ",
+     "label": "Генштаб РФ",
+     "weight": 3.0
+    },
+    {
+     "id": "Запорожье",
+     "label": "Запорожье",
+     "weight": 6.0
+    },
+    {
+     "id": "DeepState",
+     "label": "DeepState",
+     "weight": 2.0
+    },
+    {
+     "id": "Военные Украины",
+     "label": "Военные Украины",
+     "weight": 1.0
+    }
+   ],
+   "links": [
+    {
+     "from": "Генштаб РФ",
+     "to": "Запорожье",
+     "weight": 3.0
+    },
+    {
+     "from": "DeepState",
+     "to": "Запорожье",
+     "weight": 2.0
+    },
+    {
+     "from": "Военные Украины",
+     "to": "Запорожье",
+     "weight": 1.0
+    }
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 52,
+  "view": "chertezh",
+  "card_view": "chertezh",
+  "dur": 10.39,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 10.39,
+   "accent": "Видео с места",
+   "items": [
+    "Ролик 1: Кушугум",
+    "Ролик 2: Балабино"
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 53,
+  "view": "shtamp_lestnica",
+  "card_view": "shtamp_lestnica",
+  "dur": 9.39,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 9.39,
+   "kick": "Как снято видео",
+   "items": [
+    "Чистая форма",
+    "Выбранная точка съёмки",
+    "Проверенное освещение"
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 54,
+  "view": "charts.waterfall",
+  "card_view": "waterfall",
+  "dur": 9.09,
+  "anim": 9.09,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "start": {
+    "label": "предмет спора",
+    "value": 1.0
+   },
+   "steps": [
+    {
+     "label": "появляется реальный ролик",
+     "value": 1.0
+    },
+    {
+     "label": "снят не там, где спор",
+     "value": 1.0
+    },
+    {
+     "label": "спор так и не закрыт",
+     "value": 1.0
+    }
+   ],
+   "end": {
+    "label": "ИТОГ"
+   },
+   "sobytiya": true,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 55,
+  "view": "bullets",
+  "dur": 9.93,
+  "anim": 9.93,
+  "tail_zoom": 0.06,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "kick": "Слово-печать",
+   "watermark": "ПЛАНЕТА",
+   "items": [
+    "Независимые аналитики",
+    "Независимые проекты",
+    "Независимые СМИ"
+   ]
+  }
+ },
+ {
+  "scene": 56,
+  "view": "charts.radar",
+  "card_view": "radar",
+  "dur": 13.19,
+  "anim": 13.19,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "axes": [
+    "Финансирование",
+    "Прозрачность",
+    "Зависимость от спонсора"
+   ],
+   "series": [
+    {
+     "label": "",
+     "values": [
+      2.0,
+      2.0,
+      8.0
+     ]
+    }
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 57,
+  "view": "zal_pol",
+  "card_view": "zal_pol",
+  "dur": 13.52,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 13.52,
+   "sheets": [],
+   "text": "Независимые СМИ Украины",
+   "na_polu": "90%",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 58,
+  "view": "charts.cartogram",
+  "card_view": "bubbles",
+  "dur": 13.44,
+  "anim": 13.44,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "data": [
+    "Украина",
+    "Германия",
+    "Грузия"
+   ],
+   "mode": "bubble",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 59,
+  "view": "krupnoe_chislo",
+  "card_view": "krupnoe_chislo",
+  "dur": 10.2,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 10.2,
+   "value": "8-10 млн $",
+   "accent": "на инициативу",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 60,
+  "view": "sceny.mehanizm",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 10.75,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "mehanizm",
+   "seconds": 10.75,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Кто кому платит",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 10.75,
+    "pary": [
+     "Вашингтон=выделяет деньги",
+     "Структуры=называют себя независимыми"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Кто кому платит",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 10.75,
+   "pary": [
+    "Вашингтон=выделяет деньги",
+    "Структуры=называют себя независимыми"
+   ]
+  }
+ },
+ {
+  "scene": 61,
+  "view": "tape",
+  "card_view": "tape",
+  "dur": 9.66,
+  "anim": 2.4,
+  "tail_zoom": 0.04,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Независимые СМИ: кто платит зарплату, от того и зависит результат",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 62,
+  "view": "kartoteka",
+  "card_view": "kartoteka",
+  "dur": 12.61,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 12.61,
+   "accent": "USAID",
+   "kick": "источник финансирования",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 63,
+  "view": "forces",
+  "dur": 9.27,
+  "anim": 9.27,
+  "tail_zoom": 0.06,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "watermark": "ПЛАНЕТА",
+   "title": "Кто что показывает",
+   "rows": [
+    {
+     "who": "Генштаб РФ",
+     "want": "своё продвижение"
+    },
+    {
+     "who": "DeepState",
+     "want": "меньшее продвижение"
+    },
+    {
+     "who": "Военные Украины",
+     "want": "свои ролики"
+    }
+   ]
+  }
+ },
+ {
+  "scene": 64,
+  "view": "polosy",
+  "card_view": "polosy",
+  "dur": 11.71,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 11.71,
+   "items": [
+    "Карта=1",
+    "Видео=2",
+    "Слово независимый=3"
+   ],
+   "kick": "Борьба за картину",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 68,
+  "view": "otbivka",
+  "card_view": "otbivka",
+  "dur": 13.28,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 13.28,
+   "accent": "Подпишитесь",
+   "value": "2",
+   "kick": "Разбираем, как стыкуются заявления",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 70,
+  "view": "zal_slova",
+  "card_view": "zal_slova",
+  "dur": 14.67,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 14.67,
+   "sheets": [],
+   "text": "Круг вручают слишком поздно",
+   "na_polu": "берег далеко",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 71,
+  "view": "marker_serif",
+  "card_view": "marker_serif",
+  "dur": 7.44,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Монголия — единственная по-настоящему независимая страна",
+   "watermark": "ПЛАНЕТА"
+  }
+ }
+]
