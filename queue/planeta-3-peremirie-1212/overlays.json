@@ -1,0 +1,109 @@
+{
+  "1": {
+    "text": {
+      "words": "ПЕРЕМИРИЕ",
+      "color": "yellow",
+      "pos": "tc",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.4,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "approved": true
+    }
+  },
+  "8": {
+    "text": {
+      "words": "МОСКВА ЗОВЁТ",
+      "color": "green",
+      "pos": "tl",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.4,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "предложение Путина",
+      "approved": true
+    }
+  },
+  "13": {
+    "text": {
+      "words": "КТО ПЕРВЫЙ",
+      "color": "green",
+      "pos": "tr",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.4,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "approved": true
+    }
+  },
+  "23": {
+    "text": {
+      "words": "С СЮРПРИЗАМИ",
+      "color": "green",
+      "pos": "tl",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.4,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "в разговор вмешался Маск",
+      "approved": true
+    }
+  },
+  "31": {
+    "text": {
+      "words": "ОБМЕН ПЛЕННЫМИ",
+      "color": "yellow",
+      "pos": "tc",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.4,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "3404 человека",
+      "approved": true
+    }
+  },
+  "36": {
+    "text": {
+      "words": "НЕ ОДНА ТЕМА",
+      "color": "yellow",
+      "pos": "mr",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.4,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "approved": true
+    }
+  },
+  "44": {
+    "text": {
+      "words": "ИСПЫТАНИЕ ВПЕРЕДИ",
+      "color": "orange",
+      "pos": "tl",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.4,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "approved": true
+    }
+  },
+  "51": {
+    "text": {
+      "words": "ЧТО ДАЛЬШЕ",
+      "color": "yellow",
+      "pos": "tc",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.4,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "approved": true
+    }
+  }
+}
