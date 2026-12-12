@@ -1,0 +1,77 @@
+[
+ {
+  "scene": 24,
+  "view": "cinematic.evidence_wall",
+  "dur": 13.2,
+  "anim": 13.2,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "shots": [
+    [
+     "cards/photo/card_024.jpg",
+     240,
+     380,
+     -4,
+     "документы"
+    ],
+    [
+     "cards/photo/card_024_2.jpg",
+     800,
+     380,
+     3,
+     "военные"
+    ]
+   ],
+   "title": "СВЯЗЬ СОБЫТИЙ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  },
+  "mode": "frame"
+ },
+ {
+  "scene": 31,
+  "view": "marker_serif",
+  "card_view": "marker_serif",
+  "dur": 11.1,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Российское гражданство, сыновья, поездки в Крым, публикации в соцсетях — обвинительная картина",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 39,
+  "view": "photo",
+  "dur": 14.1,
+  "anim": 14.1,
+  "tail_zoom": 0.0,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "photo": "cards/photo/card_039.jpg",
+   "lines": [
+    "Кто убил Сирченко?",
+    "Для чего?"
+   ]
+  }
+ },
+ {
+  "scene": 48,
+  "view": "tape",
+  "card_view": "tape",
+  "dur": 9.1,
+  "anim": 2.4,
+  "tail_zoom": 0.04,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Исполнителю нужно было знать маршрут, время поездки и круг пассажиров",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ }
+]
