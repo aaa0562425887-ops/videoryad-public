@@ -1,0 +1,1022 @@
+[
+ {
+  "scene": 2,
+  "view": "paper_typed",
+  "card_view": "paper_typed",
+  "dur": 12.01,
+  "anim": 2.8,
+  "tail_zoom": 0.04,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Теперь особенно занятно наблюдать, как любители громких призывов полезут в карманы за условиями, исключениями и мелким шрифтом",
+   "accent": "исключениями",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 4,
+  "view": "sceny.relsy",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.8,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "relsy",
+   "seconds": 11.8,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "ПРАЗДНИЧНОЕ ПЕРЕМИРИЕ",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 11.8,
+    "sobytiya": [
+     "Новый год",
+     "Православное Рождество",
+     "Католическое Рождество"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "ПРАЗДНИЧНОЕ ПЕРЕМИРИЕ",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 11.8,
+   "sobytiya": [
+    "Новый год",
+    "Православное Рождество",
+    "Католическое Рождество"
+   ]
+  }
+ },
+ {
+  "scene": 6,
+  "view": "sceny.prolog",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 8.01,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "prolog",
+   "seconds": 8.01,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Крупнейшее перемирие за пять лет",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 8.01
+   }
+  },
+  "kwargs": {
+   "text": "Крупнейшее перемирие за пять лет",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 8.01
+  }
+ },
+ {
+  "scene": 7,
+  "view": "bullets",
+  "dur": 12.01,
+  "anim": 12.01,
+  "tail_zoom": 0.06,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "kick": "КАК ЭТО ВЫШЛО",
+   "watermark": "ПЛАНЕТА",
+   "items": [
+    "Два президента созвонились по телефону",
+    "Перемирие вышло крупнейшим за пять лет",
+    "Звонок обогнал месяцы переговоров"
+   ]
+  }
+ },
+ {
+  "scene": 9,
+  "view": "kartoteka",
+  "card_view": "kartoteka",
+  "dur": 11.48,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 11.48,
+   "accent": "ЗЕЛЕНСКИЙ",
+   "kick": "ДОБАВИЛ ТРЕТИЙ ПРАЗДНИК",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 10,
+  "view": "zal_shkala",
+  "card_view": "zal_shkala",
+  "dur": 8.85,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 8.85,
+   "sheets": [],
+   "text": "ДЕВЯТЬ ДНЕЙ ПРОВЕРКИ",
+   "value": "9",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 12,
+  "view": "dokument_podsvetka",
+  "card_view": "dokument_podsvetka",
+  "dur": 8.43,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 8.43,
+   "text": "Все вроде бы поддерживают тишину, но каждый вкладывает в неё собственный комплект условий",
+   "accent": "вкладывает",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 14,
+  "view": "timeline",
+  "dur": 17.7,
+  "anim": 17.7,
+  "tail_zoom": 0.06,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "kick": "КАК РАЗВОРАЧИВАЛИСЬ СОБЫТИЯ",
+   "watermark": "ПЛАНЕТА",
+   "title": "ОТ ЗАЯВЛЕНИЯ К СОДЕРЖАНИЮ",
+   "events": [
+    {
+     "date": "Объявление",
+     "text": "Пауза в боях анонсирована"
+    },
+    {
+     "date": "Поддержка",
+     "text": "Стороны одобрили паузу"
+    },
+    {
+     "date": "Счёт дней",
+     "text": "Дни перемирия начали считать"
+    },
+    {
+     "date": "Содержание",
+     "text": "Детали соглашения ещё не ясны"
+    }
+   ]
+  }
+ },
+ {
+  "scene": 18,
+  "view": "forces",
+  "dur": 18.54,
+  "anim": 18.54,
+  "tail_zoom": 0.06,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "kick": "РАССТАНОВКА СИЛ",
+   "watermark": "ПЛАНЕТА",
+   "title": "ЗА ОДНИМ СТОЛОМ",
+   "rows": [
+    {
+     "who": "РОССИЯ",
+     "want": "верит, что побеждает"
+    },
+    {
+     "who": "УКРАИНА",
+     "want": "верит, что побеждает"
+    },
+    {
+     "who": "СОЮЗНИКИ",
+     "want": "спорят за место за столом"
+    }
+   ]
+  }
+ },
+ {
+  "scene": 19,
+  "view": "charts.cartogram",
+  "card_view": "map",
+  "dur": 11.9,
+  "anim": 11.9,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "data": [
+    "Россия",
+    "Украина",
+    "США"
+   ],
+   "accent": [
+    "Россия"
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 20,
+  "view": "shtamp_kaskad",
+  "card_view": "shtamp_kaskad",
+  "dur": 13.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 13.8,
+   "text": "ПРЕЖНИЕ",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 21,
+  "view": "sceny.prohod",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 18.23,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "prohod",
+   "seconds": 18.23,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "ТЯЖЁЛЫЙ ЗВОНОК ДВУХ ЛИДЕРОВ",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 18.23,
+    "tezisy": [
+     "Трамп порой говорил на повышенных тонах",
+     "Собеседник издания назвал беседу тяжёлой",
+     "Трамп пересказал интервью о погибших и раненых"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "ТЯЖЁЛЫЙ ЗВОНОК ДВУХ ЛИДЕРОВ",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 18.23,
+   "tezisy": [
+    "Трамп порой говорил на повышенных тонах",
+    "Собеседник издания назвал беседу тяжёлой",
+    "Трамп пересказал интервью о погибших и раненых"
+   ]
+  }
+ },
+ {
+  "scene": 22,
+  "view": "otbivka",
+  "card_view": "otbivka",
+  "dur": 3.69,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 3.69,
+   "accent": "РАЗГОВОР НА ПОВЫШЕННЫХ ТОНАХ",
+   "kick": "ИСТОЧНИК: AXIOS",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 24,
+  "view": "cheklist",
+  "card_view": "cheklist",
+  "dur": 7.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 7.9,
+   "items": [
+    "+Маск обсуждался в разговоре двух президентов",
+    "+Зеленский позвал Трампа приехать на Украину",
+    "?Трамп пока не принял приглашение"
+   ],
+   "kick": "ОДИН ЗВОНОК — ТРИ СЮРПРИЗА",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 26,
+  "view": "sceny.kreslo",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 9.8,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "kreslo",
+   "seconds": 9.8,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "КТО ПЕРВЫМ ПРЕДЛОЖИЛ МИР?",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 9.8,
+    "role": "миротворец"
+   }
+  },
+  "kwargs": {
+   "text": "КТО ПЕРВЫМ ПРЕДЛОЖИЛ МИР?",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 9.8,
+   "role": "миротворец"
+  }
+ },
+ {
+  "scene": 27,
+  "view": "paper_hand",
+  "card_view": "paper_hand",
+  "dur": 11.17,
+  "anim": 2.8,
+  "tail_zoom": 0.04,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Поэтому параллельно началось соревнование за роль человека, который первым принёс мирную инициативу",
+   "accent": "соревнование",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 28,
+  "view": "stroki_faktov",
+  "card_view": "stroki_faktov",
+  "dur": 13.27,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 13.27,
+   "items": [
+    "Первым позвонил=Путин",
+    "Предложил=Новый год и Рождество",
+    "Добавил=Зеленский, католическое Рождество"
+   ],
+   "kick": "ПОРЯДОК ПРЕДЛОЖЕНИЙ",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 29,
+  "view": "zal_g48",
+  "card_view": "zal_g48",
+  "dur": 9.8,
+  "anim": 9.8,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 9.8,
+   "sheets": [],
+   "text": "СОВПАДЕНИЕ ИЛИ КОМБИНАЦИЯ?",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 30,
+  "view": "duel",
+  "card_view": "duel",
+  "dur": 9.59,
+  "anim": 3.2,
+  "tail_zoom": 0.035,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "top": {
+    "who": "МОСКВА",
+    "text": "Инициатива наша — мы позвонили первыми",
+    "accent": null,
+    "source": ""
+   },
+   "bottom": {
+    "who": "КИЕВ",
+    "text": "Мы лишь расширили чужое предложение",
+    "accent": null,
+    "source": ""
+   },
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 33,
+  "view": "film.film_strip",
+  "card_view": "film",
+  "dur": 14.85,
+  "anim": 14.85,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "shots": [
+    "cards/photo/card_033.jpg",
+    "cards/photo/card_033_2.jpg",
+    "cards/photo/card_033_3.jpg",
+    "cards/photo/card_033_4.jpg"
+   ],
+   "title": "ПОКЛАДУ",
+   "captions": [
+    "Дом-Правительства-",
+    "Дом-Правительства-",
+    "Дом-Правительства-",
+    "Дом-Правительства-"
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 34,
+  "view": "charts.network",
+  "card_view": "network",
+  "dur": 5.48,
+  "anim": 5.48,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "nodes": [
+    {
+     "id": "Москва",
+     "label": "Москва",
+     "weight": 1.0
+    },
+    {
+     "id": "Кто первым предложил мир",
+     "label": "Кто первым предложил мир",
+     "weight": 2.0
+    },
+    {
+     "id": "Киев",
+     "label": "Киев",
+     "weight": 1.0
+    }
+   ],
+   "links": [
+    {
+     "from": "Москва",
+     "to": "Кто первым предложил мир",
+     "weight": 1.0
+    },
+    {
+     "from": "Киев",
+     "to": "Кто первым предложил мир",
+     "weight": 1.0
+    }
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 35,
+  "view": "karta_brifing",
+  "card_view": "karta_brifing",
+  "dur": 17.8,
+  "anim": 17.8,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Трамп объявил об обмене пленными по формуле тысяча семьсот два человека с каждой стороны",
+   "accent": "пленными",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 37,
+  "view": "krupnoe_chislo",
+  "card_view": "krupnoe_chislo",
+  "dur": 8.64,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 8.64,
+   "value": "3404",
+   "accent": "ЧЕЛОВЕКА",
+   "kick": "ВЕРНУТСЯ ДОМОЙ В РАМКАХ ОБМЕНА",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 39,
+  "view": "tezisy_nomer",
+  "card_view": "tezisy_nomer",
+  "dur": 9.69,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 9.69,
+   "items": [
+    "Праздничное перемирие",
+    "Возвращение пленных",
+    "Более широкая договорённость"
+   ],
+   "kick": "ЧТО СВЯЗАЛ УИТЭКЕР",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 40,
+  "view": "sceny.tribuna",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.8,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "tribuna",
+   "seconds": 11.8,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "ПРОЦЕСС НЕ ОГРАНИЧИТСЯ ПРАЗДНИКАМИ",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 11.8,
+    "role": "постпред США при НАТО"
+   }
+  },
+  "kwargs": {
+   "text": "ПРОЦЕСС НЕ ОГРАНИЧИТСЯ ПРАЗДНИКАМИ",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 11.8,
+   "role": "постпред США при НАТО"
+  }
+ },
+ {
+  "scene": 41,
+  "view": "pustaya_shkala",
+  "card_view": "pustaya_shkala",
+  "dur": 13.59,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 13.59,
+   "items": [
+    "Третье праздничное окно",
+    "Гарантии безопасности",
+    "Участие Европы",
+    "Санкции"
+   ],
+   "itog": "сроков пока нет",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 42,
+  "view": "zal_slova",
+  "card_view": "zal_slova",
+  "dur": 7.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 7.9,
+   "sheets": [],
+   "text": "ПРЕДУПРЕЖДЕНИЕ ПУТИНА",
+   "na_polu": "КАЛИНИНГРАД",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 43,
+  "view": "doc",
+  "card_view": "doc",
+  "dur": 15.59,
+  "anim": 3.4,
+  "tail_zoom": 0.04,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Россия, по его словам, применит самые суровые ответные меры и сделает всё необходимое для защиты региона",
+   "mark": "НЕОБХОДИМОЕ",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 45,
+  "view": "tape",
+  "card_view": "tape",
+  "dur": 11.8,
+  "anim": 2.4,
+  "tail_zoom": 0.04,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "За стол пытаются усадить стороны с сохранившимися требованиями, оружием и красными линиями",
+   "accent": "сохранившимися",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 46,
+  "view": "sceny.repliki",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 13.7,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "repliki",
+   "seconds": 13.7,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "СПОР О ЕВРОПЕЙСКОМ УЧАСТИИ",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 13.7,
+    "repliki_": [
+     "ВАШИНГТОН|Нужно расширить состав участием Европы",
+     "МОСКВА|Пусть сначала покажут настоящую позицию"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "СПОР О ЕВРОПЕЙСКОМ УЧАСТИИ",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 13.7,
+   "repliki_": [
+    "ВАШИНГТОН|Нужно расширить состав участием Европы",
+    "МОСКВА|Пусть сначала покажут настоящую позицию"
+   ]
+  }
+ },
+ {
+  "scene": 47,
+  "view": "zal",
+  "card_view": "zal",
+  "dur": 11.59,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "ЭТО ПРОВЕРКА НА ДЕЛО, НЕ НА РЕЧИ",
+   "words": [
+    "ЕВРОПА",
+    "УСЛОВИЯ"
+   ],
+   "sheets": [
+    "Условия, не речи",
+    "Реальная позиция"
+   ],
+   "channel": "ПЛАНЕТА",
+   "dur": 11.59,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 48,
+  "view": "charts.cartogram",
+  "card_view": "bubbles",
+  "dur": 14.01,
+  "anim": 14.01,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "data": [
+    "Россия",
+    "США"
+   ],
+   "mode": "bubble",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 49,
+  "view": "quote",
+  "card_view": "quote",
+  "dur": 13.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Трамп объяснил Зеленскому, почему Украину не пригласили на саммит Большой двадцатки",
+   "accent": "Зеленскому",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 50,
+  "view": "film.film_single",
+  "card_view": "film_frame",
+  "dur": 10.01,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "photo": "cards/photo/card_050.jpg",
+   "title": "РОССИИ",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 52,
+  "view": "sceny.globus_map",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.48,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "globus",
+   "seconds": 11.48,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "БОЛЬШАЯ ДВАДЦАТКА БЕЗ УКРАИНЫ",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 11.48,
+    "region": "США"
+   }
+  },
+  "kwargs": {
+   "text": "БОЛЬШАЯ ДВАДЦАТКА БЕЗ УКРАИНЫ",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 11.48,
+   "region": "США"
+  }
+ },
+ {
+  "scene": 53,
+  "view": "tezisy_kartinka",
+  "card_view": "tezisy_kartinka",
+  "dur": 8.43,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "items": [
+    {
+     "text": "Экономика",
+     "photo": ""
+    },
+    {
+     "text": "Технологии",
+     "photo": ""
+    },
+    {
+     "text": "Искусственный интеллект",
+     "photo": ""
+    }
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 54,
+  "view": "strike",
+  "card_view": "strike",
+  "dur": 14.01,
+  "anim": 3.0,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "ИНТЕРЕС К УКРАИНЕ ПРОПАЛ — НА ДЕЛЕ ОН ПРОСТО НЕ ЕДИНСТВЕННЫЙ",
+   "struck": "ИНТЕРЕС К УКРАИНЕ ПРОПАЛ",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 55,
+  "view": "charts.slope",
+  "card_view": "slope",
+  "dur": 12.54,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "items": [
+    {
+     "label": "Украина: единственная тема",
+     "from": 1.0,
+     "to": 1.0,
+     "to_label": "Украина: одна из многих"
+    },
+    {
+     "label": "Внимание США: не пропало",
+     "from": 1.0,
+     "to": 1.0,
+     "to_label": "Внимание США: не эксклюзивно"
+    }
+   ],
+   "left_label": "БЫЛО",
+   "right_label": "СТАЛО",
+   "source": "Axios",
+   "sobytiya": true,
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 56,
+  "view": "kartochka_naklon",
+  "card_view": "kartochka_naklon",
+  "dur": 10.75,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 10.75,
+   "text": "КОНКРЕТНЫЕ ИТОГИ|Тишина, обмен, журналист на свободе",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 57,
+  "view": "hronologiya",
+  "card_view": "hronologiya",
+  "dur": 17.59,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 17.59,
+   "items": [
+    "Объявление=Пауза в боях анонсирована",
+    "Поддержка=Киев и Москва подтвердили паузу",
+    "Детали=Опубликована формула обмена пленными",
+    "Дальше=Обсуждение следующей сделки"
+   ],
+   "kick": "ОТ ЗВОНКА ДО ПОДРОБНОСТЕЙ",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 58,
+  "view": "pull",
+  "card_view": "pull",
+  "dur": 6.85,
+  "anim": 2.6,
+  "tail_zoom": 0.05,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Если он развалится при первом споре о дальних ударах, праздники останутся красивой передышкой и больше",
+   "accent": "передышкой",
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 59,
+  "view": "sceny.lenta",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 13.38,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "lenta",
+   "seconds": 13.38,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "ВПЕРЕДИ — ТЕМЫ ПОСЛОЖНЕЕ",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 13.38,
+    "soobshcheniya": [
+     "Территории",
+     "Гарантии безопасности",
+     "Санкции",
+     "Участие Европы и НАТО"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "ВПЕРЕДИ — ТЕМЫ ПОСЛОЖНЕЕ",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 13.38,
+   "soobshcheniya": [
+    "Территории",
+    "Гарантии безопасности",
+    "Санкции",
+    "Участие Европы и НАТО"
+   ]
+  }
+ },
+ {
+  "scene": 60,
+  "view": "pereskaz",
+  "card_view": "pereskaz",
+  "dur": 9.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "channel": "ПЛАНЕТА",
+   "dur": 9.9,
+   "items": [
+    "Как делить спорные территории",
+    "Какие гарантии безопасности дать Украине",
+    "Что делать с вопросом НАТО"
+   ],
+   "watermark": "ПЛАНЕТА"
+  }
+ },
+ {
+  "scene": 61,
+  "view": "sceny.mehanizm",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 16.01,
+  "channel": "ПЛАНЕТА",
+  "watermark": "ПЛАНЕТА",
+  "cfg": {
+   "view": "mehanizm",
+   "seconds": 16.01,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "ИСПЫТАНИЕ МЕХАНИЗМА",
+    "channel": "ПЛАНЕТА",
+    "watermark": "ПЛАНЕТА",
+    "dur": 16.01,
+    "pary": [
+     "Москва>Вашингтон",
+     "Вашингтон>Киев"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "ИСПЫТАНИЕ МЕХАНИЗМА",
+   "channel": "ПЛАНЕТА",
+   "watermark": "ПЛАНЕТА",
+   "dur": 16.01,
+   "pary": [
+    "Москва>Вашингтон",
+    "Вашингтон>Киев"
+   ]
+  }
+ },
+ {
+  "scene": 62,
+  "view": "dok_word",
+  "card_view": "dok_word",
+  "dur": 11.21,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЛАНЕТА",
+  "channel": "ПЛАНЕТА",
+  "kwargs": {
+   "text": "Если не справятся, итог окажется довольно едким",
+   "accent": "довольно",
+   "watermark": "ПЛАНЕТА"
+  }
+ }
+]
