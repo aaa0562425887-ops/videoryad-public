@@ -1,0 +1,41 @@
+{
+  "anchor": "top",
+  "11": {
+    "text": {
+      "words": "ДОСЬЕ ГЕНЕРАЛА",
+      "color": "yellow",
+      "pos": "ml",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 1.0,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "Сергей Сирченко",
+      "approved": true
+    }
+  },
+  "37": {
+    "text": {
+      "words": "ВЕРСИЯ ЗЕЛЕНСКОГО",
+      "sub": "военный пенсионер",
+      "style": "mask_plate",
+      "pos": "tl",
+      "sound": "whoosh",
+      "at": 1.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "54": {
+    "text": {
+      "words": "ОДНА МЕРКА",
+      "sub": "критерий Зеленского",
+      "style": "mask_plate",
+      "pos": "tl",
+      "sound": "whoosh",
+      "at": 1.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  }
+}
