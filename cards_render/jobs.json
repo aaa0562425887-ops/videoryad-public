@@ -1,0 +1,195 @@
+[
+ {
+  "scene": 15,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 9.92,
+  "anim": 9.92,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "photo": "cards/photo/card_015.jpg",
+   "rows": [
+    "Запад должен быть благодарен Украине"
+   ],
+   "title": "Позиция Зеленского",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 9.918,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 19,
+  "view": "sceny.tribuna",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 12.88,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "tribuna",
+   "seconds": 12.88,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Он предложил госсекретарю лучше помолчать",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 12.88,
+    "role": "Марко Рубио, госсекретарь США"
+   }
+  },
+  "kwargs": {
+   "text": "Он предложил госсекретарю лучше помолчать",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 12.88,
+   "role": "Марко Рубио, госсекретарь США"
+  }
+ },
+ {
+  "scene": 20,
+  "view": "video_okno.video_okno_dannye",
+  "card_view": "video_okno_dannye",
+  "dur": 13.24,
+  "anim": 13.24,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "video": "cards/photo/card_020.mp4",
+   "rows": [
+    "13.12|Зеленский требует увеличить помощь"
+   ],
+   "kick": "Европа должна давать больше",
+   "title": "Требование помощи",
+   "side": "right",
+   "dur": 13.245,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 26,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 9.94,
+  "anim": 9.94,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "video": "cards/photo/card_026.mp4",
+   "rows": [
+    "Путин боялся до конца разрушить Киев"
+   ],
+   "title": "Версия Зеленского",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 9.941,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 32,
+  "view": "kartochka_naklon",
+  "card_view": "kartochka_naklon",
+  "dur": 12.36,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 12.36,
+   "text": "Поход на столицу|средневековый шаблон",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 34,
+  "view": "coin_layer",
+  "card_view": "coin_layer",
+  "dur": 9.42,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 9.42,
+   "accent": "СИМВОЛ",
+   "title": "Coca-Cola",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 35,
+  "view": "pull",
+  "card_view": "pull",
+  "dur": 11.36,
+  "anim": 2.6,
+  "tail_zoom": 0.05,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Кто сохранит собственность? Кто останется владельцем?",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 39,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 10.43,
+  "anim": 10.43,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "photo": "images/scene_039.jpg",
+   "rows": [
+    "Совместные проекты в энергетике"
+   ],
+   "title": "СПГ на Аляску",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 10.426,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 40,
+  "view": "sceny.mehanizm",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.84,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "mehanizm",
+   "seconds": 11.84,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Перетащить завод через пропасть",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 11.84,
+    "pary": [
+     "США>Россия"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Перетащить завод через пропасть",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 11.84,
+   "pary": [
+    "США>Россия"
+   ]
+  }
+ }
+]
