@@ -1,0 +1,12 @@
+{
+ "anchor": "top",
+ "1": {"text": {"words": "ЗВОНОК ТРАМПА", "sub": "50 минут давления", "style": "mask_plate", "pos": "ml", "at": 0.5, "sound": "whoosh"}},
+ "9": {"text": {"words": "ОТВЕТ ЗЕЛЕНСКОГО", "sub": "интервью Sky News", "style": "mask_plate", "pos": "ml", "at": 0.5, "sound": "whoosh"}},
+ "22": {"text": {"words": "СТАРАЯ ПРОБЛЕМА", "sub": "Украина и власть", "style": "mask_plate", "pos": "ml", "at": 0.5, "sound": "whoosh"}},
+ "27": {"text": {"words": "ВЕРСИЯ КИЕВА", "sub": "средневековый шаблон", "style": "mask_plate", "pos": "ml", "at": 0.5, "sound": "whoosh"}},
+ "45": {"text": {"words": "СЛОВА ПУТИНА", "sub": "предсказуемость важна", "style": "mask_plate", "pos": "ml", "at": 0.5, "sound": "whoosh"}},
+ "49": {"text": {"words": "КОНЕЦ ГЛОБАЛИЗМА", "sub": "Вэнс в Майами", "style": "mask_plate", "pos": "ml", "at": 0.5, "sound": "whoosh"}},
+ "59": {"text": {"words": "ЗЕРНО БЕЛАРУСЬ", "sub": "новый маршрут", "style": "mask_plate", "pos": "ml", "at": 0.5, "sound": "whoosh"}},
+ "61": {"text": {"words": "МОСКВА И МИНСК", "sub": "консультации", "style": "mask_plate", "pos": "ml", "at": 0.5, "sound": "whoosh"}},
+ "67": {"text": {"words": "ССОРА ПРОДОЛЖАЕТСЯ", "sub": "Зеленский и Трамп", "style": "mask_plate", "pos": "ml", "at": 0.5, "sound": "whoosh"}}
+}
