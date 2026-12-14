@@ -1,0 +1,20 @@
+[
+ {
+  "scene": 6,
+  "view": "charts.cartogram",
+  "card_view": "map_regions",
+  "dur": 9.35,
+  "anim": 9.35,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "data": [
+    "Киевская область"
+   ],
+   "level": "region",
+   "admin": "Украина",
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
