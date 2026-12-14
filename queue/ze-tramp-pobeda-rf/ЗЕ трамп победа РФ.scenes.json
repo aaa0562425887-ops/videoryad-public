@@ -568,8 +568,9 @@
    "duration_sec": 12.24,
    "text": "",
    "source": "press_photo",
-   "source_query": "саммит G20 зал заседаний делегации 2026",
-   "fx": "mosaic"
+   "source_query": "саммит G20 Йоханнесбург 2025 флаги",
+   "fx": "mosaic",
+   "visual_prompt": "саммит G20 Йоханнесбург 2025 флаги"
   },
   {
    "id": 68,

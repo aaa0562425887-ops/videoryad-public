@@ -1,75 +1,96 @@
 {
- "anchor": "top",
- "4": {
-  "text": {
-   "words": "ПЯТЬДЕСЯТ МИНУТ",
-   "color": "yellow",
-   "pos": "tc",
-   "sound": "whoosh",
-   "at": 2.0
+  "anchor": "top",
+  "4": {
+    "text": {
+      "words": "ПЯТЬДЕСЯТ МИНУТ",
+      "color": "yellow",
+      "pos": "tc",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 2.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "10": {
+    "text": {
+      "words": "СРОК ЕСТЬ",
+      "color": "white",
+      "pos": "tl",
+      "font": "default",
+      "sound": "pshik",
+      "at": 2.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "18": {
+    "text": {
+      "words": "МОЖЕТ ЛИ УКРАИНА?",
+      "color": "red",
+      "pos": "mc",
+      "font": "default",
+      "sound": "ding",
+      "at": 2.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "30": {
+    "text": {
+      "words": "ПОДМЕНА",
+      "color": "orange",
+      "pos": "tr",
+      "font": "default",
+      "sound": "pshik",
+      "at": 2.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "36": {
+    "text": {
+      "words": "НЕ ВЫКЛЮЧАТЕЛЬ",
+      "color": "green",
+      "pos": "ml",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 2.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "50": {
+    "text": {
+      "words": "ЕЩЁ ЗАНЯТНЕЕ",
+      "color": "yellow",
+      "pos": "mr",
+      "font": "default",
+      "sound": "ding",
+      "at": 2.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "52": {
+    "text": {
+      "words": "КОНЕЦ ГЛОБАЛИЗМА",
+      "color": "white",
+      "pos": "tc",
+      "sound": "zatvor",
+      "at": 2.0
+    }
+  },
+  "67": {
+    "text": {
+      "words": "НЕ ПРИГЛАСИЛИ",
+      "color": "red",
+      "pos": "tl",
+      "font": "default",
+      "sound": "mashinka",
+      "at": 2.0,
+      "scale": 1.0,
+      "approved": true
+    }
   }
- },
- "10": {
-  "text": {
-   "words": "СРОК ЕСТЬ",
-   "color": "white",
-   "pos": "tl",
-   "sound": "pshik",
-   "at": 2.0
-  }
- },
- "18": {
-  "text": {
-   "words": "МОЖЕТ ЛИ УКРАИНА?",
-   "color": "red",
-   "pos": "mc",
-   "sound": "ding",
-   "at": 2.0
-  }
- },
- "30": {
-  "text": {
-   "words": "ПОДМЕНА",
-   "color": "orange",
-   "pos": "tr",
-   "sound": "pshik",
-   "at": 2.0
-  }
- },
- "36": {
-  "text": {
-   "words": "НЕ ВЫКЛЮЧАТЕЛЬ",
-   "color": "green",
-   "pos": "ml",
-   "sound": "whoosh",
-   "at": 2.0
-  }
- },
- "50": {
-  "text": {
-   "words": "ЕЩЁ ЗАНЯТНЕЕ",
-   "color": "yellow",
-   "pos": "mr",
-   "sound": "ding",
-   "at": 2.0
-  }
- },
- "52": {
-  "text": {
-   "words": "КОНЕЦ ГЛОБАЛИЗМА",
-   "color": "white",
-   "pos": "tc",
-   "sound": "zatvor",
-   "at": 2.0
-  }
- },
- "67": {
-  "text": {
-   "words": "НЕ ПРИГЛАСИЛИ",
-   "color": "red",
-   "pos": "tl",
-   "sound": "mashinka",
-   "at": 2.0
-  }
- }
 }
