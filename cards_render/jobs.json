@@ -1,0 +1,513 @@
+[
+ {
+  "scene": 3,
+  "view": "vyrezka.figura_kollazh",
+  "card_view": "kollazh",
+  "dur": 9.96,
+  "anim": 9.96,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "lica": [
+    "cards/photo/card_003.jpg",
+    "cards/photo/card_003_2.jpg",
+    "cards/photo/card_003_3.jpg"
+   ],
+   "kto": [
+    "Путин",
+    "Мерц",
+    "Рютте"
+   ],
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 6,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 9.2,
+  "anim": 9.2,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "video": "cards/photo/card_006.mp4",
+   "rows": [
+    "Молния ПВО",
+    "финальные испытания"
+   ],
+   "caption": "беспилотник Молния ПВО завершающий этап испытаний",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 9.2,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 10,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 13.2,
+  "anim": 13.2,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "video": "cards/photo/card_010.mp4",
+   "caption": "взрыв на военном заводе под Белградом",
+   "side": "right",
+   "map_lon": 20.457,
+   "map_lat": 44.787,
+   "map_span": 14.0,
+   "map_country": "Сербия",
+   "map_kick": "Белград",
+   "dur": 13.2,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 13,
+  "view": "stena_ulik",
+  "card_view": "stena_ulik",
+  "dur": 10.48,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 10.48,
+   "items": [
+    "cards/photo/card_013.jpg",
+    "cards/photo/card_013_2.jpg",
+    "cards/photo/card_013_3.jpg"
+   ],
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 18,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 11.52,
+  "anim": 11.52,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "photo": "cards/photo/card_018.jpg",
+   "rows": [
+    "72 гектара сплошных разрушений",
+    "около 100 футбольных полей"
+   ],
+   "kick": "спутниковые снимки Vantor",
+   "title": "Белград",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 11.52,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 19,
+  "view": "krupnoe_chislo",
+  "card_view": "krupnoe_chislo",
+  "dur": 9.76,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 9.76,
+   "value": "100",
+   "accent": "ФУТБОЛЬНЫХ ПОЛЕЙ",
+   "kick": "площадь разрушений",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 21,
+  "view": "pull",
+  "card_view": "pull",
+  "dur": 10.84,
+  "anim": 2.6,
+  "tail_zoom": 0.05,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "После катастрофы выяснилось, что исчезли не только корпуса и оборудование",
+   "accent": "оборудование",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 26,
+  "view": "otbivka",
+  "card_view": "otbivka",
+  "dur": 10.81,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 10.81,
+   "accent": "ЗАЩИТА ПОД УГРОЗОЙ",
+   "kick": "Киев",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 35,
+  "view": "chertezh",
+  "card_view": "chertezh",
+  "dur": 10.11,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 10.11,
+   "accent": "Сусанин",
+   "items": [
+    "камера=видит рельеф",
+    "ИИ=сверяет со спутником"
+   ],
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 36,
+  "view": "quote",
+  "card_view": "quote",
+  "dur": 12.21,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Название у модуля с характером, но в этот раз задача проводника состоит именно в том, чтобы довести до нужного места",
+   "accent": "характером",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 38,
+  "view": "sceny.prolog",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 10.62,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "prolog",
+   "seconds": 10.62,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "борьбы",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 10.62
+   }
+  },
+  "kwargs": {
+   "text": "борьбы",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 10.62
+  }
+ },
+ {
+  "scene": 41,
+  "view": "stroki_faktov",
+  "card_view": "stroki_faktov",
+  "dur": 11.81,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 11.81,
+   "items": [
+    "Спутники=группировка Рассвет",
+    "Навигация=модуль Сусанин",
+    "Искусственный интеллект=есть",
+    "Дроны=реактивные"
+   ],
+   "kick": "Воздушная система России",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 42,
+  "view": "sceny.mehanizm",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 11.91,
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "cfg": {
+   "view": "mehanizm",
+   "seconds": 11.91,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Видит путь, держит связь без сигнала",
+    "channel": "ДИПЛОМАТИЯ СИЛЫ",
+    "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+    "dur": 11.91,
+    "pary": [
+     "Разведка и ИИ=давят на оборону",
+     "Инженеры и расходы=давят на бюджет"
+    ]
+   }
+  },
+  "kwargs": {
+   "text": "Видит путь, держит связь без сигнала",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 11.91,
+   "pary": [
+    "Разведка и ИИ=давят на оборону",
+    "Инженеры и расходы=давят на бюджет"
+   ]
+  }
+ },
+ {
+  "scene": 43,
+  "view": "polosy",
+  "card_view": "polosy",
+  "dur": 12.37,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 12.37,
+   "items": [
+    "Россия, 2027=свыше 200 млрд $",
+    "Украина, военная часть бюджета=вдвое меньше"
+   ],
+   "kick": "Расходы на войну",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 46,
+  "view": "tv_v_komnate",
+  "card_view": "tv_v_komnate",
+  "dur": 12.52,
+  "anim": 12.52,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "kick": "Зеленский",
+   "title": "Fire Point",
+   "photo": "cards/photo/card_046.jpg",
+   "video": "",
+   "caption": "презентация за рубежом",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 49,
+  "view": "zal_schetchik",
+  "card_view": "zal_schetchik",
+  "dur": 11.28,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 11.28,
+   "sheets": [],
+   "text": "Транзит до пяти дней",
+   "accent": "пяти дней",
+   "value": "5",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 50,
+  "view": "zona_svechenie",
+  "card_view": "zona_svechenie",
+  "dur": 12.58,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "accent": "Германия",
+   "kick": "логистический коридор НАТО",
+   "title": "Восточный фланг",
+   "lon_c": 10.45,
+   "lat_c": 51.17,
+   "country": "Германия",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 51,
+  "view": "charts.cartogram",
+  "card_view": "map",
+  "dur": 12.59,
+  "anim": 12.59,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "data": [
+    "Германия",
+    "Украина",
+    "Молдова"
+   ],
+   "kick": "Расширение коридора",
+   "accent": [
+    "Германия"
+   ],
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 53,
+  "view": "shkala_vremeni",
+  "card_view": "shkala_vremeni",
+  "dur": 10.72,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "marks": [
+    "2018=идея военного Шенгена",
+    "2021=старт роста расходов",
+    "2026=454 млрд евро"
+   ],
+   "spans": [],
+   "thumbs": [],
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 54,
+  "view": "zal_shkala",
+  "card_view": "zal_shkala",
+  "dur": 11.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 11.6,
+   "sheets": [],
+   "text": "Военные траты Евросоюза выросли",
+   "value": "75%",
+   "value_sub": "454 млрд евро в 2026",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 57,
+  "view": "karta_koltso",
+  "card_view": "karta_koltso",
+  "dur": 12.44,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 12.44,
+   "lon_c": 25.75,
+   "lat_c": 61.92,
+   "span": 50.0,
+   "country": "Финляндия",
+   "accent": "Финляндия",
+   "kick": "базы НАТО у границы с Россией",
+   "title": "Хельсинки",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 60,
+  "view": "duel",
+  "card_view": "duel",
+  "dur": 13.12,
+  "anim": 3.2,
+  "tail_zoom": 0.035,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "top": {
+    "who": "",
+    "text": "районов страны",
+    "accent": null,
+    "source": ""
+   },
+   "bottom": {
+    "who": "",
+    "text": "Тут возникает неудобный вопрос",
+    "accent": null,
+    "source": ""
+   },
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 63,
+  "view": "zal",
+  "card_view": "zal",
+  "dur": 10.66,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "text": "Обе стороны называют свои действия защитными",
+   "words": [
+    "МОСКВА",
+    "ОБЕ"
+   ],
+   "sheets": [
+    "Москва отвечает развитием",
+    "беспилотной авиации и спутниковых",
+    "Обе стороны называют свои действия",
+    "Получается"
+   ],
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 10.66,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ },
+ {
+  "scene": 69,
+  "view": "tezisy_nomer",
+  "card_view": "tezisy_nomer",
+  "dur": 12.98,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "dur": 12.98,
+   "items": [
+    "производственные мощности",
+    "транспортные коридоры",
+    "спутники и заводы",
+    "военные бюджеты"
+   ],
+   "kick": "Что решит исход",
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ }
+]
