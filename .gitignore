@@ -45,3 +45,9 @@
 *.bak
 *.bak-*
 __pycache__/
+dvizhok/archiv/
+dvizhok/golos/*.mp3
+dvizhok/media.tgz
+dvizhok/frames_*/
+dvizhok/sborka_tmp/
+dvizhok/__pycache__/
