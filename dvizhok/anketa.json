@@ -163,14 +163,20 @@
    "material": "kadry/r_008.mp4",
    "sushchestvitelnye": [
     {
-     "slovo": "неприятную",
-     "tip": "verdict",
-     "slovo_": "",
-     "tekst": "НЕПРИЯТНАЯ ЗАДАЧА",
-     "pod": "Путин — Киеву"
+     "slovo": "",
+     "tip": "person",
+     "kto": "Владимир Путин",
+     "gde": "саммит двадцатки",
+     "file": "dossier/putin_g20_cut.mp4",
+     "src": 15.0
     }
    ],
-   "udar": null
+   "udar": {
+    "slovo": "неприятную",
+    "tekst": "НЕПРИЯТНАЯ ЗАДАЧА",
+    "vid": "slam_red",
+    "mesto": "top"
+   }
   },
   {
    "replika": 9,
@@ -179,23 +185,12 @@
    "material": "kadry/r_009.mp4",
    "sushchestvitelnye": [
     {
-     "slovo": "подписывать",
-     "tip": "place",
-     "strany": [
-      "Украина"
-     ],
-     "goroda": [
-      "Киев"
-     ],
-     "yarlyk": "разберитесь сначала у себя дома"
+     "slovo": "СНАЧАЛА — ДОМА",
+     "tip": "time",
+     "vid": "sekundomer"
     }
    ],
-   "udar": {
-    "slovo": "дома",
-    "tekst": "У СЕБЯ ДОМА",
-    "vid": "slam_white",
-    "mesto": "top"
-   }
+   "udar": null
   },
   {
    "replika": 10,
@@ -270,13 +265,20 @@
    "material": "kadry/r_013.mp4",
    "sushchestvitelnye": [
     {
-     "slovo": "руководителю",
-     "tip": "verdict",
-     "tekst": "ВХОД ЗАПРЕЩЁН",
-     "pod": "главе суда — в собственное здание"
+     "slovo": "",
+     "tip": "person",
+     "kto": "Владимир Путин",
+     "gde": "саммит двадцатки",
+     "file": "dossier/putin_g20_cut.mp4",
+     "src": 9.0
     }
    ],
-   "udar": null
+   "udar": {
+    "slovo": "запрещено",
+    "tekst": "ВХОД ЗАПРЕЩЁН",
+    "vid": "slam_red",
+    "mesto": "top"
+   }
   },
   {
    "replika": 14,
@@ -319,13 +321,20 @@
    "material": "kadry/r_016.mp4",
    "sushchestvitelnye": [
     {
-     "slovo": "мирной",
-     "tip": "verdict",
-     "tekst": "МИРНАЯ СДЕЛКА?",
-     "pod": "под вопросом"
+     "slovo": "",
+     "tip": "person",
+     "kto": "Владимир Путин",
+     "gde": "саммит двадцатки",
+     "file": "dossier/putin_g20_cut.mp4",
+     "src": 12.0
     }
    ],
-   "udar": null
+   "udar": {
+    "slovo": "мирной",
+    "tekst": "МИРНАЯ СДЕЛКА?",
+    "vid": "slam_white",
+    "mesto": "top"
+   }
   },
   {
    "replika": 17,
