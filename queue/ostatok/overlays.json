@@ -1,0 +1,85 @@
+{
+  "anchor": "top",
+  "5": {
+    "text": {
+      "words": "очередь в евросоюз",
+      "color": "white",
+      "pos": "ml",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.5,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "Украина всё ещё ждёт",
+      "approved": true
+    }
+  },
+  "14": {
+    "text": {
+      "words": "активы заморожены",
+      "color": "orange",
+      "pos": "tc",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.4,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "репарации против возврата",
+      "approved": true
+    }
+  },
+  "27": {
+    "text": {
+      "words": "совместный фонд",
+      "color": "red",
+      "pos": "mr",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.5,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "Россия и США",
+      "approved": true
+    }
+  },
+  "29": {
+    "text": {
+      "words": "ЧЬИ ДЕНЬГИ",
+      "color": "orange",
+      "pos": "tc",
+      "font": "default",
+      "sound": "pop",
+      "at": 0.3,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "30": {
+    "text": {
+      "words": "22-й пакет санкций",
+      "color": "white",
+      "pos": "tc",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.4,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "новые ограничения",
+      "approved": true
+    }
+  },
+  "41": {
+    "text": {
+      "words": "спорт под запретом",
+      "color": "yellow",
+      "pos": "tc",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.4,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "федерации против ЕС",
+      "approved": true
+    }
+  }
+}
