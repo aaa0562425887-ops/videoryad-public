@@ -181,6 +181,16 @@ def main():
             if not anketa.get(int(r["id"]), {}).get("sushchestvitelnye") and not S.est(r.get("file")):
                 err(int(r["id"]), "в теле нет материала", "анкета или кадр")
 
+    # ── 4. реальные кадры: баны md5/phash, вердикт осмотра (дети/площадки, клейма, чужие плашки) — material.py
+    try:
+        import material
+        m_err, m_note = material.check()
+        for e in m_err:
+            ERR.append("ОШИБКА · материал: " + e)
+        for n_ in m_note:
+            WARN.append("ВНИМАНИЕ · материал: " + n_)
+    except Exception as ex:  # noqa: BLE001
+        ERR.append("ОШИБКА · материал: проверка не запустилась (%s)" % ex)
     for w in WARN:
         print(w)
     for e in ERR:
