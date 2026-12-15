@@ -662,7 +662,33 @@ def plany_repliki(r):
         if fn is None:
             fn, snd = plan_slovo(udar_tekst(a) or (text.split(",")[0][:24] if text else "…"), C.WHITE), [("impact", 0.0)]
         out = [[0.0, fn, snd]]
-    return out
+    return razbit_dlinnye(out, dur, intro=float(r["start_sec"]) < GRANICA)
+
+
+def _beat(fn, off, z):
+    """второй план того же материала: продолжение по времени + скачок ближе (приём образца narva2 / push)"""
+    def _f(tt, d):
+        img = fn(tt + off, d + off)
+        return V.zoom_at(img, z, W * 0.5, H * 0.46)
+    return _f
+
+
+def razbit_dlinnye(out, dur, intro):
+    """БЕШЕНАЯ ДИНАМИКА держится кодом, не анкетой (его слово 15.12.2026): во вступлении план длиннее 2,6 с
+    режется на два — на 58 % длины монтажный скачок ближе (×1,22) с ударом и звуком; в теле — план длиннее 7 с, скачок ×1,12."""
+    lim, z = (2.6, 1.22) if intro else (7.0, 1.12)
+    res = []
+    for i, (t0, fn, snd) in enumerate(out):
+        t1 = out[i + 1][0] if i + 1 < len(out) else dur
+        res.append([t0, fn, snd])
+        L = t1 - t0
+        if L > lim:
+            ts = t0 + L * 0.58
+            res.append([ts, _beat(fn, L * 0.58, z), [("impact", 0.0), ("swoosh", 0.04)]])
+            if intro and L > 5.2:
+                ts2 = t0 + L * 0.82
+                res.append([ts2, _beat(fn, L * 0.82, z * 1.12), [("impact", 0.0), ("whoosh", 0.04)]])
+    return res
 
 
 def slovo_t(r, slovo):

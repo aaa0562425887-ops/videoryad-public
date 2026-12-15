@@ -291,7 +291,8 @@ def main():
         vf = vf or []
         run([FF, "-nostdin", "-hide_banner", "-loglevel", "error", "-y",
              "-f", "concat", "-safe", "0", "-i", lst, "-i", audio] + vf + [
-             "-c:v", "libx264", "-preset", "medium", "-crf", "22", "-maxrate", "12M", "-bufsize", "24M",
+             "-c:v", "libx264", "-preset", "medium", "-crf", os.environ.get("KINO_CRF", "23"),
+             "-maxrate", os.environ.get("KINO_MAXRATE", "6M"), "-bufsize", os.environ.get("KINO_BUFSIZE", "12M"),
              "-pix_fmt", "yuv420p", "-af", "apad", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out])
     else:
         run([FF, "-nostdin", "-hide_banner", "-loglevel", "error", "-y",

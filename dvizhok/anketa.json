@@ -87,7 +87,12 @@
      "yarlyk": "Европа идёт за помощью в Пекин"
     }
    ],
-   "udar": null
+   "udar": {
+    "slovo": "помощи",
+    "tekst": "ЗА ПОМОЩЬЮ В ПЕКИН",
+    "vid": "slam_white",
+    "mesto": "top"
+   }
   },
   {
    "replika": 5,
@@ -210,7 +215,12 @@
      ]
     }
    ],
-   "udar": null
+   "udar": {
+    "slovo": "право",
+    "tekst": "КТО ПОДПИШЕТ?",
+    "vid": "slam_red",
+    "mesto": "top"
+   }
   },
   {
    "replika": 11,
