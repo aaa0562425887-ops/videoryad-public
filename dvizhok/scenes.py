@@ -669,7 +669,7 @@ def _beat(fn, off, z):
     """второй план того же материала: продолжение по времени + скачок ближе (приём образца narva2 / push)"""
     def _f(tt, d):
         img = fn(tt + off, d + off)
-        return V.zoom_at(img, z, W * 0.5, H * 0.46)
+        return V.zoom_at(img, z, W * 0.5, H * 0.62)
     return _f
 
 
