@@ -1,13 +1,12 @@
 {
- "sostav": "1ed19234999eb540a9d713ca87fa8499",
+ "sostav": "964871dad6802c2089d50eba1b9a48db",
  "files": [
-  "kadry/r_001.mp4",
-  "dossier/putin_g20_cut.mp4",
-  "dossier/xi_crop.jpg",
-  "foto/persony/МАКРОН/16_2738x1825.jpg",
+  "kadry/r_001.jpg",
+  "kadry/r_002__cut.mp4",
   "foto/persony/МЕРЦ/03_3500x1969.jpg",
-  "foto/persony/ФОН-ДЕР-ЛЯЙЕН/02_3000x1875__svet.jpg"
+  "foto/persony/ПУТИН/20261115_rxIGLl_01.mp4",
+  "foto/persony/ПУТИН/20261203_ZYrknx_01.mp4"
  ],
  "ban": [],
- "ts": "2026-12-15 19:49"
+ "ts": "2026-12-16 12:05"
 }

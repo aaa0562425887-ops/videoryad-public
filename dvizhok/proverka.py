@@ -115,6 +115,31 @@ def main():
             if u.get("vid") == "shtamp" and not any(s.get("tip") in ("doc", "media") for s in a["sushchestvitelnye"]):
                 err(rid, "штамп без документа/публикации в той же реплике", "добавь тип doc или media, либо смени vid на slam_red")
 
+    # ── 1.5. ОДИН ФАЙЛ — ОДИН РАЗ НА РОЛИК (16.12.2026, его прямое слово
+    # «у нас есть правило не более одного кадра/видео на видеоряд, значит оно
+    # должно применяться и здесь»). Живой случай: реплики 1 и 4 одной и той
+    # же анкеты сослались на один и тот же archiv/kadry/r_001.jpg — то же
+    # фото Путина дважды в первой минуте, и ни одна проверка выше этого не
+    # ловила (она смотрит ОДНУ реплику за раз, а не анкету целиком). В
+    # основном конвейере это держат autodedup.py/povtor_kadrov.py — у
+    # движка своего эквивалента не было вовсе.
+    _файл_у_реплики = {}
+    for r in repl:
+        rid = int(r["id"])
+        a = anketa.get(rid)
+        if not a:
+            continue
+        for s in a.get("sushchestvitelnye") or []:
+            f = s.get("file")
+            if f:
+                _файл_у_реплики.setdefault(f, []).append(rid)
+    for f, rids in _файл_у_реплики.items():
+        if len(rids) > 1:
+            err(", ".join(str(x) for x in rids),
+                "один и тот же файл «%s» стоит на нескольких репликах разом" % f,
+                "оставь файл ТОЛЬКО на одной реплике, остальным дай другой кадр того же человека "
+                "(archiv/foto/persony/<Фамилия>/ или archiv/dossier/) либо смени тип на verdict/place")
+
     # ── 2. счётная проверка вступления
     intro = [r for r in repl if float(r["start_sec"]) < gran]
     sec = sum(float(r["duration_sec"]) for r in intro)
