@@ -1,0 +1,123 @@
+{
+ "anchor": "top",
+ "2": {
+  "text": {
+   "words": "НЕДОВОЛЕН",
+   "color": "yellow",
+   "pos": "tc",
+   "font": "default",
+   "sound": "pshik",
+   "at": 2.0,
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "8": {
+  "text": {
+   "words": "СЕРЬЁЗНЫЕ ПРИЧИНЫ",
+   "color": "white",
+   "pos": "tl",
+   "font": "default",
+   "sound": "mashinka",
+   "at": 2.0,
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "13": {
+  "text": {
+   "words": "ВЫСТУПИЛ",
+   "color": "red",
+   "pos": "mc",
+   "font": "default",
+   "sound": "pop",
+   "at": 2.0,
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "14": {
+  "text": {
+   "words": "НЕ СЛУШАЕТ?",
+   "color": "orange",
+   "pos": "tr",
+   "font": "default",
+   "sound": "whoosh",
+   "at": 2.0,
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "17": {
+  "text": {
+   "words": "НЕ ОТСТУПАЕТ",
+   "color": "green",
+   "pos": "ml",
+   "font": "default",
+   "sound": "pshik",
+   "at": 2.0,
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "19": {
+  "text": {
+   "words": "ЗНАКОМАЯ МЕЛОДИЯ",
+   "color": "yellow",
+   "pos": "mr",
+   "font": "default",
+   "sound": "zatvor",
+   "at": 2.0,
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "23": {
+  "text": {
+   "words": "ИЗОЛЯЦИЯ?",
+   "color": "white",
+   "pos": "tc",
+   "font": "default",
+   "sound": "whoosh",
+   "at": 2.0,
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "30": {
+  "text": {
+   "words": "ПОД ДАВЛЕНИЕМ",
+   "color": "red",
+   "pos": "tl",
+   "font": "default",
+   "sound": "pop",
+   "at": 2.0,
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "38": {
+  "text": {
+   "words": "ОТКАЗАЛСЯ",
+   "color": "orange",
+   "pos": "mc",
+   "font": "default",
+   "sound": "mashinka",
+   "at": 2.0,
+   "scale": 1.0,
+   "approved": true
+  }
+ },
+ "39": {
+  "text": {
+   "words": "ПРИЗВАЛ К ДИАЛОГУ",
+   "color": "green",
+   "pos": "tr",
+   "font": "default",
+   "sound": "pshik",
+   "at": 2.0,
+   "scale": 1.0,
+   "approved": true
+  }
+ }
+}
