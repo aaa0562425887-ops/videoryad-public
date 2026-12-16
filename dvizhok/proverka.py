@@ -129,6 +129,11 @@ def main():
         a = anketa.get(rid)
         if not a:
             continue
+        # ПРОВЕРЕНО 16.12 (usuario-a2, по коду рендера scenes.py
+        # plan_po_tipu/plan_po_materialu): `material` НИКОГДА не читается
+        # рендером — мёртвое поле, добавлять его сюда было ошибкой (давало
+        # ложные срабатывания). Сравниваем только то, что реально рендерится
+        # — `sushchestvitelnye[].file`.
         for s in a.get("sushchestvitelnye") or []:
             f = s.get("file")
             if f:
@@ -139,6 +144,30 @@ def main():
                 "один и тот же файл «%s» стоит на нескольких репликах разом" % f,
                 "оставь файл ТОЛЬКО на одной реплике, остальным дай другой кадр того же человека "
                 "(archiv/foto/persony/<Фамилия>/ или archiv/dossier/) либо смени тип на verdict/place")
+
+    # ── 1.5-бис. ОДНО И ТО ЖЕ СОДЕРЖИМОЕ ПОД РАЗНЫМИ ИМЕНАМИ (16.12.2026,
+    # живой случай usuario-8a: фетч вернул одну и ту же картинку несколько
+    # раз под разными именами r_NNN.jpg — проверка 1.5 выше сравнивает ИМЕНА
+    # и такое не ловит вовсе. Сверяем по md5 содержимого файла.
+    import hashlib as _hl
+    _md5_у_файла = {}
+    for f, rids in _файл_у_реплики.items():
+        _путь = S.apath(f)
+        try:
+            _md5 = _hl.md5(open(_путь, "rb").read()).hexdigest()
+        except OSError:
+            continue
+        _md5_у_файла.setdefault(_md5, []).append((f, rids))
+    for _md5, _группа in _md5_у_файла.items():
+        if len(_группа) > 1:
+            _все_rids = sorted({r for _, rids in _группа for r in rids}, key=int) \
+                if all(isinstance(r, str) and r.isdigit() for _, rids in _группа for r in rids) \
+                else [r for _, rids in _группа for r in rids]
+            err(", ".join(str(x) for x in _все_rids),
+                "РАЗНЫЕ файлы (%s) — ОДНО И ТО ЖЕ содержимое (байт-в-байт, md5 %s)"
+                % (", ".join(f for f, _ in _группа), _md5[:8]),
+                "фетч вернул одну картинку несколько раз под разными именами — "
+                "оставь её только на одной реплике, остальным закажи другой кадр заново")
 
     # ── 2. счётная проверка вступления
     intro = [r for r in repl if float(r["start_sec"]) < gran]
@@ -176,7 +205,12 @@ def main():
                                                                   (last or {}).get("sushchestvitelnye", [])[-1].get("vid") == "shkala"))
     need_plans = 0.55 * sec
     need_udar = sec / 6.0
-    need_snd = 1.5 * sec
+    # порог снижен с 1,5 до 1,0/с (16.12.2026, его слово: «слишком много
+    # эффектов на переходах, звучит отталкивающе») — одновременно
+    # zvuk_events.py поставил дебаунс 0,8с на общие impact/pop, так что
+    # сырое число событий само упало; это предупреждение, не отказ, порог
+    # просто перестал требовать плотность, которую теперь не делаем
+    need_snd = 1.0 * sec
     print("ВСТУПЛЕНИЕ: %.1f с · реплик %d · планов %d (нужно ≥ %.0f) · слов-ударов/штампов %d (нужно ≥ %.0f) · звуковых событий %d (нужно ≥ %.0f)"
           % (sec, len(intro), plans, need_plans, udary, need_udar, sounds, need_snd))
     if plans < need_plans:

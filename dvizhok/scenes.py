@@ -721,7 +721,11 @@ def sloi_repliki(r):
         col = C.RED if u.get("vid") == "slam_red" else C.WHITE
         txt = u["tekst"].upper()
         px = 150 if len(txt) <= 10 else (110 if len(txt) <= 18 else 80)
-        y = H * 0.5 if u.get("mesto", "center") == "center" else (H * 0.14 if u["mesto"] == "top" else H * 0.86)
+        # «bottom» поднят с 0.86 на 0.76 (16.12.2026, его слово про «кашу»):
+        # кегль слова-удара до 150px, центр на 0.86*H=929 уходил нижним
+        # краем текста прямо в полосу субтитров канала (~935-1005). На
+        # 0.76*H=821 нижний край остаётся на ~896 — выше субтитра с запасом.
+        y = H * 0.5 if u.get("mesto", "center") == "center" else (H * 0.14 if u["mesto"] == "top" else H * 0.76)
         lays.append((t0, (lambda tt, _txt=txt, _px=px, _y=y, _c=col: n.slam(_txt, C.seg(tt, 0.0, 0.3), _y, _px, _c)), "impact" if col == C.WHITE else "thud"))
     chisla = [s for s in tipy(a) if s.get("tip") == "number"]
     if not chisla and a is None:
