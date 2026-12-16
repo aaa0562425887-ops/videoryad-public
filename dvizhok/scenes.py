@@ -662,7 +662,15 @@ def plany_repliki(r):
         if fn is None:
             fn, snd = plan_slovo(udar_tekst(a) or (text.split(",")[0][:24] if text else "…"), C.WHITE), [("impact", 0.0)]
         out = [[0.0, fn, snd]]
-    return razbit_dlinnye(out, dur, intro=float(r["start_sec"]) < GRANICA)
+    _intro = float(r["start_sec"]) < GRANICA
+    # ЗВУК ДВИЖКА — ТОЛЬКО ДО GRANICA, В ТЕЛЕ НОЛЬ (16.12.2026, его прямое,
+    # жёсткое слово: «не поменьше, а ноль» — тело уже несёт звук обычного
+    # конвейера сборки, движковые клики/импакты/свуши там лишние, «голова
+    # трещит»). Выше по функции звук вешался на каждый план ОДИНАКОВО для
+    # intro и тела — здесь просто срезаем его для тела, не трогая сами планы.
+    if not _intro:
+        out = [[t0, fn, []] for t0, fn, _snd in out]
+    return razbit_dlinnye(out, dur, intro=_intro)
 
 
 def _beat(fn, off, z):
@@ -677,6 +685,9 @@ def razbit_dlinnye(out, dur, intro):
     """БЕШЕНАЯ ДИНАМИКА держится кодом, не анкетой (его слово 15.12.2026): во вступлении план длиннее 2,6 с
     режется на два — на 58 % длины монтажный скачок ближе (×1,22) с ударом и звуком; в теле — план длиннее 7 с, скачок ×1,12."""
     lim, z = (2.6, 1.22) if intro else (7.0, 1.12)
+    # звук скачка — ТОЛЬКО во вступлении; в теле авторазрез идёт молча
+    # (16.12.2026, его слово, см. plany_repliki)
+    beat_snd = (lambda: [("impact", 0.0), ("swoosh", 0.04)]) if intro else (lambda: [])
     res = []
     for i, (t0, fn, snd) in enumerate(out):
         t1 = out[i + 1][0] if i + 1 < len(out) else dur
@@ -684,7 +695,7 @@ def razbit_dlinnye(out, dur, intro):
         L = t1 - t0
         if L > lim:
             ts = t0 + L * 0.58
-            res.append([ts, _beat(fn, L * 0.58, z), [("impact", 0.0), ("swoosh", 0.04)]])
+            res.append([ts, _beat(fn, L * 0.58, z), beat_snd()])
             if intro and L > 5.2:
                 ts2 = t0 + L * 0.82
                 res.append([ts2, _beat(fn, L * 0.82, z * 1.12), [("impact", 0.0), ("whoosh", 0.04)]])
@@ -756,6 +767,7 @@ def build(sid):
     sounds = []
     for r in repl:
         base = float(r["start_sec"]) - v0
+        _intro_r = float(r["start_sec"]) < GRANICA
         for t0, fn, snd in plany_repliki(r):
             cuts.append((base + t0, fn))
             hit_list.append((base + t0, 0.45))
@@ -764,6 +776,10 @@ def build(sid):
         for t0, fl, snd in sloi_repliki(r):
             overl.append((base + t0, base + float(r["duration_sec"]), fl))
             hit_list.append((base + t0, 0.35))
+            # слой (слово-удар/плашка) рисуется в теле как и раньше —
+            # звук к нему только во вступлении (16.12.2026, его слово)
+            if not _intro_r:
+                continue
             sounds.append((base + t0, snd))
     cuts.sort(key=lambda x: x[0])
     if not cuts or cuts[0][0] > 0.01:
