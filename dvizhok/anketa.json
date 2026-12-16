@@ -33,7 +33,7 @@
      "tip": "person",
      "kto": "Фридрих Мерц",
      "gde": "канцлер Германии",
-     "file": "kadry/r_002__cut.mp4"
+     "file": "foto/persony/МЕРЦ/08_5808x3872.jpg"
     }
    ],
    "udar": null
@@ -138,7 +138,8 @@
      "slovo": "Мерца",
      "tip": "person",
      "kto": "Фридрих Мерц",
-     "gde": "канцлер Германии"
+     "gde": "канцлер Германии",
+     "file": "foto/persony/МЕРЦ/03_3500x1969.jpg"
     }
    ],
    "udar": {
@@ -157,7 +158,8 @@
     {
      "slovo": "Мерц",
      "tip": "person",
-     "kto": "Фридрих Мерц"
+     "kto": "Фридрих Мерц",
+     "file": "foto/persony/МЕРЦ/12_2400x1350.jpg"
     }
    ],
    "udar": null
@@ -247,7 +249,7 @@
      "slovo": "Путин",
      "tip": "person",
      "kto": "Владимир Путин",
-     "file": "foto/persony/ПУТИН/20261115_rxIGLl_01.mp4"
+     "file": "foto/persony/ПУТИН/20261203_n5I6wN_01.mp4"
     }
    ],
    "udar": null
@@ -283,7 +285,7 @@
      "tip": "person",
      "kto": "Владимир Путин",
      "gde": "видеосвязь · G20",
-     "file": "foto/persony/ПУТИН/20261203_ZYrknx_01.mp4"
+     "file": "foto/persony/ПУТИН/20261203_vjl50f_01.mp4"
     }
    ],
    "udar": null

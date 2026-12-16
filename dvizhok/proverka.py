@@ -55,7 +55,12 @@ def main():
                 err(rid, "вступление без анкеты («%s…»)" % r.get("text", "")[:40],
                     "заполни sushchestvitelnye: 1–3 существительных с типом из меню (person/place/doc/media/number/time/question/spisok/verdict/object)")
             elif not S.est(r.get("file")):
-                err(rid, "в теле нет ни анкеты, ни материала конвейера", "дай тип и материал (person+file из dossier/kadry, place, verdict…) или добери кадр конвейером")
+                # ТЕЛО НЕ РЕНДЕРИТ ДВИЖОК (§6/§9 инструкции) — анкета тела
+                # опциональна «для плотности», и render берёт только сцены
+                # до granica. Жёсткий err() здесь держал РЕНДЕР ЗАКРЫТ для
+                # вступления из-за дыр в материале ТЕЛА, которых render
+                # никогда не коснётся — понижаю до предупреждения.
+                warn(rid, "в теле нет ни анкеты, ни материала конвейера", "дай тип и материал (person+file из dossier/kadry, place, verdict…) или добери кадр конвейером")
             continue
         for s in a["sushchestvitelnye"]:
             tip = s.get("tip")
