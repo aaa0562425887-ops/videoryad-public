@@ -25,6 +25,25 @@ TIPY = {"person", "persony", "place", "doc", "media", "number", "time", "questio
 UDAR_VID = {"slam_white", "slam_red", "shtamp", "plate"}
 ERR, WARN = [], []
 
+# ПРИОРИТЕТНЫЙ СПИСОК КАРТОЧЕК ДЛЯ ПЕРВЫХ 30-40с (17.12.2026, его слово,
+# см. ДВИЖОК-ИНСТРУКЦИЯ.md §14). Его прямое слово: это не обязаловка на
+# каждую реплику, но и не «пропустили и пошли дальше» — должна быть хотя бы
+# ПОПЫТКА, когда реплик достаточно, чтобы было из чего выбирать. Имена
+# видов — внутренние (не P/D/N/A коды), сверены с card_put.py VIEWS и
+# каталогом effects-library 17.12.2026; "shard" — отдельная подстрока для
+# P6/P7 (эффекты из kino-verica/shard.py, не door card:<вид>).
+PRIORITET_VIDY = {
+    "karta_region_krupno", "zona_svechenie", "map_dist",
+    "shtamp_kaskad", "dossier", "split", "tv_v_komnate", "stena_ulik",
+    "film_frame", "reshetka_schetchik", "perematka", "kollazh", "oskolki",
+    "pritsel", "search_ruler", "silhouette", "portret_quote", "piramida",
+    "video_card", "dossier_empty", "coin_layer", "chain_cards", "card_in",
+    "city_polaroid", "badge", "pustaya_shkala", "nochnoy_dom",
+    "shkala_vremeni", "dok_title", "tezisy_kartinka", "dok_word",
+    "dok_wall", "dok_mosaic",
+}
+PRIORITET_PODSTROKI = ("shard",)
+
 
 def err(r, msg, fix):
     ERR.append("ОШИБКА · реплика %s: %s\n      → %s" % (r, msg, fix))
@@ -55,12 +74,7 @@ def main():
                 err(rid, "вступление без анкеты («%s…»)" % r.get("text", "")[:40],
                     "заполни sushchestvitelnye: 1–3 существительных с типом из меню (person/place/doc/media/number/time/question/spisok/verdict/object)")
             elif not S.est(r.get("file")):
-                # ТЕЛО НЕ РЕНДЕРИТ ДВИЖОК (§6/§9 инструкции) — анкета тела
-                # опциональна «для плотности», и render берёт только сцены
-                # до granica. Жёсткий err() здесь держал РЕНДЕР ЗАКРЫТ для
-                # вступления из-за дыр в материале ТЕЛА, которых render
-                # никогда не коснётся — понижаю до предупреждения.
-                warn(rid, "в теле нет ни анкеты, ни материала конвейера", "дай тип и материал (person+file из dossier/kadry, place, verdict…) или добери кадр конвейером")
+                err(rid, "в теле нет ни анкеты, ни материала конвейера", "дай тип и материал (person+file из dossier/kadry, place, verdict…) или добери кадр конвейером")
             continue
         for s in a["sushchestvitelnye"]:
             tip = s.get("tip")
@@ -179,8 +193,12 @@ def main():
     sec = sum(float(r["duration_sec"]) for r in intro)
     plans, sounds, udary, foto_poisk, bez_podpisi = 0, 0, 0, [], []
     live_first = False
+    prioritet_hits = 0
     for i, r in enumerate(intro):
         rid = int(r["id"])
+        _sq = ((r.get("source") or "") + " " + (r.get("source_query") or "")).lower()
+        if any(v in _sq for v in PRIORITET_VIDY) or any(p in _sq for p in PRIORITET_PODSTROKI):
+            prioritet_hits += 1
         pl = S.plany_repliki(r)
         plans += len(pl)
         for _, _, snd in pl:
@@ -208,20 +226,30 @@ def main():
     last_tips = [s.get("tip") for s in (last or {}).get("sushchestvitelnye", [])]
     last_ok = bool(last_tips) and (last_tips[-1] == "question" or (last_tips[-1] == "time" and
                                                                   (last or {}).get("sushchestvitelnye", [])[-1].get("vid") == "shkala"))
-    need_plans = 0.55 * sec
-    need_udar = sec / 6.0
-    # порог снижен с 1,5 до 1,0/с (16.12.2026, его слово: «слишком много
-    # эффектов на переходах, звучит отталкивающе») — одновременно
-    # zvuk_events.py поставил дебаунс 0,8с на общие impact/pop, так что
-    # сырое число событий само упало; это предупреждение, не отказ, порог
-    # просто перестал требовать плотность, которую теперь не делаем
-    need_snd = 1.0 * sec
-    print("ВСТУПЛЕНИЕ: %.1f с · реплик %d · планов %d (нужно ≥ %.0f) · слов-ударов/штампов %d (нужно ≥ %.0f) · звуковых событий %d (нужно ≥ %.0f)"
-          % (sec, len(intro), plans, need_plans, udary, need_udar, sounds, need_snd))
+    # ПОТОЛОК ПО ЧИСЛУ РЕПЛИК (17.12.2026, живой случай: текст без коротких
+    # фраз, реплики по 9-10с — в окне 30-40с их физически 4, а не ~15, как
+    # в образце с короткими репликами). Формула от секунд калибрована под
+    # короткие реплики образца и может потребовать больше планов/ударов,
+    # чем физически влезает при ≤3 существительных и 1 ударе на реплику
+    # (§2) — порог не может быть выше этого физического потолка.
+    need_plans = min(0.55 * sec, 3.0 * len(intro))
+    need_udar = min(sec / 6.0, 1.0 * len(intro))
+    need_snd = 1.5 * sec
+    print("ВСТУПЛЕНИЕ: %.1f с · реплик %d · планов %d (нужно ≥ %.0f) · слов-ударов/штампов %d (нужно ≥ %.0f) · звуковых событий %d (нужно ≥ %.0f) · карточек §14 %d"
+          % (sec, len(intro), plans, need_plans, udary, need_udar, sounds, need_snd, prioritet_hits))
     if plans < need_plans:
         err("вступление", "мало планов: %d из %.0f" % (plans, need_plans), "добавь существительных (1–3 на реплику): каждое — свой план")
     if udary < need_udar:
         err("вступление", "мало слов-ударов: %d из %.0f" % (udary, need_udar), "udar на каждой второй реплике: slam_white/slam_red/shtamp, 1–3 слова из текста")
+    # ПРИОРИТЕТНЫЙ СПИСОК §14 — НЕ ОБЯЗАЛОВКА, НО И НЕ «ПРОПУСТИЛИ И ПОШЛИ
+    # ДАЛЬШЕ» (17.12.2026, его прямое слово). Порог ≥1 при ≥2 репликах —
+    # минимум, не цель; таблица §2 по смыслу текста решает первой, список
+    # лишь предпочитается среди подходящих вариантов.
+    if len(intro) >= 2 and prioritet_hits == 0:
+        err("вступление", "ни одной карточки из приоритетного списка §14 (0 из %d реплик)" % len(intro),
+            "перед тем как ставить обычный план/фото, проверь, не подходит ли один из видов §14 "
+            "ДВИЖОК-ИНСТРУКЦИЯ.md к ЭТОЙ реплике по смыслу (card:<вид> в source_query конвейерной сцены "
+            "или замена file на рендер card_put.py) — хотя бы на одной реплике из нескольких")
     if sounds < need_snd:
         warn("вступление", "звуковых событий %d из %.0f" % (sounds, need_snd), "больше планов с сериями: place (клики), doc (царапанье), spisok (печать), persony (хлопки)")
     if foto_poisk:

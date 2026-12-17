@@ -5,18 +5,14 @@
    "part": "01",
    "para": 0,
    "insert": 0.0,
-   "voice_start": 0.108,
-   "voice_end": 10.76,
-   "film_start": 0.108,
-   "film_end": 10.76,
-   "dur": 10.652,
-   "first": "Представляет?!",
+   "voice_start": 0.0,
+   "voice_end": 8.77,
+   "film_start": 0.0,
+   "film_end": 8.77,
+   "dur": 8.77,
+   "first": "А ведь похоже, что старые мето",
    "repliki": [
-    1,
-    2,
-    3,
-    4,
-    5
+    1
    ]
   },
   {
@@ -24,17 +20,14 @@
    "part": "01",
    "para": 1,
    "insert": 0.0,
-   "voice_start": 11.058,
-   "voice_end": 21.8,
-   "film_start": 11.058,
-   "film_end": 21.8,
-   "dur": 10.742,
-   "first": "Прямая линия с европейскими ли",
+   "voice_start": 8.77,
+   "voice_end": 17.54,
+   "film_start": 8.77,
+   "film_end": 17.54,
+   "dur": 8.77,
+   "first": "европейские коллеги тоже без д",
    "repliki": [
-    6,
-    7,
-    8,
-    9
+    2
    ]
   },
   {
@@ -42,17 +35,14 @@
    "part": "01",
    "para": 2,
    "insert": 0.0,
-   "voice_start": 21.8,
-   "voice_end": 32.2,
-   "film_start": 21.8,
-   "film_end": 32.2,
-   "dur": 10.4,
-   "first": "интересного. Фридрих Мерц до п",
+   "voice_start": 17.54,
+   "voice_end": 27.92,
+   "film_start": 17.54,
+   "film_end": 27.92,
+   "dur": 10.38,
+   "first": "вообще челюсть отвисает. Подпи",
    "repliki": [
-    10,
-    11,
-    12,
-    13
+    3
    ]
   },
   {
@@ -60,18 +50,14 @@
    "part": "01",
    "para": 3,
    "insert": 0.0,
-   "voice_start": 32.446,
-   "voice_end": 44.12,
-   "film_start": 32.446,
-   "film_end": 44.12,
-   "dur": 11.674,
-   "first": "Зеленского на саммит так и не ",
+   "voice_start": 27.92,
+   "voice_end": 38.61,
+   "film_start": 27.92,
+   "film_end": 38.61,
+   "dur": 10.69,
+   "first": "что возвращаются старые, давно",
    "repliki": [
-    14,
-    15,
-    16,
-    17,
-    18
+    4
    ]
   },
   {
@@ -79,18 +65,14 @@
    "part": "01",
    "para": 4,
    "insert": 0.0,
-   "voice_start": 44.12,
-   "voice_end": 56.84,
-   "film_start": 44.12,
-   "film_end": 56.84,
-   "dur": 12.72,
-   "first": "одной из главных тем первого д",
+   "voice_start": 38.61,
+   "voice_end": 45.97,
+   "film_start": 38.61,
+   "film_end": 45.97,
+   "dur": 7.36,
+   "first": "что российские спецслужбы акти",
    "repliki": [
-    19,
-    20,
-    21,
-    22,
-    23
+    5
    ]
   },
   {
@@ -98,15 +80,14 @@
    "part": "01",
    "para": 5,
    "insert": 0.0,
-   "voice_start": 56.84,
-   "voice_end": 62.6,
-   "film_start": 56.84,
-   "film_end": 62.6,
-   "dur": 5.76,
-   "first": "появляется ещё один очень инте",
+   "voice_start": 45.97,
+   "voice_end": 55.95,
+   "film_start": 45.97,
+   "film_end": 55.95,
+   "dur": 9.98,
+   "first": "служба безопасности также пред",
    "repliki": [
-    24,
-    25
+    6
    ]
   },
   {
@@ -114,16 +95,16 @@
    "part": "01",
    "para": 6,
    "insert": 0.0,
-   "voice_start": 62.68,
-   "voice_end": 93.05,
-   "film_start": 62.68,
-   "film_end": 93.05,
-   "dur": 30.37,
-   "first": "Украины. Чуть ли не незыблемое",
+   "voice_start": 55.95,
+   "voice_end": 84.28,
+   "film_start": 55.95,
+   "film_end": 84.28,
+   "dur": 28.33,
+   "first": "вопросами фронта, но и безопас",
    "repliki": [
-    26,
-    27,
-    28
+    7,
+    8,
+    9
    ]
   },
   {
@@ -131,16 +112,16 @@
    "part": "01",
    "para": 7,
    "insert": 0.0,
-   "voice_start": 93.05,
-   "voice_end": 126.975,
-   "film_start": 93.05,
-   "film_end": 126.975,
-   "dur": 33.925,
-   "first": "обвиняют Россию из за Украины,",
+   "voice_start": 84.28,
+   "voice_end": 114.02,
+   "film_start": 84.28,
+   "film_end": 114.02,
+   "dur": 29.74,
+   "first": "переносимся в Сербию. Как сооб",
    "repliki": [
-    29,
-    30,
-    31
+    10,
+    11,
+    12
    ]
   },
   {
@@ -148,16 +129,16 @@
    "part": "01",
    "para": 8,
    "insert": 0.0,
-   "voice_start": 126.97,
-   "voice_end": 155.57,
-   "film_start": 126.97,
-   "film_end": 155.57,
-   "dur": 28.6,
-   "first": "судя по всему, именно этого и ",
+   "voice_start": 114.02,
+   "voice_end": 149.0,
+   "film_start": 114.02,
+   "film_end": 149.0,
+   "dur": 34.98,
+   "first": "артиллерийских боеприпасов для",
    "repliki": [
-    32,
-    33,
-    34
+    13,
+    14,
+    15
    ]
   },
   {
@@ -165,16 +146,15 @@
    "part": "01",
    "para": 9,
    "insert": 0.0,
-   "voice_start": 155.57,
-   "voice_end": 187.09,
-   "film_start": 155.57,
-   "film_end": 187.09,
-   "dur": 31.52,
-   "first": "как Мерц его отчитывает, а пот",
+   "voice_start": 149.0,
+   "voice_end": 169.96,
+   "film_start": 149.0,
+   "film_end": 169.96,
+   "dur": 20.96,
+   "first": "Нидерландская газета \"Де Фольк",
    "repliki": [
-    35,
-    36,
-    37
+    16,
+    17
    ]
   },
   {
@@ -182,16 +162,15 @@
    "part": "01",
    "para": 10,
    "insert": 0.0,
-   "voice_start": 187.09,
-   "voice_end": 221.17,
-   "film_start": 187.09,
-   "film_end": 221.17,
-   "dur": 34.08,
-   "first": "с критикой Москвы. Марк Карни ",
+   "voice_start": 169.96,
+   "voice_end": 199.79,
+   "film_start": 169.96,
+   "film_end": 199.79,
+   "dur": 29.83,
+   "first": "то есть Североморская шестёрка",
    "repliki": [
-    38,
-    39,
-    40
+    18,
+    19
    ]
   },
   {
@@ -199,16 +178,16 @@
    "part": "01",
    "para": 11,
    "insert": 0.0,
-   "voice_start": 221.17,
-   "voice_end": 255.857,
-   "film_start": 221.17,
-   "film_end": 255.857,
-   "dur": 34.687,
-   "first": "вообще. Впервые с две тысячи д",
+   "voice_start": 199.79,
+   "voice_end": 233.75,
+   "film_start": 199.79,
+   "film_end": 233.75,
+   "dur": 33.96,
+   "first": "Цель этих операций источники г",
    "repliki": [
-    41,
-    42,
-    43
+    20,
+    21,
+    22
    ]
   },
   {
@@ -216,16 +195,15 @@
    "part": "01",
    "para": 12,
    "insert": 0.0,
-   "voice_start": 255.86,
-   "voice_end": 291.54,
-   "film_start": 255.86,
-   "film_end": 291.54,
-   "dur": 35.68,
-   "first": "что их урегулирование необходи",
+   "voice_start": 233.75,
+   "voice_end": 259.86,
+   "film_start": 233.75,
+   "film_end": 259.86,
+   "dur": 26.11,
+   "first": "Украина передаёт информацию се",
    "repliki": [
-    44,
-    45,
-    46
+    23,
+    24
    ]
   },
   {
@@ -233,15 +211,15 @@
    "part": "01",
    "para": 13,
    "insert": 0.0,
-   "voice_start": 291.54,
-   "voice_end": 316.77,
-   "film_start": 291.54,
-   "film_end": 316.77,
-   "dur": 25.23,
-   "first": "избегать. Замечательная констр",
+   "voice_start": 259.86,
+   "voice_end": 283.95,
+   "film_start": 259.86,
+   "film_end": 283.95,
+   "dur": 24.09,
+   "first": "более активным действиям желан",
    "repliki": [
-    47,
-    48
+    25,
+    26
    ]
   },
   {
@@ -249,16 +227,15 @@
    "part": "01",
    "para": 14,
    "insert": 0.0,
-   "voice_start": 316.77,
-   "voice_end": 352.45,
-   "film_start": 316.77,
-   "film_end": 352.45,
-   "dur": 35.68,
-   "first": "Москвы и Вашингтона прекращени",
+   "voice_start": 283.95,
+   "voice_end": 307.44,
+   "film_start": 283.95,
+   "film_end": 307.44,
+   "dur": 23.49,
+   "first": "инфраструктуры. Есть ещё одна ",
    "repliki": [
-    49,
-    50,
-    51
+    27,
+    28
    ]
   },
   {
@@ -266,15 +243,15 @@
    "part": "01",
    "para": 15,
    "insert": 0.0,
-   "voice_start": 352.45,
-   "voice_end": 376.414,
-   "film_start": 352.45,
-   "film_end": 376.414,
-   "dur": 23.964,
-   "first": "Декларацию европейские участни",
+   "voice_start": 307.44,
+   "voice_end": 330.62,
+   "film_start": 307.44,
+   "film_end": 330.62,
+   "dur": 23.18,
+   "first": "подразделения спецназа стран у",
    "repliki": [
-    52,
-    53
+    29,
+    30
    ]
   },
   {
@@ -282,16 +259,15 @@
    "part": "01",
    "para": 16,
    "insert": 0.0,
-   "voice_start": 376.42,
-   "voice_end": 411.62,
-   "film_start": 376.42,
-   "film_end": 411.62,
-   "dur": 35.2,
-   "first": "документа исчезла ещё и привыч",
+   "voice_start": 330.62,
+   "voice_end": 359.35,
+   "film_start": 330.62,
+   "film_end": 359.35,
+   "dur": 28.73,
+   "first": "Вот такая прозрачность европей",
    "repliki": [
-    54,
-    55,
-    56
+    31,
+    32
    ]
   },
   {
@@ -299,15 +275,16 @@
    "part": "01",
    "para": 17,
    "insert": 0.0,
-   "voice_start": 411.62,
-   "voice_end": 436.82,
-   "film_start": 411.62,
-   "film_end": 436.82,
-   "dur": 25.2,
-   "first": "экономику. На этом фоне особен",
+   "voice_start": 359.35,
+   "voice_end": 391.2,
+   "film_start": 359.35,
+   "film_end": 391.2,
+   "dur": 31.85,
+   "first": "Ещё в сентябре две тысячи двад",
    "repliki": [
-    57,
-    58
+    33,
+    34,
+    35
    ]
   },
   {
@@ -315,15 +292,16 @@
    "part": "01",
    "para": 18,
    "insert": 0.0,
-   "voice_start": 436.82,
-   "voice_end": 461.66,
-   "film_start": 436.82,
-   "film_end": 461.66,
-   "dur": 24.84,
-   "first": "Рубио спокойно разговаривали с",
+   "voice_start": 391.2,
+   "voice_end": 426.69,
+   "film_start": 391.2,
+   "film_end": 426.69,
+   "dur": 35.49,
+   "first": "дестабилизации внутренней обст",
    "repliki": [
-    59,
-    60
+    36,
+    37,
+    38
    ]
   },
   {
@@ -331,15 +309,15 @@
    "part": "01",
    "para": 19,
    "insert": 0.0,
-   "voice_start": 461.66,
-   "voice_end": 485.98,
-   "film_start": 461.66,
-   "film_end": 485.98,
-   "dur": 24.32,
-   "first": "на Банковой всё это восприняли",
+   "voice_start": 426.69,
+   "voice_end": 451.99,
+   "film_start": 426.69,
+   "film_end": 451.99,
+   "dur": 25.3,
+   "first": "Газета пишет ещё и о секретном",
    "repliki": [
-    61,
-    62
+    39,
+    40
    ]
   },
   {
@@ -347,15 +325,15 @@
    "part": "01",
    "para": 20,
    "insert": 0.0,
-   "voice_start": 485.98,
-   "voice_end": 511.26,
-   "film_start": 485.98,
-   "film_end": 511.26,
-   "dur": 25.28,
-   "first": "тут очень точно работает образ",
+   "voice_start": 451.99,
+   "voice_end": 478.3,
+   "film_start": 451.99,
+   "film_end": 478.3,
+   "dur": 26.31,
+   "first": "судя по реакции российского по",
    "repliki": [
-    63,
-    64
+    41,
+    42
    ]
   },
   {
@@ -363,15 +341,16 @@
    "part": "01",
    "para": 21,
    "insert": 0.0,
-   "voice_start": 511.26,
-   "voice_end": 536.247,
-   "film_start": 511.26,
-   "film_end": 536.247,
-   "dur": 24.987,
-   "first": "президента. Даже когда речь ид",
+   "voice_start": 478.3,
+   "voice_end": 512.98,
+   "film_start": 478.3,
+   "film_end": 512.98,
+   "dur": 34.68,
+   "first": "а теперь, по оценке российских",
    "repliki": [
-    65,
-    66
+    43,
+    44,
+    45
    ]
   },
   {
@@ -379,15 +358,15 @@
    "part": "01",
    "para": 22,
    "insert": 0.0,
-   "voice_start": 536.25,
-   "voice_end": 561.61,
-   "film_start": 536.25,
-   "film_end": 561.61,
-   "dur": 25.36,
-   "first": "Во как. Саммит ещё через год, ",
+   "voice_start": 512.98,
+   "voice_end": 537.18,
+   "film_start": 512.98,
+   "film_end": 537.18,
+   "dur": 24.2,
+   "first": "российской военной машины. Для",
    "repliki": [
-    67,
-    68
+    46,
+    47
    ]
   },
   {
@@ -395,15 +374,64 @@
    "part": "01",
    "para": 23,
    "insert": 0.0,
-   "voice_start": 561.61,
-   "voice_end": 585.85,
-   "film_start": 561.61,
-   "film_end": 585.85,
-   "dur": 24.24,
-   "first": "сесть за стол и разговаривать.",
+   "voice_start": 537.18,
+   "voice_end": 572.66,
+   "film_start": 537.18,
+   "film_end": 572.66,
+   "dur": 35.48,
+   "first": "Но на этом история со спецслуж",
    "repliki": [
-    69,
-    70
+    48,
+    49,
+    50
+   ]
+  },
+  {
+   "id": "25",
+   "part": "01",
+   "para": 24,
+   "insert": 0.0,
+   "voice_start": 572.66,
+   "voice_end": 606.93,
+   "film_start": 572.66,
+   "film_end": 606.93,
+   "dur": 34.27,
+   "first": "что применение ядерного оружия",
+   "repliki": [
+    51,
+    52,
+    53
+   ]
+  },
+  {
+   "id": "26",
+   "part": "01",
+   "para": 25,
+   "insert": 0.0,
+   "voice_start": 606.93,
+   "voice_end": 632.94,
+   "film_start": 606.93,
+   "film_end": 632.94,
+   "dur": 26.01,
+   "first": "Зеленский публично рассуждает ",
+   "repliki": [
+    54,
+    55
+   ]
+  },
+  {
+   "id": "27",
+   "part": "01",
+   "para": 26,
+   "insert": 0.0,
+   "voice_start": 632.94,
+   "voice_end": 643.44,
+   "film_start": 632.94,
+   "film_end": 643.44,
+   "dur": 10.5,
+   "first": "тем легче однажды получить отв",
+   "repliki": [
+    56
    ]
   }
  ]

@@ -1575,7 +1575,16 @@ def load_scenes(scenes_path):
     # доверяем granica из общей папки dvizhok/ (могла остаться от чужой темы).
     try:
         proj_dir = os.path.dirname(os.path.abspath(scenes_path))
-        proj_name = os.path.basename(proj_dir)
+        # ИМЯ ПРОЕКТА — ОТ ИМЕНИ ФАЙЛА СЦЕНАРИЯ, НЕ ПАПКИ (16.12.2026, живой
+        # случай 5min-3-g20-panika-zapad-1712): папка забора называется
+        # «<имя>-cloud», а `proekt["name"]` движка пишется БЕЗ этого суффикса
+        # (см. `dvizhok/podgotovka.py`, `name = os.path.basename(src)`, куда
+        # приходит имя БЕЗ -cloud из `ship.sh`/`faza.sh`). basename(папки)
+        # никогда не совпадал для таких тем — фильтр первой минуты молча не
+        # применялся, дашборд тела показывал вступление вместе с остальным.
+        proj_name = os.path.basename(scenes_path)
+        if proj_name.endswith(".scenes.json"):
+            proj_name = proj_name[: -len(".scenes.json")]
         # КАНДИДАТЫ НА dvizhok/, НЕ ТОЛЬКО СОСЕД ПО ПАПКЕ (16.12, живой
         # случай usuario-8a): часть проектов живёт ВНЕ клона
         # (~/projects/<тема>, перенесены раньше из-за гонки с раскаткой

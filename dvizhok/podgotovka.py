@@ -83,7 +83,7 @@ def abzac_kandidaty(text, scenes, lo=30.0, hi=40.0):
     # между ними — split по "\n\s*\n" находит один "абзац" на весь текст
     # (1330 слов), и granica улетает к концу ролика (632.9 с вместо окна
     # 30-40с). Если после split остался один блок из нескольких строк —
-    # абзацы на самом деле разделены ОДИНАРНым переводом строки.
+    # абзацы на самом деле разделены ОДИНАРНЫМ переводом строки.
     if len(paras) <= 1 and "\n" in text.strip():
         paras = [p.strip() for p in text.strip().split("\n") if p.strip()]
     if not paras:
@@ -172,6 +172,22 @@ def main():
     do = float(do) if do else None
     persony_dir = arg("--persony", "/home/andrey/projects/media-library-2/БАЗА/ПЕРСОНЫ")
     name = os.path.basename(proj)
+    # МИНА 17.12.2026 (живой случай usuario-d8, ЗЕ не уйду): `dvizhok/` общий
+    # НА ТРУБУ, не на тему — anketa.json от ПРЕДЫДУЩЕЙ темы в этой же трубе
+    # (G20/санкции/Макрон) молча пережил переход на новую тему, потому что
+    # анкета пишется только если файла ещё нет. Проверяем ДО всего: если
+    # `out/proekt.json` уже существует и его "name" — ДРУГОЙ проект, отказ.
+    _stale = os.path.join(out, "proekt.json")
+    if os.path.isfile(_stale):
+        try:
+            _stale_name = json.load(open(_stale, encoding="utf-8")).get("name")
+        except Exception:
+            _stale_name = None
+        if _stale_name and _stale_name != name:
+            sys.exit("ОШИБКА: dvizhok/%s — следы ЧУЖОЙ темы (proekt.json: name=%s), а готовим %s. "
+                      "Труба общая, папка движка — нет: убери старые anketa.json/proekt.json/timing.json/"
+                      "voice.srt/golos/archiv (например в _stale_backup/) и запусти podgotovka заново."
+                      % (os.path.basename(out), _stale_name, name))
     # МИНА 17.12.2026 (живой случай usuario-86): glob возвращал `codex.scenes.json`
     # (сырой, до accept_scenes/правок) ПЕРВЫМ — порядок файловой системы, не
     # алфавит — вместо `<проект>.scenes.json` (итоговый). Теперь: сначала точное
