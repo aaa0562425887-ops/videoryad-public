@@ -62,13 +62,8 @@ dvizhok/*-dvizhok/
 *.webm
 *.mkv
 /assembler/fullcycle
-# dvizhok: рабочее состояние ОДНОЙ темы (перезатирается следующей темой
-# на этой же трубе) — не трогать через общий git, только локально
-# (17.12.2026, живая находка: git stash/pull дважды подряд стёр заполненную
-# анкету вступления, откатив её к данным чужой прошлой темы).
-dvizhok/anketa.json
-dvizhok/proekt.json
-dvizhok/timing.json
-dvizhok/voice.srt
-dvizhok/golos/
-dvizhok/.proverka/
+# dvizhok/anketa.json и соседи (proekt.json/timing.json/voice.srt/golos/) —
+# ОБЯЗАНЫ ехать в git: облачный раннер проверяет их из чекаута репозитория,
+# не из релиза (живой случай 17.12 — gitignore их здесь ломал прогон
+# "FileNotFoundError: dvizhok/proekt.json" на раннере). Не игнорировать.
+# Урок вместо этого: не трогать их git stash/pull посреди работы над темой.
