@@ -54,3 +54,21 @@ id_rsa*
 *.bak
 *.bak-*
 __pycache__/
+dvizhok/media.tgz
+dvizhok/archiv/
+dvizhok/*-dvizhok/
+*.mp4
+*.mov
+*.webm
+*.mkv
+/assembler/fullcycle
+# dvizhok: рабочее состояние ОДНОЙ темы (перезатирается следующей темой
+# на этой же трубе) — не трогать через общий git, только локально
+# (17.12.2026, живая находка: git stash/pull дважды подряд стёр заполненную
+# анкету вступления, откатив её к данным чужой прошлой темы).
+dvizhok/anketa.json
+dvizhok/proekt.json
+dvizhok/timing.json
+dvizhok/voice.srt
+dvizhok/golos/
+dvizhok/.proverka/
