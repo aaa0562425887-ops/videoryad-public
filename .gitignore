@@ -69,3 +69,4 @@ dvizhok/*-dvizhok/
 # Урок вместо этого: не трогать их git stash/pull посреди работы над темой.
 assembler/cloud/*.sh
 assembler/cloud/README-CLOUD.md
+dvizhok/_stale_backup/
