@@ -67,3 +67,5 @@ dvizhok/*-dvizhok/
 # не из релиза (живой случай 17.12 — gitignore их здесь ломал прогон
 # "FileNotFoundError: dvizhok/proekt.json" на раннере). Не игнорировать.
 # Урок вместо этого: не трогать их git stash/pull посреди работы над темой.
+assembler/cloud/*.sh
+assembler/cloud/README-CLOUD.md
