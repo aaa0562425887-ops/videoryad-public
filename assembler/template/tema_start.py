@@ -134,6 +134,16 @@ def main():
                         a.folder, "--key", a.key, "--channel", a.ch2],
                        check=False)
         задание = os.path.join(a.folder, "ЗАДАНИЕ-РЕРАЙТ.txt")
+        if not os.path.isfile(задание):
+            # С П-0818 rewrite_brief.py по умолчанию пишет задание в
+            # зеркальную папку второго канала, не в папку донора — искать
+            # там же, иначе ложное «задания нет» (bug found 17.12, usuario-47).
+            _sp2 = _ilu.spec_from_file_location(
+                "razlozhit_rerayt", os.path.join(HERE, "razlozhit_rerayt.py"))
+            _rr = _ilu.module_from_spec(_sp2); _sp2.loader.exec_module(_rr)
+            зеркало = _rr.зеркальная_папка(a.folder, ch1 or "", a.ch2)
+            if зеркало:
+                задание = os.path.join(зеркало, "ЗАДАНИЕ-РЕРАЙТ.txt")
         if os.path.isfile(задание):
             запустить("рерайт", ["bash", os.path.join(HERE, "codex_ask.sh"), задание],
                       os.path.join(ЛОГИ, "rewrite-%s-%s.log" % (база, метка)))
