@@ -1,0 +1,74 @@
+{
+  "anchor": "top",
+  "1": {
+    "text": {
+      "words": "КЛАССИКА ЖАНРА",
+      "color": "white",
+      "pos": "tc",
+      "font": "default",
+      "sound": "pop",
+      "at": 1.0,
+      "scale": 1.0
+    }
+  },
+  "5": {
+    "text": {
+      "words": "ДОВЕРЕННЫЙ ПОВОД",
+      "color": "yellow",
+      "pos": "tl",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 1.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "40": {
+    "text": {
+      "words": "ТАЙНЫЕ ОПЕРАЦИИ",
+      "color": "red",
+      "pos": "mc",
+      "font": "default",
+      "sound": "pop",
+      "at": 1.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "41": {
+    "text": {
+      "words": "ДВА НАЗВАНИЯ",
+      "color": "green",
+      "pos": "tr",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 1.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "42": {
+    "text": {
+      "words": "НОВЫЙ ПУНКТ",
+      "color": "orange",
+      "pos": "ml",
+      "font": "default",
+      "sound": "pop",
+      "at": 1.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  },
+  "49": {
+    "text": {
+      "words": "ГРАНИЦА ОТПОЛЗАЕТ",
+      "color": "white",
+      "pos": "mr",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 1.0,
+      "scale": 1.0,
+      "approved": true
+    }
+  }
+}
