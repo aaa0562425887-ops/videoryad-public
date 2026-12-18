@@ -54,19 +54,3 @@ id_rsa*
 *.bak
 *.bak-*
 __pycache__/
-dvizhok/media.tgz
-dvizhok/archiv/
-dvizhok/*-dvizhok/
-*.mp4
-*.mov
-*.webm
-*.mkv
-/assembler/fullcycle
-# dvizhok/anketa.json и соседи (proekt.json/timing.json/voice.srt/golos/) —
-# ОБЯЗАНЫ ехать в git: облачный раннер проверяет их из чекаута репозитория,
-# не из релиза (живой случай 17.12 — gitignore их здесь ломал прогон
-# "FileNotFoundError: dvizhok/proekt.json" на раннере). Не игнорировать.
-# Урок вместо этого: не трогать их git stash/pull посреди работы над темой.
-assembler/cloud/*.sh
-assembler/cloud/README-CLOUD.md
-dvizhok/_stale_backup/
