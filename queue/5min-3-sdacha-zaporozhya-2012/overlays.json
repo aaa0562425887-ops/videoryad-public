@@ -1,0 +1,115 @@
+{
+  "anchor": "top",
+  "6": {
+    "text": {
+      "words": "ЗАТОРЫ НА ДОРОГАХ",
+      "color": "yellow",
+      "pos": "ml",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.5,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "вторые сутки",
+      "approved": true
+    }
+  },
+  "21": {
+    "text": {
+      "words": "СПОР О РЕЗЕРВАХ",
+      "color": "yellow",
+      "pos": "ml",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.5,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "Зеленский и главком",
+      "approved": true
+    }
+  },
+  "29": {
+    "text": {
+      "words": "ЗАПОРОЖЬЕ",
+      "color": "orange",
+      "pos": "ml",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.5,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "мнение жительницы",
+      "approved": true
+    }
+  },
+  "35": {
+    "text": {
+      "words": "ТИШИНА ВОКРУГ",
+      "color": "white",
+      "pos": "ml",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.5,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "Запорожье",
+      "approved": true
+    }
+  },
+  "46": {
+    "text": {
+      "words": "ЦЕНА ЖЕРТВ",
+      "color": "yellow",
+      "pos": "tr",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.5,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "у Зеленского",
+      "approved": true
+    }
+  },
+  "49": {
+    "text": {
+      "words": "СНОВА О МЕРЦЕ",
+      "color": "orange",
+      "pos": "ml",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.5,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "что он думает",
+      "approved": true
+    }
+  },
+  "58": {
+    "text": {
+      "words": "СЧЁТ ПО-ДРУГОМУ",
+      "color": "green",
+      "pos": "ml",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.5,
+      "scale": 1.0,
+      "style": "mask_plate",
+      "sub": "часы в пробке",
+      "approved": true
+    }
+  },
+  "41": {
+    "text": {
+      "words": "ГОТОВЯТСЯ ЗАРАНЕЕ",
+      "color": "yellow",
+      "pos": "tl",
+      "font": "default",
+      "sound": "whoosh",
+      "at": 0.5,
+      "scale": 1.0,
+      "style": "plate",
+      "sub": "к потере города",
+      "approved": true
+    }
+  }
+}
