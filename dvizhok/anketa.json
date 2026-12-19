@@ -15,12 +15,10 @@
      "file": "foto/persony/МЕРЦ/08_5808x3872.jpg"
     },
     {
-     "slovo": "дать",
+     "slovo": "хороший",
      "tip": "doc",
-     "nazvanie": "ОДИН СОВЕТ",
-     "stroki": [
-      "хороший совет"
-     ],
+     "nazvanie": "ОДИН ХОРОШИЙ СОВЕТ",
+     "stroki": ["если бы был православным"],
      "pustaya": ""
     },
     {
@@ -44,31 +42,22 @@
    "material": null,
    "sushchestvitelnye": [
     {
-     "slovo": "дело",
-     "tip": "doc",
-     "nazvanie": "ОДНО ДЕЛО",
-     "stroki": [
-      "когда кажется"
-     ],
-     "pustaya": ""
+     "slovo": "Фридриха",
+     "tip": "person",
+     "kto": "Фридрих Мерц",
+     "gde": "Берлин",
+     "file": "foto/persony/МЕРЦ/09_tribuna.jpg"
     },
     {
-     "slovo": "когда",
-     "tip": "doc",
-     "nazvanie": "СОВСЕМ ДРУГОЕ",
-     "stroki": [
-      "рассуждать о судьбе"
-     ],
-     "pustaya": ""
+     "slovo": "другое",
+     "tip": "place",
+     "strany": ["Германия"],
+     "yarlyk": "какая судьба её ждёт"
     },
     {
-     "slovo": "судьбе",
-     "tip": "doc",
-     "nazvanie": "СУДЬБА СТРАНЫ",
-     "stroki": [
-      "Мерц"
-     ],
-     "pustaya": ""
+     "slovo": "рассуждать",
+     "tip": "time",
+     "vid": "sekundomer"
     }
    ],
    "udar": {
@@ -85,6 +74,14 @@
    "material": null,
    "sushchestvitelnye": [
     {
+     "slovo": "Мерцу",
+     "tip": "place",
+     "strany": [
+      "Германия"
+     ],
+     "yarlyk": "немецкому канцлеру кажется"
+    },
+    {
      "slovo": "России",
      "tip": "place",
      "strany": [
@@ -93,7 +90,7 @@
      "yarlyk": "постепенно начинают понимать"
     },
     {
-     "slovo": "дальше",
+     "slovo": "может",
      "tip": "doc",
      "nazvanie": "СЧИТАЕТ ЧУЖИЕ ПОТЕРИ",
      "stroki": [
@@ -102,9 +99,14 @@
      "pustaya": ""
     },
     {
-     "slovo": "месяц",
-     "tip": "time",
-     "vid": "sekundomer"
+     "slovo": "солдат",
+     "tip": "doc",
+     "nazvanie": "БОЛЬШЕ 50 000",
+     "stroki": [
+      "российских солдат теряется",
+      "в месяц, по словам Мерца"
+     ],
+     "pustaya": ""
     }
    ],
    "udar": {
@@ -118,28 +120,19 @@
    "replika": 4,
    "start": 32.0,
    "text": "Цифра, надо сказать, для человека с калькулятором занятная. Только прежде чем браться за чужую арифметику, Фридрих, вы бы на свою сторону карты поглядели.",
-   "material": "kadry/r_004.jpg",
+   "material": null,
    "sushchestvitelnye": [
     {
      "slovo": "Цифра",
-     "tip": "doc",
-     "nazvanie": "ЗАНЯТНАЯ ЦИФРА",
-     "stroki": [
-      "для человека с калькулятором"
-     ],
-     "pustaya": ""
+     "tip": "spisok",
+     "title": "ЗАНЯТНАЯ ЦИФРА",
+     "punkty": [
+      "Для человека с калькулятором",
+      "Считает чужие потери"
+     ]
     },
     {
-     "slovo": "человека",
-     "tip": "doc",
-     "nazvanie": "ЧЕЛОВЕК С КАЛЬКУЛЯТОРОМ",
-     "stroki": [
-      "считает чужие потери"
-     ],
-     "pustaya": ""
-    },
-    {
-     "slovo": "чем",
+     "slovo": "калькулятором",
      "tip": "question",
      "vid": "dosye",
      "title": "А У ВАС КАК?",
