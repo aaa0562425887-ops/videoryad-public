@@ -1,0 +1,27 @@
+[
+ {
+  "scene": 42,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 13.6,
+  "anim": 13.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "photo": "card_042.jpg",
+   "rows": [
+    "Заторы на въездах не первые сутки",
+    "Днём и ночью — одна картина"
+   ],
+   "caption": "Заторы на выезде из города",
+   "channel": "5 МИНУТ",
+   "side": "right",
+   "map_span": 14.0,
+   "map_country": "Украина",
+   "map_kick": "Запорожская область",
+   "dur": 13.6,
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
