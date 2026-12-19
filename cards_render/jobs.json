@@ -1,0 +1,102 @@
+[
+ {
+  "scene": 11,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 13.4,
+  "anim": 13.4,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "photo": "card_011.jpg",
+   "rows": [
+    "Заторы вторые сутки",
+    "Дежурят и ночью"
+   ],
+   "caption": "Дорогу считают не только водители",
+   "channel": "5 МИНУТ",
+   "side": "left",
+   "map_span": 14.0,
+   "map_country": "Украина",
+   "map_kick": "трасса на Львов/Одессу",
+   "dur": 13.4,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 13,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 15.5,
+  "anim": 15.5,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "photo": "card_013.jpg",
+   "rows": [
+    "Отмашка на жёсткие проверки",
+    "Для предприятий — земная история"
+   ],
+   "caption": "Проверки с блокпостами",
+   "channel": "5 МИНУТ",
+   "side": "right",
+   "map_span": 14.0,
+   "map_country": "Украина",
+   "map_kick": "Запорожская область",
+   "dur": 15.5,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 18,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 9.6,
+  "anim": 9.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "photo": "card_018.jpg",
+   "rows": [
+    "Статус предприятия меняют",
+    "Военных в стране больше"
+   ],
+   "caption": "Бронь снимают документом",
+   "channel": "5 МИНУТ",
+   "side": "left",
+   "map_span": 14.0,
+   "map_country": "Украина",
+   "map_kick": "Запорожская область",
+   "dur": 9.6,
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 54,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 12.6,
+  "anim": 12.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "5 МИНУТ",
+  "kwargs": {
+   "photo": "card_054.jpg",
+   "rows": [
+    "Машины стоят на дорогах",
+    "Бронь теряют предприятия"
+   ],
+   "caption": "Сколько ещё людей понадобится",
+   "channel": "5 МИНУТ",
+   "side": "right",
+   "map_span": 14.0,
+   "map_country": "Украина",
+   "map_kick": "Запорожская область",
+   "dur": 12.6,
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
