@@ -1,0 +1,112 @@
+[
+ {
+  "scene": 901,
+  "view": "badge",
+  "card_view": "badge",
+  "dur": 3.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "",
+  "kwargs": {
+   "channel": "",
+   "dur": 3.0,
+   "accent": "НОВОЕ ПОНИМАНИЕ",
+   "kick": "Зеленский о победе",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 902,
+  "view": "chertezh",
+  "card_view": "chertezh",
+  "dur": 3.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "",
+  "kwargs": {
+   "channel": "",
+   "dur": 3.0,
+   "accent": "ГОРЯЧАЯ СТАДИЯ",
+   "items": [
+    "конфликт",
+    "стадия"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 903,
+  "view": "piramida",
+  "card_view": "piramida",
+  "dur": 3.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "",
+  "kwargs": {
+   "channel": "",
+   "dur": 3.0,
+   "sobytiya": [
+    "мнение Зеленского",
+    "мнение Запада"
+   ],
+   "pod_foto": "СКАЗАЛ САМ",
+   "itog": "кто прав?",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 904,
+  "view": "doc",
+  "card_view": "doc",
+  "dur": 3.0,
+  "anim": 3.0,
+  "tail_zoom": 0.04,
+  "watermark": "5 МИНУТ",
+  "channel": "",
+  "kwargs": {
+   "text": "Три года назад заморозку называли капитуляцией, а сегодня — выигрышем. Кто-то успел передумать на ходу",
+   "mark": "заморозку",
+   "stamp": "НАПОМИНАНИЕ",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 905,
+  "view": "silhouette",
+  "card_view": "silhouette",
+  "dur": 3.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "",
+  "kwargs": {
+   "channel": "",
+   "dur": 3.0,
+   "accent": "ЗЕЛЕНСКИЙ?",
+   "title": "ОБЪЯСНЯЕТ ВЫБОР",
+   "watermark": "5 МИНУТ"
+  }
+ },
+ {
+  "scene": 906,
+  "view": "search_ruler",
+  "card_view": "search_ruler",
+  "dur": 3.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "5 МИНУТ",
+  "channel": "",
+  "kwargs": {
+   "channel": "",
+   "dur": 3.0,
+   "value": "0.6",
+   "sobytiya": [
+    "выбор=нашёлся"
+   ],
+   "watermark": "5 МИНУТ"
+  }
+ }
+]
