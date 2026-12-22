@@ -29,17 +29,14 @@
     },
     {
      "slovo": "два",
-     "tip": "object",
-     "chto": "два отдельных города по разные стороны Днепра",
-     "gde": "Запорожье",
-     "file": "dossier/OstashkoNews_231718.jpg"
-    },
-    {
-     "slovo": "преемника",
-     "tip": "object",
-     "chto": "возможный преемник Зеленского",
-     "gde": "Украина",
-     "file": "dossier/Media_Post_UA_35882.jpg"
+     "tip": "place",
+     "strany": [
+      "Украина"
+     ],
+     "goroda": [
+      "Запорожье"
+     ],
+     "yarlyk": "два берега Днепра"
     }
    ],
    "udar": {
@@ -103,17 +100,18 @@
     },
     {
      "slovo": "Украина",
-     "tip": "object",
-     "chto": "Украина продолжает держаться",
-     "gde": "Украина",
-     "file": "kartochki/scene_004.mp4"
+     "tip": "place",
+     "strany": [
+      "Украина"
+     ],
+     "yarlyk": "Украина"
     },
     {
      "slovo": "России",
      "tip": "object",
-     "chto": "события внутри России",
+     "chto": "бывший глава МИД Кулеба",
      "gde": "Россия",
-     "file": "kartochki/scene_005.mp4"
+     "file": "foto/persony/КУЛЕБА/03.jpg"
     }
    ],
    "udar": {
@@ -132,9 +130,9 @@
     {
      "slovo": "воевать",
      "tip": "object",
-     "chto": "продолжение войны",
+     "chto": "бывший глава МИД Кулеба",
      "gde": "Украина",
-     "file": "dossier/OstashkoNews_231600.jpg"
+     "file": "foto/persony/КУЛЕБА/04.jpg"
     },
     {
      "slovo": "Кулеба",
