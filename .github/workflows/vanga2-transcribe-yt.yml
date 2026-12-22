@@ -1,0 +1,41 @@
+name: vanga2-transcribe-yt
+on:
+  workflow_dispatch:
+    inputs:
+      items:
+        description: "youtube_id:lang через запятую"
+        default: ""
+jobs:
+  transcribe:
+    if: github.event.inputs.items != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        it: ${{ fromJSON(format('["{0}"]', replace(github.event.inputs.items, ',', '","'))) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: vanga2
+      - run: pip install --quiet --upgrade yt-dlp faster-whisper imageio-ffmpeg numpy
+      - name: Скачать видео (только в раннере)
+        env:
+          IT: ${{ matrix.it }}
+        run: |
+          vid="${IT%%:*}"
+          yt-dlp -f "bv*+ba/b" --merge-output-format mp4 -o video.mp4 "https://www.youtube.com/watch?v=$vid"
+      - name: Расшифровка large-v3
+        env:
+          IT: ${{ matrix.it }}
+        run: |
+          vid="${IT%%:*}"; lang="${IT##*:}"
+          mkdir -p "$GITHUB_WORKSPACE/tr"
+          python3 vanga2/transcribe2.py video.mp4 "$lang" "$GITHUB_WORKSPACE/tr/${vid}.json"
+          echo "SAFE_VID=$vid" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vanga2-tryt-${{ env.SAFE_VID }}
+          path: tr/*.json
+          retention-days: 3
