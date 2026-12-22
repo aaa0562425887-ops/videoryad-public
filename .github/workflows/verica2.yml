@@ -28,6 +28,9 @@ on:
       fetch:
         description: "скачать портреты/хронику по verica2/fetch.json в релиз verica2-archiv: yes (пусто — нет)"
         default: ""
+      archpack:
+        description: "собрать все куски релиза verica2-archiv в один archiv.tar.gz (после cuts/fetch): yes (пусто — нет)"
+        default: ""
 concurrency:
   group: verica2-${{ github.run_id }}
   cancel-in-progress: false
@@ -36,6 +39,21 @@ permissions:
 env:
   CUTS_DEFAULT: '[["FlsuSHQnLco.mp4",0.0,14.0,"a_intro.mp4"],["FlsuSHQnLco.mp4",758.0,22.0,"a_krim.mp4"],["6t24G_92c9o.mp4",1700.0,28.0,"b_brexit.mp4"],["luj5TqPxMKU.mp4",795.0,42.0,"d_putin.mp4"],["8gDSS9f4FSo.mp4",2580.0,36.0,"g_final.mp4"],["4nXNYi7iwww.mp4",60.0,4.0,"c_thumb.mp4"],["EuahbogJ0r0.mp4",1100.0,4.0,"e_thumb.mp4"],["../verica/archiv/v03_krupno_0100.mp4",0.0,4.0,"f_thumb.mp4"]]'
 jobs:
+  archpack:
+    if: github.event.inputs.archpack != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Все куски → один тарбол
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p a
+          for i in 1 2 3 4 5; do gh release download verica2-archiv -R "${{ github.repository }}" -D a --clobber --pattern '*' && break || sleep $((i*20)); done
+          rm -f a/archiv.tar.gz
+          ls a | wc -l
+          tar -C a -czf archiv.tar.gz .
+          ls -la archiv.tar.gz
+          gh release upload verica2-archiv archiv.tar.gz -R "${{ github.repository }}" --clobber
   voice:
     if: github.event.inputs.voice != ''
     runs-on: ubuntu-latest
@@ -148,7 +166,15 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           cd verica2
-          gh release download verica2-archiv -R "${{ github.repository }}" -D archiv --clobber || echo "релиза архива ещё нет"
+          ok=0
+          for i in 1 2 3 4 5 6; do
+            if gh release download verica2-archiv -R "${{ github.repository }}" -D . --clobber --pattern archiv.tar.gz; then ok=1; break; fi
+            echo "попытка $i: релиз не отдался, жду"; sleep $((i*25))
+          done
+          if [ "$ok" = 1 ]; then tar -C archiv -xzf archiv.tar.gz && rm -f archiv.tar.gz; else
+            for i in 1 2 3 4; do gh release download verica2-archiv -R "${{ github.repository }}" -D archiv --clobber && break || sleep $((i*30)); done
+          fi
+          ls archiv | wc -l
           python3 golos.py && python3 timing.py
       - name: Пробы кадров
         env:
@@ -172,7 +198,7 @@ jobs:
     timeout-minutes: 120
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 6
       matrix:
         scene: ${{ fromJSON(github.event.inputs.scenes) }}
     steps:
@@ -192,7 +218,15 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           cd verica2
-          gh release download verica2-archiv -R "${{ github.repository }}" -D archiv --clobber
+          ok=0
+          for i in 1 2 3 4 5 6; do
+            if gh release download verica2-archiv -R "${{ github.repository }}" -D . --clobber --pattern archiv.tar.gz; then ok=1; break; fi
+            echo "попытка $i: релиз не отдался, жду"; sleep $((i*25))
+          done
+          if [ "$ok" = 1 ]; then tar -C archiv -xzf archiv.tar.gz && rm -f archiv.tar.gz; else
+            for i in 1 2 3 4; do gh release download verica2-archiv -R "${{ github.repository }}" -D archiv --clobber && break || sleep $((i*30)); done
+          fi
+          ls archiv | wc -l
           python3 golos.py && python3 timing.py
       - name: Клип сцены
         env:
@@ -245,7 +279,15 @@ jobs:
           find clips_self -name 'verica2_*.mp4' -exec cp -f {} clips/ \; 2>/dev/null || true
           ls clips
           cd verica2
-          gh release download verica2-archiv -R "${{ github.repository }}" -D archiv --clobber
+          ok=0
+          for i in 1 2 3 4 5 6; do
+            if gh release download verica2-archiv -R "${{ github.repository }}" -D . --clobber --pattern archiv.tar.gz; then ok=1; break; fi
+            echo "попытка $i: релиз не отдался, жду"; sleep $((i*25))
+          done
+          if [ "$ok" = 1 ]; then tar -C archiv -xzf archiv.tar.gz && rm -f archiv.tar.gz; else
+            for i in 1 2 3 4; do gh release download verica2-archiv -R "${{ github.repository }}" -D archiv --clobber && break || sleep $((i*30)); done
+          fi
+          ls archiv | wc -l
           python3 golos.py && python3 timing.py
       - name: Сборка и звук
         env:
