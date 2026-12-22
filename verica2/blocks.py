@@ -23,10 +23,10 @@ S("101",
   ("Раньше мы знали", "words", dict(text="«СЕРБСКИЙ НОСТРАДАМУС»", sub="так её называли в Сербии", bg=("foto", dict(key="belgrade", place="Белград", cx=0.5, cy=0.5)))),
   ("Теперь послушаем", "verica", dict(row=5, offset=0.0, code="D")))
 S("102",
-  (0.0, "video", dict(key="a_intro.mp4", start=0.0, place="заставка канала", date="26.02.2014", rec=False)),
-  ("Его ведёт", "video", dict(key="a_krim.mp4", start=0.5, place="Александр Митрович", date="ведущий канала · психолог", zoom=1.2, cx=0.5, cy=0.5)),
-  ("Его вопросы", "video", dict(key="d_putin.mp4", start=0.8, place="Белград · запись 15.12.2018", date=None, rec=True, zoom=1.2)),
-  ("Других свидетелей", "words", dict(text="СВИДЕТЕЛЕЙ НЕТ", sub="только он, она и камера", bg=("video", dict(key="b_brexit.mp4", start=1.0, zoom=1.2)))))
+  (0.0, "video", dict(key="a_intro.mp4", start=0.0, place="заставка канала", date="26.02.2014", rec=False, zoom=1.05, cy=0.5)),
+  ("Его ведёт", "video", dict(key="a_krim.mp4", start=0.5, place="Александр Митрович", date="ведущий канала · психолог", zoom=1.3, cx=0.5, cy=0.45)),
+  ("Его вопросы", "video", dict(key="d_putin.mp4", start=0.8, place="Белград · запись 15.12.2018", date=None, rec=True)),
+  ("Других свидетелей", "words", dict(text="СВИДЕТЕЛЕЙ НЕТ", sub="только он, она и камера", bg=("video", dict(key="b_brexit.mp4", start=1.0)))))
 S("104",
   (0.0, "words", dict(text="ГРУППА 69", sub="по её словам", seed=61)),
   ("Генеральный штаб", "foto", dict(key="genshtab", place="Белград", date="здание Генштаба · разрушено в 1999", cx=0.5, cy=0.45)),
@@ -50,7 +50,7 @@ S("109",
   ("Ясновидящих", "map", dict(okno="BALKAN", hot="Serbia", label="БАЛКАНЫ", word="СОТНИ")),
   ("Но о пропуске", "verica", dict(row=6, offset=0.0, code="G", word="ОДНА")))
 S("110",
-  (0.0, "video", dict(key="d_putin.mp4", start=1.5, place="запись", date="15.12.2018", rec=True, zoom=1.2)),
+  (0.0, "video", dict(key="d_putin.mp4", start=1.5, place="запись", date="15.12.2018", rec=True)),
   ("Берём запись", "stamps", dict(items=[("ЗАПИСЬ", Wt)], seed=67)),
   ("Смотрим дату", "flip", dict(values=["26.02.2014", "06.06.2015", "15.12.2018", "24.06.2019"], label="дата публикации", px=170)),
   ("И проверяем", "stamps", dict(items=[("ПРОВЕРЯЕМ", R)], seed=68)))
@@ -59,7 +59,7 @@ S("110",
 S("201",
   (0.0, "title", dict(name="ПУТИН", num="РАЗДЕЛ ВТОРОЙ")),
   ("Июнь две тысячи", "date", dict(text="6 ИЮНЯ 2015", sub="Белград · её квартира", seed=71)),
-  ("Ведущий спрашивает", "video", dict(key="b_brexit.mp4", start=1.0, place="Белград", date="запись 06.06.2015", zoom=1.2)),
+  ("Ведущий спрашивает", "video", dict(key="b_brexit.mp4", start=1.0, place="Белград", date="запись 06.06.2015")),
   ("До каких пор", "portrait", dict(key="putin", who="Владимир Путин", what="президент России")),
   ("И кто придёт", "words", dict(text="КТО ПОСЛЕ?", bg=("portrait", dict(key="putin", who="Владимир Путин", what=None, bw=True)))))
 S("203",
@@ -109,8 +109,8 @@ S("214",
 S("216",
   (0.0, "stamps", dict(items=[("КТО ЗВОНИЛ — НЕИЗВЕСТНО", G)], seed=83)),
   ("И кто спрашивал", "portrait", dict(key="putin", who="Владимир Путин", what="«физически и психически очень здоров» · её слова", bw=True)),
-  ("Заметим одно", "video", dict(key="d_putin.mp4", start=20.0, place="запись", date="15.12.2018", rec=True, zoom=1.2)),
-  ("российское телевидение", "words", dict(text="РОССИЙСКОЕ ТВ СНИМАЛО ЕЁ", sub="по словам ведущего · не один раз", bg=("video", dict(key="d_putin.mp4", start=24.0, rec=True, zoom=1.2)))))
+  ("Заметим одно", "video", dict(key="d_putin.mp4", start=20.0, place="запись", date="15.12.2018", rec=True)),
+  ("российское телевидение", "words", dict(text="РОССИЙСКОЕ ТВ СНИМАЛО ЕЁ", sub="по словам ведущего · не один раз", bg=("video", dict(key="d_putin.mp4", start=24.0, rec=True)))))
 S("217",
   (0.0, "portrait", dict(key="medvedev", who="Дмитрий Медведев", what="премьер-министр · до января 2020", bw=True)),
   ("В январе двадцатого", "date", dict(text="15 ЯНВАРЯ 2020", sub="отставка правительства", seed=84)),

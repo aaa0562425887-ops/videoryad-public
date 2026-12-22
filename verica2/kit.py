@@ -13,7 +13,7 @@ import math
 import os
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 import core as C
 import fx
@@ -54,15 +54,26 @@ def image(key):
     im = None
     if p and not p.lower().endswith(".svg"):
         try:
-            im = Image.open(p).convert("RGB")
+            im = ImageOps.exif_transpose(Image.open(p)).convert("RGB")
         except Exception:  # noqa: BLE001
             im = None
     if im is None:
-        im = S0.dark_paper(hash(key) % 40 + 100).copy()
-        d = ImageDraw.Draw(im)
-        f = C.font("head_l", 48)
-        d.text((W / 2, H / 2), key.upper().replace("_", " "), font=f, fill=C.GREY2, anchor="mm")
+        im = silhouette(key)
     _img[key] = im
+    return im
+
+
+def silhouette(key, w=900, h=1200):
+    """нет свободного фото — силуэт со знаком вопроса на бумаге (правило: безымянный/без снимка — силуэт)"""
+    im = C.paper(w, h, seed=hash(key) % 50 + 7, tone=(60, 58, 54), dark=0.0)
+    d = ImageDraw.Draw(im)
+    cx, cy = w / 2, h * 0.40
+    d.ellipse([cx - 150, cy - 190, cx + 150, cy + 130], fill=(34, 34, 38))
+    d.rounded_rectangle([cx - 330, cy + 150, cx + 330, h + 100], radius=170, fill=(34, 34, 38))
+    f = C.font("head", 260)
+    d.text((cx, cy - 10), "?", font=f, fill=C.GREY2, anchor="mm")
+    f2 = C.font("head_l", 44)
+    d.text((cx, h * 0.90), "СВОБОДНОГО СНИМКА НЕТ", font=f2, fill=C.GREY, anchor="mm")
     return im
 
 
@@ -150,7 +161,7 @@ def sh_foto(tt, d, t, sid, key, place, date=None, cx=0.5, cy=0.5, zoom=0.10, bw=
     return S0.flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.03), tt, 0.08, 0.5)
 
 
-def sh_video(tt, d, t, sid, key, start=0.0, place=None, date=None, rec=False, zoom=1.0, cx=0.5, cy=0.5, word=None, k_grade=0.7):
+def sh_video(tt, d, t, sid, key, start=0.0, place=None, date=None, rec=False, zoom=1.45, cx=0.5, cy=0.42, word=None, k_grade=0.7):
     p = apath_glob(key) or key
     name = os.path.basename(p)
     fr = S0.vid("%s_%s_%.1f" % (sid, name, start), name, start, zoom=zoom, cx=cx, cy=cy).at(tt)
@@ -173,6 +184,8 @@ def sh_verica(tt, d, t, sid, row=None, offset=0.0, code=None, zoom=1.5, cx=0.5, 
             file = "f_v%02d.mp4" % row
     if date is None and code:
         date = DATES[code]
+    if row in VZ_FRAME and zoom == 1.5 and cy == 0.42:
+        zoom, cx, cy = VZ_FRAME[row]
     img = S0.verica("%s_%s" % (sid, file), file, tt, start=offset, zoom=zoom, cx=cx, cy=cy, push=0.07, hand=2.5)
     lays = [S0.cap_v(date, C.seg(tt, 0.2, 0.7))] if date else []
     if word:
@@ -239,9 +252,14 @@ def sh_stamps(tt, d, t, sid, items, bg=None, seed=47, step=0.7, px=92):
     n = len(items)
     lays = []
     for i, (text, col) in enumerate(items):
-        cx = W / 2 if n == 1 else W * (0.5 + (i - (n - 1) / 2) * (0.9 / n))
-        cy = H * 0.5 + (i % 2) * 40 * (n > 2)
-        lays.append(S0.stamp(text, C.seg(tt, 0.05 + i * step, 0.5 + i * step), cx, cy, COL[col], (-8, 6, -4)[i % 3], px if n == 1 else max(56, px - 12 * n)))
+        if n == 1:
+            cx, cy, pz = W / 2, H * 0.5, px
+        elif n <= 3:
+            cx, cy, pz = W / 2 + (-60, 60, -40)[i % 3], H * (0.5 + (i - (n - 1) / 2) * 0.24), max(56, px - 14 * n)
+        else:
+            rows = (n + 1) // 2
+            cx, cy, pz = W * (0.3 if i % 2 == 0 else 0.7), H * (0.5 + (i // 2 - (rows - 1) / 2) * (0.7 / rows)), max(48, px - 10 * n)
+        lays.append(S0.stamp(text, C.seg(tt, 0.05 + i * step, 0.5 + i * step), cx, cy, COL[col], (-8, 6, -4)[i % 3], pz))
     return C.over(img, *lays).convert("RGB")
 
 
@@ -412,6 +430,13 @@ def title_then(title, spec):
     return [(0.0, "title", {"name": title})] + spec
 
 
+VZ_FRAME = {12: (1.25, 0.5, 0.28), 20: (1.25, 0.5, 0.30), 21: (1.25, 0.5, 0.30), 34: (1.3, 0.5, 0.35), 35: (1.3, 0.5, 0.35)}
+
+
+def vz_frame(row):
+    return VZ_FRAME.get(row, (1.5, 0.5, 0.45))
+
+
 def vrezka_scene(sid):
     """врезка оригинала по тайминг-данным: лицо, дата, вопрос ведущего, перевод печатается"""
     def fn(t, dur):
@@ -420,7 +445,8 @@ def vrezka_scene(sid):
         if file.endswith(".mp3"):
             file = "f_v%02d.mp4" % info["row"]
         pend = info.get("pending", 0.0)
-        img = S0.verica("vz_" + sid, file, max(0.0, t - pend), start=info.get("pic_start", 3.0), zoom=1.5, cx=0.5, cy=0.45, push=0.05, hand=2.5)
+        z, cx, cy = vz_frame(info["row"])
+        img = S0.verica("vz_" + sid, file, max(0.0, t - pend), start=info.get("pic_start", 3.0), zoom=z, cx=cx, cy=cy, push=0.05, hand=2.5)
         if t < pend:
             img = C.fade(img, 0.4 + 0.6 * C.seg(t, pend - 0.5, pend))
         lays = [S0.cap_v(info["date"], C.seg(t, pend + 0.3, pend + 0.9))]
