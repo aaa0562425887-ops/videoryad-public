@@ -1132,6 +1132,24 @@ def do_sfx(scenes_path, ov_path, sfx_dir, in_mp4, out_mp4, factor=1.0, ffmpeg="f
             _TXT_CYCLE = ("pop", "mashinka", "pshik", "zatvor", "whoosh")
             _add(sid, ts.get("sound") or _TXT_CYCLE[sid % len(_TXT_CYCLE)],
                  ts.get("at", LEAD), "ТЕКСТ ")
+    # ЗВУК НА СЛОЙ И НА ПЕРЕХОДЫ (его слово 22.12.2026: «пускай будет всё со звуками»). Слой — поле "sloy" сцены
+    # (konveyer/sloy_put.py): имя — pshik, карта — ding, число — mashinka, цитата — pop, в момент появления (t_in).
+    # Переход (fx из списка) — whoosh на старте сцены. Любая ошибка здесь — просто без этих звуков, микс не ломаем.
+    try:
+        _SLOY_SND = {"tret": "pshik", "karta": "ding", "chislo": "mashinka", "citata": "pop"}
+        _TRANS_FX = ("mosaic", "panels", "wipe", "depth", "tear", "flash", "player", "curl", "slides", "stamps", "torn", "filmwin")
+        for s in scenes:
+            sid = s.get("id")
+            if sid not in starts:
+                continue
+            if str(s.get("fx", "")).strip().lower() in _TRANS_FX:
+                _add(sid, "whoosh", 0.0, "ПЕРЕХОД ")
+            for e in (s.get("sloy") or []):
+                snd = _SLOY_SND.get(str(e.get("vid", "")))
+                if snd:
+                    _add(sid, snd, float(e.get("t_in", 0.5)), "СЛОЙ ")
+    except Exception as _e:
+        print("звук слоя/переходов: пропущен (%s)" % _e)
     if not mixn:
         print("ни озвучки, ни звуков — просто копирую видео")
         subprocess.run([ffmpeg, "-y", "-i", in_mp4, "-c", "copy", out_mp4], capture_output=True)
@@ -1319,13 +1337,13 @@ def do_build(proj="."):
     # «слой не собран»/«меньше нормы» здесь больше нет: нормы на добор нет,
     # добирать нечего. Если `photos` всё же не пуст — это старые записи
     # `dash_ok` на диске, их снимает только он на дашборде, не этот шаг.
-    # НАДПИСИ-СЛОВА — ТОЛЬКО «5 МИНУТ» (14.11, улов `usuario-3a`). Условие
-    # стояло «не ПЛАНЕТА», то есть подсказка требовала их и на ПсД, и на
-    # ДИПЛОМАТИИ СИЛЫ, и на ОЛЬКЕ — а `selfcheck` там их не требует и
-    # ставить их на этих каналах нельзя. Вкладка читала подсказку как
-    # правило и шла ставить то, что потом валит проверку.
+    # НАДПИСИ-СЛОВА — ОДИНАКОВОЕ ПРАВИЛО НА ВСЕХ КАНАЛАХ (16.12.2026, его
+    # прямое слово: «все старые правила сносить, работать по новым, одинаковые
+    # абсолютно применительно ко всем каналам, кроме цветовой гаммы» —
+    # отменяет запись 14.11 ниже).
     _pyat_minut = chan.upper().replace("Ё", "Е").replace(" ", "") in (
-        "5МИНУТ", "ПЯТЬМИНУТ")
+        "5МИНУТ", "ПЯТЬМИНУТ", "ПЛАНЕТА", "ОЛЬКА",
+        "ДИПЛОМАТИЯСИЛЫ", "ПЕРЕВОД")
     TXT_NORM = (8, 10)        # флэт на весь ролик (его слово 23.11,
                               # было «≈3 на минуту» — росло с длиной)
     NADPIS_MAX_CHARS = 18     # его слово 23.11
