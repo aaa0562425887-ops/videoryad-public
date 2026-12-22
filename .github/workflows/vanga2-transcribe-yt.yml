@@ -3,18 +3,18 @@ on:
   workflow_dispatch:
     inputs:
       items:
-        description: "youtube_id:lang через запятую"
-        default: ""
+        description: "youtube_id:lang, списком JSON"
+        default: '[]'
 jobs:
   transcribe:
-    if: github.event.inputs.items != ''
+    if: github.event.inputs.items != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 300
     strategy:
       fail-fast: false
       max-parallel: 4
       matrix:
-        it: ${{ fromJSON(format('["{0}"]', replace(github.event.inputs.items, ',', '","'))) }}
+        it: ${{ fromJSON(github.event.inputs.items) }}
     steps:
       - uses: actions/checkout@v4
         with:

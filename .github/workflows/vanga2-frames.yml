@@ -3,18 +3,18 @@ on:
   workflow_dispatch:
     inputs:
       ids:
-        description: "YouTube id через запятую"
-        default: ""
+        description: "YouTube id, списком JSON"
+        default: '[]'
 jobs:
   frames:
-    if: github.event.inputs.ids != ''
+    if: github.event.inputs.ids != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
       fail-fast: false
       max-parallel: 9
       matrix:
-        vid: ${{ fromJSON(format('["{0}"]', replace(github.event.inputs.ids, ',', '","'))) }}
+        vid: ${{ fromJSON(github.event.inputs.ids) }}
     steps:
       - uses: actions/checkout@v4
         with:
