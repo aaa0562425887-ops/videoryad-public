@@ -27,7 +27,10 @@ if want == "all":
 else:
     for it in want.split(","):
         sid, sec = it.strip().split(":")
-        items.append((sid, float(sec)))
+        if sec.startswith("@"):
+            items.append((sid, round(C.dur_of(sid) * float(sec[1:]), 2)))
+        else:
+            items.append((sid, float(sec)))
 tw, th, cols = 480, 270, 4
 rows = (len(items) + cols - 1) // cols
 sheet = Image.new("RGB", (cols * tw, rows * (th + 34)), (20, 20, 22))

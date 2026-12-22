@@ -103,7 +103,8 @@ def block_scenes(rows, L, olga, voice_end):
                 layers = [{"file": file, "start": 3.0, "at": pending, "dur": ins - pending, "target": -19.0, "fade_in": 0.2, "fade_out": 0.6, "duck": [(2.0, 2.5, -13.0)]},
                           {"file": o_id + ".mp3", "start": 0.0, "at": pending + OLGA_AT, "dur": od, "target": -18.0, "fade_in": 0.0, "fade_out": 0.1}]
             ru = next((r[3] for r in rows[k + 1:k + 3] if r[1] == "O"), "")
-            host = HOST_Q.get(o_id) or (re.search(r"\(([^)]+)\)", ru).group(1) if re.search(r"\(([^)]+)\)", ru) else None)
+            mq = re.search(r"\(([^)]+)\)", ru)
+            host = mq.group(1) if mq else None
             ru = re.sub(r"\s*\([^)]*\)\s*", " ", ru).strip()
             out.append({"id": sid, "line": None, "insert": round(ins, 3), "kind": "vrezka", "row": row, "code": code, "file": file, "pic_start": 3.0,
                         "date": DATES[code], "olga": o_id, "olga_dur": od, "olga_at": olga_at, "ru": "«%s»" % ru, "host": host, "pending": pending,

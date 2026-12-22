@@ -144,7 +144,7 @@ def sh_foto(tt, d, t, sid, key, place, date=None, cx=0.5, cy=0.5, zoom=0.10, bw=
         im = im.convert("L").convert("RGB")
     img = C.kb(im, tt / max(d, 0.1), zoom, cx, cy)
     img = S0.grade(img, 0.5)
-    lays = [C.caption(place, date, None, C.seg(tt, 0.3, 0.8))]
+    lays = [C.caption(place, date, None, C.seg(tt, 0.3, 0.8))] if place else []
     if word:
         lays.append(S0.word(word, C.seg(tt, 0.15, 0.6), H * 0.76, 150, track=0.1))
     return S0.flash(C.grain(C.over(img, *lays).convert("RGB"), t, 0.03), tt, 0.08, 0.5)
