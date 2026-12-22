@@ -46,5 +46,11 @@
   ["gilets_v2", "File:LIVE 7 gilets jaune Paris Tuileries.webm"],
   ["gilets_1", "File:Paris, Gilets jaunes acte V (46336247651).jpg"], ["gilets_2", "File:Arc de triomphe - Gilets jaunes 2.jpg"],
   ["lepen_1", "File:Marine Le Pen VIVA 24 (cropped).jpg"], ["lepen_2", "File:Marine Le Pen 2025 (cropped).jpg"]
+ ],
+ "urls": [
+  ["ojdanic", "https://arhiva2.alo.rs/upload//archive/images/2020-09-06/295839_2317909-645645646546-ls-1-1000x0.jpg", "Драголюб Ойданич в форме (alo.rs)"],
+  ["ojdanic_2", "https://static.kurir.rs/Picture/608518/jpeg/dragoljub-ojdanic.jpg", "Драголюб Ойданич в штатском (kurir.rs)"],
+  ["bulatovic", "https://nova.rs/media/original_images/2025/11/1764261241_h_99408776.jpg", "Павле Булатович у разрушенного Генштаба · 1999 (nova.rs)"],
+  ["bulatovic_2", "https://nova.rs/media/original_images/2025/11/1764261240_h_99443377.jpg", "Павле Булатович с министром обороны России (nova.rs)"]
  ]
 }

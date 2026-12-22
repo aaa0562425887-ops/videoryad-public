@@ -82,5 +82,15 @@ for key, what, ft in items:
     rows.append("\t".join([key + ext, what, "Wikimedia Commons · " + m["title"], m["license"],
                            m["artist"].replace("\t", " ").replace("\n", " "), "%sx%s" % (m["w"], m["h"]), m["url"]]))
     print("·", key + ext, m["license"], "%sx%s" % (m["w"], m["h"]))
+for key, url, note in spec.get("urls", []):
+    ext = os.path.splitext(urllib.parse.unquote(url.split("?")[0]))[1].lower() or ".jpg"
+    data = get(url, binary=True)
+    if not data:
+        print("не скачалось:", key, url)
+        rows.append("%s\t%s\t%s\tНЕ СКАЧАЛОСЬ\t\t\t%s" % (key, note, url, url))
+        continue
+    open(os.path.join(out, key + ext), "wb").write(data)
+    rows.append("\t".join([key + ext, note, "пресса · " + urllib.parse.urlparse(url).netloc, "пресс-фото (документальное использование)", "", "", url]))
+    print("·", key + ext, "пресса", len(data) // 1024, "КБ")
 open(reestr, "w", encoding="utf-8").write("\n".join(rows) + "\n")
 print("реестр:", reestr, len(rows) - 1, "строк")
