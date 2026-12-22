@@ -26,9 +26,12 @@ for src, start, dur, name in spec:
         continue
     dst = os.path.join(out, name)
     has_audio = "Audio:" in subprocess.run([FF, "-nostdin", "-i", path], capture_output=True, text=True).stderr
-    cmd = [FF, "-nostdin", "-v", "error", "-y", "-ss", "%.3f" % float(start), "-t", "%.3f" % float(dur), "-i", path,
-           "-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30"]
-    cmd += ["-c:a", "aac", "-b:a", "160k", "-ar", "48000"] if has_audio else ["-an"]
-    cmd += ["-movflags", "+faststart", dst]
+    cmd = [FF, "-nostdin", "-v", "error", "-y", "-ss", "%.3f" % float(start), "-t", "%.3f" % float(dur), "-i", path]
+    if name.endswith(".mp3"):
+        cmd += ["-vn", "-c:a", "libmp3lame", "-b:a", "160k", "-ar", "48000", dst]
+    else:
+        cmd += ["-c:v", "libx264", "-preset", "fast", "-crf", "20", "-pix_fmt", "yuv420p", "-r", "30"]
+        cmd += ["-c:a", "aac", "-b:a", "160k", "-ar", "48000"] if has_audio else ["-an"]
+        cmd += ["-movflags", "+faststart", dst]
     subprocess.run(cmd, check=True)
     print("кусок:", name, "%.1f МБ" % (os.path.getsize(dst) / 1e6))

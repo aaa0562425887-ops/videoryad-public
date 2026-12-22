@@ -39,7 +39,7 @@ def ts(t):
 
 
 def main():
-    names = sorted(f for f in os.listdir(LINES) if re.match(r"(hook_)?p\d\d\.mp3$", f))
+    names = sorted(f for f in os.listdir(LINES) if re.match(r"(hook_)?p\d{2,3}\.mp3$", f))
     if not names:
         raise SystemExit("нет реплик в " + LINES)
     tmp = os.path.join(HERE, "golos", "tmp")
@@ -70,7 +70,12 @@ def main():
     srt_txt = "".join("%d\n%s --> %s\n%s\n\n" % (k + 1, ts(a), ts(b), txt) for k, (a, b, txt) in enumerate(cues))
     open(OUT_SRT, "w", encoding="utf-8").write(srt_txt)
     open(VOICE_SRT, "w", encoding="utf-8").write(srt_txt)
-    json.dump({"gap": GAP, "voice_end": round(t, 3), "lines": info}, open(INFO, "w", encoding="utf-8"),
+    olga = {}
+    arch = os.path.join(HERE, "archiv")
+    for f in sorted(os.listdir(arch)) if os.path.isdir(arch) else []:
+        if re.match(r"(o\d\d|olga_[a-z])\.mp3$", f):
+            olga[f[:-4]] = round(duration(os.path.join(arch, f)), 3)
+    json.dump({"gap": GAP, "voice_end": round(t, 3), "lines": info, "olga": olga}, open(INFO, "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     print("голос %.2f с · реплик %d" % (t, len(info)))
     for r in info:

@@ -22,6 +22,12 @@ on:
       otrezok:
         description: "собрать только эти сцены подряд (01,02,… — первая минута); пусто — весь фильм"
         default: ""
+      voice:
+        description: "озвучить реплики из verica2/golos/txt: all или id через запятую (пусто — нет)"
+        default: ""
+      fetch:
+        description: "скачать портреты/хронику по verica2/fetch.json в релиз verica2-archiv: yes (пусто — нет)"
+        default: ""
 concurrency:
   group: verica2-${{ github.run_id }}
   cancel-in-progress: false
@@ -30,6 +36,61 @@ permissions:
 env:
   CUTS_DEFAULT: '[["FlsuSHQnLco.mp4",0.0,14.0,"a_intro.mp4"],["FlsuSHQnLco.mp4",758.0,22.0,"a_krim.mp4"],["6t24G_92c9o.mp4",1700.0,28.0,"b_brexit.mp4"],["luj5TqPxMKU.mp4",795.0,42.0,"d_putin.mp4"],["8gDSS9f4FSo.mp4",2580.0,36.0,"g_final.mp4"],["4nXNYi7iwww.mp4",60.0,4.0,"c_thumb.mp4"],["EuahbogJ0r0.mp4",1100.0,4.0,"e_thumb.mp4"],["../verica/archiv/v03_krupno_0100.mp4",0.0,4.0,"f_thumb.mp4"]]'
 jobs:
+  voice:
+    if: github.event.inputs.voice != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            verica2
+            ozvuchka
+      - name: Озвучка пачкой
+        env:
+          VOICEGEN_API_KEY: ${{ secrets.VOICEGEN_API_KEY }}
+          VOICEGEN_API_URL: ${{ secrets.VOICEGEN_API_URL }}
+        run: |
+          cd verica2
+          python3 voice.py golos/txt golos/lines archiv "${{ github.event.inputs.voice }}" || echo "часть реплик упала — см. выше"
+          ls golos/lines | wc -l; ls archiv | grep -c '^o' || true
+      - name: Реплики — в репозиторий
+        run: |
+          git config user.name verica2-cloud
+          git config user.email verica2-cloud@users.noreply.github.com
+          git add -f verica2/golos/lines/*.mp3 verica2/golos/lines/*.srt verica2/archiv/o*.mp3 verica2/archiv/o*.srt || true
+          git commit -q -m "verica2: озвучка реплик (VoiceGen, облако)" || { echo "нечего коммитить"; exit 0; }
+          for i in 1 2 3 4 5; do git pull --rebase -q origin main && git push -q origin main && break || sleep $((i*7)); done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verica2-voice
+          path: |
+            verica2/golos/lines/*.mp3
+            verica2/golos/lines/*.srt
+            verica2/archiv/o*.mp3
+            verica2/archiv/o*.srt
+          retention-days: 2
+  fetch:
+    if: github.event.inputs.fetch != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: verica2
+      - name: Портреты и хроника с Викисклада
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          cd verica2
+          python3 fetch_commons.py fetch.json foto REESTR-FOTO.tsv
+          ls -la foto
+          gh release view verica2-archiv -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create verica2-archiv -R "${{ github.repository }}" -t verica2-archiv -n "Куски хроники «Верицы 2» для сцен (не в git)."
+          cd foto && for f in *; do mv "$f" "foto__$f"; done && gh release upload verica2-archiv foto__* -R "${{ github.repository }}" --clobber
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verica2-fetch
+          path: verica2/REESTR-FOTO.tsv
+          retention-days: 3
   cut:
     if: github.event.inputs.cuts != ''
     runs-on: ubuntu-latest
