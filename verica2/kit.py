@@ -31,7 +31,7 @@ PT = {"Белград": (20.46, 44.82), "Москва": (37.62, 55.75), "Лон�
       "Тегеран": (51.39, 35.69), "Тель-Авив": (34.78, 32.09), "Санкт-Петербург": (30.32, 59.94), "Обреновац": (20.20, 44.65),
       "Петриня": (16.29, 45.44), "Гаага": (4.30, 52.08), "Приштина": (21.17, 42.66), "Копаоник": (20.82, 43.28), "Баня-Лука": (17.19, 44.77),
       "Пхеньян": (125.75, 39.03), "Сеул": (126.98, 37.57), "Нью-Йорк": (-74.0, 40.71), "Пекин": (116.40, 39.90), "Дели": (77.21, 28.61),
-      "Рим": (12.50, 41.90), "Ростов-на-Дону": (39.70, 47.23), "Симферополь": (34.10, 44.95), "Вашингтон": (-77.04, 38.90), "Йеллоустон": (-110.5, 44.6)}
+      "Рим": (12.50, 41.90), "Варшава": (21.01, 52.23), "Донецк": (37.80, 48.00), "Ростов-на-Дону": (39.70, 47.23), "Симферополь": (34.10, 44.95), "Вашингтон": (-77.04, 38.90), "Йеллоустон": (-110.5, 44.6)}
 
 SHOT_TIMES = {}   # sid → [(секунда сцены, вид)] — для звука
 
@@ -98,7 +98,8 @@ def sh_map(tt, d, t, sid, okno="BALKAN", hot="Serbia", label=None, ring=None, zo
     img = S0.map_shot(o, hot, tt, d, zoom_c or (0.5, 0.5), 0.18)
     lays = []
     if zone:
-        lays.append(K.zone_layer(zone, C.seg(tt, 0.05, 0.6), okno=o, color=C.RED, fill_a=fill))
+        zc = getattr(K, zone) if isinstance(zone, str) else zone
+        lays.append(K.zone_layer(zc, C.seg(tt, 0.05, 0.6), okno=o, color=C.RED, fill_a=fill))
     if ring:
         pt = PT[ring] if isinstance(ring, str) else ring
         lays.append(S0.pulse_rings(pt[0], pt[1], tt, okno=o))
@@ -329,6 +330,53 @@ def sh_eu(tt, d, t, sid, lit=(), current=None, stamp=None, stamp_color="red", wo
 
 SHOT = {"date": sh_date, "title": sh_title, "map": sh_map, "portrait": sh_portrait, "foto": sh_foto, "video": sh_video, "verica": sh_verica,
         "counter": sh_counter, "paper": sh_paper, "words": sh_words, "stamps": sh_stamps, "timeline": sh_timeline, "flip": sh_flip, "eu": sh_eu}
+
+
+_frz = {}
+
+
+def sh_freeze(tt, d, t, sid, file="v39.mp4", at=34.0, bw=True, word=None, sub=None, date="24.06.2019", dark=0.75):
+    """стоп-кадр её лица (ч/б), медленный наезд; полная тишина — звук даёт тайминг"""
+    key = (file, at, bw)
+    if key not in _frz:
+        fr = C.Vid(file, at, zoom=1.5, cx=0.5, cy=0.45).at(0.0).copy()
+        fr = S0.grade(fr, 0.9)
+        _frz[key] = fr.convert("L").convert("RGB") if bw else fr
+    img = C.kb(_frz[key], tt / max(d, 0.1), 0.05, 0.5, 0.42)
+    img = C.fade(C.vignette(img, 0.6), dark)
+    lays = [S0.cap_v(date, 1.0)] if date else []
+    if word:
+        lays.append(S0.word(word, C.seg(tt, 0.1, 0.6), H * 0.56, 120, track=0.1))
+        lays.append(S0.red_line(C.seg(tt, 0.4, 0.9), W / 2 - 220, W / 2 + 220, H * 0.56 + 26, 5))
+    if sub:
+        lays.append(C.text_layer([sub.upper()], "head_l", 28, C.GREY, W / 2, H * 0.56 + 78, "ms", 0.3, a=C.seg(tt, 0.5, 1.0)))
+    return C.over(img, *lays).convert("RGB")
+
+
+CREDITS = ["ИСТОЧНИКИ", "записи Верицы Обренович — METANOJA TV VIBRACIONA MEDICINA, 2014–2019", "перевод с сербского — по расшифровкам записей",
+           "хроника и фото — Wikimedia Commons (авторы и лицензии в реестре фильма)", "kremlin.ru · CC BY 4.0", "U.S. Department of Defense · public domain",
+           "Государственная служба Украины по ЧС · CC BY 4.0", "карты условные · границы и линии приблизительные",
+           "рейтинги и итоги голосований — по открытым данным", "музыка — медиатека канала", "©"]
+
+
+def sh_credits(tt, d, t, sid, lines=None, speed=70.0):
+    img = C.kb(S0.dark_paper(99), tt / max(d, 0.1), 0.03, 0.5, 0.5)
+    img = fx.lampa(img, W / 2, H * 0.5, r=1500, dark=0.12)
+    lay = C.layer()
+    dd = ImageDraw.Draw(lay)
+    f1 = C.font("head_r", 44 * SS)
+    f2 = C.font("head_l", 32 * SS)
+    y0 = H + 40 - speed * tt
+    for i, ln in enumerate(lines or CREDITS):
+        y = y0 + i * 64
+        if -80 < y < H + 60:
+            a = int(255 * (1 - abs((y - H / 2) / (H / 2)) ** 2.2))
+            C.tracked(dd, W / 2 * SS, y * SS, ln, f1 if i == 0 else f2, (C.WHITE if i == 0 else C.GREY) + (max(0, min(255, a)),), 0.1, "ms")
+    return C.over(img, C.done(lay)).convert("RGB")
+
+
+SHOT["freeze"] = sh_freeze
+SHOT["credits"] = sh_credits
 
 
 # ───────────────────────── сборка сцены из кадров

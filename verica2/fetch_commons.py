@@ -72,7 +72,7 @@ for key, what, ft in items:
         print("нет метаданных:", key, ft)
         rows.append("%s\t%s\t%s\tНЕТ\t\t\t" % (key, what, ft))
         continue
-    ext = os.path.splitext(urllib.parse.unquote(m["url"]))[1].lower() or ".bin"
+    ext = os.path.splitext(urllib.parse.unquote(m["url"].split("?")[0]))[1].lower() or ".bin"
     dst = os.path.join(out, key + ext)
     data = get(m["url"], binary=True)
     if not data:
