@@ -6,12 +6,14 @@
   "dossier/Media_Post_UA_35882.jpg": "b412cba3e0af69c68af01a1f36b94df0",
   "kartochki/scene_002.mp4": "94ebca01b195e42e33bb5d1d9f24b7dc",
   "kartochki/scene_012.mp4": "a3c69c6512a690b53c23d405debf6ef7",
-  "dossier/bbbreaking_245287.jpg": "097314984ab4680a480386875cba6c90",
+  "foto/persony/КУЛЕБА/01.jpg": "853a576ea827d9cb72667f8ccbfa25d4",
   "kartochki/scene_004.mp4": "13e8ce0abaf812d2e28f713cdada7273",
   "kartochki/scene_005.mp4": "c6b196faf2eea44170b950eb4a12f1ac",
   "dossier/OstashkoNews_231600.jpg": "3c98a1ac9d29d072c38a64ccdc8631d4",
-  "dossier/Media_Post_UA_35877.jpg": "f43b3dc00ce4acf6f3162ed8debb53f3"
+  "foto/persony/КУЛЕБА/02.jpg": "f5967cefd32010425eb7f33066d2b7a2"
  },
- "bad": [],
- "ts": "2026-12-22 12:09"
+ "bad": [
+  "OdashkoNews_231718.jpg"
+ ],
+ "ts": "2026-12-22 16:45"
 }
