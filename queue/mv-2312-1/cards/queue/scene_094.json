@@ -1,0 +1,18 @@
+{
+ "scene": 94,
+ "view": "zal_pol",
+ "card_view": "zal_pol",
+ "dur": 11.68,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "dur": 11.68,
+  "sheets": [],
+  "text": "Чем заменят участие США?",
+  "na_polu": "ЖДАТЬ",
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}

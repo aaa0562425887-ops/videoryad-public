@@ -1,0 +1,27 @@
+{
+ "scene": 26,
+ "view": "sceny.prolog",
+ "mode": "cli",
+ "script": "sceny_cli.py",
+ "dur": 9.92,
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "cfg": {
+  "view": "prolog",
+  "seconds": 9.92,
+  "fps": 30,
+  "t0": 0.0,
+  "kwargs": {
+   "text": "по его словам, такой картины не было",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "dur": 9.92
+  }
+ },
+ "kwargs": {
+  "text": "по его словам, такой картины не было",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "dur": 9.92
+ }
+}
