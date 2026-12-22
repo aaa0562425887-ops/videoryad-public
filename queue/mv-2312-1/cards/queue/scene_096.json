@@ -1,0 +1,24 @@
+{
+ "scene": 96,
+ "view": "video_okno.video_okno",
+ "card_view": "video_okno",
+ "dur": 10.83,
+ "anim": 10.83,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "photo": "cards/photo/card_096.jpg",
+  "rows": [
+   "решения обсуждают в Вашингтоне и Лондоне",
+   "жителю сообщили про автобус"
+  ],
+  "kick": "решают не здесь",
+  "title": "ЗАПОРОЖЬЕ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "side": "right",
+  "map_span": 14.0,
+  "dur": 10.832,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}

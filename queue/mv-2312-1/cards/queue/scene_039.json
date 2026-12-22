@@ -1,0 +1,29 @@
+{
+ "scene": 39,
+ "view": "sceny.kreslo",
+ "mode": "cli",
+ "script": "sceny_cli.py",
+ "dur": 11.99,
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "cfg": {
+  "view": "kreslo",
+  "seconds": 11.99,
+  "fps": 30,
+  "t0": 0.0,
+  "kwargs": {
+   "text": "Ему бы ещё узнать у них самих",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "dur": 11.99,
+   "role": "Власть в Киеве"
+  }
+ },
+ "kwargs": {
+  "text": "Ему бы ещё узнать у них самих",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "dur": 11.99,
+  "role": "Власть в Киеве"
+ }
+}

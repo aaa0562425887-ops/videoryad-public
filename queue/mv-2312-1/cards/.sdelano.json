@@ -1,0 +1,380 @@
+{
+ "11": {
+  "klip": "images/scene_011.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "1408a7bf1d13f649e93699679e71c8f1",
+  "vid": "sceny.relsy"
+ },
+ "12": {
+  "klip": "images/scene_012.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "4bf8c0f11746fde49836638080a1213b",
+  "vid": "dok_word"
+ },
+ "14": {
+  "klip": "images/scene_014.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "53b309de2de2d7f86f7350178a04c296",
+  "vid": "video_okno.video_okno"
+ },
+ "15": {
+  "klip": "images/scene_015.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "c101e4a2fe3facf294fdce23b5d7c9f4",
+  "vid": "pull"
+ },
+ "17": {
+  "klip": "images/scene_017.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "c0fc776d3cd2d176b89b0e5b2fb027cb",
+  "vid": "video_okno.video_okno"
+ },
+ "19": {
+  "klip": "images/scene_019.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "17920d1e337d1c801cca6a1cdc29513b",
+  "vid": "karta_brifing"
+ },
+ "2": {
+  "klip": "images/scene_002.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "c041e9d20f58b776c551e3e8a633b3f1",
+  "vid": "video_okno.video_okno"
+ },
+ "20": {
+  "klip": "images/scene_020.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "8f5b5d10db135ffa3db719d7df83ebcb",
+  "vid": "video_okno.video_okno"
+ },
+ "21": {
+  "klip": "images/scene_021.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "7ad5287aa922659dc07e7181b4d76a63",
+  "vid": "video_okno.video_okno"
+ },
+ "22": {
+  "klip": "images/scene_022.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "0fe933c2cd41f5ec59e6d9ccb4f349ac",
+  "vid": "video_okno.video_okno"
+ },
+ "26": {
+  "klip": "images/scene_026.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "78c4eb7e42f3ada849d17a39eb46ac61",
+  "vid": "sceny.prolog"
+ },
+ "27": {
+  "klip": "images/scene_027.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "6417e4889d882f347f3e0b0cbee7f78c",
+  "vid": "shkala_vremeni"
+ },
+ "28": {
+  "klip": "images/scene_028.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "193f12ad15f619b032fc749efb11dfbc",
+  "vid": "video_okno.video_okno"
+ },
+ "29": {
+  "klip": "images/scene_029.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "9340674b2f953b2f7eb974c72aab922e",
+  "vid": "charts.line"
+ },
+ "3": {
+  "klip": "images/scene_003.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "4c85b88dfba185185fe7c9f26846f391",
+  "vid": "doc"
+ },
+ "31": {
+  "klip": "images/scene_031.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "328a5dc82f04c1bd4eaf98968456e0cf",
+  "vid": "forces"
+ },
+ "32": {
+  "klip": "images/scene_032.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "af8eb174ee9fef84d6149a7009e8e548",
+  "vid": "video_okno.video_okno"
+ },
+ "33": {
+  "klip": "images/scene_033.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "1c9d3426fe690a5d6b5278c6cc951229",
+  "vid": "timeline"
+ },
+ "34": {
+  "klip": "images/scene_034.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "27311f4a182365298a85a1eacc881d42",
+  "vid": "duel"
+ },
+ "35": {
+  "klip": "images/scene_035.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "8f0b7db8a8f172e54e3e6eb6b23138f2",
+  "vid": "video_okno.video_okno"
+ },
+ "38": {
+  "klip": "images/scene_038.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "843478e4fb28bb83d7e3c6806dca303d",
+  "vid": "polosy"
+ },
+ "39": {
+  "klip": "images/scene_039.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "9bef1fb0c2a92e8b51120eb94c385ab8",
+  "vid": "sceny.kreslo"
+ },
+ "4": {
+  "klip": "images/scene_004.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "b2ed6fbae30bec4a8b3937cd238c2084",
+  "vid": "devices.device_scene"
+ },
+ "40": {
+  "klip": "images/scene_040.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "29ebab9ba24a9f8da0638bc7796534d0",
+  "vid": "charts.network"
+ },
+ "41": {
+  "klip": "images/scene_041.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "683ad926a9cfde635e9c67ac41a0d1e9",
+  "vid": "cheklist"
+ },
+ "42": {
+  "klip": "images/scene_042.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "0b86a93a424b9d772c0f49581695c026",
+  "vid": "sceny.repliki"
+ },
+ "43": {
+  "klip": "images/scene_043.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "bdb4d8527a6a54106ac1011217a76ba9",
+  "vid": "shtamp_kaskad"
+ },
+ "47": {
+  "klip": "images/scene_047.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "9a72548c22eaf4d100d67043f1ff5cfe",
+  "vid": "pereskaz"
+ },
+ "49": {
+  "klip": "images/scene_049.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "7bb8e6588190fff41071b454dd44bab7",
+  "vid": "video_okno.video_okno"
+ },
+ "5": {
+  "klip": "images/scene_005.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "366583371241d1e8d591f6e924675797",
+  "vid": "video_okno.video_okno"
+ },
+ "51": {
+  "klip": "images/scene_051.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "47cf345a432e6eb758370a2ed8793e22",
+  "vid": "sceny.prohod"
+ },
+ "52": {
+  "klip": "images/scene_052.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "fea162bb33558763bc1dabf32c5a2c17",
+  "vid": "quote"
+ },
+ "53": {
+  "klip": "images/scene_053.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "050eb4cf3181c1d550bf552d8ca8f5a4",
+  "vid": "kartochka_naklon"
+ },
+ "54": {
+  "klip": "images/scene_054.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "77c6348344163072caf76fc78d4ca162",
+  "vid": "poster.poster"
+ },
+ "55": {
+  "klip": "images/scene_055.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "da6258d1dfb136271d4d1e1bfaea2fbb",
+  "vid": "otbivka"
+ },
+ "56": {
+  "klip": "images/scene_056.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "72151321f231277441ac4a0653112e5d",
+  "vid": "charts.cartogram"
+ },
+ "57": {
+  "klip": "images/scene_057.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "995b0d4d1b5eaaba21f16dbdef9a7c67",
+  "vid": "hronologiya"
+ },
+ "59": {
+  "klip": "images/scene_059.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "86f14083df6e7e6e67b041babba53f31",
+  "vid": "sortirovka"
+ },
+ "6": {
+  "klip": "images/scene_006.mp4",
+  "kogda": "2026-12-22 14:14",
+  "md5": "dfee716fe53496080a5f15594c1150ed",
+  "vid": "video_okno.video_okno"
+ },
+ "60": {
+  "klip": "images/scene_060.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "21d9ac56adc226c89f4c3a058dcaf696",
+  "vid": "tezisy_nomer"
+ },
+ "62": {
+  "klip": "images/scene_062.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "56e97a1dca9bef7b5405056f0a4851ff",
+  "vid": "video_okno.video_okno"
+ },
+ "63": {
+  "klip": "images/scene_063.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "91c236658e0d3dc318f2bf904b04fe7c",
+  "vid": "sceny.globus_map"
+ },
+ "64": {
+  "klip": "images/scene_064.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "9d6630d4320549e085637d5f15fbf629",
+  "vid": "tezisy_kartinka"
+ },
+ "66": {
+  "klip": "images/scene_066.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "4db841de38d3d140a63c1834f9fc0970",
+  "vid": "sceny.mehanizm"
+ },
+ "67": {
+  "klip": "images/scene_067.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "8c7b4adf602a1d98216125ace3c07436",
+  "vid": "shtamp_lestnica"
+ },
+ "7": {
+  "klip": "images/scene_007.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "12a0e012ab49934fb4b8d36b5e44b24b",
+  "vid": "pustaya_shkala"
+ },
+ "70": {
+  "klip": "images/scene_070.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "c46fdcf4f5741e2ae8183dee4aac3e3c",
+  "vid": "video_okno.video_okno"
+ },
+ "71": {
+  "klip": "images/scene_071.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "a4c6ee5f004155cc2af26c462eceedf2",
+  "vid": "video_okno.video_okno"
+ },
+ "73": {
+  "klip": "images/scene_073.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "8a1b11396f47ff9d0798e45b18838d96",
+  "vid": "stroki_faktov"
+ },
+ "74": {
+  "klip": "images/scene_074.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "84a4f14f0d4904fb3ba9dd7907a94c92",
+  "vid": "tape"
+ },
+ "75": {
+  "klip": "images/scene_075.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "587a2d57ccdaec76aac5445d512a1e19",
+  "vid": "video_okno.video_okno"
+ },
+ "76": {
+  "klip": "images/scene_076.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "dba29010db8c9620f43d0b4bc1439a1f",
+  "vid": "video_okno.video_okno"
+ },
+ "77": {
+  "klip": "images/scene_077.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "5e01d1a1ba215ee125fd7d9af9302f48",
+  "vid": "video_okno.video_okno"
+ },
+ "79": {
+  "klip": "images/scene_079.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "28130605066176f7a2d382eb4d41b366",
+  "vid": "video_okno.video_okno"
+ },
+ "8": {
+  "klip": "images/scene_008.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "067529715f2c2d6121843fd306dd8707",
+  "vid": "video_okno.video_okno"
+ },
+ "80": {
+  "klip": "images/scene_080.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "c12cd1c3a17c7cc2a8968bcded80ea2d",
+  "vid": "zal_slova"
+ },
+ "83": {
+  "klip": "images/scene_083.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "a105e7fe5799790ce717d44748e69a7d",
+  "vid": "video_okno.video_okno"
+ },
+ "88": {
+  "klip": "images/scene_088.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "6f7c9a5677a5a9b1b95b8e19f7fc6fdd",
+  "vid": "bullets"
+ },
+ "90": {
+  "klip": "images/scene_090.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "6d91b204f69c0ded80bf518eafda4a24",
+  "vid": "marker_serif"
+ },
+ "93": {
+  "klip": "images/scene_093.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "beba798a44ebb12f6ca9f0457090f892",
+  "vid": "video_okno.video_okno"
+ },
+ "94": {
+  "klip": "images/scene_094.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "83d93845c2856b4cb0c0a36fdbdbd008",
+  "vid": "zal_pol"
+ },
+ "95": {
+  "klip": "images/scene_095.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "ed9ad2eee9d44ed181c741e7046af270",
+  "vid": "sceny.lenta"
+ },
+ "96": {
+  "klip": "images/scene_096.mp4",
+  "kogda": "2026-12-22 14:07",
+  "md5": "47cb19412ce73559af1a68b49d077fda",
+  "vid": "video_okno.video_okno"
+ }
+}
