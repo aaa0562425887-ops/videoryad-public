@@ -1,0 +1,212 @@
+# Фильм «Верица 2» (сборник предсказаний): папка verica2/, копия verica.yml.
+# Куски хроники — в релизе verica2-archiv (не в git), голос — из реплик golos/lines (golos.py → timing.py).
+name: verica2
+on:
+  workflow_dispatch:
+    inputs:
+      scenes:
+        description: "какие сцены считать, списком JSON ([] — не считать)"
+        default: '[]'
+      workers:
+        description: "процессов на сцену"
+        default: "4"
+      proba:
+        description: "пробы кадров: сцена:секунда через запятую, или all (пусто — нет)"
+        default: ""
+      cuts:
+        description: "нарезать куски из релиза verica2-raw: default или JSON [[src,start,dur,out],…] (пусто — нет)"
+        default: ""
+      sborka:
+        description: "собрать фильм из клипов этих прогонов (run_id через запятую; self — этот прогон; пусто — нет)"
+        default: ""
+      otrezok:
+        description: "собрать только эти сцены подряд (01,02,… — первая минута); пусто — весь фильм"
+        default: ""
+concurrency:
+  group: verica2-${{ github.run_id }}
+  cancel-in-progress: false
+permissions:
+  contents: write
+env:
+  CUTS_DEFAULT: '[["FlsuSHQnLco.mp4",0.0,14.0,"a_intro.mp4"],["FlsuSHQnLco.mp4",758.0,22.0,"a_krim.mp4"],["6t24G_92c9o.mp4",1700.0,28.0,"b_brexit.mp4"],["luj5TqPxMKU.mp4",795.0,42.0,"d_putin.mp4"],["8gDSS9f4FSo.mp4",2580.0,36.0,"g_final.mp4"],["4nXNYi7iwww.mp4",60.0,4.0,"c_thumb.mp4"],["EuahbogJ0r0.mp4",1100.0,4.0,"e_thumb.mp4"],["../verica/archiv/v03_krupno_0100.mp4",0.0,4.0,"f_thumb.mp4"]]'
+jobs:
+  cut:
+    if: github.event.inputs.cuts != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            verica2
+            verica/archiv
+      - run: pip install --quiet imageio-ffmpeg numpy pillow
+      - name: ffmpeg
+        run: |
+          python3 - <<'EOF'
+          import imageio_ffmpeg, os
+          p = imageio_ffmpeg.get_ffmpeg_exe()
+          os.makedirs(os.path.expanduser("~/.local/bin"), exist_ok=True)
+          os.symlink(p, os.path.expanduser("~/.local/bin/ffmpeg"))
+          EOF
+      - name: Сырые записи из релиза и нарезка
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CUTS: ${{ github.event.inputs.cuts }}
+        run: |
+          cd verica2
+          spec="$CUTS"; [ "$spec" = "default" ] && spec="$CUTS_DEFAULT"
+          mkdir -p raw pieces
+          python3 - "$spec" <<'EOF' > srcs.txt
+          import json, sys
+          print("\n".join(sorted({s for s, *_ in json.loads(sys.argv[1]) if not s.startswith("..")})))
+          EOF
+          while read -r f; do [ -n "$f" ] && gh release download verica2-raw -R "${{ github.repository }}" -p "$f" -D raw --clobber; done < srcs.txt
+          python3 cut.py "$spec" raw pieces
+          ls -la pieces
+          gh release view verica2-archiv -R "${{ github.repository }}" >/dev/null 2>&1 || gh release create verica2-archiv -R "${{ github.repository }}" -t verica2-archiv -n "Куски хроники «Верицы 2» для сцен (не в git)."
+          gh release upload verica2-archiv pieces/* -R "${{ github.repository }}" --clobber
+  proba:
+    if: github.event.inputs.proba != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: verica2
+      - run: pip install --quiet --upgrade numpy pillow imageio-ffmpeg
+      - name: ffmpeg
+        run: |
+          python3 - <<'EOF'
+          import imageio_ffmpeg, os
+          p = imageio_ffmpeg.get_ffmpeg_exe()
+          os.makedirs(os.path.expanduser("~/.local/bin"), exist_ok=True)
+          os.symlink(p, os.path.expanduser("~/.local/bin/ffmpeg"))
+          EOF
+      - name: Архив из релиза · голос · тайминг
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          cd verica2
+          gh release download verica2-archiv -R "${{ github.repository }}" -D archiv --clobber || echo "релиза архива ещё нет"
+          python3 golos.py && python3 timing.py
+      - name: Пробы кадров
+        env:
+          KINO_ARCHIV: ${{ github.workspace }}/verica2/archiv
+        run: |
+          cd verica2
+          python3 proba.py "${{ github.event.inputs.proba }}" "$GITHUB_WORKSPACE/proba.jpg"
+          cp timing.json voice.srt "$GITHUB_WORKSPACE/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verica2-proba
+          path: |
+            proba.jpg
+            timing.json
+            voice.srt
+          retention-days: 2
+  clip:
+    if: github.event.inputs.scenes != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        scene: ${{ fromJSON(github.event.inputs.scenes) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: verica2
+      - run: pip install --quiet --upgrade numpy pillow imageio-ffmpeg
+      - name: ffmpeg
+        run: |
+          python3 - <<'EOF'
+          import imageio_ffmpeg, os
+          p = imageio_ffmpeg.get_ffmpeg_exe()
+          os.makedirs(os.path.expanduser("~/.local/bin"), exist_ok=True)
+          os.symlink(p, os.path.expanduser("~/.local/bin/ffmpeg"))
+          EOF
+      - name: Архив из релиза · голос · тайминг
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          cd verica2
+          gh release download verica2-archiv -R "${{ github.repository }}" -D archiv --clobber
+          python3 golos.py && python3 timing.py
+      - name: Клип сцены
+        env:
+          KINO_ARCHIV: ${{ github.workspace }}/verica2/archiv
+        run: |
+          cd verica2
+          time python3 shard.py "${{ matrix.scene }}" "$GITHUB_WORKSPACE/verica2_${{ matrix.scene }}.mp4" --workers ${{ github.event.inputs.workers }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verica2-${{ matrix.scene }}
+          path: verica2_${{ matrix.scene }}.mp4
+          retention-days: 2
+  sborka:
+    needs: [clip]
+    if: ${{ always() && github.event.inputs.sborka != '' && needs.clip.result != 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: verica2
+      - run: pip install --quiet numpy pillow imageio-ffmpeg
+      - name: ffmpeg
+        run: |
+          python3 - <<'EOF'
+          import imageio_ffmpeg, os
+          p = imageio_ffmpeg.get_ffmpeg_exe()
+          os.makedirs(os.path.expanduser("~/.local/bin"), exist_ok=True)
+          os.symlink(p, os.path.expanduser("~/.local/bin/ffmpeg"))
+          EOF
+      - name: Клипы этого же прогона
+        if: contains(github.event.inputs.sborka, 'self')
+        uses: actions/download-artifact@v4
+        with: {path: clips_self, pattern: "verica2-*", merge-multiple: true}
+      - name: Клипы из прогонов · архив · голос · тайминг
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          mkdir -p clips
+          IFS=',' read -ra RUNS <<< "${{ github.event.inputs.sborka }}"
+          for r in "${RUNS[@]}"; do
+            [ "$r" = "self" ] && continue
+            rm -rf tmpdl; mkdir tmpdl
+            gh run download "$r" -R "${{ github.repository }}" -D tmpdl || true
+            if [ -z "$(find tmpdl -name 'verica2_*.mp4' | head -1)" ]; then
+              echo "артефакт $r пуст — беру релиз verica2-$r"
+              gh release download "verica2-$r" -R "${{ github.repository }}" -p 'verica2_*.mp4' -D tmpdl || true
+            fi
+            find tmpdl -name 'verica2_*.mp4' -exec cp -f {} clips/ \;
+          done
+          find clips_self -name 'verica2_*.mp4' -exec cp -f {} clips/ \; 2>/dev/null || true
+          ls clips
+          cd verica2
+          gh release download verica2-archiv -R "${{ github.repository }}" -D archiv --clobber
+          python3 golos.py && python3 timing.py
+      - name: Сборка и звук
+        env:
+          KINO_ARCHIV: ${{ github.workspace }}/verica2/archiv
+          KINO_SCENES: ${{ github.event.inputs.otrezok }}
+        run: |
+          cd verica2
+          python3 sborka.py "$GITHUB_WORKSPACE/clips" golos/golos.mp3 golos/golos.srt "$GITHUB_WORKSPACE/film_golos.mp4"
+          python3 zvuk.py "$GITHUB_WORKSPACE/film_golos.mp4" "$GITHUB_WORKSPACE/film.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verica2-film
+          path: film.mp4
+          retention-days: 3
+  pack:
+    needs: [clip, sborka]
+    if: ${{ always() && github.event.inputs.scenes != '[]' && needs.clip.result == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {path: clips, pattern: "verica2-??", merge-multiple: true}
+      - env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          ls -la clips
+          tag="verica2-${{ github.run_id }}"
+          gh release create "$tag" clips/*.mp4 -R "${{ github.repository }}" -t "$tag" -n "Клипы сцен «Верицы 2»."
