@@ -162,6 +162,7 @@ jobs:
           name: verica2-proba
           path: |
             proba.jpg
+            proba_*.jpg
             timing.json
             voice.srt
           retention-days: 2
