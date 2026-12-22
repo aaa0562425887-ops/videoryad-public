@@ -31,7 +31,8 @@ PT = {"Белград": (20.46, 44.82), "Москва": (37.62, 55.75), "Лон�
       "Тегеран": (51.39, 35.69), "Тель-Авив": (34.78, 32.09), "Санкт-Петербург": (30.32, 59.94), "Обреновац": (20.20, 44.65),
       "Петриня": (16.29, 45.44), "Гаага": (4.30, 52.08), "Приштина": (21.17, 42.66), "Копаоник": (20.82, 43.28), "Баня-Лука": (17.19, 44.77),
       "Пхеньян": (125.75, 39.03), "Сеул": (126.98, 37.57), "Нью-Йорк": (-74.0, 40.71), "Пекин": (116.40, 39.90), "Дели": (77.21, 28.61),
-      "Рим": (12.50, 41.90), "Варшава": (21.01, 52.23), "Донецк": (37.80, 48.00), "Ростов-на-Дону": (39.70, 47.23), "Симферополь": (34.10, 44.95), "Вашингтон": (-77.04, 38.90), "Йеллоустон": (-110.5, 44.6)}
+      "Рим": (12.50, 41.90), "Варшава": (21.01, 52.23), "Донецк": (37.80, 48.00), "Ростов-на-Дону": (39.70, 47.23), "Симферополь": (34.10, 44.95), "Вашингтон": (-77.04, 38.90), "Йеллоустон": (-110.5, 44.6),
+      "Стамбул": (28.98, 41.01), "София": (23.32, 42.70), "Минск": (27.56, 53.90), "Латакия": (35.78, 35.52), "Гомель": (30.98, 52.43)}
 
 SHOT_TIMES = {}   # sid → [(секунда сцены, вид)] — для звука
 
@@ -101,7 +102,57 @@ def sh_title(tt, d, t, sid, name, num=""):
     return S0.flash(C.over(img, *lays).convert("RGB"), tt, 0.1, 0.5)
 
 
-def sh_map(tt, d, t, sid, okno="BALKAN", hot="Serbia", label=None, ring=None, zone=None, sub="карта условная", zoom_c=None, word=None, fill=70):
+def _arc(a, b, bulge=0.16, n=48):
+    """дуга между двумя точками (lon, lat), выгнутая к северу — трасса перелёта"""
+    ax, ay = a; bx, by = b
+    dx, dy = bx - ax, by - ay
+    L = math.hypot(dx, dy) or 1.0
+    nx, ny = -dy / L, dx / L
+    if ny < 0:
+        nx, ny = -nx, -ny
+    cx, cy = (ax + bx) / 2 + nx * L * bulge, (ay + by) / 2 + ny * L * bulge
+    return [((1 - u) ** 2 * ax + 2 * (1 - u) * u * cx + u ** 2 * bx, (1 - u) ** 2 * ay + 2 * (1 - u) * u * cy + u ** 2 * by)
+            for u in (i / n for i in range(n + 1))]
+
+
+_PLANE = [(1.0, 0.0), (0.6, 0.1), (0.05, 0.12), (-0.45, 0.62), (-0.68, 0.62), (-0.35, 0.12), (-0.8, 0.1), (-1.0, 0.34), (-1.12, 0.34),
+          (-1.0, 0.06), (-1.0, -0.06), (-1.12, -0.34), (-1.0, -0.34), (-0.8, -0.1), (-0.35, -0.12), (-0.68, -0.62), (-0.45, -0.62), (-0.05, -0.12), (-0.6, -0.1)]
+
+
+def plane_layer(pts, k, size=30, color=C.WHITE):
+    """самолётик на доле k ломаной pts (пиксели кадра), носом по ходу, с тенью и свечением"""
+    from PIL import ImageFilter
+    if k <= 0.0 or len(pts) < 2:
+        return None
+    segl = [math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]) for i in range(len(pts) - 1)]
+    want = sum(segl) * C.clamp(k)
+    run, x, y, ang = 0.0, pts[-1][0], pts[-1][1], 0.0
+    for i, L in enumerate(segl):
+        a, b = pts[i], pts[i + 1]
+        ang = math.atan2(b[1] - a[1], b[0] - a[0])
+        if run + L >= want or i == len(segl) - 1:
+            f = C.clamp((want - run) / max(1e-6, L))
+            x, y = a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f
+            break
+        run += L
+    ca, sa = math.cos(ang), math.sin(ang)
+    poly = [((x + (px * ca - py * sa) * size) * SS, (y + (px * sa + py * ca) * size) * SS) for px, py in _PLANE]
+    lay = C.layer()
+    g = C.layer()
+    ImageDraw.Draw(g).polygon(poly, fill=color + (170,))
+    g = g.filter(ImageFilter.GaussianBlur(9 * SS))
+    lay = Image.alpha_composite(lay, g)
+    sh = C.layer()
+    ImageDraw.Draw(sh).polygon([(px + 6 * SS, py + 8 * SS) for px, py in poly], fill=(0, 0, 0, 140))
+    sh = sh.filter(ImageFilter.GaussianBlur(3 * SS))
+    lay = Image.alpha_composite(lay, sh)
+    ImageDraw.Draw(lay).polygon(poly, fill=color + (255,))
+    return C.done(lay)
+
+
+def sh_map(tt, d, t, sid, okno="BALKAN", hot="Serbia", label=None, ring=None, zone=None, sub="карта условная", zoom_c=None, word=None, fill=70,
+           route=None, plane=False, route_t=None):
+    """route=("Москва","Нью-Йорк") — трасса (пунктир, прорисовывается); plane=True — дуга и самолётик по ней; без plane — линия со стрелкой-головой"""
     o = OKNA[okno]
     if zoom_c is None and ring:
         x, y = o.xy(*PT[ring]) if isinstance(ring, str) else o.xy(*ring)
@@ -111,6 +162,17 @@ def sh_map(tt, d, t, sid, okno="BALKAN", hot="Serbia", label=None, ring=None, zo
     if zone:
         zc = getattr(K, zone) if isinstance(zone, str) else zone
         lays.append(K.zone_layer(zc, C.seg(tt, 0.05, 0.6), okno=o, color=C.RED, fill_a=fill))
+    if route:
+        pts = [PT[p] if isinstance(p, str) else p for p in route]
+        coords = _arc(pts[0], pts[-1]) if (plane and len(pts) == 2) else pts
+        t0, t1 = route_t or (0.25, max(1.2, min(d * 0.8, 3.2)))
+        k = C.out_cubic(C.seg(tt, t0, t1)) if plane else C.seg(tt, t0, t1)
+        lays.append(K.line_layer(coords, k, okno=o, color=C.WHITE if plane else C.RED, width=4, dash=(12, 9), glow=True, head=not plane))
+        for p in (pts[0], pts[-1]):
+            x, y = o.xy(*p)
+            lays.append(S0.pulse_rings(p[0], p[1], tt, n=2, r0=8, r1=70, okno=o) if p is pts[0] else None)
+        if plane:
+            lays.append(plane_layer(o.pts(coords), k))
     if ring:
         pt = PT[ring] if isinstance(ring, str) else ring
         lays.append(S0.pulse_rings(pt[0], pt[1], tt, okno=o))
