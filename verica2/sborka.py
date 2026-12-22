@@ -218,7 +218,7 @@ def main():
                 parts.append(seg)
         cursor = sc["voice_start"]
         # оригинал на длину вставки
-        spec = INSERT_AUDIO.get(sc["id"], (None, 0.0, -20.0))
+        spec = sc.get("audio") or INSERT_AUDIO.get(sc["id"], (None, 0.0, -20.0))
         ins = os.path.join(tmp, "i_%s.wav" % sc["id"])
         if isinstance(spec, dict):
             insert_mix(sc, spec, ins)

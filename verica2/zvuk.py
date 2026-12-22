@@ -24,7 +24,8 @@ MUS = os.path.join(HERE, "zvuk", "music")
 SFX = os.path.join(HERE, "zvuk", "sfx")
 
 # «Верица»: один трек на хук — «Missing Persons» (Jeremy Blake, его медиатека), тихо
-AKTY = [("01", "missing")]   # «Верица 2», хук: один трек «Missing Persons» тихо на весь блок
+AKTY = [("01", "missing"), ("101", "topass"), ("201", "missing"), ("301", "incoming"), ("401", "topass"), ("501", "missing"),
+        ("601", "topass"), ("701", "incoming"), ("801", "final")]   # «Верица 2»: трек на блок, тихо
 MUSIC_DB = -22.0
 MEAN = {"missing": -12.4, "final": -12.9, "topass": -13.9, "incoming": -17.2}
 SFX_DB = -20.0
@@ -68,9 +69,10 @@ def main():
     n = 1
     # музыка по актам: каждый отрезок — свой вход, подрезан и с фейдами
     bounds = []
-    for i, (sid, mood) in enumerate(AKTY):
+    akty = [(sid, mood) for sid, mood in AKTY if sid in scenes]
+    for i, (sid, mood) in enumerate(akty):
         t0 = scenes[sid]["film_start"] - t_shift
-        t1 = (scenes[AKTY[i + 1][0]]["film_start"] - t_shift) if i + 1 < len(AKTY) else total
+        t1 = (scenes[akty[i + 1][0]]["film_start"] - t_shift) if i + 1 < len(akty) else total
         t0, t1 = max(0.0, t0), min(total, t1)
         if t1 - t0 > 1.0:
             bounds.append((t0, t1, mood))
@@ -87,6 +89,20 @@ def main():
         mixes.append("[m%d]" % n)
         n += 1
     # звуки на движении
+    try:
+        import scenes as _sc  # noqa: F401 — регистрирует кадры блоков, kit.SHOT_TIMES заполняется при первом вызове сцены
+        import kit as _kit
+        for sid in order:
+            if sid not in EVENTS and sid in _sc.SCENES and len(sid) == 3:
+                try:
+                    _sc.SCENES[sid](0.01, scenes[sid]["dur"])   # один кадр — чтобы разрешить метки
+                except Exception as e:  # noqa: BLE001
+                    print("события: сцена", sid, "не отрисовалась:", repr(e))
+                EVENTS[sid] = _kit.events_for(sid)
+                if scenes[sid].get("kind") in ("vrezka", "olga"):
+                    EVENTS[sid] = [(0.1, "click"), (scenes[sid].get("pending", 0.0) + scenes[sid].get("olga_at", 2.3), "typewriter")]
+    except Exception as e:  # noqa: BLE001
+        print("события блоков не собраны:", repr(e))
     for sid in order:
         for when, snd in EVENTS.get(sid, []):
             path = os.path.join(SFX, snd + ".mp3")

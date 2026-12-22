@@ -683,3 +683,19 @@ def s14(t, dur):
             C.text_layer(["ПУТИН · РОССИЯ · ЕВРОПА · МИР"], "head_r", 40, C.WHITE, W / 2, H * 0.64, "ms", 0.3, a=k3)]
     img = C.over(img, *lays).convert("RGB")
     return C.finish(img, t, dur, fi=0.0, fo=1.2, grain_k=0.03, vig=0.25)
+
+
+# ═════════════════════════ блоки 1-8 — из набора кадров kit и раскадровок blocks.py ═════════════════════════
+def _register_blocks():
+    import json as _j
+    try:
+        import kit
+        import blocks
+        tm = _j.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "timing.json"), encoding="utf-8"))
+        kit.register(SCENES, blocks.SPECS, [s for s in tm["scenes"] if s.get("kind") in ("vrezka", "olga", "narr", "tail")])
+    except Exception as e:  # noqa: BLE001 — хук должен работать и без блоков
+        print("блоки 1-8 не подключены:", repr(e))
+
+
+import os  # noqa: E402
+_register_blocks()
