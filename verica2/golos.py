@@ -39,7 +39,7 @@ def ts(t):
 
 
 def main():
-    names = sorted(f for f in os.listdir(LINES) if re.match(r"p\d\d\.mp3$", f))
+    names = sorted(f for f in os.listdir(LINES) if re.match(r"(hook_)?p\d\d\.mp3$", f))
     if not names:
         raise SystemExit("нет реплик в " + LINES)
     tmp = os.path.join(HERE, "golos", "tmp")
@@ -54,7 +54,7 @@ def main():
         wav = os.path.join(tmp, n[:-4] + ".wav")
         subprocess.run([FF, "-nostdin", "-v", "error", "-y", "-i", src, "-ac", "2", "-ar", "48000", wav], check=True)
         parts.append(wav)
-        info.append({"id": n[:-4], "start": round(t, 3), "dur": round(d, 3), "end": round(t + d, 3)})
+        info.append({"id": re.sub(r"^hook_", "", n[:-4]), "start": round(t, 3), "dur": round(d, 3), "end": round(t + d, 3)})
         srt = src[:-4] + ".srt"
         if os.path.exists(srt):
             for a, b, txt in razbivka.parse_srt(srt):
