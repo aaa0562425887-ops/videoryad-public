@@ -254,10 +254,15 @@ jobs:
           cd verica2
           python3 sborka.py "$GITHUB_WORKSPACE/clips" golos/golos.mp3 golos/golos.srt "$GITHUB_WORKSPACE/film_golos.mp4"
           python3 zvuk.py "$GITHUB_WORKSPACE/film_golos.mp4" "$GITHUB_WORKSPACE/film.mp4"
+          # контактные листы 1 к/с (6×6 плиток 320 px) — проверка глазами без локального счёта
+          ~/.local/bin/ffmpeg -nostdin -v error -i "$GITHUB_WORKSPACE/film.mp4" -vf "fps=1,scale=320:-1,tile=6x6" -q:v 4 "$GITHUB_WORKSPACE/list_%02d.jpg"
+          ls -la "$GITHUB_WORKSPACE"/list_*.jpg | wc -l
       - uses: actions/upload-artifact@v4
         with:
           name: verica2-film
-          path: film.mp4
+          path: |
+            film.mp4
+            list_*.jpg
           retention-days: 3
   pack:
     needs: [clip, sborka]
