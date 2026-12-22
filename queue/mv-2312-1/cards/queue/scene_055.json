@@ -1,0 +1,18 @@
+{
+ "scene": 55,
+ "view": "otbivka",
+ "card_view": "otbivka",
+ "dur": 11.44,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "dur": 11.44,
+  "accent": "РЕШЕНИЕ ЗА ПРЕДЕЛАМИ УКРАИНЫ",
+  "value": "1",
+  "kick": "Wall Street Journal",
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}

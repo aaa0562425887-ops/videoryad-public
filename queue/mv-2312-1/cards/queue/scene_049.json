@@ -1,0 +1,24 @@
+{
+ "scene": 49,
+ "view": "video_okno.video_okno",
+ "card_view": "video_okno",
+ "dur": 13.2,
+ "anim": 13.2,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "photo": "cards/photo/card_049.jpg",
+  "rows": [
+   "Предложение едва ли могло привлечь",
+   "Должность от власти мешает собирать голоса недовольных"
+  ],
+  "title": "Предложение Зеленского",
+  "caption": "Войти в его команду",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "side": "right",
+  "map_span": 14.0,
+  "dur": 13.195,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}

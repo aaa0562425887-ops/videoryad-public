@@ -1,0 +1,24 @@
+{
+ "scene": 76,
+ "view": "video_okno.video_okno",
+ "card_view": "video_okno",
+ "dur": 11.52,
+ "anim": 11.52,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "photo": "cards/photo/card_076.jpg",
+  "rows": [
+   "ограничения снимают постепенно",
+   "рынок перестраивается"
+  ],
+  "kick": "зависимость от России",
+  "title": "ЭНЕРГИЯ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "side": "right",
+  "map_span": 14.0,
+  "dur": 11.52,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "scene": 43,
+ "view": "shtamp_kaskad",
+ "card_view": "shtamp_kaskad",
+ "dur": 11.44,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "dur": 11.44,
+  "text": "КИЕВЕ",
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "scene": 35,
+ "view": "video_okno.video_okno",
+ "card_view": "video_okno",
+ "dur": 11.55,
+ "anim": 11.55,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "photo": "cards/photo/card_035.jpg",
+  "rows": [
+   "Сикорский продумал две группы ветеранов"
+  ],
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "side": "right",
+  "map_span": 14.0,
+  "dur": 11.555,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}

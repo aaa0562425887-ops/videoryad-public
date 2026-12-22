@@ -1,0 +1,21 @@
+{
+ "scene": 93,
+ "view": "video_okno.video_okno",
+ "card_view": "video_okno",
+ "dur": 12.32,
+ "anim": 12.32,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "photo": "cards/photo/card_093.jpg",
+  "rows": [
+   "Генералы НАТО переживают из-за отсутствия США"
+  ],
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "side": "right",
+  "map_span": 14.0,
+  "dur": 12.319,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}

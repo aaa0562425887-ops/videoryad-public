@@ -1,0 +1,24 @@
+{
+ "scene": 17,
+ "view": "video_okno.video_okno",
+ "card_view": "video_okno",
+ "dur": 9.92,
+ "anim": 9.92,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "photo": "cards/photo/card_017.jpg",
+  "rows": [
+   "свыше семисот ударов в сутки",
+   "рост за одну неделю"
+  ],
+  "kick": "в 8 раз больше",
+  "title": "УДАРЫ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "side": "right",
+  "map_span": 14.0,
+  "dur": 9.92,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}
