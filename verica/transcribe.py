@@ -1,16 +1,33 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """Расшифровка архивного звука В ОБЛАКЕ (не на его машине): где в записи
-нужная фраза. faster-whisper, модель small, CPU.
+нужная фраза. faster-whisper, модель по умолчанию large-v3, CPU.
 
-    python3 transcribe.py archiv/zelensky_2022_05_25.mp3 uk out/zelensky.json
+    python3 transcribe.py archiv/zelensky_2022_05_25.mp3 uk out/zelensky.json [model]
 """
 import json
 import sys
 
 
+def to_srt(segments):
+    def ts(t):
+        h = int(t // 3600)
+        m = int((t % 3600) // 60)
+        s = int(t % 60)
+        ms = int(round((t - int(t)) * 1000))
+        return "%02d:%02d:%02d,%03d" % (h, m, s, ms)
+    lines = []
+    for i, r in enumerate(segments, 1):
+        lines.append(str(i))
+        lines.append("%s --> %s" % (ts(r["t0"]), ts(r["t1"])))
+        lines.append(r["text"])
+        lines.append("")
+    return "\n".join(lines)
+
+
 def main():
     src, lang, out = sys.argv[1], sys.argv[2], sys.argv[3]
+    model_name = sys.argv[4] if len(sys.argv) > 4 else "large-v3"
     import subprocess
     import numpy as np
     from faster_whisper import WhisperModel
@@ -23,11 +40,13 @@ def main():
     raw = subprocess.run([ff, "-nostdin", "-loglevel", "error", "-i", src, "-f", "f32le", "-ac", "1",
                           "-ar", "16000", "-"], capture_output=True, check=True).stdout
     audio = np.frombuffer(raw, np.float32)
-    model = WhisperModel("small", device="cpu", compute_type="int8")
+    model = WhisperModel(model_name, device="cpu", compute_type="int8")
     segments, info = model.transcribe(audio, language=lang, vad_filter=True, word_timestamps=True)
     res = [{"t0": round(s.start, 2), "t1": round(s.end, 2), "text": s.text.strip(),
             "words": [{"t0": round(w.start, 2), "t1": round(w.end, 2), "w": w.word} for w in (s.words or [])]} for s in segments]
     json.dump(res, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    srt_path = out.rsplit(".", 1)[0] + ".srt"
+    open(srt_path, "w", encoding="utf-8").write(to_srt(res))
     for r in res:
         print("%7.1f  %s" % (r["t0"], r["text"]))
 

@@ -12,6 +12,12 @@ on:
       transcribe:
         description: "расшифровать звук: файл:язык через запятую (пусто — нет)"
         default: ""
+      transcribe_release:
+        description: "тег релиза, откуда брать сырые файлы для расшифровки (бинарники не в git)"
+        default: ""
+      transcribe_model:
+        description: "модель faster-whisper для расшифровки"
+        default: "large-v3"
       sborka:
         description: "собрать фильм из клипов этих прогонов (run_id через запятую, поздние поверх ранних; self — клипы этого же прогона; пусто — нет)"
         default: ""
@@ -68,6 +74,17 @@ jobs:
         with:
           sparse-checkout: verica
       - run: pip install --quiet faster-whisper imageio-ffmpeg numpy
+      - name: Сырые файлы из релиза (бинарники не в git)
+        if: github.event.inputs.transcribe_release != ''
+        env: {GH_TOKEN: "${{ github.token }}"}
+        run: |
+          cd verica
+          IFS=',' read -ra ITEMS <<< "${{ github.event.inputs.transcribe }}"
+          for it in "${ITEMS[@]}"; do
+            f="${it%%:*}"
+            [ -f "archiv/$f" ] && continue
+            gh release download "${{ github.event.inputs.transcribe_release }}" -R "${{ github.repository }}" -p "$f" -D archiv --clobber
+          done
       - name: Расшифровка
         run: |
           cd verica
@@ -75,12 +92,14 @@ jobs:
           IFS=',' read -ra ITEMS <<< "${{ github.event.inputs.transcribe }}"
           for it in "${ITEMS[@]}"; do
             f="${it%%:*}"; l="${it##*:}"
-            python3 transcribe.py "archiv/$f" "$l" "$GITHUB_WORKSPACE/tr/${f%.*}.json"
+            python3 transcribe.py "archiv/$f" "$l" "$GITHUB_WORKSPACE/tr/${f%.*}.json" "${{ github.event.inputs.transcribe_model }}"
           done
       - uses: actions/upload-artifact@v4
         with:
           name: verica-transcribe
-          path: tr/*.json
+          path: |
+            tr/*.json
+            tr/*.srt
           retention-days: 2
   sborka:
     needs: [clip]
