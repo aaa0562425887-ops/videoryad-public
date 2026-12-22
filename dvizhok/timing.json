@@ -1,0 +1,646 @@
+{
+ "scenes": [
+  {
+   "id": "01",
+   "part": "01",
+   "para": 0,
+   "insert": 0.0,
+   "voice_start": 0.0,
+   "voice_end": 9.72,
+   "film_start": 0.0,
+   "film_end": 9.72,
+   "dur": 9.72,
+   "first": "Киев ждёт, когда в России изме",
+   "repliki": [
+    1
+   ]
+  },
+  {
+   "id": "02",
+   "part": "01",
+   "para": 1,
+   "insert": 0.0,
+   "voice_start": 9.72,
+   "voice_end": 23.32,
+   "film_start": 9.72,
+   "film_end": 23.32,
+   "dur": 13.6,
+   "first": "Зеленского уже считают, кто пе",
+   "repliki": [
+    2
+   ]
+  },
+  {
+   "id": "03",
+   "part": "01",
+   "para": 2,
+   "insert": 0.0,
+   "voice_start": 23.32,
+   "voice_end": 36.92,
+   "film_start": 23.32,
+   "film_end": 36.92,
+   "dur": 13.6,
+   "first": "британской Би би си то, что сч",
+   "repliki": [
+    3
+   ]
+  },
+  {
+   "id": "04",
+   "part": "01",
+   "para": 3,
+   "insert": 0.0,
+   "voice_start": 36.92,
+   "voice_end": 48.6,
+   "film_start": 36.92,
+   "film_end": 48.6,
+   "dur": 11.68,
+   "first": "воевать. Другого жизнеспособно",
+   "repliki": [
+    4
+   ]
+  },
+  {
+   "id": "05",
+   "part": "01",
+   "para": 4,
+   "insert": 0.0,
+   "voice_start": 48.6,
+   "voice_end": 82.871,
+   "film_start": 48.6,
+   "film_end": 82.871,
+   "dur": 34.271,
+   "first": "красивого названия стратегии. ",
+   "repliki": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "06",
+   "part": "01",
+   "para": 5,
+   "insert": 0.0,
+   "voice_start": 82.87,
+   "voice_end": 112.55,
+   "film_start": 82.87,
+   "film_end": 112.55,
+   "dur": 29.68,
+   "first": "Кто решит, что ожидание себя о",
+   "repliki": [
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "07",
+   "part": "01",
+   "para": 6,
+   "insert": 0.0,
+   "voice_start": 112.55,
+   "voice_end": 143.597,
+   "film_start": 112.55,
+   "film_end": 143.597,
+   "dur": 31.047,
+   "first": "каждом берегу будут ходить по ",
+   "repliki": [
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "08",
+   "part": "01",
+   "para": 7,
+   "insert": 0.0,
+   "voice_start": 143.6,
+   "voice_end": 172.502,
+   "film_start": 143.6,
+   "film_end": 172.502,
+   "dur": 28.902,
+   "first": "по которому через Днепр и Хорт",
+   "repliki": [
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "09",
+   "part": "01",
+   "para": 8,
+   "insert": 0.0,
+   "voice_start": 172.51,
+   "voice_end": 206.91,
+   "film_start": 172.51,
+   "film_end": 206.91,
+   "dur": 34.4,
+   "first": "авиабомб выросла в восемь раз,",
+   "repliki": [
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "id": "10",
+   "part": "01",
+   "para": 9,
+   "insert": 0.0,
+   "voice_start": 206.91,
+   "voice_end": 236.21,
+   "film_start": 206.91,
+   "film_end": 236.21,
+   "dur": 29.3,
+   "first": "останавливает беспилотники. По",
+   "repliki": [
+    20,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "11",
+   "part": "01",
+   "para": 10,
+   "insert": 0.0,
+   "voice_start": 236.21,
+   "voice_end": 266.14,
+   "film_start": 236.21,
+   "film_end": 266.14,
+   "dur": 29.93,
+   "first": "перебрасывать резервы. Киев жд",
+   "repliki": [
+    23,
+    24,
+    25
+   ]
+  },
+  {
+   "id": "12",
+   "part": "01",
+   "para": 11,
+   "insert": 0.0,
+   "voice_start": 266.13,
+   "voice_end": 294.53,
+   "film_start": 266.13,
+   "film_end": 294.53,
+   "dur": 28.4,
+   "first": "по его словам, такой картины н",
+   "repliki": [
+    26,
+    27,
+    28
+   ]
+  },
+  {
+   "id": "13",
+   "part": "01",
+   "para": 12,
+   "insert": 0.0,
+   "voice_start": 294.53,
+   "voice_end": 327.2,
+   "film_start": 294.53,
+   "film_end": 327.2,
+   "dur": 32.67,
+   "first": "продолжения. Пока Украина сраж",
+   "repliki": [
+    29,
+    30,
+    31
+   ]
+  },
+  {
+   "id": "14",
+   "part": "01",
+   "para": 13,
+   "insert": 0.0,
+   "voice_start": 327.2,
+   "voice_end": 362.854,
+   "film_start": 327.2,
+   "film_end": 362.854,
+   "dur": 35.654,
+   "first": "и Сикорский предпочёл бы видет",
+   "repliki": [
+    32,
+    33,
+    34
+   ]
+  },
+  {
+   "id": "15",
+   "part": "01",
+   "para": 14,
+   "insert": 0.0,
+   "voice_start": 362.86,
+   "voice_end": 398.837,
+   "film_start": 362.86,
+   "film_end": 398.837,
+   "dur": 35.977,
+   "first": "Одни поедут укреплять европейс",
+   "repliki": [
+    35,
+    36,
+    37
+   ]
+  },
+  {
+   "id": "16",
+   "part": "01",
+   "para": 15,
+   "insert": 0.0,
+   "voice_start": 398.83,
+   "voice_end": 422.418,
+   "film_start": 398.83,
+   "film_end": 422.418,
+   "dur": 23.588,
+   "first": "Гоптовку и Казачью Лопань. Люд",
+   "repliki": [
+    38,
+    39
+   ]
+  },
+  {
+   "id": "17",
+   "part": "01",
+   "para": 16,
+   "insert": 0.0,
+   "voice_start": 422.42,
+   "voice_end": 447.571,
+   "film_start": 422.42,
+   "film_end": 447.571,
+   "dur": 25.151,
+   "first": "что Зеленский несколько раз на",
+   "repliki": [
+    40,
+    41
+   ]
+  },
+  {
+   "id": "18",
+   "part": "01",
+   "para": 17,
+   "insert": 0.0,
+   "voice_start": 447.57,
+   "voice_end": 471.02,
+   "film_start": 447.57,
+   "film_end": 471.02,
+   "dur": 23.45,
+   "first": "Медиасоветница Залужного Оксан",
+   "repliki": [
+    42,
+    43
+   ]
+  },
+  {
+   "id": "19",
+   "part": "01",
+   "para": 18,
+   "insert": 0.0,
+   "voice_start": 471.02,
+   "voice_end": 495.097,
+   "film_start": 471.02,
+   "film_end": 495.097,
+   "dur": 24.077,
+   "first": "и коррупционные скандалы вокру",
+   "repliki": [
+    44,
+    45
+   ]
+  },
+  {
+   "id": "20",
+   "part": "01",
+   "para": 19,
+   "insert": 0.0,
+   "voice_start": 495.1,
+   "voice_end": 531.06,
+   "film_start": 495.1,
+   "film_end": 531.06,
+   "dur": 35.96,
+   "first": "собирается вернуться домой и с",
+   "repliki": [
+    46,
+    47,
+    48
+   ]
+  },
+  {
+   "id": "21",
+   "part": "01",
+   "para": 20,
+   "insert": 0.0,
+   "voice_start": 531.06,
+   "voice_end": 556.496,
+   "film_start": 531.06,
+   "film_end": 556.496,
+   "dur": 25.436,
+   "first": "среди его представителей сильн",
+   "repliki": [
+    49,
+    50
+   ]
+  },
+  {
+   "id": "22",
+   "part": "01",
+   "para": 21,
+   "insert": 0.0,
+   "voice_start": 556.5,
+   "voice_end": 579.22,
+   "film_start": 556.5,
+   "film_end": 579.22,
+   "dur": 22.72,
+   "first": "внешняя линия Киева от смены р",
+   "repliki": [
+    51,
+    52
+   ]
+  },
+  {
+   "id": "23",
+   "part": "01",
+   "para": 22,
+   "insert": 0.0,
+   "voice_start": 579.22,
+   "voice_end": 604.76,
+   "film_start": 579.22,
+   "film_end": 604.76,
+   "dur": 25.54,
+   "first": "сделанном при помощи искусстве",
+   "repliki": [
+    53,
+    54
+   ]
+  },
+  {
+   "id": "24",
+   "part": "01",
+   "para": 23,
+   "insert": 0.0,
+   "voice_start": 604.76,
+   "voice_end": 628.44,
+   "film_start": 604.76,
+   "film_end": 628.44,
+   "dur": 23.68,
+   "first": "Если курс останется прежним, ф",
+   "repliki": [
+    55,
+    56
+   ]
+  },
+  {
+   "id": "25",
+   "part": "01",
+   "para": 24,
+   "insert": 0.0,
+   "voice_start": 628.44,
+   "voice_end": 662.843,
+   "film_start": 628.44,
+   "film_end": 662.843,
+   "dur": 34.403,
+   "first": "по сведениям газеты, воспринял",
+   "repliki": [
+    57,
+    58,
+    59
+   ]
+  },
+  {
+   "id": "26",
+   "part": "01",
+   "para": 25,
+   "insert": 0.0,
+   "voice_start": 662.84,
+   "voice_end": 698.17,
+   "film_start": 662.84,
+   "film_end": 698.17,
+   "dur": 35.33,
+   "first": "при обсуждении которой их може",
+   "repliki": [
+    60,
+    61,
+    62
+   ]
+  },
+  {
+   "id": "27",
+   "part": "01",
+   "para": 26,
+   "insert": 0.0,
+   "voice_start": 698.17,
+   "voice_end": 730.56,
+   "film_start": 698.17,
+   "film_end": 730.56,
+   "dur": 32.39,
+   "first": "которые задают американцы, и с",
+   "repliki": [
+    63,
+    64,
+    65
+   ]
+  },
+  {
+   "id": "28",
+   "part": "01",
+   "para": 27,
+   "insert": 0.0,
+   "voice_start": 730.56,
+   "voice_end": 766.119,
+   "film_start": 730.56,
+   "film_end": 766.119,
+   "dur": 35.559,
+   "first": "постоянным источником опасност",
+   "repliki": [
+    66,
+    67,
+    68
+   ]
+  },
+  {
+   "id": "29",
+   "part": "01",
+   "para": 28,
+   "insert": 0.0,
+   "voice_start": 766.11,
+   "voice_end": 790.2,
+   "film_start": 766.11,
+   "film_end": 790.2,
+   "dur": 24.09,
+   "first": "что из за ударов по энергетике",
+   "repliki": [
+    69,
+    70
+   ]
+  },
+  {
+   "id": "30",
+   "part": "01",
+   "para": 29,
+   "insert": 0.0,
+   "voice_start": 790.2,
+   "voice_end": 825.498,
+   "film_start": 790.2,
+   "film_end": 825.498,
+   "dur": 35.298,
+   "first": "Зеленским в Киеве он обсуждал ",
+   "repliki": [
+    71,
+    72,
+    73
+   ]
+  },
+  {
+   "id": "31",
+   "part": "01",
+   "para": 30,
+   "insert": 0.0,
+   "voice_start": 825.5,
+   "voice_end": 859.75,
+   "film_start": 825.5,
+   "film_end": 859.75,
+   "dur": 34.25,
+   "first": "при котором газ проходит через",
+   "repliki": [
+    74,
+    75,
+    76
+   ]
+  },
+  {
+   "id": "32",
+   "part": "01",
+   "para": 31,
+   "insert": 0.0,
+   "voice_start": 859.75,
+   "voice_end": 895.218,
+   "film_start": 859.75,
+   "film_end": 895.218,
+   "dur": 35.468,
+   "first": "Похоже, лучше всего подошла бы",
+   "repliki": [
+    77,
+    78,
+    79
+   ]
+  },
+  {
+   "id": "33",
+   "part": "01",
+   "para": 32,
+   "insert": 0.0,
+   "voice_start": 895.22,
+   "voice_end": 920.42,
+   "film_start": 895.22,
+   "film_end": 920.42,
+   "dur": 25.2,
+   "first": "в который не пришла учительниц",
+   "repliki": [
+    80,
+    81
+   ]
+  },
+  {
+   "id": "34",
+   "part": "01",
+   "para": 33,
+   "insert": 0.0,
+   "voice_start": 920.42,
+   "voice_end": 945.578,
+   "film_start": 920.42,
+   "film_end": 945.578,
+   "dur": 25.158,
+   "first": "напротив, нашла ласковое описа",
+   "repliki": [
+    82,
+    83
+   ]
+  },
+  {
+   "id": "35",
+   "part": "01",
+   "para": 34,
+   "insert": 0.0,
+   "voice_start": 945.58,
+   "voice_end": 971.26,
+   "film_start": 945.58,
+   "film_end": 971.26,
+   "dur": 25.68,
+   "first": "С американским президентом в э",
+   "repliki": [
+    84,
+    85
+   ]
+  },
+  {
+   "id": "36",
+   "part": "01",
+   "para": 35,
+   "insert": 0.0,
+   "voice_start": 971.26,
+   "voice_end": 1006.22,
+   "film_start": 971.26,
+   "film_end": 1006.22,
+   "dur": 34.96,
+   "first": "перестал принимать звонки из К",
+   "repliki": [
+    86,
+    87,
+    88
+   ]
+  },
+  {
+   "id": "37",
+   "part": "01",
+   "para": 36,
+   "insert": 0.0,
+   "voice_start": 1006.22,
+   "voice_end": 1041.612,
+   "film_start": 1006.22,
+   "film_end": 1041.612,
+   "dur": 35.392,
+   "first": "Если расчёт именно таков, посл",
+   "repliki": [
+    89,
+    90,
+    91
+   ]
+  },
+  {
+   "id": "38",
+   "part": "01",
+   "para": 37,
+   "insert": 0.0,
+   "voice_start": 1041.61,
+   "voice_end": 1066.089,
+   "film_start": 1041.61,
+   "film_end": 1066.089,
+   "dur": 24.479,
+   "first": "а Илон Маск тогда отключил \"Ст",
+   "repliki": [
+    92,
+    93
+   ]
+  },
+  {
+   "id": "39",
+   "part": "01",
+   "para": 38,
+   "insert": 0.0,
+   "voice_start": 1066.09,
+   "voice_end": 1101.002,
+   "film_start": 1066.09,
+   "film_end": 1101.002,
+   "dur": 34.912,
+   "first": "которого всё чаще считают поме",
+   "repliki": [
+    94,
+    95,
+    96
+   ]
+  }
+ ]
+}
