@@ -514,11 +514,11 @@ def s11(t, dur):
 
     def a_silent(tt, d):
         # [ВЕРИЦА без слов 3 с] лицо крупно, медленный наезд, тишина
-        img = verica("v11", "b_brexit.mp4", tt, start=23.0, zoom=1.8, cx=0.5, cy=0.36, push=0.06, hand=2.0)
+        img = verica("v11", "b_brexit.mp4", tt, start=21.0, zoom=1.8, cx=0.5, cy=0.36, push=0.06, hand=2.0)
         return C.over(img, cap_v("06.06.2015", C.seg(tt, 0.6, 1.3))).convert("RGB")
 
     def b_zvali(tt, d):
-        img = verica("v11", "b_brexit.mp4", tt + 3.0, start=23.0, zoom=1.8, cx=0.5, cy=0.36, push=0.06, hand=2.0)
+        img = verica("v11", "b_brexit.mp4", tt + 3.0, start=21.0, zoom=1.8, cx=0.5, cy=0.36, push=0.06, hand=2.0)
         img = C.fade(img, 1 - 0.3 * C.seg(tt, 0.0, 0.4))
         return C.over(img, word("ВЕРИЦА ОБРЕНОВИЧ", C.seg(tt, 0.05, 0.5), H * 0.80, 130, track=0.1),
                       red_line(C.seg(tt, 0.35, 0.9), W / 2 - 360, W / 2 + 360, H * 0.80 + 26, 5),

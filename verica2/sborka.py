@@ -32,7 +32,7 @@ INSERT_AUDIO = {
     "08": {"layers": [{"file": "d_putin.mp4", "start": 7.38, "at": 0.0, "dur": 7.36, "target": -19.0, "fade_in": 0.2, "fade_out": 0.6, "duck": [(2.0, 2.5, -13.0)]},
                    {"file": "olga_d.mp3", "start": 0.0, "at": 2.3, "dur": 4.56, "target": -18.0, "fade_in": 0.0, "fade_out": 0.1}]},
     # Верица без слов 3 с — звук комнаты тихо
-    "11": {"layers": [{"file": "b_brexit.mp4", "start": 23.0, "at": 0.0, "dur": 3.0, "target": -30.0, "fade_in": 0.4, "fade_out": 0.6}]},
+    "11": {"layers": [{"file": "b_brexit.mp4", "start": 21.0, "at": 0.0, "dur": 3.0, "target": -30.0, "fade_in": 0.4, "fade_out": 0.6}]},
 }
 
 
