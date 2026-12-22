@@ -65,38 +65,60 @@ jobs:
           name: verica-${{ matrix.scene }}
           path: verica_${{ matrix.scene }}.mp4
           retention-days: 2
-  transcribe:
+  transcribe_prep:
     if: github.event.inputs.transcribe != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    outputs:
+      items: ${{ steps.mk.outputs.items }}
+    steps:
+      - id: mk
+        env:
+          TRANSCRIBE: ${{ github.event.inputs.transcribe }}
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os
+          raw = os.environ["TRANSCRIBE"]
+          items = []
+          for it in raw.split(","):
+              it = it.strip()
+              if not it:
+                  continue
+              f, l = it.rsplit(":", 1)
+              items.append({"file": f, "lang": l})
+          print("items=" + json.dumps(items))
+          EOF
+  transcribe:
+    needs: [transcribe_prep]
+    if: github.event.inputs.transcribe != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        item: ${{ fromJSON(needs.transcribe_prep.outputs.items) }}
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: verica
       - run: pip install --quiet faster-whisper imageio-ffmpeg numpy
-      - name: Сырые файлы из релиза (бинарники не в git)
+      - name: Сырой файл из релиза (бинарник не в git)
         if: github.event.inputs.transcribe_release != ''
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           cd verica
-          IFS=',' read -ra ITEMS <<< "${{ github.event.inputs.transcribe }}"
-          for it in "${ITEMS[@]}"; do
-            f="${it%%:*}"
-            [ -f "archiv/$f" ] && continue
-            gh release download "${{ github.event.inputs.transcribe_release }}" -R "${{ github.repository }}" -p "$f" -D archiv --clobber
-          done
+          f="${{ matrix.item.file }}"
+          [ -f "archiv/$f" ] || gh release download "${{ github.event.inputs.transcribe_release }}" -R "${{ github.repository }}" -p "$f" -D archiv --clobber
       - name: Расшифровка
         run: |
           cd verica
           mkdir -p "$GITHUB_WORKSPACE/tr"
-          IFS=',' read -ra ITEMS <<< "${{ github.event.inputs.transcribe }}"
-          for it in "${ITEMS[@]}"; do
-            f="${it%%:*}"; l="${it##*:}"
-            python3 transcribe.py "archiv/$f" "$l" "$GITHUB_WORKSPACE/tr/${f%.*}.json" "${{ github.event.inputs.transcribe_model }}"
-          done
+          f="${{ matrix.item.file }}"; l="${{ matrix.item.lang }}"
+          python3 transcribe.py "archiv/$f" "$l" "$GITHUB_WORKSPACE/tr/${f%.*}.json" "${{ github.event.inputs.transcribe_model }}"
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
-          name: verica-transcribe
+          name: verica-transcribe-${{ strategy.job-index }}
           path: |
             tr/*.json
             tr/*.srt
