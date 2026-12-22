@@ -1,0 +1,24 @@
+{
+ "scene": 22,
+ "view": "video_okno.video_okno",
+ "card_view": "video_okno",
+ "dur": 10.24,
+ "anim": 10.24,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "photo": "cards/photo/card_022.jpg",
+  "rows": [
+   "Пропускная способность снижается",
+   "Подвоз украинским силам затрудняется"
+  ],
+  "title": "Переходы через реку",
+  "caption": "Контроль над левобережной частью",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "side": "right",
+  "map_span": 14.0,
+  "dur": 10.24,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}

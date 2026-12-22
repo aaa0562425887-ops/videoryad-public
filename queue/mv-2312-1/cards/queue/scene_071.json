@@ -1,0 +1,21 @@
+{
+ "scene": 71,
+ "view": "video_okno.video_okno",
+ "card_view": "video_okno",
+ "dur": 12.88,
+ "anim": 12.88,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "photo": "cards/photo/card_071.jpg",
+  "rows": [
+   "Транзит газа через Украину мог снизить цены на 30%"
+  ],
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "side": "right",
+  "map_span": 14.0,
+  "dur": 12.88,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}
