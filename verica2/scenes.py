@@ -345,7 +345,7 @@ def s04(t, dur):
         return date_card("6 ИЮНЯ 2015", tt, d, "новая запись · тот же канал", seed=8)
 
     def b_zhen(tt, d):
-        img = verica("b_wide", "b_brexit.mp4", tt, start=1.0, zoom=1.35, cx=0.5, cy=0.42, push=0.10, hand=3.5)
+        img = verica("b_wide", "b_brexit.mp4", tt, start=1.0, zoom=1.3, cx=0.5, cy=0.52, push=0.10, hand=3.5)
         return flash(C.over(img, cap_v("06.06.2015", C.seg(tt, 0.1, 0.5))).convert("RGB"), tt, 0.08, 0.45)
 
     def sh_uk(tt, d):
@@ -362,7 +362,7 @@ def s04(t, dur):
 # ═════════════════════════ 05 · врезка B: выйдет из Евросоюза ═════════════════════════
 @scene("05")
 def s05(t, dur):
-    return vrezka("05", "B", "«Она выйдет из Европейского союза. До две тысячи семнадцатого это случится.»", t, dur, zoom=1.6, cx=0.5, cy=0.38)
+    return vrezka("05", "B", "«Она выйдет из Европейского союза. До две тысячи семнадцатого это случится.»", t, dur, zoom=1.45, cx=0.5, cy=0.52)
 
 
 # ═════════════════════════ 06 · 23 июня 2016 · 52 на 48 ═════════════════════════
@@ -472,7 +472,7 @@ def s10(t, dur):
         order = [("A", 0.0), ("B", 0.5), ("D", 1.0)]
         code = order[min(2, int(tt / 0.5))][0]
         name, start, date = REC[code]
-        img = verica("v10_" + code, name, tt % 0.5, start=start + 1.0, zoom=1.6, cx=0.5, cy=0.38, push=0.0, hand=4.0)
+        img = verica("v10_" + code, name, tt % 0.5, start=start + 1.0, zoom=1.5, cx=0.5, cy=0.45 if code == "B" else 0.38, push=0.0, hand=4.0)
         img = C.fade(img, 0.55)
         lays = []
         for i, (c, t0) in enumerate(order):
@@ -514,11 +514,11 @@ def s11(t, dur):
 
     def a_silent(tt, d):
         # [ВЕРИЦА без слов 3 с] лицо крупно, медленный наезд, тишина
-        img = verica("v11", "b_brexit.mp4", tt, start=21.0, zoom=1.8, cx=0.5, cy=0.36, push=0.06, hand=2.0)
+        img = verica("v11", "b_brexit.mp4", tt, start=21.0, zoom=1.6, cx=0.5, cy=0.5, push=0.06, hand=2.0)
         return C.over(img, cap_v("06.06.2015", C.seg(tt, 0.6, 1.3))).convert("RGB")
 
     def b_zvali(tt, d):
-        img = verica("v11", "b_brexit.mp4", tt + 3.0, start=21.0, zoom=1.8, cx=0.5, cy=0.36, push=0.06, hand=2.0)
+        img = verica("v11", "b_brexit.mp4", tt + 3.0, start=21.0, zoom=1.6, cx=0.5, cy=0.5, push=0.06, hand=2.0)
         img = C.fade(img, 1 - 0.3 * C.seg(tt, 0.0, 0.4))
         return C.over(img, word("ВЕРИЦА ОБРЕНОВИЧ", C.seg(tt, 0.05, 0.5), H * 0.80, 130, track=0.1),
                       red_line(C.seg(tt, 0.35, 0.9), W / 2 - 360, W / 2 + 360, H * 0.80 + 26, 5),
