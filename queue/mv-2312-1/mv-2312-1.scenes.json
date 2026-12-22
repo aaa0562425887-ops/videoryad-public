@@ -1,0 +1,824 @@
+{
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "scenes": [
+  {
+   "id": 1,
+   "start_sec": 0.0,
+   "duration_sec": 9.72,
+   "text": "",
+   "source": "local_library",
+   "source_query": "БАЗА/ВЛАСТЬ-УКРАИНА/ОФИС-ПРЕЗИДЕНТА-УКРАИНЫ",
+   "visual_prompt": "БАЗА/ВЛАСТЬ-УКРАИНА/ОФИС-ПРЕЗИДЕНТА-УКРАИНЫ"
+  },
+  {
+   "id": 2,
+   "start_sec": 9.72,
+   "duration_sec": 13.6,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 3,
+   "start_sec": 23.32,
+   "duration_sec": 13.6,
+   "text": "",
+   "source": "card:doc",
+   "source_query": "карточка «doc» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 4,
+   "start_sec": 36.92,
+   "duration_sec": 11.68,
+   "text": "",
+   "source": "card:device",
+   "source_query": "карточка «device» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 5,
+   "start_sec": 48.6,
+   "duration_sec": 13.04,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 6,
+   "start_sec": 61.64,
+   "duration_sec": 9.362,
+   "text": "",
+   "source": "direct_url",
+   "source_query": "https://cdn4.telesco.pe/file/IePlYBKP8cznXoDthHNAK2kMRR84ZoeE_JCj4wYPpwVAPDBy1ZYWeXqll9Mrwi621k9Rti-X5Cw1CzInkiEkAS3_1AmVoD27AhJr-VMmJntu5FE_UWTBCTWKIZ3WiUlhnKvhDwUb7BCRKFsJk9QmzjJimMaWAJ0R-ZZ_BacSnPC0n5HJdcl8LmyBOG05PpZfZm2tuLSD-j4dCB4cDseKv5rtVwaRNjQS-cDIduzVGzwwuUDtzNLXn8EjLFY00usT5LC9sBkxlgjAiiRPoB8FmeYdTc8Y_o6a4M70Z48wn5QnksfLOpdaZm_RP7W4R1oksrrrv1IyLBiqnsdmPvlV1Q.jpg",
+   "visual_prompt": "https://cdn4.telesco.pe/file/IePlYBKP8cznXoDthHNAK2kMRR84ZoeE_JCj4wYPpwVAPDBy1ZYWeXqll9Mrwi621k9Rti-X5Cw1CzInkiEkAS3_1AmVoD27AhJr-VMmJntu5FE_UWTBCTWKIZ3WiUlhnKvhDwUb7BCRKFsJk9QmzjJimMaWAJ0R-ZZ_BacSnPC0n5HJdcl8LmyBOG05PpZfZm2tuLSD-j4dCB4cDseKv5rtVwaRNjQS-cDIduzVGzwwuUDtzNLXn8EjLFY00usT5LC9sBkxlgjAiiRPoB8FmeYdTc8Y_o6a4M70Z48wn5QnksfLOpdaZm_RP7W4R1oksrrrv1IyLBiqnsdmPvlV1Q.jpg"
+  },
+  {
+   "id": 7,
+   "start_sec": 71.0,
+   "duration_sec": 11.871,
+   "text": "",
+   "source": "card:pustaya_shkala",
+   "source_query": "карточка «pustaya_shkala» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 8,
+   "start_sec": 82.87,
+   "duration_sec": 9.821,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 9,
+   "start_sec": 92.69,
+   "duration_sec": 9.859,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "жилые кварталы Запорожья у Днепра декабрь 2026"
+  },
+  {
+   "id": 10,
+   "start_sec": 102.55,
+   "duration_sec": 10,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Михаил Семикин Запорожская областная администрация декабрь 2026"
+  },
+  {
+   "id": 11,
+   "start_sec": 112.55,
+   "duration_sec": 9.36,
+   "text": "",
+   "source": "card:relsy",
+   "source_query": "карточка «relsy» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 12,
+   "start_sec": 121.91,
+   "duration_sec": 11.839,
+   "text": "",
+   "source": "card:dok_word",
+   "source_query": "карточка «dok_word» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 13,
+   "start_sec": 133.75,
+   "duration_sec": 9.847,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Днепрогэс перекрытый проезд Запорожье декабрь 2026",
+   "fx": "subscribe"
+  },
+  {
+   "id": 14,
+   "start_sec": 143.6,
+   "duration_sec": 9.548,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 15,
+   "start_sec": 153.15,
+   "duration_sec": 9.438,
+   "text": "",
+   "source": "card:pull",
+   "source_query": "карточка «pull» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 16,
+   "start_sec": 162.58,
+   "duration_sec": 9.922,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "улицы левобережного Запорожья городской транспорт декабрь 2026"
+  },
+  {
+   "id": 17,
+   "start_sec": 172.51,
+   "duration_sec": 9.92,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен",
+   "visual_prompt": "https://cdn4.telesco.pe/file/In5M_kUi_cGmyDRT37fWyTB-mVd26X03ENIriisbUHQvTXgsM9OAv-CIcib7InF7SGDYKojDirjZC9UPJmC35lSzI_7jZRJFibUitgXPUgR15syH2jm1eaZvefPez98DMqf2rLGNNEFA0KasQTkkzgwO12YmhA4gqqnB_txEbExyEEYrDbjHFwW-O_OpMhkMjrn8eDznM7ACvt5qo-IYY4h9HAXtNEoimhtKxe-ElsTArqVs3NQnXuAjA1hEsz2-x_-KyOIRPYjOtuV_FbzXvBQ_Nw19n0XjNjLSuplA8O1cWN-4185DicfHq39pbxqm8vXxkuB_O2Da0B9HSjtQPA.jpg"
+  },
+  {
+   "id": 18,
+   "start_sec": 182.43,
+   "duration_sec": 13.12,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Зеленский обещает усилить противовоздушную оборону Запорожья декабрь 2026"
+  },
+  {
+   "id": 19,
+   "start_sec": 195.55,
+   "duration_sec": 11.36,
+   "text": "",
+   "source": "card:karta_brifing",
+   "source_query": "карточка «karta_brifing» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 20,
+   "start_sec": 206.91,
+   "duration_sec": 9.366,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 21,
+   "start_sec": 216.27,
+   "duration_sec": 9.702,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен",
+   "visual_prompt": "российские войска у Запорожья пригороды декабрь 2026"
+  },
+  {
+   "id": 22,
+   "start_sec": 225.97,
+   "duration_sec": 10.24,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 23,
+   "start_sec": 236.21,
+   "duration_sec": 9.597,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "автобусная остановка Запорожье левый берег декабрь 2026"
+  },
+  {
+   "id": 24,
+   "start_sec": 245.81,
+   "duration_sec": 11.123,
+   "text": "",
+   "source": "web_search",
+   "source_query": "министр обороны Эстонии заявил о росте российского военного производства декабрь 2026"
+  },
+  {
+   "id": 25,
+   "start_sec": 256.94,
+   "duration_sec": 9.2,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "российские танки на площадке хранения декабрь 2026"
+  },
+  {
+   "id": 26,
+   "start_sec": 266.13,
+   "duration_sec": 9.92,
+   "text": "",
+   "source": "card:prolog",
+   "source_query": "карточка «prolog» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 27,
+   "start_sec": 276.06,
+   "duration_sec": 9.28,
+   "text": "",
+   "source": "card:shkala_vremeni",
+   "source_query": "карточка «shkala_vremeni» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 28,
+   "start_sec": 285.33,
+   "duration_sec": 9.2,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 29,
+   "start_sec": 294.53,
+   "duration_sec": 9.218,
+   "text": "",
+   "source": "card:line",
+   "source_query": "карточка «line» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 30,
+   "start_sec": 303.75,
+   "duration_sec": 11.771,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Радослав Сикорский министр иностранных дел Польши декабрь 2026"
+  },
+  {
+   "id": 31,
+   "start_sec": 315.52,
+   "duration_sec": 11.68,
+   "text": "",
+   "source": "card:forces",
+   "source_query": "карточка «forces» — кадр рисуется в облаке, фетч за сценой не идёт",
+   "card": {
+    "kind": "forces",
+    "lines": [
+     "Пригласить ветеранов ВСУ",
+     "Боевой опыт",
+     "Тяжёлые переживания"
+    ],
+    "watermark": "МАТРИЦА ВЛАСТИ",
+    "anim": 11.68
+   }
+  },
+  {
+   "id": 32,
+   "start_sec": 327.2,
+   "duration_sec": 9.827,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 33,
+   "start_sec": 337.03,
+   "duration_sec": 12.653,
+   "text": "",
+   "source": "card:timeline",
+   "source_query": "карточка «timeline» — кадр рисуется в облаке, фетч за сценой не идёт",
+   "card": {
+    "kind": "timeline",
+    "lines": [
+     "Распад",
+     "Массовые убийства",
+     "Без постоянного обращения к США"
+    ],
+    "watermark": "МАТРИЦА ВЛАСТИ",
+    "anim": 12.65
+   }
+  },
+  {
+   "id": 34,
+   "start_sec": 349.68,
+   "duration_sec": 13.174,
+   "text": "",
+   "source": "card:duel",
+   "source_query": "карточка «duel» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 35,
+   "start_sec": 362.86,
+   "duration_sec": 11.555,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 36,
+   "start_sec": 374.41,
+   "duration_sec": 13.163,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Александр Пивненко командующий Национальной гвардией Украины декабрь 2026"
+  },
+  {
+   "id": 37,
+   "start_sec": 387.58,
+   "duration_sec": 11.257,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "подразделение Хартия иностранные добровольцы Украина 2026",
+   "fx": "subscribe"
+  },
+  {
+   "id": 38,
+   "start_sec": 398.83,
+   "duration_sec": 11.599,
+   "text": "",
+   "source": "card:polosy",
+   "source_query": "карточка «polosy» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 39,
+   "start_sec": 410.43,
+   "duration_sec": 11.988,
+   "text": "",
+   "source": "card:kreslo",
+   "source_query": "карточка «kreslo» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 40,
+   "start_sec": 422.42,
+   "duration_sec": 13.052,
+   "text": "",
+   "source": "card:network",
+   "source_query": "карточка «network» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 41,
+   "start_sec": 435.47,
+   "duration_sec": 12.101,
+   "text": "",
+   "source": "card:cheklist",
+   "source_query": "карточка «cheklist» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 42,
+   "start_sec": 447.57,
+   "duration_sec": 12.005,
+   "text": "",
+   "source": "card:repliki",
+   "source_query": "карточка «repliki» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 43,
+   "start_sec": 459.58,
+   "duration_sec": 11.44,
+   "text": "",
+   "source": "card:shtamp_kaskad",
+   "source_query": "карточка «shtamp_kaskad» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 44,
+   "start_sec": 471.02,
+   "duration_sec": 13.012,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Валерий Залужный в Лондоне с охраной декабрь 2026"
+  },
+  {
+   "id": 45,
+   "start_sec": 484.03,
+   "duration_sec": 11.067,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Залужный на службе главнокомандующим ВСУ 2023"
+  },
+  {
+   "id": 46,
+   "start_sec": 495.1,
+   "duration_sec": 12.889,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Валерий Залужный украинское посольство Лондон декабрь 2026"
+  },
+  {
+   "id": 47,
+   "start_sec": 507.99,
+   "duration_sec": 11.631,
+   "text": "",
+   "source": "card:pereskaz",
+   "source_query": "карточка «pereskaz» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 48,
+   "start_sec": 519.62,
+   "duration_sec": 11.44,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Залужный портрет на политическом мероприятии декабрь 2026"
+  },
+  {
+   "id": 49,
+   "start_sec": 531.06,
+   "duration_sec": 13.195,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 50,
+   "start_sec": 544.25,
+   "duration_sec": 12.246,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Дмитрий Медведев назвал приход Залужного вместо Зеленского реинкарнацией зелёного клоуна декабрь 2026"
+  },
+  {
+   "id": 51,
+   "start_sec": 556.5,
+   "duration_sec": 11.839,
+   "text": "",
+   "source": "card:prohod",
+   "source_query": "карточка «prohod» — кадр рисуется в облаке, фетч не нужен",
+   "visual_prompt": "https://cdn4.telesco.pe/file/BW-2OlxGzirNvEqCfXXAba02pyVedkhNc6z3_bT03FmBDqJlb1fEA-WAgG46US5DzYeyL66IIce4pzmrDcOTOJYh-iizvbSS8FEpSNFqtTdrOFlSfJRZ66FduvrXI1cCJykssK4ZlyFcAg-n6qNILY6Yri7fzAL53KwBkCB3ge7pXwSLOZO4KCqIE2unrT1rp2S_PDbfP217HgUKWIyckf2mfiTvP9JpG3-9CGaYQacK8mHjvRH56qejmmYVfXPMy1AQeHwlweniF-CYm6WM7Spa6wDMfSrbL4NPtuiT2UK_MuWtV1ed_2U5JSjqB2Om4PFjxiHLzaGj35q7vAaFqg.jpg"
+  },
+  {
+   "id": 52,
+   "start_sec": 568.34,
+   "duration_sec": 10.88,
+   "text": "",
+   "source": "card:quote",
+   "source_query": "карточка «quote» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 53,
+   "start_sec": 579.22,
+   "duration_sec": 13.386,
+   "text": "",
+   "source": "card:kartochka_naklon",
+   "source_query": "карточка «kartochka_naklon» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 54,
+   "start_sec": 592.6,
+   "duration_sec": 12.16,
+   "text": "",
+   "source": "card:poster",
+   "source_query": "карточка «poster» — кадр рисуется в облаке, фетч за сценой не идёт",
+   "visual_prompt": "https://cdn4.telesco.pe/file/kRl9ouc_5qGLzm8MbvlED4lraFdq85-2cVA02q7W1UC-lU_rTc_diCoklGywqPrpCYI2qdBlJmACz3fzI5Pxv3RJNTFXU6i-BvkQpzKAu8smfV_NSnLMmeO7NJzTu6mOaXJ_5VVVdAhIXeornCXMsQ8Kzdmg0aR2E5lPWvPykentFFXZbsi1yhj6xkUNxOi5wL1eKOX2Mxj3wGNPfX9MVdokZRJ4ossKlbQOEFF3YaY4gl7EIKQyRDWkWSqGmIDM4cVKCP7S2zHIhKRN5B-hcIlbhDbh7tq2XiGxdd8ujU4QrPPLCZAFW7QjFyx4p03aqhnvKG1P1bQPXp9ps5Ijtg.jpg",
+   "card": {
+    "kind": "poster",
+    "код": "A6",
+    "kick": "смена в Киеве?",
+    "title": "ЗАЛУЖНЫЙ",
+    "watermark": "МАТРИЦА ВЛАСТИ",
+    "anim": 12.16
+   }
+  },
+  {
+   "id": 55,
+   "start_sec": 604.76,
+   "duration_sec": 11.44,
+   "text": "",
+   "source": "card:otbivka",
+   "source_query": "карточка «otbivka» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 56,
+   "start_sec": 616.2,
+   "duration_sec": 12.24,
+   "text": "",
+   "source": "card:map",
+   "source_query": "карточка «map» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 57,
+   "start_sec": 628.44,
+   "duration_sec": 12.96,
+   "text": "",
+   "source": "card:hronologiya",
+   "source_query": "карточка «hronologiya» — кадр рисуется в облаке, фетч не нужен",
+   "visual_prompt": "Владимир Зеленский предупреждение европейским лидерам 2026"
+  },
+  {
+   "id": 58,
+   "start_sec": 641.4,
+   "duration_sec": 10.157,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "американская делегация на переговорах в Москве декабрь 2026",
+   "fx": "subscribe"
+  },
+  {
+   "id": 59,
+   "start_sec": 651.56,
+   "duration_sec": 11.283,
+   "text": "",
+   "source": "card:sortirovka",
+   "source_query": "карточка «sortirovka» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 60,
+   "start_sec": 662.84,
+   "duration_sec": 11.25,
+   "text": "",
+   "source": "card:tezisy_nomer",
+   "source_query": "карточка «tezisy_nomer» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 61,
+   "start_sec": 674.09,
+   "duration_sec": 12.222,
+   "text": "",
+   "source": "web_search",
+   "source_query": "европейские переговорщики выбор участие в переговорах по Украине 2026"
+  },
+  {
+   "id": 62,
+   "start_sec": 686.32,
+   "duration_sec": 11.85,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 63,
+   "start_sec": 698.17,
+   "duration_sec": 11.514,
+   "text": "",
+   "source": "card:globus_map",
+   "source_query": "карточка «globus_map» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 64,
+   "start_sec": 709.68,
+   "duration_sec": 10.16,
+   "text": "",
+   "source": "card:tezisy_kartinka",
+   "source_query": "карточка «tezisy_kartinka» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 65,
+   "start_sec": 719.84,
+   "duration_sec": 10.72,
+   "text": "",
+   "source": "web_search",
+   "source_query": "Соединённые Штаты решат какие обязательства безопасности взять для Украины после договорённости России и Европы Кушнер декабрь 2026"
+  },
+  {
+   "id": 66,
+   "start_sec": 730.56,
+   "duration_sec": 10.916,
+   "text": "",
+   "source": "card:mehanizm",
+   "source_query": "карточка «mehanizm» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 67,
+   "start_sec": 741.48,
+   "duration_sec": 13.28,
+   "text": "",
+   "source": "card:shtamp_lestnica",
+   "source_query": "карточка «shtamp_lestnica» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 68,
+   "start_sec": 754.76,
+   "duration_sec": 11.359,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Фридрих Мерц подкаст Ди Вельт интервью 2026",
+   "visual_prompt": "Фридрих Мерц подкаст Ди Вельт интервью 2026"
+  },
+  {
+   "id": 69,
+   "start_sec": 766.11,
+   "duration_sec": 12.161,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "ремонт повреждённой энергосети Киев зима 2026"
+  },
+  {
+   "id": 70,
+   "start_sec": 778.28,
+   "duration_sec": 11.92,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 71,
+   "start_sec": 790.2,
+   "duration_sec": 12.88,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 72,
+   "start_sec": 803.08,
+   "duration_sec": 10.918,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "газотранспортная станция Украины трубы декабрь 2026"
+  },
+  {
+   "id": 73,
+   "start_sec": 813.99,
+   "duration_sec": 11.508,
+   "text": "",
+   "source": "card:stroki_faktov",
+   "source_query": "карточка «stroki_faktov» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 74,
+   "start_sec": 825.5,
+   "duration_sec": 10.412,
+   "text": "",
+   "source": "card:tape",
+   "source_query": "карточка «tape» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 75,
+   "start_sec": 835.91,
+   "duration_sec": 12.32,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 76,
+   "start_sec": 848.23,
+   "duration_sec": 11.52,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 77,
+   "start_sec": 859.75,
+   "duration_sec": 10.88,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 78,
+   "start_sec": 870.63,
+   "duration_sec": 12.191,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "сотрудники европейской разведки на встрече с американской делегацией 2026"
+  },
+  {
+   "id": 79,
+   "start_sec": 882.82,
+   "duration_sec": 12.398,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 80,
+   "start_sec": 895.22,
+   "duration_sec": 12.962,
+   "text": "",
+   "source": "card:zal_slova",
+   "source_query": "карточка «zal_slova» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 81,
+   "start_sec": 908.18,
+   "duration_sec": 12.24,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Клаудия Мейджор немецкий специалист по безопасности декабрь 2026"
+  },
+  {
+   "id": 82,
+   "start_sec": 920.42,
+   "duration_sec": 12.32,
+   "text": "",
+   "source": "web_search",
+   "source_query": "учения НАТО на Балтике Клаудия Мейджор назвала дружеским приветствием соседей декабрь 2026"
+  },
+  {
+   "id": 83,
+   "start_sec": 932.74,
+   "duration_sec": 12.838,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен",
+   "visual_prompt": "https://cdn4.telesco.pe/file/8b14b86a93.mp4?token=MtY82jew_olsXysnljXPAf5GFRWHAzRMX89stV3_i1C2yRTRzVi76Aoy4dQ83Wnxln0JnvWrl3CjUpNzOoMA6pgRkvaKwkIkyV_uIMbo3nVba2McUkrU-hlnM9aypVV4-duo97ZuAY9ysWcwlyPSO018CQj33q2EWpeSLMuj00XaN1fEyNYpjnyAQBn6pW1bFUGuBmz48kGzyN_o5FIdfxSEUKfQIDIfT_zYUxJrkAlRBvIB-AFRZf5kq6Q0TwiwSZdfgaZYMu-8jxQkWUkWMawjkw9xj8RmFqfqsLAcmhKRpeP4tu3r7DknP9EAHXG5H0TLScFJvhv_eSFxPyIYDg"
+  },
+  {
+   "id": 84,
+   "start_sec": 945.58,
+   "duration_sec": 12.474,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Зеленский спор с Трампом Политико декабрь 2026"
+  },
+  {
+   "id": 85,
+   "start_sec": 958.06,
+   "duration_sec": 13.2,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Марко Рубио госсекретарь США декабрь 2026"
+  },
+  {
+   "id": 86,
+   "start_sec": 971.26,
+   "duration_sec": 12.241,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Зеленский разговор с европейскими лидерами декабрь 2026"
+  },
+  {
+   "id": 87,
+   "start_sec": 983.5,
+   "duration_sec": 11.599,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Дональд Трамп встреча с республиканцами в Конгрессе декабрь 2026"
+  },
+  {
+   "id": 88,
+   "start_sec": 995.1,
+   "duration_sec": 11.12,
+   "text": "",
+   "source": "card:bullets",
+   "source_query": "карточка «bullets» — кадр рисуется в облаке, фетч за сценой не идёт",
+   "card": {
+    "kind": "bullets",
+    "lines": [
+     "На Банковой рассчитывают на демократов",
+     "Спор может стать поводом для импичмента"
+    ],
+    "watermark": "МАТРИЦА ВЛАСТИ",
+    "anim": 11.12
+   }
+  },
+  {
+   "id": 89,
+   "start_sec": 1006.22,
+   "duration_sec": 12.56,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "польский министр иностранных дел Сикорский интервью Газете Выборчей декабрь 2026"
+  },
+  {
+   "id": 90,
+   "start_sec": 1018.78,
+   "duration_sec": 10.673,
+   "text": "",
+   "source": "card:marker_serif",
+   "source_query": "карточка «marker_serif» — кадр рисуется в облаке, фетч не нужен",
+   "visual_prompt": "https://cdn4.telesco.pe/file/IePlYBKP8cznXoDthHNAK2kMRR84ZoeE_JCj4wYPpwVAPDBy1ZYWeXqll9Mrwi621k9Rti-X5Cw1CzInkiEkAS3_1AmVoD27AhJr-VMmJntu5FE_UWTBCTWKIZ3WiUlhnKvhDwUb7BCRKFsJk9QmzjJimMaWAJ0R-ZZ_BacSnPC0n5HJdcl8LmyBOG05PpZfZm2tuLSD-j4dCB4cDseKv5rtVwaRNjQS-cDIduzVGzwwuUDtzNLXn8EjLFY00usT5LC9sBkxlgjAiiRPoB8FmeYdTc8Y_o6a4M70Z48wn5QnksfLOpdaZm_RP7W4R1oksrrrv1IyLBiqnsdmPvlV1Q.jpg"
+  },
+  {
+   "id": 91,
+   "start_sec": 1029.45,
+   "duration_sec": 12.162,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "украинские военные на правом берегу Днепра Херсон 2022"
+  },
+  {
+   "id": 92,
+   "start_sec": 1041.61,
+   "duration_sec": 12.157,
+   "text": "",
+   "source": "press_photo",
+   "source_query": "Илон Маск у оборудования Старлинк 2022"
+  },
+  {
+   "id": 93,
+   "start_sec": 1053.77,
+   "duration_sec": 12.319,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 94,
+   "start_sec": 1066.09,
+   "duration_sec": 11.683,
+   "text": "",
+   "source": "card:zal_pol",
+   "source_query": "карточка «zal_pol» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 95,
+   "start_sec": 1077.77,
+   "duration_sec": 12.398,
+   "text": "",
+   "source": "card:lenta",
+   "source_query": "карточка «lenta» — кадр рисуется в облаке, фетч не нужен"
+  },
+  {
+   "id": 96,
+   "start_sec": 1090.17,
+   "duration_sec": 10.832,
+   "text": "",
+   "source": "card:video_okno",
+   "source_query": "карточка «video_okno» — кадр рисуется в облаке, фетч не нужен",
+   "visual_prompt": "Запорожье автобусные маршруты левый берег декабрь 2026"
+  }
+ ]
+}
