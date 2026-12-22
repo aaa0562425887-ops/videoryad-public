@@ -51,9 +51,13 @@ jobs:
           for i in 1 2 3 4 5; do gh release download verica2-archiv -R "${{ github.repository }}" -D a --clobber --pattern '*' && break || sleep $((i*20)); done
           rm -f a/archiv.tar.gz
           ls a | wc -l
+          rm -f a/archiv.part-*
           tar -C a -czf archiv.tar.gz .
           ls -la archiv.tar.gz
-          gh release upload verica2-archiv archiv.tar.gz -R "${{ github.repository }}" --clobber
+          split -b 1900m archiv.tar.gz archiv.part-
+          ls -la archiv.part-*
+          for a in $(gh release view verica2-archiv -R "${{ github.repository }}" --json assets --jq '.assets[].name' | grep -E '^archiv\.(tar\.gz|part-)'); do gh release delete-asset verica2-archiv "$a" -R "${{ github.repository }}" -y; done
+          gh release upload verica2-archiv archiv.part-* -R "${{ github.repository }}" --clobber
   voice:
     if: github.event.inputs.voice != ''
     runs-on: ubuntu-latest
@@ -168,10 +172,10 @@ jobs:
           cd verica2
           ok=0
           for i in 1 2 3 4 5 6; do
-            if gh release download verica2-archiv -R "${{ github.repository }}" -D . --clobber --pattern archiv.tar.gz; then ok=1; break; fi
+            if gh release download verica2-archiv -R "${{ github.repository }}" -D . --clobber --pattern 'archiv.part-*'; then ok=1; break; fi
             echo "попытка $i: релиз не отдался, жду"; sleep $((i*25))
           done
-          if [ "$ok" = 1 ]; then tar -C archiv -xzf archiv.tar.gz && rm -f archiv.tar.gz; else
+          if [ "$ok" = 1 ]; then cat archiv.part-* | tar -C archiv -xz && rm -f archiv.part-*; else
             for i in 1 2 3 4; do gh release download verica2-archiv -R "${{ github.repository }}" -D archiv --clobber && break || sleep $((i*30)); done
           fi
           ls archiv | wc -l
@@ -220,10 +224,10 @@ jobs:
           cd verica2
           ok=0
           for i in 1 2 3 4 5 6; do
-            if gh release download verica2-archiv -R "${{ github.repository }}" -D . --clobber --pattern archiv.tar.gz; then ok=1; break; fi
+            if gh release download verica2-archiv -R "${{ github.repository }}" -D . --clobber --pattern 'archiv.part-*'; then ok=1; break; fi
             echo "попытка $i: релиз не отдался, жду"; sleep $((i*25))
           done
-          if [ "$ok" = 1 ]; then tar -C archiv -xzf archiv.tar.gz && rm -f archiv.tar.gz; else
+          if [ "$ok" = 1 ]; then cat archiv.part-* | tar -C archiv -xz && rm -f archiv.part-*; else
             for i in 1 2 3 4; do gh release download verica2-archiv -R "${{ github.repository }}" -D archiv --clobber && break || sleep $((i*30)); done
           fi
           ls archiv | wc -l
@@ -281,10 +285,10 @@ jobs:
           cd verica2
           ok=0
           for i in 1 2 3 4 5 6; do
-            if gh release download verica2-archiv -R "${{ github.repository }}" -D . --clobber --pattern archiv.tar.gz; then ok=1; break; fi
+            if gh release download verica2-archiv -R "${{ github.repository }}" -D . --clobber --pattern 'archiv.part-*'; then ok=1; break; fi
             echo "попытка $i: релиз не отдался, жду"; sleep $((i*25))
           done
-          if [ "$ok" = 1 ]; then tar -C archiv -xzf archiv.tar.gz && rm -f archiv.tar.gz; else
+          if [ "$ok" = 1 ]; then cat archiv.part-* | tar -C archiv -xz && rm -f archiv.part-*; else
             for i in 1 2 3 4; do gh release download verica2-archiv -R "${{ github.repository }}" -D archiv --clobber && break || sleep $((i*30)); done
           fi
           ls archiv | wc -l
