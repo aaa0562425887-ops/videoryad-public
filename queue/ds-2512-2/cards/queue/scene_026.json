@@ -1,0 +1,19 @@
+{
+ "scene": 26,
+ "view": "zal_shkala",
+ "card_view": "zal_shkala",
+ "dur": 13.8,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "dur": 13.8,
+  "sheets": [],
+  "text": "Военные расходы Украины растут",
+  "value": "90 миллиардов евро",
+  "value_sub": "уже согласованный кредит",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+ }
+}
