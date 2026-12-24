@@ -1,0 +1,74 @@
+{
+ "23": {
+  "klip": "images/scene_023.mp4",
+  "kogda": "2026-12-24 14:15",
+  "md5": "7395fa7f6370ecbc84aac639c84ea3aa",
+  "vid": "sceny.prolog"
+ },
+ "25": {
+  "klip": "images/scene_025.mp4",
+  "kogda": "2026-12-24 14:15",
+  "md5": "a45afdbfab608bb54fa492ed7d22230a",
+  "vid": "charts.waterfall"
+ },
+ "26": {
+  "klip": "images/scene_026.mp4",
+  "kogda": "2026-12-24 14:15",
+  "md5": "ffa41154b5e49cc54371e1daec74337d",
+  "vid": "zal_shkala"
+ },
+ "28": {
+  "klip": "images/scene_028.mp4",
+  "kogda": "2026-12-24 14:15",
+  "md5": "1cb801564ddeaf3a76463816da43468d",
+  "vid": "karta_brifing"
+ },
+ "31": {
+  "klip": "images/scene_031.mp4",
+  "kogda": "2026-12-24 14:15",
+  "md5": "8343e7f2180e9853c107de6af6603dca",
+  "vid": "zal_g01"
+ },
+ "33": {
+  "klip": "images/scene_033.mp4",
+  "kogda": "2026-12-24 14:15",
+  "md5": "9b3c3f9ac3b0403b69cd7dfb58087843",
+  "vid": "timeline"
+ },
+ "37": {
+  "klip": "images/scene_037.mp4",
+  "kogda": "2026-12-24 14:15",
+  "md5": "5240aec1c6f1d786dbd3556b5775c909",
+  "vid": "zal_slova"
+ },
+ "39": {
+  "klip": "images/scene_039.mp4",
+  "kogda": "2026-12-24 14:15",
+  "md5": "d63bf96720f40c873ffd8f602a07dc8b",
+  "vid": "pull"
+ },
+ "46": {
+  "klip": "images/scene_046.mp4",
+  "kogda": "2026-12-24 14:15",
+  "md5": "32887a620a9ca035642e55780de40b1d",
+  "vid": "film.film_strip"
+ },
+ "47": {
+  "klip": "images/scene_047.mp4",
+  "kogda": "2026-12-24 14:15",
+  "md5": "42dbaff32dfc9a881d03bf44949b2e46",
+  "vid": "tape"
+ },
+ "49": {
+  "klip": "images/scene_049.mp4",
+  "kogda": "2026-12-24 14:15",
+  "md5": "d9a00aeeba77f23a5277eecdb2d52180",
+  "vid": "vyrezka.gazeta"
+ },
+ "5": {
+  "klip": "images/scene_005.mp4",
+  "kogda": "2026-12-24 14:15",
+  "md5": "9f2175905c3b493dc60370df0a74b34f",
+  "vid": "sceny.relsy"
+ }
+}

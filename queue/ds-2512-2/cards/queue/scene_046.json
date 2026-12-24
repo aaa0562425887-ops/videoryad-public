@@ -1,0 +1,26 @@
+{
+ "scene": 46,
+ "view": "film.film_strip",
+ "card_view": "film",
+ "dur": 15.6,
+ "anim": 15.6,
+ "tail_zoom": 0.045,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "shots": [
+   "cards/photo/card_046.jpg",
+   "cards/photo/card_046_2.jpg",
+   "cards/photo/card_046_3.jpg",
+   "cards/photo/card_046_4.jpg"
+  ],
+  "title": "ЕВРОПЕЙЦЕВ",
+  "captions": [
+   "Трамвай-Улице-Киев",
+   "Трамвай-Улице-Киев",
+   "Трамвай-Улице-Киев",
+   "Трамвай-Улице-Киев"
+  ],
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+ }
+}
