@@ -41,6 +41,18 @@ def main():
         sid = int(s.get("id", 0)); el = s.get("sloy") or []
         if not el or sid % shards != shard:
             continue
+        # НА НАШЕЙ РИСОВАННОЙ КАРТОЧКЕ СЛОЯ НЕ БЫВАЕТ (24.12.2026, его слово:
+        # «на наших элементах слоёв не бывает»). `sloy_put.py` уже не ставит
+        # `sloy` сцене с источником `card:*` НА МОМЕНТ РАССТАНОВКИ, но сцена
+        # может СТАТЬ карточкой ПОЗЖЕ (card_put.py переписывает
+        # `scene["source"]` на `card:<вид>` отдельным, более поздним шагом) —
+        # поле `sloy`, записанное раньше, остаётся в scenes.json как есть.
+        # Проверяем АКТУАЛЬНЫЙ source здесь, в момент наложения, а не верим
+        # старой записи.
+        if str(s.get("source", "")).startswith("card"):
+            print("сцена %d: source=%s (карточка) — слой НЕ накладываю, "
+                  "хоть он и стоит в scenes.json" % (sid, s.get("source")))
+            n_skip += 1; continue
         clip = os.path.join(clips, "clip_%03d.mp4" % sid)
         mark = os.path.join(clips, ".sloy.%03d.json" % sid)
         if not os.path.exists(clip):
