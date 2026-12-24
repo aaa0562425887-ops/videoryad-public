@@ -1,0 +1,15 @@
+{
+ "scene": 35,
+ "view": "marker_serif",
+ "card_view": "marker_serif",
+ "dur": 9.7,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "text": "что она не обуза, которую Евросоюзу придётся тащить на себе долгие годы",
+  "accent": "Евросоюзу",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+ }
+}
