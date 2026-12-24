@@ -1,0 +1,16 @@
+{
+ "scene": 24,
+ "view": "poisk_naydeno",
+ "card_view": "poisk_naydeno",
+ "dur": 11.2,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "dur": 11.2,
+  "text": "Сто сорок пять миллиардов евро",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+ }
+}
