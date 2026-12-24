@@ -1,0 +1,409 @@
+{
+ "scenes": [
+  {
+   "id": "01",
+   "part": "01",
+   "para": 0,
+   "insert": 0.0,
+   "voice_start": 0.0,
+   "voice_end": 10.3,
+   "film_start": 0.0,
+   "film_end": 10.3,
+   "dur": 10.3,
+   "first": "Зеленский решил, что восьмого ",
+   "repliki": [
+    1
+   ]
+  },
+  {
+   "id": "02",
+   "part": "01",
+   "para": 1,
+   "insert": 0.0,
+   "voice_start": 10.3,
+   "voice_end": 20.2,
+   "film_start": 10.3,
+   "film_end": 20.2,
+   "dur": 9.9,
+   "first": "А вот тут начинаются вещи, о к",
+   "repliki": [
+    2
+   ]
+  },
+  {
+   "id": "03",
+   "part": "01",
+   "para": 2,
+   "insert": 0.0,
+   "voice_start": 20.2,
+   "voice_end": 25.7,
+   "film_start": 20.2,
+   "film_end": 25.7,
+   "dur": 5.5,
+   "first": "Владимир Александрович сейчас ",
+   "repliki": [
+    3
+   ]
+  },
+  {
+   "id": "04",
+   "part": "01",
+   "para": 3,
+   "insert": 0.0,
+   "voice_start": 25.7,
+   "voice_end": 37.7,
+   "film_start": 25.7,
+   "film_end": 37.7,
+   "dur": 12.0,
+   "first": "продолжить прекращение огня и ",
+   "repliki": [
+    4
+   ]
+  },
+  {
+   "id": "05",
+   "part": "01",
+   "para": 4,
+   "insert": 0.0,
+   "voice_start": 37.7,
+   "voice_end": 69.7,
+   "film_start": 37.7,
+   "film_end": 69.7,
+   "dur": 32.0,
+   "first": "А что случилось? Чего вдруг он",
+   "repliki": [
+    5,
+    6,
+    7
+   ]
+  },
+  {
+   "id": "06",
+   "part": "01",
+   "para": 5,
+   "insert": 0.0,
+   "voice_start": 69.7,
+   "voice_end": 98.4,
+   "film_start": 69.7,
+   "film_end": 98.4,
+   "dur": 28.7,
+   "first": "судя по тому, что он сам расск",
+   "repliki": [
+    8,
+    9,
+    10
+   ]
+  },
+  {
+   "id": "07",
+   "part": "01",
+   "para": 6,
+   "insert": 0.0,
+   "voice_start": 98.4,
+   "voice_end": 128.65,
+   "film_start": 98.4,
+   "film_end": 128.65,
+   "dur": 30.25,
+   "first": "сорока крылатых ракет и двухсо",
+   "repliki": [
+    11,
+    12,
+    13
+   ]
+  },
+  {
+   "id": "08",
+   "part": "01",
+   "para": 7,
+   "insert": 0.0,
+   "voice_start": 128.65,
+   "voice_end": 159.5,
+   "film_start": 128.65,
+   "film_end": 159.5,
+   "dur": 30.85,
+   "first": "а на что вы рассчитывали? На т",
+   "repliki": [
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "09",
+   "part": "01",
+   "para": 8,
+   "insert": 0.0,
+   "voice_start": 159.5,
+   "voice_end": 191.7,
+   "film_start": 159.5,
+   "film_end": 191.7,
+   "dur": 32.2,
+   "first": "рассказал об обещании выделить",
+   "repliki": [
+    17,
+    18,
+    19
+   ]
+  },
+  {
+   "id": "10",
+   "part": "01",
+   "para": 9,
+   "insert": 0.0,
+   "voice_start": 191.7,
+   "voice_end": 227.0,
+   "film_start": 191.7,
+   "film_end": 227.0,
+   "dur": 35.3,
+   "first": "с другой, обещание небольшого ",
+   "repliki": [
+    20,
+    21,
+    22
+   ]
+  },
+  {
+   "id": "11",
+   "part": "01",
+   "para": 10,
+   "insert": 0.0,
+   "voice_start": 227.0,
+   "voice_end": 262.6,
+   "film_start": 227.0,
+   "film_end": 262.6,
+   "dur": 35.6,
+   "first": "что Киев отложил вопрос конфис",
+   "repliki": [
+    23,
+    24,
+    25
+   ]
+  },
+  {
+   "id": "12",
+   "part": "01",
+   "para": 11,
+   "insert": 0.0,
+   "voice_start": 262.6,
+   "voice_end": 291.8,
+   "film_start": 262.6,
+   "film_end": 291.8,
+   "dur": 29.2,
+   "first": "рискует закончиться раньше сро",
+   "repliki": [
+    26,
+    27
+   ]
+  },
+  {
+   "id": "13",
+   "part": "01",
+   "para": 12,
+   "insert": 0.0,
+   "voice_start": 291.8,
+   "voice_end": 315.0,
+   "film_start": 291.8,
+   "film_end": 315.0,
+   "dur": 23.2,
+   "first": "Теперь у украинского руководст",
+   "repliki": [
+    28,
+    29
+   ]
+  },
+  {
+   "id": "14",
+   "part": "01",
+   "para": 13,
+   "insert": 0.0,
+   "voice_start": 315.0,
+   "voice_end": 339.0,
+   "film_start": 315.0,
+   "film_end": 339.0,
+   "dur": 24.0,
+   "first": "Дополнительный кредит ещё нужн",
+   "repliki": [
+    30,
+    31
+   ]
+  },
+  {
+   "id": "15",
+   "part": "01",
+   "para": 14,
+   "insert": 0.0,
+   "voice_start": 339.0,
+   "voice_end": 374.6,
+   "film_start": 339.0,
+   "film_end": 374.6,
+   "dur": 35.6,
+   "first": "во Франции, Италии и Польше. У",
+   "repliki": [
+    32,
+    33,
+    34
+   ]
+  },
+  {
+   "id": "16",
+   "part": "01",
+   "para": 15,
+   "insert": 0.0,
+   "voice_start": 374.6,
+   "voice_end": 409.0,
+   "film_start": 374.6,
+   "film_end": 409.0,
+   "dur": 34.4,
+   "first": "что она не обуза, которую Евро",
+   "repliki": [
+    35,
+    36,
+    37
+   ]
+  },
+  {
+   "id": "17",
+   "part": "01",
+   "para": 16,
+   "insert": 0.0,
+   "voice_start": 409.0,
+   "voice_end": 432.6,
+   "film_start": 409.0,
+   "film_end": 432.6,
+   "dur": 23.6,
+   "first": "как меняются условия этой помо",
+   "repliki": [
+    38,
+    39
+   ]
+  },
+  {
+   "id": "18",
+   "part": "01",
+   "para": 17,
+   "insert": 0.0,
+   "voice_start": 432.6,
+   "voice_end": 456.9,
+   "film_start": 432.6,
+   "film_end": 456.9,
+   "dur": 24.3,
+   "first": "договорился с украинским прави",
+   "repliki": [
+    40,
+    41
+   ]
+  },
+  {
+   "id": "19",
+   "part": "01",
+   "para": 18,
+   "insert": 0.0,
+   "voice_start": 456.9,
+   "voice_end": 479.8,
+   "film_start": 456.9,
+   "film_end": 479.8,
+   "dur": 22.9,
+   "first": "Простите, а сколько, кстати, у",
+   "repliki": [
+    42,
+    43
+   ]
+  },
+  {
+   "id": "20",
+   "part": "01",
+   "para": 19,
+   "insert": 0.0,
+   "voice_start": 479.8,
+   "voice_end": 504.8,
+   "film_start": 479.8,
+   "film_end": 504.8,
+   "dur": 25.0,
+   "first": "и среди них найдутся люди, кот",
+   "repliki": [
+    44,
+    45
+   ]
+  },
+  {
+   "id": "21",
+   "part": "01",
+   "para": 20,
+   "insert": 0.0,
+   "voice_start": 504.8,
+   "voice_end": 537.7,
+   "film_start": 504.8,
+   "film_end": 537.7,
+   "dur": 32.9,
+   "first": "У МВФ есть даты. У европейцев ",
+   "repliki": [
+    46,
+    47,
+    48
+   ]
+  },
+  {
+   "id": "22",
+   "part": "01",
+   "para": 21,
+   "insert": 0.0,
+   "voice_start": 537.7,
+   "voice_end": 567.3,
+   "film_start": 537.7,
+   "film_end": 567.3,
+   "dur": 29.6,
+   "first": "И когда Рютте спросили, законч",
+   "repliki": [
+    49,
+    50
+   ]
+  },
+  {
+   "id": "23",
+   "part": "01",
+   "para": 22,
+   "insert": 0.0,
+   "voice_start": 567.3,
+   "voice_end": 590.8,
+   "film_start": 567.3,
+   "film_end": 590.8,
+   "dur": 23.5,
+   "first": "Рютте также заявил, что прямог",
+   "repliki": [
+    51,
+    52
+   ]
+  },
+  {
+   "id": "24",
+   "part": "01",
+   "para": 23,
+   "insert": 0.0,
+   "voice_start": 590.8,
+   "voice_end": 617.5,
+   "film_start": 590.8,
+   "film_end": 617.5,
+   "dur": 26.7,
+   "first": "О размере конкретного американ",
+   "repliki": [
+    53,
+    54
+   ]
+  },
+  {
+   "id": "25",
+   "part": "01",
+   "para": 24,
+   "insert": 0.0,
+   "voice_start": 617.5,
+   "voice_end": 634.63,
+   "film_start": 617.5,
+   "film_end": 634.63,
+   "dur": 17.13,
+   "first": "Ведь если в Киеве рассчитывают",
+   "repliki": [
+    55
+   ]
+  }
+ ]
+}
