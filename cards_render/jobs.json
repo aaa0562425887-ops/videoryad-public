@@ -1,0 +1,17 @@
+[
+ {
+  "scene": 11,
+  "view": "karta_brifing",
+  "card_view": "karta_brifing",
+  "dur": 9.7,
+  "anim": 9.7,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "Путин заявил, что Россия никогда в американские выборы",
+   "accent": "Россия",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ }
+]
