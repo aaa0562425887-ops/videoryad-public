@@ -1,0 +1,92 @@
+{
+ "12": {
+  "klip": "images/scene_012.mp4",
+  "kogda": "2026-12-25 12:33",
+  "md5": "86fccd90e4d85bd12060f3d1811570dd",
+  "vid": "charts.cartogram"
+ },
+ "14": {
+  "klip": "images/scene_014.mp4",
+  "kogda": "2026-12-25 12:33",
+  "md5": "5c5899941d6e7d8958e8af75455006d0",
+  "vid": "sceny.kreslo"
+ },
+ "16": {
+  "klip": "images/scene_016.mp4",
+  "kogda": "2026-12-25 12:33",
+  "md5": "6ccd3c4df0c6674a6aece799a414e38a",
+  "vid": "otbivka"
+ },
+ "18": {
+  "klip": "images/scene_018.mp4",
+  "kogda": "2026-12-25 12:33",
+  "md5": "f8bcf20ddc1156dc21cacd6a7b2688ed",
+  "vid": "sceny.lenta"
+ },
+ "21": {
+  "klip": "images/scene_021.mp4",
+  "kogda": "2026-12-25 12:33",
+  "md5": "a748520f5f9b2d7636f59dc4aeb9d5ff",
+  "vid": "sceny.prolog"
+ },
+ "35": {
+  "klip": "images/scene_035.mp4",
+  "kogda": "2026-12-25 12:33",
+  "md5": "7f2d98a06b54a5ca7233e3ac3f9bd02d",
+  "vid": "sceny.prohod"
+ },
+ "37": {
+  "klip": "images/scene_037.mp4",
+  "kogda": "2026-12-25 12:33",
+  "md5": "a972ae14bc538fdef62c3982884a518e",
+  "vid": "polosy"
+ },
+ "44": {
+  "klip": "images/scene_044.mp4",
+  "kogda": "2026-12-25 12:33",
+  "md5": "2045a056b9d50735caa8dcbef733756d",
+  "vid": "shkala_vremeni"
+ },
+ "45": {
+  "klip": "images/scene_045.mp4",
+  "kogda": "2026-12-25 12:33",
+  "md5": "f0bd4f45bb3439f20efae4fe6c4d2f4c",
+  "vid": "zal_slova"
+ },
+ "46": {
+  "klip": "images/scene_046.mp4",
+  "kogda": "2026-12-25 12:33",
+  "md5": "e5b79b1baf60ec766548f17dda28fdf7",
+  "vid": "sceny.globus_map"
+ },
+ "47": {
+  "klip": "images/scene_047.mp4",
+  "kogda": "2026-12-25 12:33",
+  "md5": "5d7b54cc260c5914beb0783dd11fb526",
+  "vid": "zal_pol"
+ },
+ "51": {
+  "klip": "images/scene_051.mp4",
+  "kogda": "2026-12-25 12:33",
+  "md5": "fb9e92bda843a1875c2a42724f703c91",
+  "vid": "zal_g18"
+ },
+ "55": {
+  "klip": "images/scene_055.mp4",
+  "kogda": "2026-12-25 12:33",
+  "md5": "ee6750c7e027896820d7b624011f89d9",
+  "vid": "zal_g44"
+ },
+ "6": {
+  "klip": "images/scene_006.mp4",
+  "kogda": "2026-12-25 12:33",
+  "md5": "60281c7f74afa69e9480ab016842fc4b",
+  "vid": "zal"
+ },
+ "8": {
+  "klip": "images/scene_008.mp4",
+  "kogda": "2026-12-25 12:33",
+  "md5": "7db4eda44e1e0249047d93a86d852d45",
+  "vid": "charts.network"
+ }
+}
