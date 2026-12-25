@@ -1,0 +1,31 @@
+[
+ {
+  "scene": 2,
+  "view": "tezisy_kartinka",
+  "card_view": "tezisy_kartinka",
+  "dur": 8.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "kick": "Два времени",
+   "title": "ЧЬИ ЧАСЫ БЫСТРЕЕ?",
+   "items": [
+    {
+     "text": "МОСКВА — МИР НА ВЕКА",
+     "photo": ""
+    },
+    {
+     "text": "ЗАПОРОЖЬЕ — ОДИН ВЫЕЗД",
+     "photo": ""
+    },
+    {
+     "text": "ЖИТЕЛИ СЧИТАЮТ ОСТАВШИЕСЯ ДОРОГИ",
+     "photo": ""
+    }
+   ],
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ }
+]
