@@ -1,0 +1,15 @@
+{
+ "scene": 27,
+ "view": "torn_split.torn_split",
+ "card_view": "torn",
+ "dur": 12.45,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "a_path": "cards/photo/card_027.jpg",
+  "b_path": "cards/photo/card_027_2.jpg",
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}
