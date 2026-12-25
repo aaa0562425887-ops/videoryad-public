@@ -1,0 +1,29 @@
+{
+ "scene": 46,
+ "view": "sceny.globus_map",
+ "mode": "cli",
+ "script": "sceny_cli.py",
+ "dur": 13.1,
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "cfg": {
+  "view": "globus",
+  "seconds": 13.1,
+  "fps": 30,
+  "t0": 0.0,
+  "kwargs": {
+   "text": "Соцсети под контролем налоговой",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "dur": 13.1,
+   "region": "Украина"
+  }
+ },
+ "kwargs": {
+  "text": "Соцсети под контролем налоговой",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "dur": 13.1,
+  "region": "Украина"
+ }
+}

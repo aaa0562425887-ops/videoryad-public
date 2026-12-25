@@ -1,0 +1,21 @@
+{
+ "scene": 12,
+ "view": "charts.cartogram",
+ "card_view": "map",
+ "dur": 9.7,
+ "anim": 9.7,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "data": [
+   "Украина"
+  ],
+  "kick": "Американские выборы",
+  "title": "Европа и Украина",
+  "accent": [
+   "Украина"
+  ],
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}
