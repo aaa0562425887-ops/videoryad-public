@@ -1,0 +1,18 @@
+{
+ "scene": 45,
+ "view": "zal_slova",
+ "card_view": "zal_slova",
+ "dur": 12.6,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "dur": 12.6,
+  "sheets": [],
+  "text": "Налоговая добралась до соцсетей",
+  "na_polu": "Фото и публикации",
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}
