@@ -1,0 +1,18 @@
+{
+ "scene": 24,
+ "view": "zal_shkala",
+ "card_view": "zal_shkala",
+ "dur": 12.0,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "dur": 12.0,
+  "sheets": [],
+  "text": "Скорость реактивной Герани, км/ч",
+  "value": "600",
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "scene": 39,
+ "view": "zal_schetchik",
+ "card_view": "zal_schetchik",
+ "dur": 12.4,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "dur": 12.4,
+  "sheets": [],
+  "text": "Военных подключений связи",
+  "value": "3500",
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}
