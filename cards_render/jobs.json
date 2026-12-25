@@ -1,0 +1,140 @@
+[
+ {
+  "scene": 17,
+  "view": "oskolki.oskolki",
+  "card_view": "oskolki",
+  "dur": 9.7,
+  "anim": 9.7,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "kadry": [
+    "card_017.jpg",
+    "card_017_2.jpg"
+   ],
+   "flagi": [
+    "US",
+    "CN"
+   ],
+   "karta": "Украина",
+   "text": "Трампа или всё таки собирается с ним договариваться? Давайте посмотрим на этот политический расчёт ещё с одной стороны. В Конгрессе решаются одни вопросы, в администрации президента другие,",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 19,
+  "view": "neon_foto",
+  "card_view": "neon_foto",
+  "mode": "cli",
+  "script": "neon_cli.py",
+  "dur": 9.7,
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "cfg": {
+   "spec": {
+    "effects": [
+     "1"
+    ],
+    "box": "",
+    "title": "Беспилотник-перехватчик",
+    "value": "",
+    "channel": "МАТРИЦА ВЛАСТИ",
+    "dur": 9.7
+   },
+   "seconds": 9.7,
+   "kwargs": {
+    "photo": "card_019.jpg",
+    "channel": "МАТРИЦА ВЛАСТИ",
+    "dur": 9.7,
+    "watermark": "МАТРИЦА ВЛАСТИ"
+   }
+  },
+  "kwargs": {
+   "photo": "card_019.jpg",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 9.7,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 24,
+  "view": "zal_shkala",
+  "card_view": "zal_shkala",
+  "dur": 12.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 12.0,
+   "sheets": [],
+   "text": "Скорость реактивной Герани, км/ч",
+   "value": "600",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 39,
+  "view": "zal_schetchik",
+  "card_view": "zal_schetchik",
+  "dur": 12.4,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 12.4,
+   "sheets": [],
+   "text": "Военных подключений связи",
+   "value": "3500",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 52,
+  "view": "zal_ekran",
+  "card_view": "zal_ekran",
+  "dur": 11.8,
+  "anim": 11.8,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 11.8,
+   "sheets": [
+    "КОНТРАКТЫ",
+    "ПРЯМОЙ ЭФИР"
+   ],
+   "text": "Контракты под вопросом",
+   "say": "Как заключались договоры?",
+   "author": "Вопрос",
+   "role": "к властям",
+   "source": "эфир, декабрь 2026",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 53,
+  "view": "zal_efir",
+  "card_view": "zal_efir",
+  "dur": 12.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 12.6,
+   "sheets": [],
+   "text": "Проверка контрактов",
+   "say": "Сколько денег выделили и приняли?",
+   "author": "Вопрос",
+   "role": "к властям",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ }
+]
