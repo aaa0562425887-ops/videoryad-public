@@ -1,0 +1,35 @@
+{
+ "scene": 19,
+ "view": "neon_foto",
+ "card_view": "neon_foto",
+ "mode": "cli",
+ "script": "neon_cli.py",
+ "dur": 9.7,
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "cfg": {
+  "spec": {
+   "effects": [
+    "1"
+   ],
+   "box": "",
+   "title": "Беспилотник-перехватчик",
+   "value": "",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 9.7
+  },
+  "seconds": 9.7,
+  "kwargs": {
+   "photo": "cards/photo/card_019.jpg",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 9.7,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ "kwargs": {
+  "photo": "cards/photo/card_019.jpg",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "dur": 9.7,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}
