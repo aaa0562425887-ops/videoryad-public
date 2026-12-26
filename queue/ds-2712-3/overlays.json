@@ -1,0 +1,93 @@
+{
+ "anchor": "top",
+ "1": {
+  "text": {
+   "words": "ВЕСЬ МИР ЗА СПИНОЙ",
+   "color": "white",
+   "pos": "tc"
+  },
+  "sound": "pop",
+  "at": 1.5
+ },
+ "8": {
+  "text": {
+   "words": "К ВЕЧЕРУ — АГЕНТ",
+   "color": "red",
+   "pos": "mc"
+  },
+  "sound": "mashinka",
+  "at": 1.5
+ },
+ "10": {
+  "text": {
+   "words": "300–500 ДОЛЛАРОВ",
+   "color": "white",
+   "pos": "tc"
+  },
+  "sound": "pop",
+  "at": 1.5
+ },
+ "13": {
+  "text": {
+   "words": "САМИ СОЗДАЮТ",
+   "color": "red",
+   "pos": "mc"
+  },
+  "sound": "mashinka",
+  "at": 1.5
+ },
+ "21": {
+  "text": {
+   "words": "КТО ПИСАЛ?",
+   "color": "white",
+   "pos": "tc"
+  },
+  "sound": "pop",
+  "at": 1.5
+ },
+ "26": {
+  "text": {
+   "words": "СВОИ ЛЮДИ",
+   "color": "red",
+   "pos": "mc"
+  },
+  "sound": "mashinka",
+  "at": 1.5
+ },
+ "36": {
+  "text": {
+   "words": "СДАЮТ СОЮЗНИКОВ",
+   "color": "red",
+   "pos": "mc"
+  },
+  "sound": "mashinka",
+  "at": 1.5
+ },
+ "43": {
+  "text": {
+   "words": "ПОИМЁННО",
+   "color": "white",
+   "pos": "tc"
+  },
+  "sound": "pop",
+  "at": 1.5
+ },
+ "49": {
+  "text": {
+   "words": "ВНУТРЕННИЕ ВРАГИ",
+   "color": "red",
+   "pos": "mc"
+  },
+  "sound": "mashinka",
+  "at": 1.5
+ },
+ "55": {
+  "text": {
+   "words": "ПО СУЩЕСТВУ?",
+   "color": "white",
+   "pos": "tc"
+  },
+  "sound": "pop",
+  "at": 1.5
+ }
+}
