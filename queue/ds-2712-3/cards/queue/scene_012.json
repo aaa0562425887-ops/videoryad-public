@@ -1,0 +1,15 @@
+{
+ "scene": 12,
+ "view": "karta_brifing",
+ "card_view": "karta_brifing",
+ "dur": 11.36,
+ "anim": 11.36,
+ "tail_zoom": 0.045,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "text": "И именно эта переписка потом становится материалом уголовного дела",
+  "accent": "материалом",
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "scene": 29,
+ "view": "film.film_strip",
+ "card_view": "film",
+ "dur": 11.83,
+ "anim": 11.83,
+ "tail_zoom": 0.045,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "shots": [
+   "cards/photo/card_029.jpg",
+   "cards/photo/card_029_2.jpg",
+   "cards/photo/card_029_3.jpg",
+   "cards/photo/card_029_4.jpg"
+  ],
+  "title": "УКРАИНСКОЙ",
+  "captions": [
+   "Кабинет-Министров-",
+   "Кабинет-Министров-",
+   "Кабинет-Министров-",
+   "Кабинет-Министров-"
+  ],
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+ }
+}
