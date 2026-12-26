@@ -212,7 +212,7 @@ def _registry():
     # и уезжает в облако той же посылкой (`cards_cloud.py`). Импорт мягкий:
     # не встал numpy или не доехал шрифт — падает один вид, а не весь шард.
     # ОСКОЛКИ и ПРИЦЕЛ (14.12.2026): импорт мягкий — падает один вид, не шард.
-    for _m in ("oskolki", "pritsel"):
+    for _m in ("oskolki", "pritsel", "novye_2612"):   # novye_2612 — восемь видов 26.12.2026
         try:
             reg[_m] = __import__(_m)
         except Exception as exc:

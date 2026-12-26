@@ -110,6 +110,24 @@
   }
  },
  {
+  "scene": 907,
+  "view": "publikaciya",
+  "card_view": "publikaciya",
+  "dur": 6.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "ПЕРЕВОД",
+  "channel": "ПЕРЕВОД с ДИПЛОМАТИЧЕСКОГО",
+  "kwargs": {
+   "text": "Путин говорит о вечном мире, но даёт понять, что намерен продолжать захват украинских земель. Это не вечный мир, а вечная российская ложь",
+   "title": "Запись в соцсети, 25 декабря",
+   "author": "Андрей Сибига",
+   "role": "@andrii_sybiha",
+   "source": "25 дек. 2026",
+   "watermark": "ПЕРЕВОД"
+  }
+ },
+ {
   "scene": 908,
   "view": "kto_podpishet",
   "card_view": "kto_podpishet",
