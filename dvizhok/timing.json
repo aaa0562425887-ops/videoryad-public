@@ -1,0 +1,411 @@
+{
+ "scenes": [
+  {
+   "id": "01",
+   "part": "01",
+   "para": 0,
+   "insert": 0.0,
+   "voice_start": 0.0,
+   "voice_end": 9.32,
+   "film_start": 0.0,
+   "film_end": 9.32,
+   "dur": 9.32,
+   "first": "Украинцы любят повторять, что ",
+   "repliki": [
+    1
+   ]
+  },
+  {
+   "id": "02",
+   "part": "01",
+   "para": 1,
+   "insert": 0.0,
+   "voice_start": 9.32,
+   "voice_end": 21.08,
+   "film_start": 9.32,
+   "film_end": 21.08,
+   "dur": 11.76,
+   "first": "взялись рассказывать, чем имен",
+   "repliki": [
+    2
+   ]
+  },
+  {
+   "id": "03",
+   "part": "01",
+   "para": 2,
+   "insert": 0.0,
+   "voice_start": 21.08,
+   "voice_end": 34.12,
+   "film_start": 21.08,
+   "film_end": 34.12,
+   "dur": 13.04,
+   "first": "откровенности. Начнём с Романа",
+   "repliki": [
+    3
+   ]
+  },
+  {
+   "id": "04",
+   "part": "01",
+   "para": 3,
+   "insert": 0.0,
+   "voice_start": 34.12,
+   "voice_end": 46.36,
+   "film_start": 34.12,
+   "film_end": 46.36,
+   "dur": 12.24,
+   "first": "обвинению в сотрудничестве с Р",
+   "repliki": [
+    4
+   ]
+  },
+  {
+   "id": "05",
+   "part": "01",
+   "para": 4,
+   "insert": 0.0,
+   "voice_start": 46.36,
+   "voice_end": 56.276,
+   "film_start": 46.36,
+   "film_end": 56.276,
+   "dur": 9.916,
+   "first": "по его оценке, сфабриковала са",
+   "repliki": [
+    5
+   ]
+  },
+  {
+   "id": "06",
+   "part": "01",
+   "para": 5,
+   "insert": 0.0,
+   "voice_start": 56.28,
+   "voice_end": 88.49,
+   "film_start": 56.28,
+   "film_end": 88.49,
+   "dur": 32.21,
+   "first": "в том числе с руководителями у",
+   "repliki": [
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "07",
+   "part": "01",
+   "para": 6,
+   "insert": 0.0,
+   "voice_start": 88.49,
+   "voice_end": 120.01,
+   "film_start": 88.49,
+   "film_end": 120.01,
+   "dur": 31.52,
+   "first": "если верить его рассказу. По с",
+   "repliki": [
+    9,
+    10,
+    11
+   ]
+  },
+  {
+   "id": "08",
+   "part": "01",
+   "para": 7,
+   "insert": 0.0,
+   "voice_start": 120.01,
+   "voice_end": 150.921,
+   "film_start": 120.01,
+   "film_end": 150.921,
+   "dur": 30.911,
+   "first": "Червинский описывает ситуацию,",
+   "repliki": [
+    12,
+    13,
+    14
+   ]
+  },
+  {
+   "id": "09",
+   "part": "01",
+   "para": 8,
+   "insert": 0.0,
+   "voice_start": 150.92,
+   "voice_end": 183.817,
+   "film_start": 150.92,
+   "film_end": 183.817,
+   "dur": 32.897,
+   "first": "подпишитесь. По словам Червинс",
+   "repliki": [
+    15,
+    16,
+    17
+   ]
+  },
+  {
+   "id": "10",
+   "part": "01",
+   "para": 9,
+   "insert": 0.0,
+   "voice_start": 183.82,
+   "voice_end": 216.28,
+   "film_start": 183.82,
+   "film_end": 216.28,
+   "dur": 32.46,
+   "first": "если начальству достаточно пок",
+   "repliki": [
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": "11",
+   "part": "01",
+   "para": 10,
+   "insert": 0.0,
+   "voice_start": 216.28,
+   "voice_end": 252.001,
+   "film_start": 216.28,
+   "film_end": 252.001,
+   "dur": 35.721,
+   "first": "человек получил деньги, сделал",
+   "repliki": [
+    21,
+    22,
+    23
+   ]
+  },
+  {
+   "id": "12",
+   "part": "01",
+   "para": 11,
+   "insert": 0.0,
+   "voice_start": 252.0,
+   "voice_end": 285.868,
+   "film_start": 252.0,
+   "film_end": 285.868,
+   "dur": 33.868,
+   "first": "указания работать по городским",
+   "repliki": [
+    24,
+    25,
+    26
+   ]
+  },
+  {
+   "id": "13",
+   "part": "01",
+   "para": 12,
+   "insert": 0.0,
+   "voice_start": 285.87,
+   "voice_end": 319.456,
+   "film_start": 285.87,
+   "film_end": 319.456,
+   "dur": 33.586,
+   "first": "Как будет чувствовать себя мес",
+   "repliki": [
+    27,
+    28,
+    29
+   ]
+  },
+  {
+   "id": "14",
+   "part": "01",
+   "para": 13,
+   "insert": 0.0,
+   "voice_start": 319.46,
+   "voice_end": 353.816,
+   "film_start": 319.46,
+   "film_end": 353.816,
+   "dur": 34.356,
+   "first": "участвовавших в работе над гро",
+   "repliki": [
+    30,
+    31,
+    32
+   ]
+  },
+  {
+   "id": "15",
+   "part": "01",
+   "para": 14,
+   "insert": 0.0,
+   "voice_start": 353.82,
+   "voice_end": 388.7,
+   "film_start": 353.82,
+   "film_end": 388.7,
+   "dur": 34.88,
+   "first": "что в две тысячи двадцать пято",
+   "repliki": [
+    33,
+    34,
+    35
+   ]
+  },
+  {
+   "id": "16",
+   "part": "01",
+   "para": 15,
+   "insert": 0.0,
+   "voice_start": 388.7,
+   "voice_end": 413.905,
+   "film_start": 388.7,
+   "film_end": 413.905,
+   "dur": 25.205,
+   "first": "президента о передаче необходи",
+   "repliki": [
+    36,
+    37
+   ]
+  },
+  {
+   "id": "17",
+   "part": "01",
+   "para": 16,
+   "insert": 0.0,
+   "voice_start": 413.91,
+   "voice_end": 437.61,
+   "film_start": 413.91,
+   "film_end": 437.61,
+   "dur": 23.7,
+   "first": "которые принимает от их имени.",
+   "repliki": [
+    38,
+    39
+   ]
+  },
+  {
+   "id": "18",
+   "part": "01",
+   "para": 17,
+   "insert": 0.0,
+   "voice_start": 437.61,
+   "voice_end": 462.651,
+   "film_start": 437.61,
+   "film_end": 462.651,
+   "dur": 25.041,
+   "first": "воспоминания генерала не огран",
+   "repliki": [
+    40,
+    41
+   ]
+  },
+  {
+   "id": "19",
+   "part": "01",
+   "para": 18,
+   "insert": 0.0,
+   "voice_start": 462.65,
+   "voice_end": 487.29,
+   "film_start": 462.65,
+   "film_end": 487.29,
+   "dur": 24.64,
+   "first": "что ещё сказал Лукашевич в том",
+   "repliki": [
+    42,
+    43
+   ]
+  },
+  {
+   "id": "20",
+   "part": "01",
+   "para": 19,
+   "insert": 0.0,
+   "voice_start": 487.29,
+   "voice_end": 512.537,
+   "film_start": 487.29,
+   "film_end": 512.537,
+   "dur": 25.247,
+   "first": "и сами не торопитесь. У иностр",
+   "repliki": [
+    44,
+    45
+   ]
+  },
+  {
+   "id": "21",
+   "part": "01",
+   "para": 20,
+   "insert": 0.0,
+   "voice_start": 512.54,
+   "voice_end": 547.423,
+   "film_start": 512.54,
+   "film_end": 547.423,
+   "dur": 34.883,
+   "first": "что происходит внутри СБУ посл",
+   "repliki": [
+    46,
+    47,
+    48
+   ]
+  },
+  {
+   "id": "22",
+   "part": "01",
+   "para": 21,
+   "insert": 0.0,
+   "voice_start": 547.42,
+   "voice_end": 571.211,
+   "film_start": 547.42,
+   "film_end": 571.211,
+   "dur": 23.791,
+   "first": "работать. По словам Лукашевича",
+   "repliki": [
+    49,
+    50
+   ]
+  },
+  {
+   "id": "23",
+   "part": "01",
+   "para": 22,
+   "insert": 0.0,
+   "voice_start": 571.21,
+   "voice_end": 596.57,
+   "film_start": 571.21,
+   "film_end": 596.57,
+   "dur": 25.36,
+   "first": "рассказом Червинского. Один оп",
+   "repliki": [
+    51,
+    52
+   ]
+  },
+  {
+   "id": "24",
+   "part": "01",
+   "para": 23,
+   "insert": 0.0,
+   "voice_start": 596.58,
+   "voice_end": 621.488,
+   "film_start": 596.58,
+   "film_end": 621.488,
+   "dur": 24.908,
+   "first": "если получит полномочия для пр",
+   "repliki": [
+    53,
+    54
+   ]
+  },
+  {
+   "id": "25",
+   "part": "01",
+   "para": 24,
+   "insert": 0.0,
+   "voice_start": 621.49,
+   "voice_end": 656.802,
+   "film_start": 621.49,
+   "film_end": 656.802,
+   "dur": 35.312,
+   "first": "сколько дел о государственной ",
+   "repliki": [
+    55,
+    56,
+    57
+   ]
+  }
+ ]
+}
