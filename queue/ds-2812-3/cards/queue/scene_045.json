@@ -1,0 +1,22 @@
+{
+ "scene": 45,
+ "view": "video_okno.video_okno",
+ "card_view": "video_okno",
+ "dur": 11.9,
+ "anim": 11.9,
+ "tail_zoom": 0.045,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "video": "cards/photo/card_045.mp4",
+  "rows": [
+   "Расчёт строится на возвращении пяти миллионов беженцев после войны"
+  ],
+  "caption": "Экс-генпрокурор Юрий Луценко: в стране осталось 21 миллион человек",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "side": "right",
+  "map_span": 14.0,
+  "dur": 11.9,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+ }
+}
