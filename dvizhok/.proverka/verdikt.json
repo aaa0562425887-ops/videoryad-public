@@ -1,10 +1,10 @@
 {
  "отпечатки": {
   "kadry/r_038.mp4": "c32152a55a1968d69d6647ba2788b553",
-  "kartochki/scene_003.mp4": "b3b9e6de5f7555aa74fb5811ceca6d89",
-  "kartochki/scene_009.mp4": "a852fdbde401147420fc661dd870adee",
+  "kadry/r_003.mp4": "b3b9e6de5f7555aa74fb5811ceca6d89",
+  "kadry/r_004.jpg": "101bccebc9c1a3d3c0970f054ee24aff",
   "kadry/r_002.mp4": "0607ad16648825354fc5d17d6d0f9134",
-  "kartochki/scene_010.mp4": "3dc8245a8efc727e39098ee940525d28",
+  "kartochki/scene_010.mp4": "82a6437ad9604b65b4ee43bd9bdb9eac",
   "kadry/r_006.jpg": "4c0400148dc04df9364254c1585a7a02",
   "kadry/r_005.jpg": "84e9127a5e5e1343ac95b45fa7d676c4",
   "kartochki/scene_012.mp4": "d52794c4a9602d5898b98a3f6708d972",
@@ -12,12 +12,6 @@
   "kadry/r_008.jpg": "09a690383928d581ca13067906ad36a9",
   "kartochki/scene_011.mp4": "f6be7e278c609649d3669b4c47a81d23"
  },
- "bad": [
-  "kadry/r_001.jpg",
-  "kadry/r_004.jpg",
-  "kadry/r_015.jpg",
-  "kadry/r_019.jpg",
-  "kadry/r_022.jpg"
- ],
- "ts": "2026-12-27 13:02"
+ "bad": [],
+ "ts": "2026-12-27 20:24"
 }

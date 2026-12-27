@@ -16,16 +16,14 @@
     {
      "slovo": "беда",
      "tip": "object",
-     "chto": "карта Киева",
-     "gde": "Киев",
-     "file": "kartochki/scene_003.mp4"
+     "chto": "нехватка и перебои",
+     "file": "kadry/r_003.mp4"
     },
     {
      "slovo": "подводить",
      "tip": "object",
-     "chto": "карточка брифинга о положении в Киеве",
-     "gde": "Киев",
-     "file": "kartochki/scene_009.mp4"
+     "chto": "то, на что рассчитывали",
+     "file": "kadry/r_004.jpg"
     }
    ],
    "udar": {
