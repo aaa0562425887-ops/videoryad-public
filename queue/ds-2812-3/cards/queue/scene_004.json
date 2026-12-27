@@ -1,0 +1,23 @@
+{
+ "scene": 4,
+ "view": "dva_slova_razlom",
+ "card_view": "dva_slova_razlom",
+ "dur": 9.7,
+ "anim": 9.7,
+ "tail_zoom": 0.0,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "text": "Ограничения коснулись не только военных",
+  "seconds": 9.7,
+  "top": {
+   "text": "СВЯЗЬ",
+   "source": ""
+  },
+  "bottom": {
+   "text": "ПОД КОНТРОЛЕМ",
+   "source": ""
+  },
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+ }
+}
