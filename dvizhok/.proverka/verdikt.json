@@ -12,6 +12,12 @@
   "kadry/r_008.jpg": "09a690383928d581ca13067906ad36a9",
   "kartochki/scene_011.mp4": "f6be7e278c609649d3669b4c47a81d23"
  },
- "bad": [],
- "ts": "2026-12-27 12:59"
+ "bad": [
+  "kadry/r_001.jpg",
+  "kadry/r_004.jpg",
+  "kadry/r_015.jpg",
+  "kadry/r_019.jpg",
+  "kadry/r_022.jpg"
+ ],
+ "ts": "2026-12-27 13:02"
 }
