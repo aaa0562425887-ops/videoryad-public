@@ -1,0 +1,18 @@
+{
+ "scene": 16,
+ "view": "marshrut_stolic",
+ "card_view": "marshrut_stolic",
+ "dur": 11.7,
+ "anim": 11.7,
+ "tail_zoom": 0.0,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "title": "Удары по логистике",
+  "tochki": [
+   "Днепр=34.98,48.46"
+  ],
+  "seconds": 11.7,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+ }
+}

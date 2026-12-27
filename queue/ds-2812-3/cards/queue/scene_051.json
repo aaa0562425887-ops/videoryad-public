@@ -1,0 +1,17 @@
+{
+ "scene": 51,
+ "view": "perevod_termina",
+ "card_view": "perevod_termina",
+ "dur": 11.9,
+ "anim": 11.9,
+ "tail_zoom": 0.0,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "text": "Стране придётся иметь дело с новым отъездом",
+  "author": "Луценко",
+  "fix": "массовый выезд граждан после войны",
+  "seconds": 11.9,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+ }
+}
