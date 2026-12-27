@@ -1,0 +1,183 @@
+[
+ {
+  "scene": 921,
+  "view": "udar_i_obekt",
+  "card_view": "udar_i_obekt",
+  "dur": 6.0,
+  "anim": 6.0,
+  "tail_zoom": 0.0,
+  "watermark": "ПЕРЕВОД",
+  "channel": "ПЕРЕВОД с ДИПЛОМАТИЧЕСКОГО",
+  "kwargs": {
+   "kick": "четыре километра по прямой",
+   "title": "Расстояние до цели",
+   "tochki": [
+    "Краматорск=48.72,37.58"
+   ],
+   "seconds": 6.0,
+   "watermark": "ПЕРЕВОД"
+  }
+ },
+ {
+  "scene": 922,
+  "view": "kolco_doli",
+  "card_view": "kolco_doli",
+  "dur": 6.0,
+  "anim": 6.0,
+  "tail_zoom": 0.0,
+  "watermark": "ПЕРЕВОД",
+  "channel": "ПЕРЕВОД с ДИПЛОМАТИЧЕСКОГО",
+  "kwargs": {
+   "text": "удерживают ВСУ|по оценке Путина",
+   "kick": "остальное — под контролем РФ",
+   "title": "Донецкая область",
+   "value": "8 %",
+   "seconds": 6.0,
+   "watermark": "ПЕРЕВОД"
+  }
+ },
+ {
+  "scene": 923,
+  "view": "gazeta_shapka",
+  "card_view": "gazeta_shapka",
+  "dur": 6.0,
+  "anim": 6.0,
+  "tail_zoom": 0.0,
+  "watermark": "ПЕРЕВОД",
+  "channel": "ПЕРЕВОД с ДИПЛОМАТИЧЕСКОГО",
+  "kwargs": {
+   "text": "Еврейская община Запорожья готовит срочную эвакуацию",
+   "title": "Что пишет пресса",
+   "author": "25 декабря 2026",
+   "source": "The Jerusalem Post",
+   "seconds": 6.0,
+   "watermark": "ПЕРЕВОД"
+  }
+ },
+ {
+  "scene": 924,
+  "view": "rokirovka",
+  "card_view": "rokirovka",
+  "dur": 6.0,
+  "anim": 6.0,
+  "tail_zoom": 0.0,
+  "watermark": "ПЕРЕВОД",
+  "channel": "ПЕРЕВОД с ДИПЛОМАТИЧЕСКОГО",
+  "kwargs": {
+   "kick": "один фиксирует неудачу других",
+   "title": "Кто кого сменит",
+   "seconds": 6.0,
+   "top": {
+    "text": "Уиткофф · Кушнер",
+    "source": "вели переговоры"
+   },
+   "bottom": {
+    "text": "Рубио",
+    "source": "следующий этап?"
+   },
+   "watermark": "ПЕРЕВОД"
+  }
+ },
+ {
+  "scene": 925,
+  "view": "pesochnye_chasy",
+  "card_view": "pesochnye_chasy",
+  "dur": 6.0,
+  "anim": 6.0,
+  "tail_zoom": 0.0,
+  "watermark": "ПЕРЕВОД",
+  "channel": "ПЕРЕВОД с ДИПЛОМАТИЧЕСКОГО",
+  "kwargs": {
+   "title": "Две меры времени",
+   "rows": [
+    "Переговоры о вечном мире|годы",
+    "Дорога из Запорожья|часы"
+   ],
+   "seconds": 6.0,
+   "watermark": "ПЕРЕВОД"
+  }
+ },
+ {
+  "scene": 926,
+  "view": "zona_bezopasnosti",
+  "card_view": "zona_bezopasnosti",
+  "dur": 6.0,
+  "anim": 6.0,
+  "tail_zoom": 0.0,
+  "watermark": "ПЕРЕВОД",
+  "channel": "ПЕРЕВОД с ДИПЛОМАТИЧЕСКОГО",
+  "kwargs": {
+   "kick": "глубина названа Путиным",
+   "title": "Полоса вдоль границы",
+   "tochki": [
+    "Харьков=49.99,36.23"
+   ],
+   "rows": [
+    "ГРАНИЦА|34.0,51.9;35.0,51.6;36.0,51.1;37.0,50.7;38.0,50.3"
+   ],
+   "value": "30",
+   "seconds": 6.0,
+   "watermark": "ПЕРЕВОД"
+  }
+ },
+ {
+  "scene": 927,
+  "view": "schet_na_oplatu",
+  "card_view": "schet_na_oplatu",
+  "dur": 6.0,
+  "anim": 6.0,
+  "tail_zoom": 0.0,
+  "watermark": "ПЕРЕВОД",
+  "channel": "ПЕРЕВОД с ДИПЛОМАТИЧЕСКОГО",
+  "kwargs": {
+   "text": "Счёт налогоплательщикам ЕС",
+   "kick": "срок не назван",
+   "title": "Любой ценой",
+   "author": "90 млрд €",
+   "rows": [
+    "Вооружение|40 млрд €",
+    "Бюджетная поддержка|27 млрд €",
+    "Восстановление|13,5 млрд €"
+   ],
+   "seconds": 6.0,
+   "watermark": "ПЕРЕВОД"
+  }
+ },
+ {
+  "scene": 928,
+  "view": "srochno_plashka",
+  "card_view": "srochno_plashka",
+  "dur": 6.0,
+  "anim": 6.0,
+  "tail_zoom": 0.0,
+  "watermark": "ПЕРЕВОД",
+  "channel": "ПЕРЕВОД с ДИПЛОМАТИЧЕСКОГО",
+  "kwargs": {
+   "text": "Фон дер Ляйен: границу с Россией не допустить любой ценой",
+   "kick": "Срочно",
+   "seconds": 6.0,
+   "watermark": "ПЕРЕВОД"
+  }
+ },
+ {
+  "scene": 929,
+  "view": "slovar_karta",
+  "card_view": "slovar_karta",
+  "dur": 6.0,
+  "anim": 6.0,
+  "tail_zoom": 0.0,
+  "watermark": "ПЕРЕВОД",
+  "channel": "ПЕРЕВОД с ДИПЛОМАТИЧЕСКОГО",
+  "kwargs": {
+   "text": "Вечный мир",
+   "title": "Перевод с дипломатического",
+   "role": "сущ., дипл. · произносится в Кремле",
+   "rows": [
+    "По-дипломатически|соглашение, которое не отменит следующая власть",
+    "По-человечески|сначала решим, чья подпись законна"
+   ],
+   "seconds": 6.0,
+   "watermark": "ПЕРЕВОД"
+  }
+ }
+]
