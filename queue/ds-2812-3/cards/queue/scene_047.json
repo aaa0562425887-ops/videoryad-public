@@ -1,0 +1,20 @@
+{
+ "scene": 47,
+ "view": "vopros_tri_podzagolovka",
+ "card_view": "vopros_tri_podzagolovka",
+ "dur": 11.9,
+ "anim": 11.9,
+ "tail_zoom": 0.0,
+ "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+ "channel": "ДИПЛОМАТИЯ СИЛЫ",
+ "kwargs": {
+  "title": "Вы уверены, что пять миллионов вообще вернутся?",
+  "rows": [
+   "Пять миллионов",
+   "Сказать, что человека ждут",
+   "Увидеть его на украинской границе"
+  ],
+  "seconds": 11.9,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+ }
+}
