@@ -1,0 +1,70 @@
+{
+ "anchor": "top",
+ "4": {
+  "sound": "pop",
+  "at": 2.0
+ },
+ "5": {
+  "text": {
+   "words": "СЧЁТ НЕ СХОДИТСЯ",
+   "color": "yellow",
+   "pos": "tl"
+  },
+  "sound": "pop",
+  "at": 2.0
+ },
+ "6": {
+  "text": {
+   "words": "РУК НЕ ХВАТАЕТ",
+   "color": "red",
+   "pos": "tr"
+  },
+  "sound": "pop",
+  "at": 2.0
+ },
+ "7": {
+  "text": {
+   "words": "НЕ ВЕРНУТСЯ",
+   "color": "green",
+   "pos": "tl"
+  },
+  "sound": "pop",
+  "at": 2.0
+ },
+ "8": {
+  "text": {
+   "words": "ДЕНЕГ НЕТ",
+   "color": "white",
+   "pos": "tc"
+  },
+  "sound": "pop",
+  "at": 2.0
+ },
+ "13": {
+  "text": {
+   "words": "ФРОНТ ЖДЁТ ЛЮДЕЙ",
+   "color": "yellow",
+   "pos": "tr"
+  },
+  "sound": "pop",
+  "at": 2.0
+ },
+ "17": {
+  "text": {
+   "words": "ВРЕМЯ УХОДИТ",
+   "color": "red",
+   "pos": "tl"
+  },
+  "sound": "pop",
+  "at": 2.0
+ },
+ "19": {
+  "text": {
+   "words": "КТО ЗАПЛАТИТ",
+   "color": "green",
+   "pos": "tc"
+  },
+  "sound": "pop",
+  "at": 2.0
+ }
+}
