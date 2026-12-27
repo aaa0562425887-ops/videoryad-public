@@ -1,0 +1,25 @@
+[
+ {
+  "scene": 4,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 9.7,
+  "anim": 9.7,
+  "tail_zoom": 0.045,
+  "watermark": "ДИПЛОМАТИЯ СИЛЫ",
+  "channel": "ДИПЛОМАТИЯ СИЛЫ",
+  "kwargs": {
+   "video": "card_004.mp4",
+   "rows": [
+    "Ограничения для терминалов"
+   ],
+   "title": "СВЯЗЬ",
+   "caption": "Новые ограничения в работе терминалов спутниковой связи",
+   "channel": "ДИПЛОМАТИЯ СИЛЫ",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 9.7,
+   "watermark": "ДИПЛОМАТИЯ СИЛЫ"
+  }
+ }
+]
