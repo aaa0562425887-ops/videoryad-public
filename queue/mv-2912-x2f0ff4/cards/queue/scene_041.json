@@ -1,0 +1,14 @@
+{
+ "scene": 41,
+ "view": "marker_serif",
+ "card_view": "marker_serif",
+ "dur": 7.8,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "text": "Цена каждой следующей ошибки только растёт",
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "scene": 68,
+ "view": "silhouette",
+ "card_view": "silhouette",
+ "dur": 8.6,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "dur": 8.6,
+  "accent": "62-летний иностранец",
+  "title": "Имя и гражданство не раскрывают",
+  "kick": "Карлскуга",
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "fon": "cards/photo/fon_068.jpg"
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "scene": 87,
+ "view": "badge",
+ "card_view": "badge",
+ "dur": 8.8,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "dur": 8.8,
+  "accent": "СЧЕТА ЗА БЕЗОПАСНОСТЬ",
+  "kick": "Европа",
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "fon": "cards/photo/fon_087.jpg"
+ }
+}

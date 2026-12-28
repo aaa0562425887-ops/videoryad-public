@@ -1,0 +1,15 @@
+{
+ "scene": 43,
+ "view": "kontrast_shrift",
+ "card_view": "kontrast_shrift",
+ "dur": 7.4,
+ "anim": 7.4,
+ "tail_zoom": 0.0,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "text": "И снова прозвучало признаков преднамеренной атаки или военной угрозы расследование не нашло",
+  "seconds": 7.4,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}
