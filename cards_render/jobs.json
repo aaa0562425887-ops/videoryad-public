@@ -1,0 +1,561 @@
+[
+ {
+  "scene": 5,
+  "view": "video_okno.video_okno",
+  "card_view": "video_okno",
+  "dur": 8.9,
+  "anim": 8.9,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "photo": "card_005.jpg",
+   "rows": [
+    "Обломки в лесу под Хельсинки"
+   ],
+   "title": "Ракета",
+   "caption": "Крылатая ракета Х-101, 23 декабря",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "side": "right",
+   "map_span": 14.0,
+   "dur": 8.9,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 6,
+  "view": "sceny.relsy",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 7.6,
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "cfg": {
+   "view": "relsy",
+   "seconds": 7.6,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "Тридцать пять минут, вы вдумайтесь",
+    "channel": "МАТРИЦА ВЛАСТИ",
+    "watermark": "МАТРИЦА ВЛАСТИ",
+    "dur": 7.6,
+    "sobytiya": [
+     "По его словам",
+     "Тридцать пять минут",
+     "Это не тот случай"
+    ],
+    "рол_номер": 1,
+    "fon": "fon_006.jpg"
+   }
+  },
+  "kwargs": {
+   "text": "Тридцать пять минут, вы вдумайтесь",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "dur": 7.6,
+   "sobytiya": [
+    "По его словам",
+    "Тридцать пять минут",
+    "Это не тот случай"
+   ],
+   "рол_номер": 1,
+   "fon": "fon_006.jpg"
+  }
+ },
+ {
+  "scene": 13,
+  "view": "pustaya_ramka",
+  "card_view": "pustaya_ramka",
+  "dur": 9.3,
+  "anim": 9.3,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "Такой цели раньше не было",
+   "fix": "После всех споров в Европе",
+   "seconds": 9.3,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 14,
+  "view": "charts.cartogram",
+  "card_view": "map",
+  "dur": 8.1,
+  "anim": 8.1,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "data": [
+    "Киев",
+    "Россия",
+    "Финляндия"
+   ],
+   "kick": "Европейцы",
+   "title": "Где заканчивается помощь Киеву и начинается прямое столкновение с Россией",
+   "accent": [
+    "Киев"
+   ],
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_014.jpg"
+  }
+ },
+ {
+  "scene": 24,
+  "view": "citata_na_blanke",
+  "card_view": "citata_na_blanke",
+  "dur": 8.0,
+  "anim": 8.0,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "Статья 4: консультации любой страны",
+   "seconds": 8.0,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 25,
+  "view": "tezisy_nomer",
+  "card_view": "tezisy_nomer",
+  "dur": 8.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 8.9,
+   "items": [
+    "Страна альянса может позвать остальных за стол, если считает, что её безопасности угрожают",
+    "Пятая — вооружённое нападение со всеми вытекающими"
+   ],
+   "kick": "Статьи альянса",
+   "video": "",
+   "photo": "card_025.jpg",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_025.jpg"
+  }
+ },
+ {
+  "scene": 30,
+  "view": "pull",
+  "card_view": "pull",
+  "dur": 8.9,
+  "anim": 2.6,
+  "tail_zoom": 0.05,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "пока тот, кто её провёл, сам знает, что будет делать после её пересечения",
+   "accent": "пересечения",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 36,
+  "view": "marker_slovo",
+  "card_view": "marker_slovo",
+  "dur": 8.2,
+  "anim": 8.2,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "закончили привычным абзацем про помощь Киеву",
+   "seconds": 8.2,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 39,
+  "view": "schetchik_dney",
+  "card_view": "schetchik_dney",
+  "dur": 8.2,
+  "anim": 8.2,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "title": "Второй случай за двое суток",
+   "value": "2",
+   "seconds": 8.2,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 41,
+  "view": "marker_serif",
+  "card_view": "marker_serif",
+  "dur": 7.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "Цена каждой следующей ошибки только растёт",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 43,
+  "view": "kontrast_shrift",
+  "card_view": "kontrast_shrift",
+  "dur": 7.4,
+  "anim": 7.4,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "И снова прозвучало признаков преднамеренной атаки или военной угрозы расследование не нашло",
+   "seconds": 7.4,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 46,
+  "view": "lestnica_etapov",
+  "card_view": "lestnica_etapov",
+  "dur": 7.8,
+  "anim": 7.8,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "Среди рабочих объяснений есть технический сбой",
+   "rows": [
+    "Заблудилась?",
+    "Да всё может быть",
+    "Но прецедент то уже создан",
+    "Среди рабочих объяснений есть технический сбой",
+    "В те же двое суток Россия выпустила"
+   ],
+   "seconds": 7.8,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 47,
+  "view": "reshetka_schetchik",
+  "card_view": "reshetka_schetchik",
+  "dur": 8.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 8.6,
+   "value": "БОЛЬШЕ 70",
+   "accent": "РАКЕТ ПО УКРАИНЕ",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_047.jpg"
+  }
+ },
+ {
+  "scene": 49,
+  "view": "paper_typed",
+  "card_view": "paper_typed",
+  "dur": 8.3,
+  "anim": 2.8,
+  "tail_zoom": 0.04,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "Можно говорить об опасности, выбивать деньги на оборону и при этом не подходить близко к разговору о пятой статье",
+   "accent": "разговору",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 52,
+  "view": "sceny.prolog",
+  "mode": "cli",
+  "script": "sceny_cli.py",
+  "dur": 3.0,
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "cfg": {
+   "view": "prolog",
+   "seconds": 3.0,
+   "fps": 30,
+   "t0": 0.0,
+   "kwargs": {
+    "text": "А теперь та самая деталь, из за которой",
+    "channel": "МАТРИЦА ВЛАСТИ",
+    "watermark": "МАТРИЦА ВЛАСТИ",
+    "dur": 3.0
+   }
+  },
+  "kwargs": {
+   "text": "А теперь та самая деталь, из за которой",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "dur": 3.0
+  }
+ },
+ {
+  "scene": 53,
+  "view": "dosye_shtamp",
+  "card_view": "dosye_shtamp",
+  "dur": 7.5,
+  "anim": 7.5,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "kick": "Хельсингин Саномат",
+   "title": "Происхождение сбитого объекта",
+   "stamp": "ДРУГОЕ ПРОИСХОЖДЕНИЕ",
+   "rows": [
+    "ИСТОЧНИК|финская газета Хельсингин Саномат",
+    "ОСНОВАНИЕ|источники газеты",
+    "ВЕРСИЯ|другое происхождение сбитого объекта"
+   ],
+   "seconds": 7.5,
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_053.jpg"
+  }
+ },
+ {
+  "scene": 57,
+  "view": "paper_hand",
+  "card_view": "paper_hand",
+  "dur": 8.7,
+  "anim": 2.8,
+  "tail_zoom": 0.04,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "назвал ситуацию для Украины неидеальной и тут же выразил уверенность, что финны всё поймут правильно",
+   "accent": "Украины",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 59,
+  "view": "dva_ekrana",
+  "card_view": "dva_ekrana",
+  "dur": 8.3,
+  "anim": 8.3,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "генеральный секретарь НАТО, звучат слова про опасный инцидент и восточный фланг",
+   "rows": [
+    "генеральный секретарь НАТО",
+    "Украинский беспилотник от союзников уже ждут понимания",
+    "Финская граница"
+   ],
+   "seconds": 8.3,
+   "top": {
+    "text": "",
+    "source": ""
+   },
+   "bottom": {
+    "text": "",
+    "source": ""
+   },
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 61,
+  "view": "beydzh",
+  "card_view": "beydzh",
+  "dur": 7.9,
+  "anim": 7.9,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "У финских военных что, на разные летательные аппараты заготовлены ещё и разные объяснения для публики?",
+   "seconds": 7.9,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 64,
+  "view": "dossier_empty",
+  "card_view": "dossier_empty",
+  "dur": 8.3,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 8.3,
+   "title": "Окончательных выводов расследования пока нет",
+   "rows": [
+    "ОБСТОЯТЕЛЬСТВА=подробного отчёта нет",
+    "ВЫВОДЫ=пока нет"
+   ],
+   "kick": "Москва",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_064.jpg"
+  }
+ },
+ {
+  "scene": 68,
+  "view": "silhouette",
+  "card_view": "silhouette",
+  "dur": 8.6,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 8.6,
+   "accent": "62-летний иностранец",
+   "title": "Имя и гражданство не раскрывают",
+   "kick": "Карлскуга",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_068.jpg"
+  }
+ },
+ {
+  "scene": 72,
+  "view": "siluety_i_vopros",
+  "card_view": "siluety_i_vopros",
+  "dur": 7.7,
+  "anim": 7.7,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "Платить за охрану будет тот же налогоплательщик, который уже оплатил сами установки",
+   "rows": [
+    "ОБЪЕКТЫ",
+    "ОХРАНА",
+    "НАЛОГОПЛАТЕЛЬЩИК"
+   ],
+   "seconds": 7.7,
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_072.jpg"
+  }
+ },
+ {
+  "scene": 75,
+  "view": "dva_slova_razlom",
+  "card_view": "dva_slova_razlom",
+  "dur": 7.2,
+  "anim": 7.2,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "Защита энергетики Европы",
+   "seconds": 7.2,
+   "top": {
+    "text": "Диверсия",
+    "source": ""
+   },
+   "bottom": {
+    "text": "Паралич",
+    "source": ""
+   },
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 76,
+  "view": "zal_slova",
+  "card_view": "zal_slova",
+  "dur": 8.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 8.0,
+   "sheets": [
+    "и вооружённые силы",
+    "причём военные специалисты прямо"
+   ],
+   "text": "Готовятся по электросетям",
+   "na_polu": "УКРАИНЕ",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 78,
+  "view": "svodka_dnya",
+  "card_view": "svodka_dnya",
+  "dur": 7.7,
+  "anim": 7.7,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "rows": [
+    "Стратегические объекты|охрану усиливают|^",
+    "Системы обнаружения беспилотников|устанавливают|^"
+   ],
+   "seconds": 7.7,
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_078.jpg"
+  }
+ },
+ {
+  "scene": 82,
+  "view": "zal_pol",
+  "card_view": "zal_pol",
+  "dur": 8.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 8.8,
+   "sheets": [
+    "персонал обученным, и так из года в",
+    "А ещё НАТО, как сообщает то же издание"
+   ],
+   "text": "персонал обученным, и так из года в год",
+   "na_polu": "НАТО",
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 86,
+  "view": "kavychki_krupno",
+  "card_view": "kavychki_krupno",
+  "dur": 8.0,
+  "anim": 8.0,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "Прецедент уже создан, и красная линия из фигуры речи превратилась в рабочий вопрос с ценником",
+   "seconds": 8.0,
+   "watermark": "МАТРИЦА ВЛАСТИ"
+  }
+ },
+ {
+  "scene": 87,
+  "view": "badge",
+  "card_view": "badge",
+  "dur": 8.8,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 8.8,
+   "accent": "СЧЕТА ЗА БЕЗОПАСНОСТЬ",
+   "kick": "Европа",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_087.jpg"
+  }
+ }
+]
