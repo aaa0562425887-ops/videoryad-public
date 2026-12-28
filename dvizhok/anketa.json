@@ -32,7 +32,7 @@
      "tip": "object",
      "chto": "проверка на карте",
      "gde": "в кадре",
-     "file": "kadry/r_001.mp4"
+     "file": "kadry/r_010.mp4"
     }
    ],
    "udar": null
@@ -146,7 +146,7 @@
      "tip": "object",
      "chto": "кадр по теме шведских газет",
      "gde": "в кадре",
-     "file": "kadry/r_021.mp4"
+     "file": null
     },
     {
      "slovo": "газеты",
