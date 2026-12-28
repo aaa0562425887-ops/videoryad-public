@@ -1,0 +1,56 @@
+[
+ {
+  "scene": 25,
+  "view": "tezisy_nomer",
+  "card_view": "tezisy_nomer",
+  "dur": 8.9,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 8.9,
+   "items": [
+    "Страна альянса может позвать остальных за стол, если считает, что её безопасности угрожают",
+    "Пятая — вооружённое нападение со всеми вытекающими"
+   ],
+   "kick": "Статьи альянса",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_025.jpg"
+  }
+ },
+ {
+  "scene": 40,
+  "view": "quote",
+  "card_view": "quote",
+  "dur": 9.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "Что вы предлагаете делать с каждой провокацией",
+   "kick": "ХЕЛЬСИНКИ",
+   "title": "ФИНЛЯНДИЯ ТРЕБУЕТ ОТВЕТА",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_040.jpg"
+  }
+ },
+ {
+  "scene": 41,
+  "view": "kreslo_tablichka",
+  "card_view": "kreslo_tablichka",
+  "dur": 7.8,
+  "anim": 7.8,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "Цена ошибки растёт с каждым разом",
+   "seconds": 7.8,
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_041.jpg"
+  }
+ }
+]
