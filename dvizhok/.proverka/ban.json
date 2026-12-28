@@ -2,14 +2,14 @@
  "отпечатки": {
   "foto/persony/РЮТТЕ/01_5728x3824.jpg": "2091afb8ada9ca73713e80a380db92c2",
   "foto/persony/ФОН-ДЕР-ЛЯЙЕН/02_3000x1875__svet.jpg": "3c72a57facab5c0b81d1cb6ec15bf109",
-  "kadry/r_010.mp4": "88a1c5604245ae66bccf1bec457a4e88",
-  "kadry/r_008.jpg": "994a02e4d948a26226938362e496cad0",
+  "kadry/r_001.mp4": "d6fe29dca2e1d541283a16f5930ca2eb",
+  "kadry/r_005.mp4": "1647aa80ae62c7f41a33d773abf40c41",
   "kartochki/scene_016.mp4": "d6a90fd1eea8208e0eaac2e2f253cb62",
   "kartochki/scene_014.mp4": "cc59a497f38141c30fe050fd5def897a",
   "kartochki/scene_025.mp4": "730ca128ff086ac582a5dd72734609a5",
   "foto/persony/АЛЕКСАНДР-СТУББ-ПРЕЗИДЕНТ/10_2592x1458.jpg": "5cf05e849adac2a49f35aee3147c6343",
   "kartochki/scene_013.mp4": "76b13f85316383815d08c259e690f67b",
-  "kadry/r_017.jpg": "b57b571bb846a8cb86210c08d5773a3f",
+  "kadry/r_021.mp4": "d0b08a8c45776e9e16be9ef8cb1ea6db",
   "kartochki/scene_030.mp4": "3cb0ac67e63ebe13ab52acb0c2986540",
   "kartochki/scene_024.mp4": "4de644735f70fa2b028a8311becffd9a",
   "kartochki/scene_032.mp4": "d795028f417333aef64ecb69fba8c53a"
@@ -17,18 +17,18 @@
  "files": [
   "foto/persony/РЮТТЕ/01_5728x3824.jpg",
   "foto/persony/ФОН-ДЕР-ЛЯЙЕН/02_3000x1875__svet.jpg",
-  "kadry/r_010.mp4",
-  "kadry/r_008.jpg",
+  "kadry/r_001.mp4",
+  "kadry/r_005.mp4",
   "kartochki/scene_016.mp4",
   "kartochki/scene_014.mp4",
   "kartochki/scene_025.mp4",
   "foto/persony/АЛЕКСАНДР-СТУББ-ПРЕЗИДЕНТ/10_2592x1458.jpg",
   "kartochki/scene_013.mp4",
-  "kadry/r_017.jpg",
+  "kadry/r_021.mp4",
   "kartochki/scene_030.mp4",
   "kartochki/scene_024.mp4",
   "kartochki/scene_032.mp4"
  ],
  "ban": [],
- "ts": "2026-12-28 13:43"
+ "ts": "2026-12-28 14:31"
 }
