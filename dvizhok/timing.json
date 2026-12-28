@@ -1,0 +1,428 @@
+{
+ "scenes": [
+  {
+   "id": "01",
+   "part": "01",
+   "para": 0,
+   "insert": 0.0,
+   "voice_start": 0.0,
+   "voice_end": 7.6,
+   "film_start": 0.0,
+   "film_end": 7.6,
+   "dur": 7.6,
+   "first": "Красные линии, о которых нам с",
+   "repliki": [
+    1
+   ]
+  },
+  {
+   "id": "02",
+   "part": "01",
+   "para": 1,
+   "insert": 0.0,
+   "voice_start": 7.6,
+   "voice_end": 16.1,
+   "film_start": 7.6,
+   "film_end": 16.1,
+   "dur": 8.5,
+   "first": "не там, где ждали, и не те, кт",
+   "repliki": [
+    2
+   ]
+  },
+  {
+   "id": "03",
+   "part": "01",
+   "para": 2,
+   "insert": 0.0,
+   "voice_start": 16.1,
+   "voice_end": 25.4,
+   "film_start": 16.1,
+   "film_end": 25.4,
+   "dur": 9.3,
+   "first": "Президент Стубб при этом в одн",
+   "repliki": [
+    3
+   ]
+  },
+  {
+   "id": "04",
+   "part": "01",
+   "para": 3,
+   "insert": 0.0,
+   "voice_start": 25.4,
+   "voice_end": 33.5,
+   "film_start": 25.4,
+   "film_end": 33.5,
+   "dur": 8.1,
+   "first": "Особенно послушав, что в эти ж",
+   "repliki": [
+    4
+   ]
+  },
+  {
+   "id": "05",
+   "part": "01",
+   "para": 4,
+   "insert": 0.0,
+   "voice_start": 33.5,
+   "voice_end": 67.8,
+   "film_start": 33.5,
+   "film_end": 67.8,
+   "dur": 34.3,
+   "first": "рассказал, что двадцать третье",
+   "repliki": [
+    5,
+    6,
+    7,
+    8
+   ]
+  },
+  {
+   "id": "06",
+   "part": "01",
+   "para": 5,
+   "insert": 0.0,
+   "voice_start": 67.8,
+   "voice_end": 100.9,
+   "film_start": 67.8,
+   "film_end": 100.9,
+   "dur": 33.1,
+   "first": "Чужая боевая ракета над страно",
+   "repliki": [
+    9,
+    10,
+    11,
+    12
+   ]
+  },
+  {
+   "id": "07",
+   "part": "01",
+   "para": 6,
+   "insert": 0.0,
+   "voice_start": 100.9,
+   "voice_end": 134.8,
+   "film_start": 100.9,
+   "film_end": 134.8,
+   "dur": 33.9,
+   "first": "и правда свежий по воздушной ц",
+   "repliki": [
+    13,
+    14,
+    15,
+    16
+   ]
+  },
+  {
+   "id": "08",
+   "part": "01",
+   "para": 7,
+   "insert": 0.0,
+   "voice_start": 134.8,
+   "voice_end": 169.6,
+   "film_start": 134.8,
+   "film_end": 169.6,
+   "dur": 34.8,
+   "first": "собирался. Появились снимки пр",
+   "repliki": [
+    17,
+    18,
+    19,
+    20
+   ]
+  },
+  {
+   "id": "09",
+   "part": "01",
+   "para": 8,
+   "insert": 0.0,
+   "voice_start": 169.6,
+   "voice_end": 203.0,
+   "film_start": 169.6,
+   "film_end": 203.0,
+   "dur": 33.4,
+   "first": "это очередной опасный инцидент",
+   "repliki": [
+    21,
+    22,
+    23,
+    24
+   ]
+  },
+  {
+   "id": "10",
+   "part": "01",
+   "para": 9,
+   "insert": 0.0,
+   "voice_start": 203.0,
+   "voice_end": 237.3,
+   "film_start": 203.0,
+   "film_end": 237.3,
+   "dur": 34.3,
+   "first": "альянса может позвать остальны",
+   "repliki": [
+    25,
+    26,
+    27,
+    28
+   ]
+  },
+  {
+   "id": "11",
+   "part": "01",
+   "para": 10,
+   "insert": 0.0,
+   "voice_start": 237.3,
+   "voice_end": 272.7,
+   "film_start": 237.3,
+   "film_end": 272.7,
+   "dur": 35.4,
+   "first": "когда угроза, которую они года",
+   "repliki": [
+    29,
+    30,
+    31,
+    32,
+    33
+   ]
+  },
+  {
+   "id": "12",
+   "part": "01",
+   "para": 11,
+   "insert": 0.0,
+   "voice_start": 272.7,
+   "voice_end": 301.9,
+   "film_start": 272.7,
+   "film_end": 301.9,
+   "dur": 29.2,
+   "first": "Ответственность за рост угроз ",
+   "repliki": [
+    34,
+    35,
+    36,
+    37
+   ]
+  },
+  {
+   "id": "13",
+   "part": "01",
+   "para": 12,
+   "insert": 0.0,
+   "voice_start": 301.9,
+   "voice_end": 334.3,
+   "film_start": 301.9,
+   "film_end": 334.3,
+   "dur": 32.4,
+   "first": "над Финским заливом случилось ",
+   "repliki": [
+    38,
+    39,
+    40,
+    41
+   ]
+  },
+  {
+   "id": "14",
+   "part": "01",
+   "para": 13,
+   "insert": 0.0,
+   "voice_start": 334.3,
+   "voice_end": 367.6,
+   "film_start": 334.3,
+   "film_end": 367.6,
+   "dur": 33.3,
+   "first": "а те, кто подписывает приказы.",
+   "repliki": [
+    42,
+    43,
+    44,
+    45
+   ]
+  },
+  {
+   "id": "15",
+   "part": "01",
+   "para": 14,
+   "insert": 0.0,
+   "voice_start": 367.6,
+   "voice_end": 399.7,
+   "film_start": 367.6,
+   "film_end": 399.7,
+   "dur": 32.1,
+   "first": "Заблудилась? Да всё может быть",
+   "repliki": [
+    46,
+    47,
+    48,
+    49
+   ]
+  },
+  {
+   "id": "16",
+   "part": "01",
+   "para": 15,
+   "insert": 0.0,
+   "voice_start": 399.7,
+   "voice_end": 435.3,
+   "film_start": 399.7,
+   "film_end": 435.3,
+   "dur": 35.6,
+   "first": "если происшествия пойдут черед",
+   "repliki": [
+    50,
+    51,
+    52,
+    53,
+    54
+   ]
+  },
+  {
+   "id": "17",
+   "part": "01",
+   "para": 16,
+   "insert": 0.0,
+   "voice_start": 435.3,
+   "voice_end": 468.6,
+   "film_start": 435.3,
+   "film_end": 468.6,
+   "dur": 33.3,
+   "first": "подполковника Йохана Хуовинена",
+   "repliki": [
+    55,
+    56,
+    57,
+    58
+   ]
+  },
+  {
+   "id": "18",
+   "part": "01",
+   "para": 17,
+   "insert": 0.0,
+   "voice_start": 468.6,
+   "voice_end": 502.7,
+   "film_start": 468.6,
+   "film_end": 502.7,
+   "dur": 34.1,
+   "first": "генеральный секретарь НАТО, зв",
+   "repliki": [
+    59,
+    60,
+    61,
+    62
+   ]
+  },
+  {
+   "id": "19",
+   "part": "01",
+   "para": 18,
+   "insert": 0.0,
+   "voice_start": 502.7,
+   "voice_end": 538.5,
+   "film_start": 502.7,
+   "film_end": 538.5,
+   "dur": 35.8,
+   "first": "Кто будет объяснять финнам, по",
+   "repliki": [
+    63,
+    64,
+    65,
+    66,
+    67
+   ]
+  },
+  {
+   "id": "20",
+   "part": "01",
+   "para": 19,
+   "insert": 0.0,
+   "voice_start": 538.5,
+   "voice_end": 574.0,
+   "film_start": 538.5,
+   "film_end": 574.0,
+   "dur": 35.5,
+   "first": "шестидесятидвухлетнего иностра",
+   "repliki": [
+    68,
+    69,
+    70,
+    71
+   ]
+  },
+  {
+   "id": "21",
+   "part": "01",
+   "para": 20,
+   "insert": 0.0,
+   "voice_start": 574.0,
+   "voice_end": 608.6,
+   "film_start": 574.0,
+   "film_end": 608.6,
+   "dur": 34.6,
+   "first": "тем больше объектов приходится",
+   "repliki": [
+    72,
+    73,
+    74,
+    75,
+    76
+   ]
+  },
+  {
+   "id": "22",
+   "part": "01",
+   "para": 21,
+   "insert": 0.0,
+   "voice_start": 608.6,
+   "voice_end": 640.7,
+   "film_start": 608.6,
+   "film_end": 640.7,
+   "dur": 32.1,
+   "first": "трубопроводам и нефтеперерабат",
+   "repliki": [
+    77,
+    78,
+    79,
+    80
+   ]
+  },
+  {
+   "id": "23",
+   "part": "01",
+   "para": 22,
+   "insert": 0.0,
+   "voice_start": 640.7,
+   "voice_end": 673.5,
+   "film_start": 640.7,
+   "film_end": 673.5,
+   "dur": 32.8,
+   "first": "гражданской инфраструктуры эле",
+   "repliki": [
+    81,
+    82,
+    83,
+    84
+   ]
+  },
+  {
+   "id": "24",
+   "part": "01",
+   "para": 23,
+   "insert": 0.0,
+   "voice_start": 673.5,
+   "voice_end": 705.2,
+   "film_start": 673.5,
+   "film_end": 705.2,
+   "dur": 31.7,
+   "first": "когда по ним ударят. А в Финля",
+   "repliki": [
+    85,
+    86,
+    87,
+    88
+   ]
+  }
+ ]
+}
