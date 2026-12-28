@@ -1,0 +1,147 @@
+[
+ {
+  "scene": 6,
+  "view": "pismo",
+  "card_view": "pismo",
+  "dur": 7.6,
+  "anim": 7.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 7.6,
+   "text": "Объект шёл в финском небе около тридцати пяти минут",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_006.jpg"
+  }
+ },
+ {
+  "scene": 22,
+  "view": "note_typed",
+  "card_view": "note_typed",
+  "dur": 8.5,
+  "anim": 8.5,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 8.5,
+   "text": "Если ракета российская, то где пятая статья НАТО?",
+   "author": "вопрос без ответа",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_022.jpg"
+  }
+ },
+ {
+  "scene": 32,
+  "view": "otbivka",
+  "card_view": "otbivka",
+  "dur": 3.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 3.0,
+   "accent": "Ответ соседей по региону",
+   "kick": "Финляндия",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_032.jpg"
+  }
+ },
+ {
+  "scene": 37,
+  "view": "otbivka",
+  "card_view": "otbivka",
+  "dur": 3.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 3.0,
+   "accent": "Что случилось над Финским заливом",
+   "kick": "Два дня спустя",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_037.jpg"
+  }
+ },
+ {
+  "scene": 40,
+  "view": "quote",
+  "card_view": "quote",
+  "dur": 9.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "Если финны считают это цепочкой инцидентов, что они предлагают делать?",
+   "kick": "ХЕЛЬСИНКИ",
+   "title": "ЦЕНА ОДНОЙ ОШИБКИ РАСТЁТ",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_040.jpg"
+  }
+ },
+ {
+  "scene": 66,
+  "view": "otbivka",
+  "card_view": "otbivka",
+  "dur": 3.0,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "dur": 3.0,
+   "accent": "Угроза энергетической инфраструктуре",
+   "kick": "Соседняя Швеция",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_066.jpg"
+  }
+ },
+ {
+  "scene": 81,
+  "view": "strike",
+  "card_view": "strike",
+  "dur": 8.0,
+  "anim": 3.0,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "Электричество нужно и больнице, и заводу, и железной дороге, а запас оборудования обязан лежать готовым",
+   "struck": "запас оборудования обязан лежать готовым",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_081.jpg"
+  }
+ },
+ {
+  "scene": 84,
+  "view": "bylo_stalo",
+  "card_view": "bylo_stalo",
+  "dur": 8.4,
+  "anim": 8.4,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "seconds": 8.4,
+   "top": {
+    "text": "Деньги считали на армию",
+    "source": ""
+   },
+   "bottom": {
+    "text": "Теперь считают на целые отрасли экономики",
+    "source": ""
+   },
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_084.jpg"
+  }
+ }
+]
