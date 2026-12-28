@@ -1,0 +1,17 @@
+[
+ {
+  "scene": 58,
+  "view": "marker_serif",
+  "card_view": "marker_serif",
+  "dur": 7.5,
+  "anim": 2.6,
+  "tail_zoom": 0.045,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "text": "Подпись меняется, суть остаётся той же",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_058.jpg"
+  }
+ }
+]
