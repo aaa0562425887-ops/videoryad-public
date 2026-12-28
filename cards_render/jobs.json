@@ -1,0 +1,20 @@
+[
+ {
+  "scene": 18,
+  "view": "granica_es",
+  "card_view": "granica_es",
+  "dur": 8.5,
+  "anim": 8.5,
+  "tail_zoom": 0.0,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "kwargs": {
+   "accent": "Финляндия",
+   "kick": "Париккала",
+   "title": "Нарушение воздушной границы",
+   "seconds": 8.5,
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "fon": "fon_018.jpg"
+  }
+ }
+]
