@@ -1,0 +1,16 @@
+{
+ "scene": 13,
+ "view": "pustaya_ramka",
+ "card_view": "pustaya_ramka",
+ "dur": 9.3,
+ "anim": 9.3,
+ "tail_zoom": 0.0,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "text": "Такой цели раньше не было",
+  "fix": "После всех споров в Европе",
+  "seconds": 9.3,
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}
