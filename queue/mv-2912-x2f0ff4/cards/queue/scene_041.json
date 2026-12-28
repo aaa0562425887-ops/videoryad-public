@@ -1,0 +1,16 @@
+{
+ "scene": 41,
+ "view": "kreslo_tablichka",
+ "card_view": "kreslo_tablichka",
+ "dur": 7.8,
+ "anim": 7.8,
+ "tail_zoom": 0.0,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "text": "Цена ошибки растёт с каждым разом",
+  "seconds": 7.8,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "fon": "cards/photo/fon_041.jpg"
+ }
+}
