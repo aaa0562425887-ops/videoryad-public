@@ -1,0 +1,23 @@
+{
+ "scene": 75,
+ "view": "dva_slova_razlom",
+ "card_view": "dva_slova_razlom",
+ "dur": 7.2,
+ "anim": 7.2,
+ "tail_zoom": 0.0,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "text": "Защита энергетики Европы",
+  "seconds": 7.2,
+  "top": {
+   "text": "Диверсия",
+   "source": ""
+  },
+  "bottom": {
+   "text": "Паралич",
+   "source": ""
+  },
+  "watermark": "МАТРИЦА ВЛАСТИ"
+ }
+}

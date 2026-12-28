@@ -1,0 +1,31 @@
+{
+ "scene": 60,
+ "view": "sceny.globus_map",
+ "mode": "cli",
+ "script": "sceny_cli.py",
+ "dur": 9.2,
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "cfg": {
+  "view": "globus",
+  "seconds": 9.2,
+  "fps": 30,
+  "t0": 0.0,
+  "kwargs": {
+   "text": "Красная линия НАТО где она сейчас",
+   "channel": "МАТРИЦА ВЛАСТИ",
+   "watermark": "МАТРИЦА ВЛАСТИ",
+   "dur": 9.2,
+   "region": "Финляндия",
+   "fon": "cards/photo/fon_060.jpg"
+  }
+ },
+ "kwargs": {
+  "text": "Красная линия НАТО где она сейчас",
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "dur": 9.2,
+  "region": "Финляндия",
+  "fon": "cards/photo/fon_060.jpg"
+ }
+}

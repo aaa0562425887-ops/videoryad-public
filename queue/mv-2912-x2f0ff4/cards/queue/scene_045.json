@@ -1,0 +1,17 @@
+{
+ "scene": 45,
+ "view": "krupnoe_chislo",
+ "card_view": "krupnoe_chislo",
+ "dur": 9.0,
+ "anim": 2.6,
+ "tail_zoom": 0.045,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "channel": "МАТРИЦА ВЛАСТИ",
+  "dur": 9.0,
+  "value": "35 минут",
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "fon": "cards/photo/fon_045.jpg"
+ }
+}
