@@ -1,0 +1,19 @@
+{
+ "scene": 78,
+ "view": "svodka_dnya",
+ "card_view": "svodka_dnya",
+ "dur": 7.7,
+ "anim": 7.7,
+ "tail_zoom": 0.0,
+ "watermark": "МАТРИЦА ВЛАСТИ",
+ "channel": "МАТРИЦА ВЛАСТИ",
+ "kwargs": {
+  "rows": [
+   "Стратегические объекты|охрану усиливают|^",
+   "Системы обнаружения беспилотников|устанавливают|^"
+  ],
+  "seconds": 7.7,
+  "watermark": "МАТРИЦА ВЛАСТИ",
+  "fon": "cards/photo/fon_078.jpg"
+ }
+}
